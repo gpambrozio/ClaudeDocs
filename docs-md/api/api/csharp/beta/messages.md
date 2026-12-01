@@ -3939,6 +3939,8 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -12069,6 +12071,8 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -92985,6 +92989,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -93496,6 +93502,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -93820,6 +93828,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -94143,6 +94153,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -94457,6 +94469,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -94672,6 +94686,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 

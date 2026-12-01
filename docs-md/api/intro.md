@@ -40,9 +40,9 @@ Set up your environment, install an SDK, and send your first message to Claude.
 
 [Go to the quickstart](get-started.md)
 
-**Secure your credentials**
+**Choose how to authenticate**
 
-Set an expiration when you create your API key. Keep the key out of source control, client-side code, and prompts. Check whether your workload can use Workload Identity Federation instead of a static key.
+Pick a credential by where your code runs. On your own machine, sign in with the CLI. In CI or on a server with an identity provider, use Workload Identity Federation. Use a Developer API key where neither works, such as with a tool that needs a key.
 
 [Read the authentication guide](manage-claude/authentication.md)
 

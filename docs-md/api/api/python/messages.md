@@ -40286,7 +40286,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
     minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]{1,64}$
 
-  - `params: RequestParams`
+  - `params: MessageCreateParamsNonStreaming`
 
     Messages API creation parameters for the individual request.
 

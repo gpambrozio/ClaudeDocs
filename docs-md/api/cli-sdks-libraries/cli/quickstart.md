@@ -30,7 +30,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.14.0
+VERSION=2.14.1
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -55,6 +55,8 @@ go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
 ```bash
 export PATH="$PATH:$(go env GOPATH)/bin"
 ```
+
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 Check the installation:
 

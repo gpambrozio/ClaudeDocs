@@ -122,7 +122,7 @@ One team's shared settings, committed to the repository so everyone who clones i
 >         "hooks": [
 >           {
 >             "type": "command",
->             "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh"
+>             "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/block-rm.sh"
 >           }
 >         ]
 >       }
@@ -187,7 +187,7 @@ One team's shared settings, committed to the repository so everyone who clones i
 >         "hooks": [
 >           {
 >             "type": "command",
->             "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh"
+>             "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/block-rm.sh"
 >           }
 >         ]
 >       }

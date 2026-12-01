@@ -51,8 +51,8 @@ go get github.com/anthropics/anthropic-sdk-go/v2/vertex
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.14.0")
-implementation("com.anthropic:anthropic-java-vertex:3.14.0")
+implementation("com.anthropic:anthropic-java:3.15.0")
+implementation("com.anthropic:anthropic-java-vertex:3.15.0")
 ```
 
 **Maven**
@@ -61,12 +61,12 @@ implementation("com.anthropic:anthropic-java-vertex:3.14.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.14.0</version>
+    <version>3.15.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-vertex</artifactId>
-    <version>3.14.0</version>
+    <version>3.15.0</version>
 </dependency>
 ```
 
@@ -299,13 +299,12 @@ message.content.grep(Anthropic::Models::TextBlock).each { |block| puts block.tex
 | Claude Opus 4.8 | `claude-opus-4-8` |
 | Claude Opus 4.7 | `claude-opus-4-7` |
 | Claude Opus 4.6 | `claude-opus-4-6` |
-| Claude Opus 4.5 | `claude-opus-4-5@20251101` |
+| Claude Opus 4.5 ([deprecated](../../about-claude/model-deprecations.md)) | `claude-opus-4-5@20251101` |
 | Claude Opus 4.1 ([deprecated](../../about-claude/model-deprecations.md)) | `claude-opus-4-1@20250805` |
 | Claude Opus 4 ([deprecated](../../about-claude/model-deprecations.md)) | `claude-opus-4@20250514` |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| Claude Sonnet 4.5 ([deprecated](../../about-claude/model-deprecations.md)) | `claude-sonnet-4-5@20250929` |
 | Claude Sonnet 4 ([deprecated](../../about-claude/model-deprecations.md)) | `claude-sonnet-4@20250514` |
 | Claude Haiku 5.5 | `claude-haiku-5-5` |
 | Claude Haiku 4.5 | `claude-haiku-4-5@20251001` |
@@ -476,7 +475,7 @@ Features supported on Claude Models on Google Cloud (Google managed) include the
 
 Claude Models on Google Cloud (Google managed) doesn’t support the following:
 
-* **Input sources:** URL sources for images and documents, and the Files API
+* **Input sources:** The Files API and URL sources for images and documents
 * **Server-side tools:** Code execution, web fetch, and advisor
 * **Agent infrastructure:** Agent Skills, MCP connector, and programmatic tool calling
 * **API endpoints:** Message Batches API, Models API, Admin API, Compliance API, and Usage and Cost API

@@ -4305,6 +4305,8 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -12856,6 +12858,8 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -91259,7 +91263,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]{1,64}$
 
-  - `params: RequestParams`
+  - `params: MessageCreateParamsNonStreaming`
 
     Messages API creation parameters for the individual request.
 
@@ -95549,6 +95553,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -95907,6 +95913,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -96247,6 +96255,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -96583,6 +96593,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -96913,6 +96925,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -97134,6 +97148,8 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

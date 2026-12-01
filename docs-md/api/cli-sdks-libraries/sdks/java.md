@@ -15,7 +15,7 @@ For API feature documentation with code examples, see the [API reference](../../
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.14.0")
+implementation("com.anthropic:anthropic-java:3.15.0")
 ```
 
 **Maven**
@@ -24,7 +24,7 @@ implementation("com.anthropic:anthropic-java:3.14.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.14.0</version>
+    <version>3.15.0</version>
 </dependency>
 ```
 
@@ -35,8 +35,8 @@ Cloud platform integrations and the client-side MCP helpers ship as separate add
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.14.0")
-implementation("com.anthropic:anthropic-java-mcp:3.14.0")
+implementation("com.anthropic:anthropic-java:3.15.0")
+implementation("com.anthropic:anthropic-java-mcp:3.15.0")
 ```
 
 **Maven**
@@ -45,12 +45,12 @@ implementation("com.anthropic:anthropic-java-mcp:3.14.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.14.0</version>
+    <version>3.15.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-mcp</artifactId>
-    <version>3.14.0</version>
+    <version>3.15.0</version>
 </dependency>
 ```
 
@@ -123,7 +123,7 @@ AnthropicClient client = AnthropicOkHttpClient.builder()
     .build();
 ```
 
-For authentication options including Workload Identity Federation, see [Authentication](../../manage-claude/authentication.md). If your API key is a [personal or service account key](../../manage-claude/authentication.md#key-types) that isn’t scoped to a workspace, set the workspace ID in the `anthropic-workspace-id` request header; [Select a workspace](../../manage-claude/authentication.md#select-a-workspace) shows the per-request option for this SDK.
+For authentication options, including Workload Identity Federation, see [Authentication](../../manage-claude/authentication.md). If your API key is a [personal or service account key](../../manage-claude/api-keys.md#key-types) scoped to the organization, set the workspace ID in the `anthropic-workspace-id` request header. For this SDK’s per-request option, see [Select a workspace](../../manage-claude/api-keys.md#select-a-workspace) on the Developer API keys page.
 
 ### Configuration options
 

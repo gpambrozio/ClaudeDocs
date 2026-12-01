@@ -3,7 +3,7 @@
 ---
 title: Documentation
 url: https://platform.claude.com/docs/en/home
-description: Claude API Documentation
+description: Claude API documentation
 ---
 
   
@@ -201,7 +201,7 @@ description: Claude API Documentation
 
   Quickstart
 
-  Get API key in Claude Console
+  Connect to the API
 
   Choose a model
 
@@ -239,7 +239,7 @@ description: Claude API Documentation
 
   Cost optimization
 
-  Workspaces and admin
+  Administering Claude
 
   API keys in Claude Console
 
@@ -249,7 +249,7 @@ description: Claude API Documentation
 
   Quickstart
 
-  Get API key in Claude Console
+  Connect to the API
 
   Build in Console
 
@@ -263,7 +263,7 @@ description: Claude API Documentation
 
   Sessions API reference
 
-  Workspaces and admin
+  Administering Claude
 
   API keys in Claude Console
 

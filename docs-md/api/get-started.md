@@ -3,8 +3,10 @@
 ---
 title: Get started with Claude
 url: https://platform.claude.com/docs/en/get-started
-description: Make your first API call to Claude and build a simple web search assistant.
+description: Make your first call to the Claude API from your terminal or your own code.
 ---
+
+By the end of this quickstart, you’ll have sent Claude a question and gotten its answer. You create a Claude Console account and sign in with the `ant` CLI or create an API key. Then, you make one request with cURL, the `ant` CLI, or a short program in Python, TypeScript, C#, Go, Java, PHP, or Ruby.
 
 ## Before you begin
 
@@ -15,6 +17,8 @@ description: Make your first API call to Claude and build a simple web search as
 **Choose how to authenticate**
 
 Signing in with the CLI is recommended for local development.
+
+For code that runs in CI or on a server with an identity provider, set up [Workload Identity Federation](manage-claude/workload-identity-federation.md) instead. For other ways to authenticate, see [Authentication](manage-claude/authentication.md).
 
 Follow the steps for one of the following options.
 
@@ -33,7 +37,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.14.0
+VERSION=2.14.1
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -59,27 +63,33 @@ go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
 export PATH="$PATH:$(go env GOPATH)/bin"
 ```
 
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+
 **Sign in**
 
-```bash
+```bash CLI
 ant auth login
 ```
 
-Once login is completed, the SDKs and CLI will pick up your credentials automatically.
+Your browser opens. The first time you sign in, select an organization if you belong to more than one, and then a workspace.
+
+After you sign in, the SDK and the CLI use your credentials automatically unless `ANTHROPIC_API_KEY` is set (see [Which credential is used](manage-claude/authentication.md#which-credential-is-used)).
 
 **API key**
 
 **Create an API key**
 
-Create an [API key](https://platform.claude.com/settings/keys) in the Claude Console.
+Create an API key by following the steps in [Get your Claude API key](get-api-key.md#create-an-api-key).
 
 **Set the environment variable**
 
-The SDKs and CLI read your key from `ANTHROPIC_API_KEY`:
+Set the key as an environment variable for your current shell session:
 
 ```bash
-export ANTHROPIC_API_KEY="your-api-key-here"
+export ANTHROPIC_API_KEY="sk-ant-..."
 ```
+
+The SDK and the CLI read `ANTHROPIC_API_KEY` automatically. To set it for every new shell or on Windows, see [API key](cli-sdks-libraries/cli/authentication.md#api-key) on the CLI authentication options page.
 
 ## Call the API
 
@@ -172,7 +182,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.14.0
+VERSION=2.14.1
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -197,6 +207,8 @@ go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
 ```bash
 export PATH="$PATH:$(go env GOPATH)/bin"
 ```
+
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 Run `ant messages create` from your terminal:
 
@@ -485,7 +497,7 @@ java {
 }
 
 dependencies {
-    implementation("com.anthropic:anthropic-java:3.14.0")
+    implementation("com.anthropic:anthropic-java:3.15.0")
 }
 
 application {
@@ -511,7 +523,7 @@ Save this as `pom.xml`:
     <dependency>
       <groupId>com.anthropic</groupId>
       <artifactId>anthropic-java</artifactId>
-      <version>3.14.0</version>
+      <version>3.15.0</version>
     </dependency>
   </dependencies>
 </project>
@@ -653,7 +665,7 @@ message = client.messages.create(
 )
 
 message.content.each do |block|
-  puts block.text if block.type == :text
+  puts block.text if block.is_a?(Anthropic::Models::TextBlock)
 end
 ```
 
@@ -675,7 +687,7 @@ Here are some effective search strategies to find the latest developments in ren
 
 You made your first API call. Next, learn the Messages API patterns you’ll use in every Claude integration.
 
-**Working with the Messages API**
+**Using the Messages API**
 
 Learn multi-turn conversations, system prompts, stop reasons, and other core patterns.
 
@@ -695,7 +707,7 @@ Reference documentation for Python, TypeScript, C#, and other client libraries.
 
 **Authentication**
 
-Compare API keys and Workload Identity Federation, and set key expiration.
+Compare CLI sign-in, Workload Identity Federation, App Attest, and API keys.
 
 ---
 

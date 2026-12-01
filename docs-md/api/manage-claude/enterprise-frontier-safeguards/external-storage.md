@@ -49,14 +49,14 @@ The first time you use a bucket, you tie the bucket, its name, its key, and its 
 Every request on this page sends `anthropic-version: 2026-10-21` and `anthropic-beta: efs-2026-10-01`. Send one of these credentials with each request:
 
 * **An OAuth bearer token with the `org:admin` scope:** Every request on this page takes one in the `authorization: Bearer` header. To get one, see [OAuth bearer token](../admin-api.md#oauth-bearer-token). The examples read it from `$ANTHROPIC_AUTH_TOKEN`. The token is short-lived: if a request returns a 401 error, get a new one.
-* **A personal key or service account key:** Every request on this page takes one in `x-api-key`. Use a key that isn’t scoped to a workspace (see [Key types](../authentication.md#key-types)). The Admin API refuses a key that’s scoped to a workspace, even for requests on that workspace.
+* **A personal key or service account key:** Every request on this page takes one in `x-api-key`. Use a key that isn’t scoped to a workspace (see [Key types](../api-keys.md#key-types)). The Admin API refuses a key that’s scoped to a workspace, even for requests on that workspace.
 * **An Admin API key:** It can’t attach or detach storage: those requests return a permission error. The External Storage requests take one in `x-api-key`. To get one, see [Create an Admin API key](../admin-api-keys.md).
 
 For a token or a personal or service account key, the account must have the admin role. To use a key, replace the `authorization` header in each example with `x-api-key: $ANTHROPIC_API_KEY`.
 
 **CLI**
 
-Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../authentication.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
+Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../api-keys.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
 
 Set `ANTHROPIC_AUTH_TOKEN` to the token or `ANTHROPIC_API_KEY` to the key. Set only one: with both set, the `ant` CLI sends the key. The token is short-lived: if a request returns a 401 error, get a new one. Leave `ANTHROPIC_WORKSPACE_ID` unset: with it set, a key gets a 400 error on these requests.
 
@@ -66,7 +66,7 @@ When the API refuses a request, the CLI prints the whole response body. Look the
 
 **Python**
 
-Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../authentication.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
+Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../api-keys.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
 
 Set `ANTHROPIC_AUTH_TOKEN` to the token or `ANTHROPIC_API_KEY` to the key. Set only one: with both set, the SDK sends the key. The token is short-lived: if a request returns a 401 error, get a new one.
 
@@ -76,7 +76,7 @@ When the API refuses a request, the SDK call fails with an error whose text hold
 
 **TypeScript**
 
-Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../authentication.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
+Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../api-keys.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
 
 Set `ANTHROPIC_AUTH_TOKEN` to the token or `ANTHROPIC_API_KEY` to the key. Set only one: with both set, the SDK sends the key. The token is short-lived: if a request returns a 401 error, get a new one.
 
@@ -86,7 +86,7 @@ When the API refuses a request, the SDK call fails with an error whose text hold
 
 **C#**
 
-Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../authentication.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
+Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../api-keys.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
 
 Set `ANTHROPIC_AUTH_TOKEN` to the token or `ANTHROPIC_API_KEY` to the key. Set only one: with both set, the SDK sends the key. The token is short-lived: if a request returns a 401 error, get a new one.
 
@@ -96,7 +96,7 @@ When the API refuses a request, the SDK call fails with an error whose text hold
 
 **Go**
 
-Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../authentication.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
+Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../api-keys.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
 
 Set `ANTHROPIC_AUTH_TOKEN` to the token or `ANTHROPIC_API_KEY` to the key. Set only one: with both set, the SDK sends the key. The token is short-lived: if a request returns a 401 error, get a new one.
 
@@ -106,7 +106,7 @@ When the API refuses a request, the SDK call fails with an error whose text hold
 
 **Java**
 
-Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../authentication.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
+Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../api-keys.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
 
 Set `ANTHROPIC_AUTH_TOKEN` to the token or `ANTHROPIC_API_KEY` to the key. Set only one: with both set, the SDK sends the key. The token is short-lived: if a request returns a 401 error, get a new one.
 
@@ -116,7 +116,7 @@ When the API refuses a request, the SDK call fails with an error whose text hold
 
 **PHP**
 
-Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../authentication.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
+Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../api-keys.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
 
 Set `ANTHROPIC_AUTH_TOKEN` to the token or `ANTHROPIC_API_KEY` to the key. Set only one: with both set, the SDK sends the key. The token is short-lived: if a request returns a 401 error, get a new one.
 
@@ -126,7 +126,7 @@ When the API refuses a request, the SDK call fails with an error whose text hold
 
 **Ruby**
 
-Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../authentication.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
+Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../api-keys.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
 
 Set `ANTHROPIC_AUTH_TOKEN` to the token or `ANTHROPIC_API_KEY` to the key. Set only one: with both set, the SDK sends the key. The token is short-lived: if a request returns a 401 error, get a new one.
 

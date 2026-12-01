@@ -10,7 +10,7 @@ Enterprise Data Controls is in beta on Claude Platform. It’s available under y
 
 Anthropic’s automated safety monitoring checks your prompts and responses, and a small, specialized team at Anthropic can review what it finds. This is called Anthropic Human Review, and it’s on by default for new workspaces that use Anthropic-managed storage.
 
-On Claude Platform, Enterprise Data Controls allows you to [turn off Anthropic Human Review](human-review-and-access-transparency.md#turn-off-anthropic-human-review) on Anthropic-managed storage. [Enterprise Frontier Safeguards (EFS)](overview.md) allows you to [bring your own storage](customer-owned-storage.md) and [do your own review](flagged-cases.md). Eligible enterprise organizations on Claude Platform can get both by accepting the terms from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console. Before you accept, read [What getting access changes](setup-console.md#get-access).
+On Claude Platform, Enterprise Data Controls allows you to [turn off Anthropic Human Review](human-review-and-access-transparency.md#turn-off-anthropic-human-review) on Anthropic-managed storage. [Enterprise Frontier Safeguards (EFS)](overview.md) allows you to [bring your own storage](customer-owned-storage.md) and [do your own review](flagged-cases.md). Eligible enterprise organizations on Claude Platform can get both by accepting the terms from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console. Before you accept, read [What getting access changes](setup-console.md#what-getting-access-changes).
 
 [Access Transparency](human-review-and-access-transparency.md#check-access-transparency) gives you a record each time someone at Anthropic views your data. Access Transparency does not cover every piece of data in your organization. See [what Access Transparency doesn’t cover](../access-transparency.md#what-access-transparency-does-not-cover).
 
@@ -41,7 +41,7 @@ For more, see [Set up Enterprise Frontier Safeguards on Claude Platform](setup-c
 
 Access Transparency gives you a record whenever someone at Anthropic views your data. These records come through as `anthropic_access` events in your Compliance API Activity Feed. For the boundaries of what’s recorded, see [what Access Transparency covers](../access-transparency.md#what-access-transparency-covers).
 
-For Claude Platform customers using Enterprise Frontier Safeguards or Enterprise Data Controls, Access Transparency turns on for your entire organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. Once it turns on, it starts recording within 2 hours.
+If you use Enterprise Frontier Safeguards or Enterprise Data Controls on Claude Platform or Claude Models on Google Cloud (Anthropic managed), Access Transparency turns on for your entire organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. Once it turns on, it starts recording within 2 hours.
 
 The Compliance API must be on for you to read these events.
 

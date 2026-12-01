@@ -298,8 +298,8 @@ go get github.com/anthropics/anthropic-sdk-go/v2/aws
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.14.0")
-implementation("com.anthropic:anthropic-java-aws:3.14.0")
+implementation("com.anthropic:anthropic-java:3.15.0")
+implementation("com.anthropic:anthropic-java-aws:3.15.0")
 ```
 
 **Maven**
@@ -308,12 +308,12 @@ implementation("com.anthropic:anthropic-java-aws:3.14.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.14.0</version>
+    <version>3.15.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-aws</artifactId>
-    <version>3.14.0</version>
+    <version>3.15.0</version>
 </dependency>
 ```
 
@@ -349,13 +349,14 @@ The following models are available on Claude Platform on AWS:
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| Claude Sonnet 4.5 ([deprecated](../about-claude/model-deprecations.md)) | `claude-sonnet-4-5` |
 | Claude Haiku 5.5 | `claude-haiku-5-5` |
 | Claude Haiku 4.5 | `claude-haiku-4-5` |
 
 Model IDs are identical to the first-party Claude API. There are no Bedrock-style ARNs or `anthropic.` prefixes.
 
 New models typically launch on Claude Platform on AWS the same day as the first-party Claude API.
+
+Claude Platform on AWS follows the first-party Claude API’s lifecycle schedule. For deprecation and retirement dates, see [Model deprecations](../about-claude/model-deprecations.md).
 
 Let Claude Code migrate your code to a newer model
 
@@ -562,7 +563,7 @@ Claude Platform on AWS uses Claude API endpoints directly, which means you get f
 * **Prompt caching:** Cache tools, system prompts, and message history to reduce latency and cost. All prompt caching capabilities (5-minute TTL, 1-hour TTL, and automatic caching) are available.
 * **Files API:** Upload and reference files across requests.
 * **Customer-managed encryption keys (CMEK):** [CMEK](../manage-claude/cmek.md) is available with [AWS KMS](../manage-claude/cmek-aws-kms.md) keys only. Google Cloud KMS and Azure Key Vault keys cannot be registered. The key must be a single-region KMS key in the same AWS account and region as the workspace it is attached to, and its key policy must grant access to the `aws-external-anthropic.amazonaws.com` service principal; see [Set up CMEK on Claude Platform on AWS](../manage-claude/cmek-claude-platform-on-aws.md). Register and attach keys in the [Claude Console](claude-platform-on-aws.md#using-the-claude-console); the external key endpoints are also available, authorized through [IAM actions](../api/claude-platform-on-aws-iam-actions.md#encryption-keys). There is no separate validation step: the key is implicitly validated when you attach it to a workspace (the attach call performs an encrypt/decrypt round), so a key policy problem surfaces at attach time rather than at registration.
-* **Compliance API:** The [Compliance API](../manage-claude/compliance-api.md) is available. Access is authorized through the AWS IAM [`ListComplianceActivities` action](../api/claude-platform-on-aws-iam-actions.md#compliance).
+* **Compliance API:** With the Admin role and the `UpdateComplianceSettings` IAM action, you can turn on the [Compliance API](../manage-claude/compliance-api.md) in the [Claude Console](claude-platform-on-aws.md#using-the-claude-console). After it’s on, you can read its [Activity Feed](../manage-claude/compliance-activity-feed.md) with AWS credentials. See [Set up the Compliance API](../manage-claude/compliance-api-access.md#set-up-the-compliance-api).
 
 See the [comparison table](claude-platform-on-aws.md#claude-platform-on-aws-vs-amazon-bedrock) for feature-availability differences from Amazon Bedrock.
 
@@ -581,7 +582,7 @@ Sessions and self-hosted workers on Claude Platform on AWS differ from first-par
 The following capabilities are not currently available on Claude Platform on AWS:
 
 * **HIPAA readiness:** Anthropic’s HIPAA-ready program is not available. See [API and data retention](../manage-claude/api-and-data-retention.md).
-* **Admin API:** Workspace endpoints (create, get, list, update, and archive on `/v1/organizations/workspaces`), external key endpoints (register, get, list, update, and delete on `/v1/organizations/external_keys`, for [CMEK](../manage-claude/cmek.md); keys are validated when attached to a workspace rather than through a validate endpoint), the [telemetry destination endpoints](../api/claude-platform-on-aws-iam-actions.md#telemetry-destinations), and the [Usage and Cost Analytics API](../manage-claude/usage-cost-analytics-api.md) endpoints are available. Other Admin API endpoints (organization members, workspace members, invites, API keys, the legacy [Usage and Cost API](../manage-claude/usage-cost-api.md), and rate limit reports) are not available. AWS IAM manages organization membership.
+* **Parts of the Admin API:** For details, see the Claude Platform on AWS part of [Cloud platforms](../manage-claude/admin-api.md#cloud-platforms) on the Admin API page. To manage organization membership, use AWS IAM instead of the Admin API.
 * **Workspace member management:** Adding or removing users from individual workspaces is not available. AWS IAM policies on workspace ARNs control access.
 * **Claude Code workspace and Claude Code Analytics API:** The Claude Code workspace with automatic rate limits is not available. Claude Code usage appears in the general usage view rather than a dedicated screen.
 * **OAuth authentication:** Not supported. Use SigV4 or API key authentication.
@@ -825,6 +826,7 @@ The **Through AWS gateway** column indicates whether the page reads and writes d
 | **Credential vaults** | Yes | Yes | View and manage credential vaults for session authentication. |
 | **Memory stores** | Yes | Yes | View and manage persistent agent memory. |
 | **Webhooks** | Yes | Yes | View and manage webhook endpoints. |
+| **Compliance** | Yes (Admin role) | No (except the **Compliance API** toggle) | Turn on the Compliance API. For the IAM action that the toggle needs, see [Set up the Compliance API](../manage-claude/compliance-api-access.md#set-up-the-compliance-api). |
 | **API keys** | No | N/A | Manage API keys in the AWS Console (**Claude Platform on AWS → API keys**). See [API key authentication](claude-platform-on-aws.md#api-key-authentication). |
 | **Members** | No | N/A | Not applicable. AWS IAM manages access. |
 | **Spend limits** | Yes | No | View spend limits. With the Admin role, you can also set monthly limits for your organization and its workspaces; see [Spend limits](claude-platform-on-aws.md#spend-limits). AWS Marketplace manages invoicing. View cost breakdowns on the **Cost** page. |
