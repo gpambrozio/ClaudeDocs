@@ -1189,18 +1189,6 @@ Learn more about the Messages API in our [user guide](../get-started.md)
 
     Powerful intelligence for long-running agents and coding
 
-  - `"claude-sonnet-4-5"`
-
-    **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-    High-performance model for agents and coding
-
-  - `"claude-sonnet-4-5-20250929"`
-
-    **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-    High-performance model for agents and coding
-
   - `string`
 
 - `cache_control: optional CacheControlEphemeral or null`
@@ -1317,7 +1305,7 @@ Learn more about the Messages API in our [user guide](../get-started.md)
 
   The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-  Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../build-with-claude/fast-mode.md) for which models.
+  Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../build-with-claude/fast-mode.md) for which models.
 
   - `"standard"`
 
@@ -4056,18 +4044,6 @@ Learn more about the Messages API in our [user guide](../get-started.md)
 
       Powerful intelligence for long-running agents and coding
 
-    - `"claude-sonnet-4-5"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
-
-    - `"claude-sonnet-4-5-20250929"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
-
     - `string`
 
   - `role: "assistant"`
@@ -4609,6 +4585,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `cmek_key_unreachable` (HTTP status 503)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
+
+- `storage_not_ready` (HTTP status 503)
+
+  This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
 
 - `compaction_unavailable` (HTTP status 529)
 
@@ -5882,18 +5862,6 @@ Learn more about token counting in our [user guide](../build-with-claude/token-c
 
     Powerful intelligence for long-running agents and coding
 
-  - `"claude-sonnet-4-5"`
-
-    **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-    High-performance model for agents and coding
-
-  - `"claude-sonnet-4-5-20250929"`
-
-    **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-    High-performance model for agents and coding
-
   - `string`
 
 - `cache_control: optional CacheControlEphemeral or null`
@@ -5934,7 +5902,7 @@ Learn more about token counting in our [user guide](../build-with-claude/token-c
 
   The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-  Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../build-with-claude/fast-mode.md) for which models.
+  Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../build-with-claude/fast-mode.md) for which models.
 
   - `"standard"`
 
@@ -22345,18 +22313,6 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
       Powerful intelligence for long-running agents and coding
 
-    - `"claude-sonnet-4-5"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
-
-    - `"claude-sonnet-4-5-20250929"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
-
     - `string`
 
   - `role: "assistant"`
@@ -26262,7 +26218,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
 ### Model
 
-- `Model = "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+- `Model = "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
   The model that will complete your prompt.
 
@@ -26349,18 +26305,6 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
     **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
     Powerful intelligence for long-running agents and coding
-
-  - `"claude-sonnet-4-5"`
-
-    **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-    High-performance model for agents and coding
-
-  - `"claude-sonnet-4-5-20250929"`
-
-    **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-    High-performance model for agents and coding
 
   - `string`
 
@@ -28632,18 +28576,6 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
         Powerful intelligence for long-running agents and coding
 
-      - `"claude-sonnet-4-5"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
-      - `"claude-sonnet-4-5-20250929"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
       - `string`
 
     - `role: "assistant"`
@@ -29811,18 +29743,6 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
           **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
           Powerful intelligence for long-running agents and coding
-
-        - `"claude-sonnet-4-5"`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
-
-        - `"claude-sonnet-4-5-20250929"`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
 
         - `string`
 
@@ -41480,18 +41400,6 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
 
         Powerful intelligence for long-running agents and coding
 
-      - `"claude-sonnet-4-5"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
-      - `"claude-sonnet-4-5-20250929"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
       - `string`
 
     - `cache_control: optional CacheControlEphemeral or null`
@@ -41608,7 +41516,7 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
 
       The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-      Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../build-with-claude/fast-mode.md) for which models.
+      Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../build-with-claude/fast-mode.md) for which models.
 
       - `"standard"`
 
@@ -45244,18 +45152,6 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
             **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
             Powerful intelligence for long-running agents and coding
-
-          - `"claude-sonnet-4-5"`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
-
-          - `"claude-sonnet-4-5-20250929"`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
 
           - `string`
 

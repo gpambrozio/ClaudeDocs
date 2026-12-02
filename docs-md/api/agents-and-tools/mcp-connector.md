@@ -1299,8 +1299,8 @@ The helpers live in the separate `anthropic-java-mcp` artifact, which requires J
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.15.0")
-implementation("com.anthropic:anthropic-java-mcp:3.15.0")
+implementation("com.anthropic:anthropic-java:3.16.0")
+implementation("com.anthropic:anthropic-java-mcp:3.16.0")
 ```
 
 **Maven**
@@ -1309,12 +1309,12 @@ implementation("com.anthropic:anthropic-java-mcp:3.15.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.15.0</version>
+    <version>3.16.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-mcp</artifactId>
-    <version>3.15.0</version>
+    <version>3.16.0</version>
 </dependency>
 ```
 
@@ -2131,7 +2131,7 @@ MCP connector is in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Beta | Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
 
 ### Required beta headers
 

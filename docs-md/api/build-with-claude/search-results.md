@@ -852,7 +852,7 @@ curl https://api.anthropic.com/v1/messages \
             "content": [
               {
                 "type": "text",
-                "text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."
+                "text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."
               }
             ],
             "citations": {
@@ -894,8 +894,8 @@ messages:
           - type: text
             text: >-
               To get started: 1) Sign up for an account, 2) Generate an API
-              key from the dashboard, 3) Install our SDK using pip install
-              company-sdk, 4) Initialize the client with your API key.
+              key from the dashboard, 3) Install our SDK, 4) Initialize the
+              client with your API key.
         citations:
           enabled: true
       - type: text
@@ -937,7 +937,7 @@ response = client.messages.create(
                     content=[
                         TextBlockParam(
                             type="text",
-                            text="To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.",
+                            text="To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.",
                         )
                     ],
                     citations={"enabled": True},
@@ -984,7 +984,7 @@ const response = await client.messages.create({
           content: [
             {
               type: "text" as const,
-              text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."
+              text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."
             }
           ],
           citations: { enabled: true }
@@ -1026,7 +1026,7 @@ var response = await client.Messages.Create(new()
                 {
                     Source = "https://docs.company.com/quickstart",
                     Title = "Getting Started Guide",
-                    Content = [new() { Text = "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key." }],
+                    Content = [new() { Text = "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key." }],
                     Citations = new() { Enabled = true },
                 }),
                 new ContentBlockParam(new TextBlockParam { Text = "Based on these search results, how do I authenticate API requests and what are the rate limits?" }),
@@ -1056,7 +1056,7 @@ response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
 			}},
 			anthropic.ContentBlockParamUnion{OfSearchResult: &anthropic.SearchResultBlockParam{
 				Content: []anthropic.TextBlockParam{
-					{Text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."},
+					{Text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."},
 				},
 				Source:    "https://docs.company.com/quickstart",
 				Title:     "Getting Started Guide",
@@ -1107,7 +1107,7 @@ void main() {
                     .title("Getting Started Guide")
                     .content(List.of(
                         TextBlockParam.builder()
-                            .text("To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.")
+                            .text("To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.")
                             .build()
                     ))
                     .citations(CitationsConfigParam.builder()
@@ -1156,7 +1156,7 @@ $message = $client->messages->create(
                     'content' => [
                         [
                             'type' => 'text',
-                            'text' => 'To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.'
+                            'text' => 'To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.'
                         ]
                     ],
                     'citations' => ['enabled' => true]
@@ -1203,7 +1203,7 @@ message = client.messages.create(
           content: [
             {
               type: "text",
-              text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."
+              text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."
             }
           ],
           citations: { enabled: true }
@@ -1249,11 +1249,11 @@ Regardless of how search results are provided, Claude automatically includes cit
     },
     {
       "type": "text",
-      "text": "sign up for an account, generate an API key from the dashboard, install the SDK using `pip install company-sdk`, and initialize the client with your API key.",
+      "text": "sign up for an account, generate an API key from the dashboard, install the SDK, and initialize the client with your API key.",
       "citations": [
         {
           "type": "search_result_location",
-          "cited_text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.",
+          "cited_text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.",
           "source": "https://docs.company.com/quickstart",
           "title": "Getting Started Guide",
           "search_result_index": 1,
@@ -2217,7 +2217,7 @@ Search results are available on every model and eligible for zero data retention
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) |
 
 ### Data handling
 

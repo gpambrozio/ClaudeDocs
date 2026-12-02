@@ -19,7 +19,7 @@ Start at the section that matches what you're looking up:
 * A `userConfig` option or a `channels` entry: the [User configuration](#user-configuration) and [Channels](#channels) schemas
 * `${CLAUDE_PLUGIN_ROOT}` or another variable a plugin can reference: [Environment variables](#environment-variables)
 * Where each component's files go: [Standard layout](#standard-layout)
-* A message from `claude plugin validate`: the [troubleshooting page](https://code.claude.com/docs/en/plugins/troubleshooting.md) lists each message with its fix and links to the relevant sections on this page
+* A message from the `claude plugin validate` command: [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md)
 
 ## Manifest file
 
@@ -200,7 +200,9 @@ Set `icon` to the path of an image file inside the plugin, such as `./logo.png`,
 
 ### `defaultEnabled`
 
-Whether the plugin starts enabled when the user hasn't set it in [`enabledPlugins`](../settings-reference.md#enabledplugins). Defaults to `true`. A plugin that an enabled plugin depends on starts enabled regardless. The same field in the marketplace entry overrides this one.
+Whether the plugin starts enabled when the user hasn't set it in [`enabledPlugins`](../settings-reference.md#enabledplugins). Defaults to `true`. The same field in the marketplace entry overrides this one. For a plugin synced from the user's claude.ai account, see [Control which synced plugins load](https://code.claude.com/docs/en/plugins/loading.md#control-which-synced-plugins-load).
+
+When a user installs a marketplace plugin and it starts enabled, the marketplace plugins it depends on also start enabled, even when those plugins set this field to `false`.
 
 Once a user's `enabledPlugins` entry is written, it persists across plugin updates, so changing `defaultEnabled` in a later release doesn't change the setting for an existing user.
 
@@ -329,7 +331,7 @@ Each server config is a strict object with these fields. An unknown key fails va
 | `settings` | No | Settings sent by `workspace/didChangeConfiguration` |
 | `workspaceFolder` | No | Workspace folder path for the server |
 | `startupTimeout` | No | Milliseconds to wait for startup, a positive integer |
-| `shutdownTimeout` | No | Milliseconds to wait for a graceful shutdown, a positive integer. When the timeout elapses, Claude Code terminates the server process. When unset, no timeout applies |
+| `shutdownTimeout` | No | Milliseconds to wait for a graceful shutdown, a positive integer. When the timeout elapses, Claude Code terminates the server process. Defaults to `60000` on v2.1.333 or later |
 | `requestTimeout` | No | Milliseconds to wait for the server to answer a request, a positive integer. Defaults to `60000`, so a request the server never answers fails after 60 seconds. Requires v2.1.288 or later |
 | `restartOnCrash` | No | Whether to restart the server after it crashes. Defaults to `true`. Set to `false` to leave a crashed server stopped instead of restarting it |
 | `maxRestarts` | No | Restart attempts before giving up, zero or more |
@@ -686,7 +688,7 @@ For the full precedence table, see [Strict mode](https://code.claude.com/docs/en
 * [Add components to a plugin](https://code.claude.com/docs/en/plugins/components.md): what each component does at runtime, with an example that validates
 * [Marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference.md): the entry fields a marketplace can set for your plugin
 * [Plugin commands reference](https://code.claude.com/docs/en/plugins/cli-reference.md#plugin-validate): `claude plugin validate` flags and output
-* [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md#claude-plugin-validate-reports-errors): each validation message with its fix
+* [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md#claude-plugin-validate-reports-errors): validation messages with their fixes
 
 ---
 

@@ -76,8 +76,6 @@ Mods aren't sandboxed. If you turn on [sandboxing](https://code.claude.com/docs/
 
 A mod can approve [many tool calls](https://code.claude.com/docs/en/permissions.md#precedence-among-rules-hooks-and-mods) that your `deny` or `ask` rules or your `PreToolUse` hooks would stop, unless the [built-in guard](https://code.claude.com/docs/en/plugins/mods/admin.md#know-what-happens-by-default) prevents it. With the guard loaded, by default a user's mod can't do this. In a local terminal session, `cc-plugin-sec-default` on the **Installed** tab of `/plugin` means the guard is loaded.
 
-A mod can restyle much of Claude Code's interface, but not the permission prompt. It can't change what a prompt shows you.
-
 ### List what a mod does before you install one
 
 Before you install a mod, you can list which events it handles and what it asks Claude Code to do, such as read a file or make a network request, without running it. Get the plugin's files first, for example by cloning its repository. Then, in your shell, run `claude plugin validate` on the plugin's directory:
@@ -98,7 +96,7 @@ Mods are on by default. In the terminal, use Claude Code v2.1.287 or later. The 
 To turn mods off, choose how many to stop, and for how long. To turn them back on, undo the same change:
 
 * **One mod**: disable or uninstall its plugin from the [**Installed** tab in `/plugin`](../install.md#manage-installed-plugins)
-* **Every installed mod, for one session**: start Claude Code with [`--safe-mode`](../../cli-reference.md#cli-flags), which also disables your other customizations
+* **Every mod you installed, for one session**: start Claude Code with [`--safe-mode`](../../cli-reference.md#cli-flags), which also disables your other customizations
 * **Every mod you installed, in every session**: set [`"disableAllHooks": true`](../../settings-reference.md#disableallhooks) in `~/.claude/settings.json`. Your settings hooks and custom status line stop too. What your organization manages keeps running.
 
 If you use Claude Code through an organization, an administrator can also limit which mods load. Administrators start at [Stop user-installed mods from loading](https://code.claude.com/docs/en/plugins/mods/admin.md#stop-user-installed-mods-from-loading).
@@ -223,7 +221,7 @@ This table lists some of the **Built-in** entries by the name `/plugin` shows:
 | :- | :- | :- | :- |
 | `cc-plugin-agents-md` | Loads `AGENTS.md` as project instructions | Every session, apart from [the ones that can't read `AGENTS.md`](../../memory.md#when-agents-md-support-is-unavailable) | Disable it in `/plugin`, or [choose which instruction files load](https://code.claude.com/docs/en/memory.md#choose-which-instruction-files-load) |
 | `cc-plugin-diff` | Takes over [`/diff`](../../interactive-mode.md#review-changes-with-%2Fdiff) and draws its pane | Interactive terminal sessions | Disable it in `/plugin`. `/diff` stays, and Claude Code's built-in version of the command answers it. |
-| `cc-plugin-plugin-authoring` | Gives Claude the [`plugin-authoring` skill](create.md#ask-claude-for-a-mod) for writing mods. It holds a skill and no mod code. | Unless Anthropic has turned installed mods off remotely | Disable it in `/plugin` |
+| `cc-plugin-plugin-authoring` | Gives Claude the [`plugin-authoring` skill](create.md#ask-claude-for-a-mod) for writing mods | Unless Anthropic has turned installed mods off remotely | Disable it in `/plugin` |
 | `cc-plugin-sec-default` | Guards what your organization manages from the mods a user installs | [Where the guard loads](https://code.claude.com/docs/en/plugins/mods/admin.md#know-what-happens-by-default) | You can't. An administrator [sets the order](https://code.claude.com/docs/en/plugins/mods/admin.md#install-your-organizations-mods) in managed settings |
 | `cc-plugin-telemetry` | Sends the analytics records that Claude Code and its built-in mods log | Wherever Claude Code's own analytics are on | Disable it in `/plugin`, or turn analytics off, for example with [`DISABLE_TELEMETRY`](../../env-vars.md) |
 | `cc-plugin-you-should-know` | [You should know](https://code.claude.com/docs/en/interactive-mode.md#you-should-know-suggestions): a side agent shows a note above the prompt when it finds something you might have missed | Off until you [turn it on](https://code.claude.com/docs/en/interactive-mode.md#you-should-know-suggestions) | Disable it in `/plugin` |

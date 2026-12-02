@@ -74,7 +74,7 @@ The meter picks each request's rates in this order:
 
 Whichever rate applies, the meter then multiplies the amount by [`pricing.multiplier`](claude-apps-gateway-config.md#pricing), default `1`. Requires a gateway server running Claude Code v2.1.227 or later.
 
-Client aborts are billed too. When a stream ends without the upstream's final usage frame, the meter bills a floor estimate of about four characters per output token for the text already sent to the client, so aborting requests early doesn't evade a cap.
+When a stream ends without the upstream's final usage frame, the meter bills a floor estimate of about four characters per output token for text already sent to the client.
 
 #### Long-prompt rates
 

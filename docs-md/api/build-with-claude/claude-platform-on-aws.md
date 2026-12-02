@@ -40,7 +40,7 @@ If you need AWS-operated Claude, see [Claude in Amazon Bedrock](claude-in-amazon
 
 [AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html) is supported for connecting your VPC to the Claude Platform on AWS endpoint (see [Connect through AWS PrivateLink](claude-platform-on-aws.md#connect-through-aws-privatelink)).
 
-**When to choose Bedrock:** Organizations in regulated industries that require FedRAMP High or HIPAA readiness, or that need AWS to be the sole data processor, should use [Claude in Amazon Bedrock](claude-in-amazon-bedrock.md). Bedrock runs entirely on AWS-controlled infrastructure with AWS as the operating party.
+**When to choose Bedrock:** Some organizations in regulated industries require FedRAMP High or need AWS to be the sole data processor. These organizations should use [Claude in Amazon Bedrock](claude-in-amazon-bedrock.md). Bedrock runs entirely on AWS-controlled infrastructure with AWS as the operating party.
 
 **Which offering are you using?** Claude is available through several distinct products:
 
@@ -298,8 +298,8 @@ go get github.com/anthropics/anthropic-sdk-go/v2/aws
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.15.0")
-implementation("com.anthropic:anthropic-java-aws:3.15.0")
+implementation("com.anthropic:anthropic-java:3.16.0")
+implementation("com.anthropic:anthropic-java-aws:3.16.0")
 ```
 
 **Maven**
@@ -308,12 +308,12 @@ implementation("com.anthropic:anthropic-java-aws:3.15.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.15.0</version>
+    <version>3.16.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-aws</artifactId>
-    <version>3.15.0</version>
+    <version>3.16.0</version>
 </dependency>
 ```
 
@@ -577,11 +577,31 @@ Sessions and self-hosted workers on Claude Platform on AWS differ from first-par
 * **[Memory stores in self-hosted sandboxes](../managed-agents/self-hosted-sandboxes-memory.md):** A session that runs on a self-hosted environment cannot attach memory stores; a session that includes one is rejected at creation. Sessions on cloud environments attach memory stores as usual. On first-party Claude Managed Agents, sessions on both cloud and self-hosted environments can attach memory stores.
 * **[Worker authentication on self-hosted environments](../managed-agents/self-hosted-sandboxes.md#prerequisites):** A worker authenticates with AWS IAM (SigV4) or an [API key generated in the AWS Console](claude-platform-on-aws.md#api-key-authentication), not an environment key. Environment keys generated in the Claude Console don’t work with the Claude Platform on AWS endpoint.
 
+### HIPAA readiness
+
+HIPAA readiness is available on Claude Platform on AWS. To enable it in the Claude Console, you need the following:
+
+* **A private offer:** Your organization needs an active [private offer](../about-claude/pricing.md#private-offers) for Claude Platform on AWS. After you accept the offer, the **HIPAA compliance** card in the Claude Console can take a day or more to appear.
+* **An organization without ZDR:** If your organization has a Zero Data Retention (ZDR) arrangement, set up a separate organization in another AWS account. The separate organization also needs an active private offer.
+* **The Admin role:** [Sign in to the Claude Console](claude-platform-on-aws.md#signing-in) with this role.
+
+If your organization doesn’t meet these requirements or the **HIPAA compliance** card still doesn’t appear, contact your Anthropic account representative or the [Anthropic sales team](https://claude.com/contact-sales).
+
+HIPAA readiness applies to your whole organization, and it doesn’t carry over from another Anthropic organization. Before you enable it, check the [feature eligibility table](../manage-claude/api-and-data-retention.md#feature-eligibility) and [What HIPAA readiness does not cover](../manage-claude/api-and-data-retention.md#what-hipaa-readiness-does-not-cover). For requirements, covered features, and what to confirm with your Anthropic account representative, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+
+After you enable HIPAA readiness for your organization, the configuration is permanent. An administrator can’t disable it.
+
+To accept Anthropic’s Business Associate Agreement (BAA), follow the steps in [Enable in the Console (standard BAA)](../manage-claude/api-and-data-retention.md#enable-in-the-console-standard-baa).
+
+When you accept, Anthropic emails a record of your acceptance to the email address entered during [account setup](claude-platform-on-aws.md#set-up-your-account). Keep the following in mind:
+
+* **A copy for a second address:** Before you accept, you can enter one more address in the same domain as the account setup address. If the account setup address uses a public email provider, you can’t add a second address.
+* **Customer-managed encryption keys:** If any workspace has a [customer-managed encryption key](../manage-claude/cmek.md), Anthropic might not email the record. After you accept, download the BAA from the card instead.
+
 ### Features not supported
 
 The following capabilities are not currently available on Claude Platform on AWS:
 
-* **HIPAA readiness:** Anthropic’s HIPAA-ready program is not available. See [API and data retention](../manage-claude/api-and-data-retention.md).
 * **Parts of the Admin API:** For details, see the Claude Platform on AWS part of [Cloud platforms](../manage-claude/admin-api.md#cloud-platforms) on the Admin API page. To manage organization membership, use AWS IAM instead of the Admin API.
 * **Workspace member management:** Adding or removing users from individual workspaces is not available. AWS IAM policies on workspace ARNs control access.
 * **Claude Code workspace and Claude Code Analytics API:** The Claude Code workspace with automatic rate limits is not available. Claude Code usage appears in the general usage view rather than a dedicated screen.
@@ -816,6 +836,7 @@ The **Through AWS gateway** column indicates whether the page reads and writes d
 | **Logs** | Yes (Admin role) | No | View per-request metadata such as time, model, workspace, token counts, and status. Log entries do not include prompts or responses. |
 | **Workspaces** | Yes | Yes (except spend limits) | View per-region workspaces. With the Admin role, you can also create, rename, and archive workspaces. |
 | **Encryption keys** | Yes | Yes | A section of the [Data retention](https://platform.claude.com/settings/privacy#encryption-keys) page (`platform.claude.com/settings/privacy`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../manage-claude/cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
+| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](https://platform.claude.com/settings/privacy) (`platform.claude.com/settings/privacy`), for organizations with an active private offer. See [how to enable HIPAA readiness](claude-platform-on-aws.md#hipaa-readiness). |
 | **Files** | Yes | Yes | View and manage uploaded files. |
 | **Skills** | Yes | Yes | View and manage Agent Skills. |
 | **Batches** | Yes | Yes | View and manage batch processing jobs. |
@@ -841,6 +862,8 @@ The Claude Console does not support organization switching for Claude Platform o
 New organizations on Claude Platform on AWS are placed on the Start tier. Anthropic manages rate limits directly, not through AWS quota systems.
 
 Usage tiers are fixed steps: each tier pairs rate limits with a [monthly spend cap](claude-platform-on-aws.md#spend-limits), and moving to a higher tier raises both. For tier details and per-model limits, see [Rate limits](../api/rate-limits.md).
+
+Claude Platform on AWS is also subject to [ramp limits](../api/rate-limits.md#ramp-limits), which cap how fast your organization’s token usage on a model can grow.
 
 Organizations on Claude Platform on AWS can move to a higher usage tier automatically as they build a history of paid AWS Marketplace invoices. The badge on the **Rate limits** page shows **Custom tier** for every organization on Claude Platform on AWS, whatever its usage tier.
 
@@ -873,7 +896,7 @@ Anthropic support reviews your request and replies to the contact email address.
 
 The `AnthropicFullAccess` managed policy grants both actions. For a different policy, including the other AWS managed policies, read the policy document: each action needs a statement with `"Resource": "*"` that allows it. A statement for workspace ARNs doesn’t grant them, even with a `List*` or `Create*` wildcard.
 
-If your organization has a Zero Data Retention (ZDR) arrangement or has [customer-managed encryption keys (CMEK) turned on](../manage-claude/cmek.md#availability), it can’t use the form. Even with both IAM actions, the page shows **Contact sales**, or the form shows an error when you send the request. Contact your Anthropic account representative or [Anthropic support](https://support.claude.com) with the same details instead.
+Your organization can’t use the form if it has HIPAA readiness enabled, a Zero Data Retention (ZDR) arrangement, or [customer-managed encryption keys (CMEK) turned on](../manage-claude/cmek.md#availability). Even with both IAM actions, the page shows **Contact sales**, or the form shows an error when you send the request. Contact your Anthropic account representative or [Anthropic support](https://support.claude.com) with the same details instead.
 
 Any other organization can also contact its account representative or Anthropic support.
 

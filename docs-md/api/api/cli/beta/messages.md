@@ -2984,7 +2984,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
                     - `type: "advisor_20260301"`
 
-                    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                       The model that will complete your prompt.
 
@@ -3071,18 +3071,6 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
                         **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                         Powerful intelligence for long-running agents and coding
-
-                      - `"claude-sonnet-4-5"`
-
-                        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                        High-performance model for agents and coding
-
-                      - `"claude-sonnet-4-5-20250929"`
-
-                        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                        High-performance model for agents and coding
 
                     - `name: "advisor"`
 
@@ -3371,7 +3359,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
           Identifies one hop of a fallback transition.
 
-          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
             The model that will complete your prompt.
 
@@ -3704,7 +3692,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
   - `union_member_0: array of BetaFallbackParam`
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
       The model that will complete your prompt.
 
@@ -3918,7 +3906,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
   The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-  Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../../../build-with-claude/fast-mode.md) for which models.
+  Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../../../build-with-claude/fast-mode.md) for which models.
 
   - `"standard"`
 
@@ -6972,7 +6960,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
                   - `type: "advisor_20260301"`
 
-                  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                     The model that will complete your prompt.
 
@@ -7059,18 +7047,6 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
                       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                       Powerful intelligence for long-running agents and coding
-
-                    - `"claude-sonnet-4-5"`
-
-                      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      High-performance model for agents and coding
-
-                    - `"claude-sonnet-4-5-20250929"`
-
-                      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      High-performance model for agents and coding
 
                   - `name: "advisor"`
 
@@ -7292,7 +7268,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
         The model whose output ends at this point — the model that declined at this hop. When the declining hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id.
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -7473,7 +7449,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
         - `type: "unavailable"`
 
-  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
     The model that will complete your prompt.
 
@@ -7775,7 +7751,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
           minimum: 0
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -7853,7 +7829,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
           minimum: 0
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -7902,7 +7878,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
           minimum: 0
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -8487,6 +8463,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `cmek_key_unreachable` (HTTP status 503)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
+
+- `storage_not_ready` (HTTP status 503)
+
+  This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
 
 - `compaction_unavailable` (HTTP status 529)
 
@@ -11554,7 +11534,7 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
 
                     - `type: "advisor_20260301"`
 
-                    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                       The model that will complete your prompt.
 
@@ -11641,18 +11621,6 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
                         **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                         Powerful intelligence for long-running agents and coding
-
-                      - `"claude-sonnet-4-5"`
-
-                        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                        High-performance model for agents and coding
-
-                      - `"claude-sonnet-4-5-20250929"`
-
-                        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                        High-performance model for agents and coding
 
                     - `name: "advisor"`
 
@@ -11941,7 +11909,7 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
 
           Identifies one hop of a fallback transition.
 
-          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
             The model that will complete your prompt.
 
@@ -12247,7 +12215,7 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
 
   The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-  Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../../../build-with-claude/fast-mode.md) for which models.
+  Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../../../build-with-claude/fast-mode.md) for which models.
 
   - `"standard"`
 
@@ -12849,7 +12817,7 @@ ant beta:messages count-tokens \
 
     minimum: 0
 
-  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
     The model that will complete your prompt.
 
@@ -12936,18 +12904,6 @@ ant beta:messages count-tokens \
       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
       Powerful intelligence for long-running agents and coding
-
-    - `"claude-sonnet-4-5"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
-
-    - `"claude-sonnet-4-5-20250929"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
 
   - `output_tokens: number`
 
@@ -13009,7 +12965,7 @@ ant beta:messages count-tokens \
 
   - `type: "advisor_20260301"`
 
-  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
     The model that will complete your prompt.
 
@@ -13096,18 +13052,6 @@ ant beta:messages count-tokens \
       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
       Powerful intelligence for long-running agents and coding
-
-    - `"claude-sonnet-4-5"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
-
-    - `"claude-sonnet-4-5-20250929"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
 
   - `name: "advisor"`
 
@@ -16247,7 +16191,7 @@ ant beta:messages count-tokens \
 
                   - `type: "advisor_20260301"`
 
-                  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                     The model that will complete your prompt.
 
@@ -16334,18 +16278,6 @@ ant beta:messages count-tokens \
                       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                       Powerful intelligence for long-running agents and coding
-
-                    - `"claude-sonnet-4-5"`
-
-                      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      High-performance model for agents and coding
-
-                    - `"claude-sonnet-4-5-20250929"`
-
-                      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      High-performance model for agents and coding
 
                   - `name: "advisor"`
 
@@ -16634,7 +16566,7 @@ ant beta:messages count-tokens \
 
         Identifies one hop of a fallback transition.
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -25604,7 +25536,7 @@ ant beta:messages count-tokens \
 
               - `type: "advisor_20260301"`
 
-              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                 The model that will complete your prompt.
 
@@ -25691,18 +25623,6 @@ ant beta:messages count-tokens \
                   **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                   Powerful intelligence for long-running agents and coding
-
-                - `"claude-sonnet-4-5"`
-
-                  **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                  High-performance model for agents and coding
-
-                - `"claude-sonnet-4-5-20250929"`
-
-                  **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                  High-performance model for agents and coding
 
               - `name: "advisor"`
 
@@ -27756,7 +27676,7 @@ ant beta:messages count-tokens \
 
               - `type: "advisor_20260301"`
 
-              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                 The model that will complete your prompt.
 
@@ -27843,18 +27763,6 @@ ant beta:messages count-tokens \
                   **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                   Powerful intelligence for long-running agents and coding
-
-                - `"claude-sonnet-4-5"`
-
-                  **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                  High-performance model for agents and coding
-
-                - `"claude-sonnet-4-5-20250929"`
-
-                  **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                  High-performance model for agents and coding
 
               - `name: "advisor"`
 
@@ -33236,7 +33144,7 @@ ant beta:messages count-tokens \
 
                 - `type: "advisor_20260301"`
 
-                - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                   The model that will complete your prompt.
 
@@ -33323,18 +33231,6 @@ ant beta:messages count-tokens \
                     **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                     Powerful intelligence for long-running agents and coding
-
-                  - `"claude-sonnet-4-5"`
-
-                    **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                    High-performance model for agents and coding
-
-                  - `"claude-sonnet-4-5-20250929"`
-
-                    **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                    High-performance model for agents and coding
 
                 - `name: "advisor"`
 
@@ -33556,7 +33452,7 @@ ant beta:messages count-tokens \
 
       The model whose output ends at this point — the model that declined at this hop. When the declining hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id.
 
-      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
         The model that will complete your prompt.
 
@@ -36515,7 +36411,7 @@ ant beta:messages count-tokens \
 
                 - `type: "advisor_20260301"`
 
-                - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                   The model that will complete your prompt.
 
@@ -36602,18 +36498,6 @@ ant beta:messages count-tokens \
                     **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                     Powerful intelligence for long-running agents and coding
-
-                  - `"claude-sonnet-4-5"`
-
-                    **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                    High-performance model for agents and coding
-
-                  - `"claude-sonnet-4-5-20250929"`
-
-                    **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                    High-performance model for agents and coding
 
                 - `name: "advisor"`
 
@@ -36902,7 +36786,7 @@ ant beta:messages count-tokens \
 
       Identifies one hop of a fallback transition.
 
-      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
         The model that will complete your prompt.
 
@@ -37696,7 +37580,7 @@ ant beta:messages count-tokens \
 
     The model whose output ends at this point — the model that declined at this hop. When the declining hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id.
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
       The model that will complete your prompt.
 
@@ -37783,18 +37667,6 @@ ant beta:messages count-tokens \
         **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
         Powerful intelligence for long-running agents and coding
-
-      - `"claude-sonnet-4-5"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
-      - `"claude-sonnet-4-5-20250929"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
 
   - `to: object`
 
@@ -37860,7 +37732,7 @@ ant beta:messages count-tokens \
 
     Identifies one hop of a fallback transition.
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
       The model that will complete your prompt.
 
@@ -37947,18 +37819,6 @@ ant beta:messages count-tokens \
         **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
         Powerful intelligence for long-running agents and coding
-
-      - `"claude-sonnet-4-5"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
-      - `"claude-sonnet-4-5-20250929"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
 
   - `to: object`
 
@@ -38129,7 +37989,7 @@ ant beta:messages count-tokens \
 
   Identifies one hop of a fallback transition.
 
-  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
     The model that will complete your prompt.
 
@@ -38216,18 +38076,6 @@ ant beta:messages count-tokens \
       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
       Powerful intelligence for long-running agents and coding
-
-    - `"claude-sonnet-4-5"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
-
-    - `"claude-sonnet-4-5-20250929"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
 
 ### Beta Fallback Info Param
 
@@ -38235,7 +38083,7 @@ ant beta:messages count-tokens \
 
   Identifies one hop of a fallback transition.
 
-  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
     The model that will complete your prompt.
 
@@ -38322,18 +38170,6 @@ ant beta:messages count-tokens \
       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
       Powerful intelligence for long-running agents and coding
-
-    - `"claude-sonnet-4-5"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
-
-    - `"claude-sonnet-4-5-20250929"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
 
 ### Beta Fallback Message Iteration Usage
 
@@ -38386,7 +38222,7 @@ ant beta:messages count-tokens \
 
     minimum: 0
 
-  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
     The model that will complete your prompt.
 
@@ -38473,18 +38309,6 @@ ant beta:messages count-tokens \
       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
       Powerful intelligence for long-running agents and coding
-
-    - `"claude-sonnet-4-5"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
-
-    - `"claude-sonnet-4-5-20250929"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
 
   - `output_tokens: number`
 
@@ -38503,7 +38327,7 @@ ant beta:messages count-tokens \
   attempt only and are validated as if the request were made to `model`.
   Any other key is rejected at parse time.
 
-  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
     The model that will complete your prompt.
 
@@ -38590,18 +38414,6 @@ ant beta:messages count-tokens \
       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
       Powerful intelligence for long-running agents and coding
-
-    - `"claude-sonnet-4-5"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
-
-    - `"claude-sonnet-4-5-20250929"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
 
   - `max_tokens: optional number`
 
@@ -38789,7 +38601,7 @@ ant beta:messages count-tokens \
 
   - `union_member_0: array of BetaFallbackParam`
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
       The model that will complete your prompt.
 
@@ -38876,18 +38688,6 @@ ant beta:messages count-tokens \
         **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
         Powerful intelligence for long-running agents and coding
-
-      - `"claude-sonnet-4-5"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
-      - `"claude-sonnet-4-5-20250929"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
 
     - `max_tokens: optional number`
 
@@ -39298,7 +39098,7 @@ ant beta:messages count-tokens \
 
       minimum: 0
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
       The model that will complete your prompt.
 
@@ -39386,18 +39186,6 @@ ant beta:messages count-tokens \
 
         Powerful intelligence for long-running agents and coding
 
-      - `"claude-sonnet-4-5"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
-      - `"claude-sonnet-4-5-20250929"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
     - `output_tokens: number`
 
       The number of output tokens which were used.
@@ -39470,7 +39258,7 @@ ant beta:messages count-tokens \
 
       minimum: 0
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
       The model that will complete your prompt.
 
@@ -39519,7 +39307,7 @@ ant beta:messages count-tokens \
 
       minimum: 0
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
       The model that will complete your prompt.
 
@@ -42810,7 +42598,7 @@ ant beta:messages count-tokens \
 
                   - `type: "advisor_20260301"`
 
-                  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                     The model that will complete your prompt.
 
@@ -42897,18 +42685,6 @@ ant beta:messages count-tokens \
                       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                       Powerful intelligence for long-running agents and coding
-
-                    - `"claude-sonnet-4-5"`
-
-                      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      High-performance model for agents and coding
-
-                    - `"claude-sonnet-4-5-20250929"`
-
-                      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      High-performance model for agents and coding
 
                   - `name: "advisor"`
 
@@ -43130,7 +42906,7 @@ ant beta:messages count-tokens \
 
         The model whose output ends at this point — the model that declined at this hop. When the declining hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id.
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -43311,7 +43087,7 @@ ant beta:messages count-tokens \
 
         - `type: "unavailable"`
 
-  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
     The model that will complete your prompt.
 
@@ -43613,7 +43389,7 @@ ant beta:messages count-tokens \
 
           minimum: 0
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -43691,7 +43467,7 @@ ant beta:messages count-tokens \
 
           minimum: 0
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -43740,7 +43516,7 @@ ant beta:messages count-tokens \
 
           minimum: 0
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -44052,7 +43828,7 @@ ant beta:messages count-tokens \
 
         minimum: 0
 
-      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
         The model that will complete your prompt.
 
@@ -44140,18 +43916,6 @@ ant beta:messages count-tokens \
 
           Powerful intelligence for long-running agents and coding
 
-        - `"claude-sonnet-4-5"`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
-
-        - `"claude-sonnet-4-5-20250929"`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
-
       - `output_tokens: number`
 
         The number of output tokens which were used.
@@ -44224,7 +43988,7 @@ ant beta:messages count-tokens \
 
         minimum: 0
 
-      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
         The model that will complete your prompt.
 
@@ -44273,7 +44037,7 @@ ant beta:messages count-tokens \
 
         minimum: 0
 
-      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
         The model that will complete your prompt.
 
@@ -44370,7 +44134,7 @@ ant beta:messages count-tokens \
 
     minimum: 0
 
-  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
     The model that will complete your prompt.
 
@@ -44457,18 +44221,6 @@ ant beta:messages count-tokens \
       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
       Powerful intelligence for long-running agents and coding
-
-    - `"claude-sonnet-4-5"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
-
-    - `"claude-sonnet-4-5-20250929"`
-
-      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-      High-performance model for agents and coding
 
   - `output_tokens: number`
 
@@ -47380,7 +47132,7 @@ ant beta:messages count-tokens \
 
                     - `type: "advisor_20260301"`
 
-                    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                       The model that will complete your prompt.
 
@@ -47467,18 +47219,6 @@ ant beta:messages count-tokens \
                         **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                         Powerful intelligence for long-running agents and coding
-
-                      - `"claude-sonnet-4-5"`
-
-                        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                        High-performance model for agents and coding
-
-                      - `"claude-sonnet-4-5-20250929"`
-
-                        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                        High-performance model for agents and coding
 
                     - `name: "advisor"`
 
@@ -47767,7 +47507,7 @@ ant beta:messages count-tokens \
 
           Identifies one hop of a fallback transition.
 
-          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
             The model that will complete your prompt.
 
@@ -50873,7 +50613,7 @@ ant beta:messages count-tokens \
 
                   - `type: "advisor_20260301"`
 
-                  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                     The model that will complete your prompt.
 
@@ -50960,18 +50700,6 @@ ant beta:messages count-tokens \
                       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                       Powerful intelligence for long-running agents and coding
-
-                    - `"claude-sonnet-4-5"`
-
-                      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      High-performance model for agents and coding
-
-                    - `"claude-sonnet-4-5-20250929"`
-
-                      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      High-performance model for agents and coding
 
                   - `name: "advisor"`
 
@@ -51193,7 +50921,7 @@ ant beta:messages count-tokens \
 
         The model whose output ends at this point — the model that declined at this hop. When the declining hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id.
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -51618,7 +51346,7 @@ ant beta:messages count-tokens \
 
           minimum: 0
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -51706,18 +51434,6 @@ ant beta:messages count-tokens \
 
             Powerful intelligence for long-running agents and coding
 
-          - `"claude-sonnet-4-5"`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
-
-          - `"claude-sonnet-4-5-20250929"`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
-
         - `output_tokens: number`
 
           The number of output tokens which were used.
@@ -51790,7 +51506,7 @@ ant beta:messages count-tokens \
 
           minimum: 0
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -51839,7 +51555,7 @@ ant beta:messages count-tokens \
 
           minimum: 0
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -54617,7 +54333,7 @@ ant beta:messages count-tokens \
 
                     - `type: "advisor_20260301"`
 
-                    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                       The model that will complete your prompt.
 
@@ -54704,18 +54420,6 @@ ant beta:messages count-tokens \
                         **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                         Powerful intelligence for long-running agents and coding
-
-                      - `"claude-sonnet-4-5"`
-
-                        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                        High-performance model for agents and coding
-
-                      - `"claude-sonnet-4-5-20250929"`
-
-                        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                        High-performance model for agents and coding
 
                     - `name: "advisor"`
 
@@ -54937,7 +54641,7 @@ ant beta:messages count-tokens \
 
           The model whose output ends at this point — the model that declined at this hop. When the declining hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id.
 
-          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
             The model that will complete your prompt.
 
@@ -55118,7 +54822,7 @@ ant beta:messages count-tokens \
 
           - `type: "unavailable"`
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
       The model that will complete your prompt.
 
@@ -55420,7 +55124,7 @@ ant beta:messages count-tokens \
 
             minimum: 0
 
-          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
             The model that will complete your prompt.
 
@@ -55498,7 +55202,7 @@ ant beta:messages count-tokens \
 
             minimum: 0
 
-          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
             The model that will complete your prompt.
 
@@ -55547,7 +55251,7 @@ ant beta:messages count-tokens \
 
             minimum: 0
 
-          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
             The model that will complete your prompt.
 
@@ -58353,7 +58057,7 @@ ant beta:messages count-tokens \
 
                       - `type: "advisor_20260301"`
 
-                      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                         The model that will complete your prompt.
 
@@ -58440,18 +58144,6 @@ ant beta:messages count-tokens \
                           **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                           Powerful intelligence for long-running agents and coding
-
-                        - `"claude-sonnet-4-5"`
-
-                          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                          High-performance model for agents and coding
-
-                        - `"claude-sonnet-4-5-20250929"`
-
-                          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                          High-performance model for agents and coding
 
                       - `name: "advisor"`
 
@@ -58673,7 +58365,7 @@ ant beta:messages count-tokens \
 
             The model whose output ends at this point — the model that declined at this hop. When the declining hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id.
 
-            - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+            - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
               The model that will complete your prompt.
 
@@ -58854,7 +58546,7 @@ ant beta:messages count-tokens \
 
             - `type: "unavailable"`
 
-      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
         The model that will complete your prompt.
 
@@ -59156,7 +58848,7 @@ ant beta:messages count-tokens \
 
               minimum: 0
 
-            - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+            - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
               The model that will complete your prompt.
 
@@ -59234,7 +58926,7 @@ ant beta:messages count-tokens \
 
               minimum: 0
 
-            - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+            - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
               The model that will complete your prompt.
 
@@ -59283,7 +58975,7 @@ ant beta:messages count-tokens \
 
               minimum: 0
 
-            - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+            - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
               The model that will complete your prompt.
 
@@ -62110,7 +61802,7 @@ ant beta:messages count-tokens \
 
           - `type: "advisor_20260301"`
 
-          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
             The model that will complete your prompt.
 
@@ -62197,18 +61889,6 @@ ant beta:messages count-tokens \
               **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
               Powerful intelligence for long-running agents and coding
-
-            - `"claude-sonnet-4-5"`
-
-              **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-              High-performance model for agents and coding
-
-            - `"claude-sonnet-4-5-20250929"`
-
-              **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-              High-performance model for agents and coding
 
           - `name: "advisor"`
 
@@ -64325,7 +64005,7 @@ ant beta:messages count-tokens \
 
           - `type: "advisor_20260301"`
 
-          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+          - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
             The model that will complete your prompt.
 
@@ -64412,18 +64092,6 @@ ant beta:messages count-tokens \
               **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
               Powerful intelligence for long-running agents and coding
-
-            - `"claude-sonnet-4-5"`
-
-              **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-              High-performance model for agents and coding
-
-            - `"claude-sonnet-4-5-20250929"`
-
-              **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-              High-performance model for agents and coding
 
           - `name: "advisor"`
 
@@ -66455,7 +66123,7 @@ ant beta:messages count-tokens \
 
     - `type: "advisor_20260301"`
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
       The model that will complete your prompt.
 
@@ -66542,18 +66210,6 @@ ant beta:messages count-tokens \
         **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
         Powerful intelligence for long-running agents and coding
-
-      - `"claude-sonnet-4-5"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
-      - `"claude-sonnet-4-5-20250929"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
 
     - `name: "advisor"`
 
@@ -69135,7 +68791,7 @@ ant beta:messages count-tokens \
 
               - `type: "advisor_20260301"`
 
-              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                 The model that will complete your prompt.
 
@@ -69222,18 +68878,6 @@ ant beta:messages count-tokens \
                   **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                   Powerful intelligence for long-running agents and coding
-
-                - `"claude-sonnet-4-5"`
-
-                  **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                  High-performance model for agents and coding
-
-                - `"claude-sonnet-4-5-20250929"`
-
-                  **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                  High-performance model for agents and coding
 
               - `name: "advisor"`
 
@@ -72625,7 +72269,7 @@ ant beta:messages count-tokens \
 
       - `type: "advisor_20260301"`
 
-      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
         The model that will complete your prompt.
 
@@ -72712,18 +72356,6 @@ ant beta:messages count-tokens \
           **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
           Powerful intelligence for long-running agents and coding
-
-        - `"claude-sonnet-4-5"`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
-
-        - `"claude-sonnet-4-5-20250929"`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
 
       - `name: "advisor"`
 
@@ -74665,7 +74297,7 @@ ant beta:messages count-tokens \
 
       - `type: "advisor_20260301"`
 
-      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
         The model that will complete your prompt.
 
@@ -74752,18 +74384,6 @@ ant beta:messages count-tokens \
           **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
           Powerful intelligence for long-running agents and coding
-
-        - `"claude-sonnet-4-5"`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
-
-        - `"claude-sonnet-4-5-20250929"`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
 
       - `name: "advisor"`
 
@@ -78075,7 +77695,7 @@ ant beta:messages count-tokens \
 
     - `type: "advisor_20260301"`
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
       The model that will complete your prompt.
 
@@ -78162,18 +77782,6 @@ ant beta:messages count-tokens \
         **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
         Powerful intelligence for long-running agents and coding
-
-      - `"claude-sonnet-4-5"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
-      - `"claude-sonnet-4-5-20250929"`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
 
     - `name: "advisor"`
 
@@ -80217,7 +79825,7 @@ ant beta:messages count-tokens \
 
         minimum: 0
 
-      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
         The model that will complete your prompt.
 
@@ -80305,18 +79913,6 @@ ant beta:messages count-tokens \
 
           Powerful intelligence for long-running agents and coding
 
-        - `"claude-sonnet-4-5"`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
-
-        - `"claude-sonnet-4-5-20250929"`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
-
       - `output_tokens: number`
 
         The number of output tokens which were used.
@@ -80389,7 +79985,7 @@ ant beta:messages count-tokens \
 
         minimum: 0
 
-      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
         The model that will complete your prompt.
 
@@ -80438,7 +80034,7 @@ ant beta:messages count-tokens \
 
         minimum: 0
 
-      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+      - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
         The model that will complete your prompt.
 
@@ -83443,7 +83039,7 @@ ant beta:messages count-tokens \
 
                   - `type: "advisor_20260301"`
 
-                  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                  - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                     The model that will complete your prompt.
 
@@ -83530,18 +83126,6 @@ ant beta:messages count-tokens \
                       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                       Powerful intelligence for long-running agents and coding
-
-                    - `"claude-sonnet-4-5"`
-
-                      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      High-performance model for agents and coding
-
-                    - `"claude-sonnet-4-5-20250929"`
-
-                      **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      High-performance model for agents and coding
 
                   - `name: "advisor"`
 
@@ -83830,7 +83414,7 @@ ant beta:messages count-tokens \
 
         Identifies one hop of a fallback transition.
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -89131,7 +88715,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
                         - `type: "advisor_20260301"`
 
-                        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                           The model that will complete your prompt.
 
@@ -89218,18 +88802,6 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
                             **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                             Powerful intelligence for long-running agents and coding
-
-                          - `"claude-sonnet-4-5"`
-
-                            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                            High-performance model for agents and coding
-
-                          - `"claude-sonnet-4-5-20250929"`
-
-                            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                            High-performance model for agents and coding
 
                         - `name: "advisor"`
 
@@ -89518,7 +89090,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
               Identifies one hop of a fallback transition.
 
-              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                 The model that will complete your prompt.
 
@@ -89600,7 +89172,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
             - `"max"`
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
       The model that will complete your prompt.
 
@@ -89851,7 +89423,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
       - `union_member_0: array of BetaFallbackParam`
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -90059,7 +89631,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
       The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-      Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../../../build-with-claude/fast-mode.md) for which models.
+      Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../../../build-with-claude/fast-mode.md) for which models.
 
       - `"standard"`
 
@@ -94639,7 +94211,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
                         - `type: "advisor_20260301"`
 
-                        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+                        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                           The model that will complete your prompt.
 
@@ -94726,18 +94298,6 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
                             **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                             Powerful intelligence for long-running agents and coding
-
-                          - `"claude-sonnet-4-5"`
-
-                            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                            High-performance model for agents and coding
-
-                          - `"claude-sonnet-4-5-20250929"`
-
-                            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                            High-performance model for agents and coding
 
                         - `name: "advisor"`
 
@@ -94959,7 +94519,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
               The model whose output ends at this point — the model that declined at this hop. When the declining hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id.
 
-              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                 The model that will complete your prompt.
 
@@ -95140,7 +94700,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
               - `type: "unavailable"`
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
           The model that will complete your prompt.
 
@@ -95442,7 +95002,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
                 minimum: 0
 
-              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                 The model that will complete your prompt.
 
@@ -95520,7 +95080,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
                 minimum: 0
 
-              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                 The model that will complete your prompt.
 
@@ -95569,7 +95129,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
                 minimum: 0
 
-              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string`
+              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
 
                 The model that will complete your prompt.
 

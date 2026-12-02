@@ -1,4 +1,4 @@
-# Encode the file's text as a JSON string so that quotes and line breaks are safe
+# Encode the text of the file as a JSON string so that quotes and line breaks are safe
 
 ---
 title: Files API
@@ -466,7 +466,7 @@ For file types that the `document` block doesn’t support (for example, .docx a
 The following examples read a text file and send its contents as plain text:
 
 ```bash cURL
-# Encode the file's text as a JSON string so that quotes and line breaks are safe
+# Encode the text of the file as a JSON string so that quotes and line breaks are safe
 TEXT_JSON=$(jq -Rs . document.txt)
 
 curl https://api.anthropic.com/v1/messages \
@@ -1016,7 +1016,7 @@ Expiration is a lifecycle feature, not a guaranteed-deletion control. After `exp
 
 Where you audit Files API requests depends on how you make them.
 
-When the [Compliance API](../manage-claude/compliance-api.md) is on for your organization, its [Activity Feed](../manage-claude/compliance-activity-feed.md) records these operations made with a Claude API key or from the Claude Console:
+When your organization’s [Compliance API](../manage-claude/compliance-api.md) is on, its [Activity Feed](../manage-claude/compliance-activity-feed.md) records these operations from the Claude Console, a [CLI sign-in](../manage-claude/authentication.md#sign-in-with-the-cli), or a [Developer API key](../manage-claude/api-keys.md):
 
 | Operation | Request | Activity type |
 | ----- | ----- | ----- |
@@ -1150,7 +1150,7 @@ The Files API is available on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) |
 
 ### Data handling
 

@@ -48,7 +48,7 @@ Fix a bucket that stops working, or stop using it.
 
 **Set up customer-owned storage with the Admin API**
 
-Script the Claude Console’s part with the Admin API, where an External Storage is Anthropic’s record of your bucket.
+Register, activate, and attach your bucket with the Admin API. You still get the setup file from the Claude Console.
 
 ## What’s stored, and where
 

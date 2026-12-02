@@ -12,7 +12,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them.
+    note: Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -34,6 +34,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -168,7 +169,7 @@ var pinnedSession = await client.Beta.Sessions.Create(new()
 ```go Go
 pinnedSession, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewParams{
 	Agent: anthropic.BetaSessionNewParamsAgentUnion{
-		OfBetaManagedAgentsAgents: &anthropic.BetaManagedAgentsAgentParams{
+		OfBetaManagedAgentsAgent: &anthropic.BetaManagedAgentsAgentParams{
 			ID:      agent.ID,
 			Version: anthropic.Int(1),
 		},
@@ -548,7 +549,7 @@ Console.WriteLine($"System: {overrideSession.Agent.System ?? "null"}");
 ```go Go
 overrideSession, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewParams{
 	Agent: anthropic.BetaSessionNewParamsAgentUnion{
-		OfBetaManagedAgentsAgentWithOverridess: &anthropic.BetaManagedAgentsAgentWithOverridesParams{
+		OfBetaManagedAgentsAgentWithOverrides: &anthropic.BetaManagedAgentsAgentWithOverridesParams{
 			ID: agent.ID,
 			Model: anthropic.BetaManagedAgentsModelConfigParams{
 				ID: anthropic.BetaManagedAgentsModelClaudeSonnet5_5,
@@ -701,7 +702,7 @@ Console.WriteLine($"Inference geo: {session.Agent.Model.InferenceGeo}");
 ```go Go
 session, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewParams{
 	Agent: anthropic.BetaSessionNewParamsAgentUnion{
-		OfBetaManagedAgentsAgentWithOverridess: &anthropic.BetaManagedAgentsAgentWithOverridesParams{
+		OfBetaManagedAgentsAgentWithOverrides: &anthropic.BetaManagedAgentsAgentWithOverridesParams{
 			ID: agent.ID,
 			// Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
 			Model: anthropic.BetaManagedAgentsModelConfigParams{

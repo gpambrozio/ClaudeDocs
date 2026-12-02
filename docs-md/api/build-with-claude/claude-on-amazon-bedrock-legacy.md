@@ -88,25 +88,22 @@ import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.bedrock.backends.BedrockBackend;
 import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.Message;
-import com.anthropic.models.messages.Model;
 
-public class BasicMessage {
-    public static void main(String[] args) {
-        AnthropicClient client = AnthropicOkHttpClient.builder()
-            .backend(BedrockBackend.fromEnv())
-            .build();
+void main() {
+    AnthropicClient client = AnthropicOkHttpClient.builder()
+        .backend(BedrockBackend.fromEnv())
+        .build();
 
-        MessageCreateParams params = MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_4_6)
-            .maxTokens(1024L)
-            .addUserMessage("What is the capital of France?")
-            .build();
+    MessageCreateParams params = MessageCreateParams.builder()
+        .model("global.anthropic.claude-opus-4-6-v1")
+        .maxTokens(1024L)
+        .addUserMessage("What is the capital of France?")
+        .build();
 
-        Message response = client.messages().create(params);
-        response.content().stream()
-            .flatMap(block -> block.text().stream())
-            .forEach(textBlock -> System.out.println(textBlock.text()));
-    }
+    Message response = client.messages().create(params);
+    response.content().stream()
+        .flatMap(block -> block.text().stream())
+        .forEach(textBlock -> IO.println(textBlock.text()));
 }
 ```
 
@@ -140,35 +137,52 @@ pip install "boto3>=1.28.59"
 
 Go to the [AWS Console > Bedrock > Model Access](https://console.aws.amazon.com/bedrock/home?region=us-west-2#/modelaccess) and request access to Anthropic models. Note that Anthropic model availability varies by region. See the [AWS documentation on model availability by region](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html) for the latest information.
 
-#### API model IDs
+### API model IDs
 
-Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5, Claude Opus 4.8, and Claude Opus 4.7 are reachable through `InvokeModel` on `bedrock-runtime`. These requests are served by the same infrastructure as the [Claude in Amazon Bedrock](claude-in-amazon-bedrock.md) endpoint. For the native Messages API request shape and full feature parity, use that page. These models are omitted from the model table on this page. The table does list Claude Fable 5.2 and Claude Mythos 5.2, because `bedrock-runtime` is the only Amazon Bedrock endpoint that serves them.
+To call a model, pass its inference profile ID: a prefix, a period, and the base model ID. For example, global.anthropic.claude-opus-5-5 calls Claude Opus 5.5. The prefix sets where AWS routes the request through [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). To learn how the prefixes affect routing and pricing, see [Global versus regional endpoints](claude-on-amazon-bedrock-legacy.md#global-vs-regional-endpoints).
 
-Lifecycle terms (Deprecated, Retired) are defined in [Model deprecations](../about-claude/model-deprecations.md). Lifecycle dates on partner-operated platforms are set by the partner and can differ from the Claude API schedule. For the current retirement date of any model on Amazon Bedrock, see [Amazon Bedrock’s model lifecycle page](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html).
+The following table gives each model’s base ID and the prefixes it takes:
 
-AWS offers newer Claude models through [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) rather than on-demand throughput. For these models, a request that passes the base model ID fails with an HTTP 400 error like the following:
-
-```text wrap
-Invocation of model ID anthropic.claude-sonnet-4-5-20250929-v1:0 with on-demand throughput isn't supported. Retry your request with the ID or ARN of an inference profile that contains this model.
-```
-
-To call these models, pass an inference profile instead of the base model ID. The inference profile ID is the base model ID with a prefix from a column marked “Yes” in the following table, for example us.anthropic.claude-sonnet-4-5-20250929-v1:0. You can also pass the full inference profile ARN, in the form `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`. For AWS’s authoritative list of available inference profiles, see [Supported Regions and models for inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html). To learn how the prefixes affect routing and pricing, see the [Global versus regional endpoints](claude-on-amazon-bedrock-legacy.md#global-vs-regional-endpoints) section.
-
-| Model | Base Bedrock model ID | `global` | `us` | `eu` | `jp` | `apac` |
+| Model | Base Bedrock model ID | `global` | `us` | `eu` | `jp` | `au` |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Claude Fable 5.2 | `anthropic.claude-fable-5-2` | Yes | Yes | No | No | No |
 | Claude Mythos 5.2 ([limited availability](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-2` | Yes | Yes | No | No | No |
-| Claude Opus 4.6 | `anthropic.claude-opus-4-6-v1` | Yes | Yes | Yes | Yes | Yes |
+| Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Yes | Yes | No | No | No |
+| Claude Mythos 5.1 ([limited availability](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-1` | Yes | Yes | No | No | No |
+| Claude Fable 5 | `anthropic.claude-fable-5` | Yes | Yes | No | No | No |
+| Claude Opus 5.5 | `anthropic.claude-opus-5-5` | Yes | Yes | Yes | Yes | Yes |
+| Claude Opus 5 | `anthropic.claude-opus-5` | Yes | Yes | Yes | No | Yes |
+| Claude Opus 4.8 | `anthropic.claude-opus-4-8` | Yes | Yes | Yes | Yes | Yes |
+| Claude Opus 4.7 | `anthropic.claude-opus-4-7` | Yes | Yes | Yes | Yes | Yes |
+| Claude Opus 4.6 | `anthropic.claude-opus-4-6-v1` | Yes | Yes | Yes | No | Yes |
 | Claude Opus 4.5 ([deprecated](../about-claude/model-deprecations.md)) | `anthropic.claude-opus-4-5-20251101-v1:0` | Yes | Yes | Yes | No | No |
 | Claude Opus 4.1 ([deprecated](../about-claude/model-deprecations.md)) | `anthropic.claude-opus-4-1-20250805-v1:0` | No | Yes | No | No | No |
-| Claude Sonnet 4.6 | `anthropic.claude-sonnet-4-6` | Yes | Yes | Yes | Yes | No |
-| Claude Sonnet 4.5 ([deprecated](../about-claude/model-deprecations.md)) | `anthropic.claude-sonnet-4-5-20250929-v1:0` | Yes | Yes | Yes | Yes | No |
-| Claude Sonnet 4 ([deprecated](../about-claude/model-deprecations.md)) | `anthropic.claude-sonnet-4-20250514-v1:0` | Yes | Yes | Yes | No | Yes |
-| Claude Haiku 4.5 | `anthropic.claude-haiku-4-5-20251001-v1:0` | Yes | Yes | Yes | No | No |
+| Claude Sonnet 5.5 | `anthropic.claude-sonnet-5-5` | Yes | Yes | Yes | No | Yes |
+| Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Yes | Yes | Yes | No | Yes |
+| Claude Sonnet 4.6 | `anthropic.claude-sonnet-4-6` | Yes | Yes | Yes | Yes | Yes |
+| Claude Sonnet 4.5 ([deprecated](../about-claude/model-deprecations.md)) | `anthropic.claude-sonnet-4-5-20250929-v1:0` | Yes | Yes | Yes | Yes | Yes |
+| Claude Haiku 5.5 | `anthropic.claude-haiku-5-5` | Yes | Yes | Yes | Yes | Yes |
+| Claude Haiku 4.5 | `anthropic.claude-haiku-4-5-20251001-v1:0` | Yes | Yes | Yes | Yes | Yes |
+
+The Claude Mythos models in the table are available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
+
+In most AWS regions, a request that passes the base model ID with no prefix fails with an HTTP 400 error such as this one:
+
+```text wrap
+Invocation of model ID anthropic.claude-opus-5 with on-demand throughput isn’t supported. Retry your request with the ID or ARN of an inference profile that contains this model.
+```
+
+In place of the inference profile ID, you can pass its full ARN: `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`.
+
+AWS’s [Anthropic model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html) list inference profile IDs and the regions where each one works. A card can also show regions where the base model ID works on its own. AWS adds prefixes over a model’s life, so a card and the table can differ.
+
+[Model deprecations](../about-claude/model-deprecations.md) defines the lifecycle terms (Deprecated, Retired). On partner-operated platforms, the partner sets lifecycle dates, which can differ from the Claude API schedule. For the current retirement date of any model on Amazon Bedrock, see [Amazon Bedrock’s model lifecycle page](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html).
 
 ### List available models
 
-The following examples show how to print a list of all the Claude models available through Bedrock:
+To print the inference profile IDs that you can call from a region, run `aws bedrock list-inference-profiles --region us-west-2`. Replace `us-west-2` with your region.
+
+The following examples print the base model IDs of all the Claude models available through Bedrock:
 
 ```bash AWS CLI
 aws bedrock list-foundation-models --region=us-west-2 --by-provider anthropic --query "modelSummaries[*].modelId"
@@ -256,24 +270,22 @@ import software.amazon.awssdk.services.bedrock.model.ListFoundationModelsRequest
 import software.amazon.awssdk.services.bedrock.model.ListFoundationModelsResponse;
 import software.amazon.awssdk.services.bedrock.model.FoundationModelSummary;
 
-public class ListAnthropicModels {
-    public static void main(String[] args) {
-        BedrockClient client = BedrockClient.builder()
-            .region(Region.US_WEST_2)
-            .build();
+void main() {
+    BedrockClient client = BedrockClient.builder()
+        .region(Region.US_WEST_2)
+        .build();
 
-        ListFoundationModelsRequest request = ListFoundationModelsRequest.builder()
-            .byProvider("anthropic")
-            .build();
+    ListFoundationModelsRequest request = ListFoundationModelsRequest.builder()
+        .byProvider("anthropic")
+        .build();
 
-        ListFoundationModelsResponse response = client.listFoundationModels(request);
+    ListFoundationModelsResponse response = client.listFoundationModels(request);
 
-        for (FoundationModelSummary summary : response.modelSummaries()) {
-            System.out.println(summary.modelId());
-        }
-
-        client.close();
+    for (FoundationModelSummary summary : response.modelSummaries()) {
+        IO.println(summary.modelId());
     }
+
+    client.close();
 }
 ```
 
@@ -316,11 +328,29 @@ The following examples show how to generate text from Claude on Bedrock:
 
 **cURL**
 
-Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK examples in the other tabs handle automatically. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](claude-in-amazon-bedrock.md#making-your-first-request).
+Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK and the `ant` CLI handle for you. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](claude-in-amazon-bedrock.md#making-your-first-request).
 
 **CLI**
 
-The `ant` CLI does not support Amazon Bedrock. Use one of the SDK examples instead.
+The [latest version of `ant`](../cli-sdks-libraries/cli/quickstart.md#installation) sends this request to `bedrock-runtime` when you set `ANTHROPIC_BEDROCK_REGION` or pass `--bedrock-region`. It signs the request with credentials from the default AWS credential chain, unless `AWS_BEARER_TOKEN_BEDROCK` is set.
+
+These settings take precedence over the region and can send the request elsewhere, so leave them unset:
+
+* `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`
+* An `ant` profile set with `--profile` or `ANTHROPIC_PROFILE`
+* [Workload Identity Federation](../manage-claude/workload-identity-federation.md) variables
+* Settings for other cloud platforms
+
+To check, run `ant auth status` with the same region setting, and confirm that the `Bedrock` row is marked `(active)`.
+
+```bash
+ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
+  --model global.anthropic.claude-opus-5-5 \
+  --max-tokens 1024 \
+  --message '{role: user, content: "Hello, world"}'
+```
+
+The CLI sends [API version `2026-10-21`](../api/versioning.md), which the models numbered 4.6 or lower in the [model table](claude-on-amazon-bedrock-legacy.md#api-model-ids) don’t support on Amazon Bedrock. To call them, use the SDK version in [Install an SDK for accessing Bedrock](claude-on-amazon-bedrock-legacy.md#install-an-sdk-for-accessing-bedrock).
 
 **Python**
 
@@ -444,26 +474,23 @@ import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.models.messages.Message;
 import com.anthropic.models.messages.MessageCreateParams;
 
-public class BedrockExample {
+void main() {
+    // Uses default AWS credential provider chain
+    AnthropicClient client = AnthropicOkHttpClient.builder()
+        .backend(BedrockBackend.fromEnv())
+        .build();
 
-    public static void main(String[] args) {
-        // Uses default AWS credential provider chain
-        AnthropicClient client = AnthropicOkHttpClient.builder()
-            .backend(BedrockBackend.fromEnv())
-            .build();
+    Message message = client
+        .messages()
+        .create(
+            MessageCreateParams.builder()
+                .model("global.anthropic.claude-opus-4-6-v1")
+                .maxTokens(256)
+                .addUserMessage("Hello, world")
+                .build()
+        );
 
-        Message message = client
-            .messages()
-            .create(
-                MessageCreateParams.builder()
-                    .model("global.anthropic.claude-opus-4-6-v1")
-                    .maxTokens(256)
-                    .addUserMessage("Hello, world")
-                    .build()
-            );
-
-        System.out.println(message.content());
-    }
+    IO.println(message.content());
 }
 ```
 
@@ -522,9 +549,7 @@ body = json.dumps(
     }
 )
 
-response = bedrock.invoke_model(
-    body=body, modelId="global.anthropic.claude-opus-4-6-v1"
-)
+response = bedrock.invoke_model(body=body, modelId="global.anthropic.claude-opus-5-5")
 
 response_body = json.loads(response.get("body").read())
 print(response_body.get("content"))
@@ -546,7 +571,16 @@ This section shows how to configure a bearer token in an SDK client, which also 
 
 **CLI**
 
-The `ant` CLI does not support Amazon Bedrock. Use one of the SDK examples instead.
+The `ant` CLI reads the token from the `AWS_BEARER_TOKEN_BEDROCK` environment variable. For the settings to leave unset and the models that need the SDK instead, see [Making requests](claude-on-amazon-bedrock-legacy.md#making-requests).
+
+```bash
+AWS_BEARER_TOKEN_BEDROCK="your-bearer-token" \
+  ANTHROPIC_BEDROCK_REGION=us-west-2 \
+  ant messages create \
+    --model us.anthropic.claude-opus-5-5 \
+    --max-tokens 1024 \
+    --message '{role: user, content: "Hello!"}'
+```
 
 **Python**
 
@@ -559,7 +593,7 @@ client = AnthropicBedrock(
 )
 
 message = client.messages.create(
-    model="us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    model="us.anthropic.claude-opus-4-6-v1",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 )
@@ -577,7 +611,7 @@ const client = new AnthropicBedrock({
 });
 
 const message = await client.messages.create({
-  model: "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+  model: "us.anthropic.claude-opus-4-6-v1",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello!" }]
 });
@@ -600,7 +634,7 @@ var client = new AnthropicBedrockClient(
 
 var response = await client.Messages.Create(new MessageCreateParams
 {
-    Model = "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    Model = "us.anthropic.claude-opus-4-6-v1",
     MaxTokens = 1024,
     Messages = [new() { Role = Role.User, Content = "Hello!" }],
 });
@@ -627,7 +661,7 @@ import (
 	)
 
 	message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-		Model:     "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+		Model:     "us.anthropic.claude-opus-4-6-v1",
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -648,28 +682,30 @@ import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.models.messages.MessageCreateParams;
 import software.amazon.awssdk.regions.Region;
 
-// Option 1: Set AWS_BEARER_TOKEN_BEDROCK environment variable and use fromEnv()
-AnthropicClient client = AnthropicOkHttpClient.builder()
-    .backend(BedrockBackend.fromEnv())
-    .build();
+void main() {
+    // Option 1: Set AWS_BEARER_TOKEN_BEDROCK environment variable and use fromEnv()
+    AnthropicClient client = AnthropicOkHttpClient.builder()
+        .backend(BedrockBackend.fromEnv())
+        .build();
 
-// Option 2: Provide the token programmatically
-client = AnthropicOkHttpClient.builder()
-    .backend(BedrockBackend.builder()
-        .apiKey("your-bearer-token")
-        .region(Region.US_WEST_2)
-        .build())
-    .build();
+    // Option 2: Provide the token programmatically
+    client = AnthropicOkHttpClient.builder()
+        .backend(BedrockBackend.builder()
+            .apiKey("your-bearer-token")
+            .region(Region.US_WEST_2)
+            .build())
+        .build();
 
-MessageCreateParams params = MessageCreateParams.builder()
-    .model("us.anthropic.claude-sonnet-4-5-20250929-v1:0")
-    .maxTokens(1024)
-    .addUserMessage("Hello!")
-    .build();
+    MessageCreateParams params = MessageCreateParams.builder()
+        .model("us.anthropic.claude-opus-4-6-v1")
+        .maxTokens(1024)
+        .addUserMessage("Hello!")
+        .build();
 
-client.messages().create(params).content().stream()
-    .flatMap(block -> block.text().stream())
-    .forEach(textBlock -> System.out.println(textBlock.text()));
+    client.messages().create(params).content().stream()
+        .flatMap(block -> block.text().stream())
+        .forEach(textBlock -> IO.println(textBlock.text()));
+}
 ```
 
 **PHP**
@@ -686,7 +722,7 @@ $message = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'Hello!']
     ],
-    model: 'us.anthropic.claude-sonnet-4-5-20250929-v1:0',
+    model: 'us.anthropic.claude-opus-4-6-v1',
 );
 echo $message->content[0]->text;
 ```
@@ -702,7 +738,7 @@ client = Anthropic::BedrockClient.new(
 )
 
 message = client.messages.create(
-  model: "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+  model: "us.anthropic.claude-opus-4-6-v1",
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello!"}]
 )
@@ -725,6 +761,7 @@ For the full feature list with Amazon Bedrock availability, see [Features overvi
 
 * [Messages API](../api/messages/create.md)
 * [Prompt caching](prompt-caching.md)
+* [Token counting](token-counting.md) on [select models](token-counting.md#feature-availability), through Amazon Bedrock’s [`CountTokens` API](https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html) with an AWS SDK
 * [Thinking](thinking.md)
 * [Tool use](../agents-and-tools/tool-use/overview.md), including the [Bash tool](../agents-and-tools/tool-use/bash-tool.md), [Computer use tool](../agents-and-tools/tool-use/computer-use-tool.md), [Memory tool](../agents-and-tools/tool-use/memory-tool.md), and [Text editor tool](../agents-and-tools/tool-use/text-editor-tool.md)
 * [Citations](citations.md)
@@ -743,18 +780,7 @@ For the full feature list with Amazon Bedrock availability, see [Features overvi
 
 ### Computer use and browser use toolsets on Bedrock
 
-The [computer use](../agents-and-tools/tool-use/computer-use-tool.md) and [browser use](../agents-and-tools/tool-use/browser-use-tool.md) toolsets are available through the InvokeModel API for these models:
-
-* Claude Fable 5.2
-* Claude Mythos 5.2
-* Claude Fable 5.1
-* Claude Fable 5
-* Claude Opus 5.5
-* Claude Opus 5
-* Claude Opus 4.8
-* Claude Sonnet 5.5
-* Claude Sonnet 5
-* Claude Haiku 5.5
+The [computer use](../agents-and-tools/tool-use/computer-use-tool.md) and [browser use](../agents-and-tools/tool-use/browser-use-tool.md) toolsets are available through the InvokeModel API on select models. Both toolsets work on the same models. For the list, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of the browser use tool](../agents-and-tools/tool-use/browser-use-tool.md#feature-availability).
 
 To use one, add an entry of type `computer_toolset_20260801` or `browser_toolset_20260801` to the `tools` array. No beta header is required for either toolset.
 
@@ -764,7 +790,7 @@ To use one, add an entry of type `computer_toolset_20260801` or `browser_toolset
 
 ### Mid-conversation system messages on Bedrock
 
-[Mid-conversation system messages](mid-conversation-system-messages.md) are available through the InvokeModel API for Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, and Claude Haiku 5.5. This feature is not available on Claude Sonnet 5. Use the top-level `system` field instead. It is not available for the other models in the model table on this page.
+[Mid-conversation system messages](mid-conversation-system-messages.md) are available through the InvokeModel API on select models. For the list, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of mid-conversation system messages](mid-conversation-system-messages.md#feature-availability). This feature is not available on Claude Sonnet 5. Use the top-level `system` field instead.
 
 A `role: "system"` message can also set `output_config.effort` to [change effort mid-conversation](effort-per-message.md) on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Opus 5.5. This is in beta: add `mid-conversation-output-config-2026-07-01` to the `anthropic_beta` array in the request body. Without that beta, or on Claude Fable 5, Claude Opus 5, or Claude Opus 4.8, the request returns a 400 error: `messages.N.output_config: Extra inputs are not permitted`. In the error, `N` is the index of the `system` message in `messages`.
 
@@ -772,20 +798,18 @@ A `role: "system"` message can also set `output_config.effort` to [change effort
 
 ### Context window
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, and Claude Haiku 5.5 have a [1M-token context window](context-windows.md) on Amazon Bedrock. Other Claude models, including Sonnet 4.5 (deprecated) and Sonnet 4 (deprecated), have a 200k-token context window.
+On `bedrock-runtime`, Claude 4.6 and later models have a [1M-token context window](context-windows.md). Claude Opus 4.5, Claude Opus 4.1, Claude Sonnet 4.5, and Claude Haiku 4.5 have a 200k-token context window.
 
 Bedrock limits request payloads to 20 MB. When sending large documents or many images, you might reach this limit before the token limit.
 
 ## Global versus regional endpoints
 
-Starting with **Claude Sonnet 4.5 and all future models**, Bedrock offers two endpoint types:
+Bedrock offers two endpoint types:
 
 * **Global endpoints:** Dynamic routing for maximum availability
 * **Regional endpoints:** Guaranteed data routing through specific geographic regions
 
-Regional endpoints include a 10 percent pricing premium over global endpoints.
-
-This applies to Claude Sonnet 4.5 (deprecated) and future models only. Older models (Claude Sonnet 4 (deprecated) and earlier) maintain their existing pricing structures.
+The table in [API model IDs](claude-on-amazon-bedrock-legacy.md#api-model-ids) shows which endpoint types each model offers. The `global` prefix is the global endpoint. The other prefixes are regional endpoints, each named for its geography, such as `au` for Australia and `jp` for Japan.
 
 ### When to use each option
 
@@ -800,22 +824,28 @@ This applies to Claude Sonnet 4.5 (deprecated) and future models only. Older mod
 
 * Route traffic through specific geographic regions
 * Are required for data residency and compliance requirements
-* Are available for US, EU, Japan, and Asia-Pacific
-* Carry a 10 percent pricing premium that reflects infrastructure costs for dedicated regional capacity
+* Carry a 10 percent [pricing premium](../about-claude/pricing.md#cloud-platform-pricing) over global endpoints on Claude 4.5 and later models outside AWS GovCloud
 
 ### Implementation
 
-**Using global endpoints (default for Opus 4.6, Sonnet 4.6, and Sonnet 4.5 (deprecated)):**
+**Using global endpoints:**
 
-The model IDs for Claude Opus 4.6, Sonnet 4.6, and Sonnet 4.5 (deprecated) already include the `global.` prefix:
+To use global endpoints, add the `global.` prefix to the base model ID:
 
 **cURL**
 
-Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK examples in the other tabs handle automatically. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](claude-in-amazon-bedrock.md#making-your-first-request).
+Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK and the `ant` CLI handle for you. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](claude-in-amazon-bedrock.md#making-your-first-request).
 
 **CLI**
 
-The `ant` CLI does not support Amazon Bedrock. Use one of the SDK examples instead.
+For the settings to leave unset and the models that need the SDK instead, see [Making requests](claude-on-amazon-bedrock-legacy.md#making-requests).
+
+```bash
+ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
+  --model global.anthropic.claude-opus-5-5 \
+  --max-tokens 1024 \
+  --message '{role: user, content: "Hello, world"}'
+```
 
 **Python**
 
@@ -900,20 +930,22 @@ import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.models.messages.MessageCreateParams;
 
-// Uses default AWS credential provider chain
-AnthropicClient client = AnthropicOkHttpClient.builder()
-    .backend(BedrockBackend.fromEnv())
-    .build();
+void main() {
+    // Uses default AWS credential provider chain
+    AnthropicClient client = AnthropicOkHttpClient.builder()
+        .backend(BedrockBackend.fromEnv())
+        .build();
 
-var message = client
-    .messages()
-    .create(
-        MessageCreateParams.builder()
-            .model("global.anthropic.claude-opus-4-6-v1")
-            .maxTokens(256)
-            .addUserMessage("Hello, world")
-            .build()
-    );
+    var message = client
+        .messages()
+        .create(
+            MessageCreateParams.builder()
+                .model("global.anthropic.claude-opus-4-6-v1")
+                .maxTokens(256)
+                .addUserMessage("Hello, world")
+                .build()
+        );
+}
 ```
 
 **PHP**
@@ -952,15 +984,22 @@ message = client.messages.create(
 
 **Using regional endpoints (CRIS):**
 
-To use regional endpoints, replace the `global.` prefix with a regional prefix such as `us.`:
+To use regional endpoints, replace the `global.` prefix with a regional prefix such as `us.`. Send the request to an AWS region that the prefix covers, such as `us-west-2` for `us.` or `ap-southeast-2` for `au.`:
 
 **cURL**
 
-Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK examples in the other tabs handle automatically. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](claude-in-amazon-bedrock.md#making-your-first-request).
+Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK and the `ant` CLI handle for you. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](claude-in-amazon-bedrock.md#making-your-first-request).
 
 **CLI**
 
-The `ant` CLI does not support Amazon Bedrock. Use one of the SDK examples instead.
+For the settings to leave unset and the models that need the SDK instead, see [Making requests](claude-on-amazon-bedrock-legacy.md#making-requests).
+
+```bash
+ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
+  --model us.anthropic.claude-opus-5-5 \
+  --max-tokens 1024 \
+  --message '{role: user, content: "Hello, world"}'
+```
 
 **Python**
 
@@ -1048,21 +1087,23 @@ import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.models.messages.MessageCreateParams;
 
-// Uses default AWS credential provider chain
-AnthropicClient client = AnthropicOkHttpClient.builder()
-    .backend(BedrockBackend.fromEnv())
-    .build();
+void main() {
+    // Uses default AWS credential provider chain
+    AnthropicClient client = AnthropicOkHttpClient.builder()
+        .backend(BedrockBackend.fromEnv())
+        .build();
 
-// Using US regional endpoint (CRIS)
-var message = client
-    .messages()
-    .create(
-        MessageCreateParams.builder()
-            .model("us.anthropic.claude-opus-4-6-v1") // Regional prefix
-            .maxTokens(256)
-            .addUserMessage("Hello, world")
-            .build()
-    );
+    // Using US regional endpoint (CRIS)
+    var message = client
+        .messages()
+        .create(
+            MessageCreateParams.builder()
+                .model("us.anthropic.claude-opus-4-6-v1") // Regional prefix
+                .maxTokens(256)
+                .addUserMessage("Hello, world")
+                .build()
+        );
+}
 ```
 
 **PHP**

@@ -171,7 +171,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
   The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-  Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../../../build-with-claude/fast-mode.md) for which models.
+  Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../../../build-with-claude/fast-mode.md) for which models.
 
 - `stopSequences?: optional list<string>`
 
@@ -652,6 +652,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
 
+- `StorageNotReadyException` (HTTP status 503, error code `storage_not_ready`)
+
+  This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
+
 - `CompactionUnavailableException` (HTTP status 529, error code `compaction_unavailable`)
 
   The compaction could not be completed for a transient server reason. Retry the request.
@@ -962,7 +966,7 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
 
   The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-  Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](../../../build-with-claude/fast-mode.md) for which models.
+  Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](../../../build-with-claude/fast-mode.md) for which models.
 
 - `system?: optional System`
 

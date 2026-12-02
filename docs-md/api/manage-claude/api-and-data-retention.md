@@ -8,7 +8,7 @@ description: Learn about how Anthropic's APIs and associated features retain dat
 
 This page covers the Claude API (`api.anthropic.com`), Claude Platform on AWS, [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md), and [Claude in Microsoft Foundry](../build-with-claude/claude-in-microsoft-foundry.md), where Anthropic is the data processor. On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the cloud provider is the data processor; refer to those platforms’ data retention and compliance documentation for their equivalent controls.
 
-Anthropic now offers three data handling arrangements for the Claude API: [legacy zero data retention (Legacy ZDR)](api-and-data-retention.md#zero-data-retention-zdr-scope), [HIPAA readiness](api-and-data-retention.md#hipaa-readiness), and [Enterprise Frontier Safeguards (EFS ZDR)](enterprise-frontier-safeguards/overview.md). The [feature eligibility table](api-and-data-retention.md#feature-eligibility) lists which API features Legacy ZDR and HIPAA readiness cover. For Anthropic’s standard retention policies outside these arrangements, see the [commercial data retention policy](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) and the [consumer data retention policy](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).
+Anthropic now offers three data handling arrangements for the Claude API: [legacy zero data retention (Legacy ZDR)](api-and-data-retention.md#zero-data-retention-zdr-scope), [HIPAA readiness](api-and-data-retention.md#hipaa-readiness), and [Enterprise Frontier Safeguards (EFS ZDR)](enterprise-frontier-safeguards/overview.md). The [feature eligibility table](api-and-data-retention.md#feature-eligibility) lists which API features each arrangement covers. For Anthropic’s standard retention policies outside these arrangements, see the [commercial data retention policy](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) and the [consumer data retention policy](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).
 
 EFS ZDR is in beta. While EFS ZDR rolls out, if you see references to “ZDR” in our Documentation outside the Enterprise Frontier Safeguards guide, these references refer to Legacy ZDR.
 
@@ -57,6 +57,8 @@ This page covers HIPAA readiness for the Claude API. For the full HIPAA Implemen
 ### What HIPAA readiness covers
 
 * **Claude API:** HIPAA readiness applies to the Claude API (`api.anthropic.com`) for eligible features listed in the [feature eligibility table](api-and-data-retention.md#feature-eligibility).
+* **Claude Platform on AWS:** HIPAA readiness applies to the [eligible features](api-and-data-retention.md#feature-eligibility) that Claude Platform on AWS supports. For requirements and setup, see [HIPAA readiness on Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md#hipaa-readiness).
+* **Claude Models on Google Cloud (Anthropic managed):** HIPAA readiness applies to the [eligible features](api-and-data-retention.md#feature-eligibility) that Claude Models on Google Cloud (Anthropic managed) supports. For requirements and setup, see [HIPAA readiness on Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#hipaa-readiness).
 * **Claude in Microsoft Foundry:** [Claude in Microsoft Foundry](../build-with-claude/claude-in-microsoft-foundry.md) (Hosted on Anthropic or Hosted on Azure) is an eligible service for customers with a BAA with Anthropic plus the HIPAA configuration enabled on the Azure subscription. Request the HIPAA configuration through your Anthropic account team. For requirements and covered features, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
 
 ### What HIPAA readiness does not cover
@@ -64,7 +66,6 @@ This page covers HIPAA readiness for the Claude API. For the full HIPAA Implemen
 * **Claude consumer products:** Claude Free, Pro, Max, and Ultra plans.
 * **Claude Console:** Usage through the Claude Console interface (enabling HIPAA readiness from Console settings is supported; processing PHI through the Console is not covered).
 * **Partner-operated platforms:** Claude Models on Google Cloud (Google managed) and Amazon Bedrock. Refer to those platforms’ compliance documentation.
-* **Claude Platform on AWS:** HIPAA readiness is not available on Claude Platform on AWS.
 * **Third-party integrations:** Data processed by external tools or services connected to your application.
 * **Claude Code:** Claude Code is not covered under HIPAA readiness.
 * **Beta features:** Features in beta are generally not covered under the BAA unless explicitly listed as eligible in the [feature eligibility table](api-and-data-retention.md#feature-eligibility).
@@ -98,17 +99,23 @@ There are two ways to set up HIPAA-ready API access. Eligible organizations can 
 
 #### Enable in the Console (standard BAA)
 
+The self-serve HIPAA configuration isn’t available to an organization with a ZDR arrangement. For how the BAA applies to an organization with ZDR, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+
+For more requirements on cloud platforms, see [HIPAA readiness on Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#hipaa-readiness) or [HIPAA readiness on Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md#hipaa-readiness).
+
 **Open your organization’s HIPAA settings**
 
 In the Claude Console, go to the [Data privacy](https://platform.claude.com/settings/data-privacy) page (`platform.claude.com/settings/data-privacy`). Organization admins with the HIPAA management permission see a **HIPAA compliance** card there. If the address opens a different page, the card is on that page. If that page has a dropdown menu at the top and you don’t see the card, select **Organization** from it. If your organization is eligible but you can’t open the page or find the option, ask an organization admin to complete these steps.
 
 **Review and execute the BAA**
 
+After you enable HIPAA readiness for your organization, the configuration is permanent. An administrator can’t disable it.
+
 Download the Business Associate Agreement and the HIPAA Implementation Guide, then accept the agreement as an authorized legal representative of your organization. Each step becomes available after you download the prior document, and your enablement is bound to the exact BAA version you downloaded.
 
-**Enablement takes effect immediately**
+**Wait for HIPAA readiness to apply**
 
-HIPAA readiness controls are applied to your organization as soon as you accept. Once HIPAA readiness is enabled for your organization, the configuration is permanent and cannot be disabled by an administrator. The API automatically enforces feature restrictions, returning an error for requests that use non-eligible features. See [HIPAA error handling](api-and-data-retention.md#hipaa-error-handling) for the error and the client-side tool exception.
+HIPAA readiness controls can take up to an hour to apply after you accept the agreement. The API automatically enforces feature restrictions, returning an error for requests that use non-eligible features. See [HIPAA error handling](api-and-data-retention.md#hipaa-error-handling) for the error and the client-side tool exception.
 
 #### Get help enabling in the Console
 
@@ -161,23 +168,30 @@ Requests to Covered Models from this workspace now succeed. Workspaces without a
 
 ## Feature eligibility
 
-The following tables list which Claude API features are eligible for Legacy ZDR and HIPAA readiness arrangements. They split the features as the [Features overview](../build-with-claude/overview.md) does.
+The following tables list which Claude API features are eligible for Legacy ZDR, [Enterprise Frontier Safeguards ZDR (EFS ZDR)](enterprise-frontier-safeguards/overview.md), and HIPAA readiness arrangements. They split the features as the [Features overview](../build-with-claude/overview.md) does. For EFS ZDR, the tables cover `api.anthropic.com` only. Under EFS ZDR, “not stored” means not stored by Anthropic: [Sealed Safety Data](enterprise-frontier-safeguards/customer-owned-storage.md#what-is-stored) goes to your own storage. EFS ZDR applies once your setup takes effect. See [How long changes take](enterprise-frontier-safeguards/faq.md#how-long-changes-take).
 
 Each eligibility column uses three values:
 
 * **Yes:** The feature is fully eligible under the arrangement. For Legacy ZDR, “Yes” also assumes you are using a model that does not require 30-day data retention; [Covered Models](api-and-data-retention.md#model-specific-data-retention-requirements) are not available under Legacy ZDR regardless of feature eligibility, unless expressly authorized by Anthropic or used in a workspace on [Enterprise Frontier Safeguards](enterprise-frontier-safeguards/overview.md).
+
 * **Yes (qualified):** Your prompts and Claude’s outputs are not stored, but a bounded technical artifact (named in the Details column) is retained briefly for the feature to function. See [How Anthropic approaches data retention](api-and-data-retention.md#how-anthropic-approaches-data-retention) for the commitments that govern these features.
-* **No:** The feature is not eligible. Under HIPAA readiness, the API blocks requests that include a “No” feature and returns a `400` error, unless the feature’s Details column says otherwise. Under Legacy ZDR, the API does **not** block these features; using one is a choice to step outside your Legacy ZDR arrangement for that specific data, and the feature’s own documented retention policy applies. However, in a workspace with [Anthropic Human Review](enterprise-frontier-safeguards/human-review-and-access-transparency.md#turn-off-anthropic-human-review) off, such as any workspace on [Enterprise Frontier Safeguards](enterprise-frontier-safeguards/overview.md), the Batch API refuses new batches. Anthropic’s Claude Managed Agents service doesn’t run sessions there either. Features marked “No” for Legacy ZDR are typically stateful (they store jobs, files, or container state), which is why they cannot be zero-retention.
+
+* **No:** The feature is not eligible. These rules apply unless the Details column says otherwise:
+
+  * Under HIPAA readiness, the API blocks requests that include the feature and returns a `400` error.
+  * Under Legacy ZDR and EFS ZDR, don’t rely on the API to block the feature. Any data that the feature handles falls outside your arrangement and follows the feature’s documented retention policy.
+
+ZDR eligibility is not the same as coverage under your BAA. For example, the web fetch tool is marked “Yes” for ZDR and “No” for HIPAA, and the [HIPAA Implementation Guide](https://trust.anthropic.com/resources) marks it as not covered. A ZDR arrangement doesn’t block such a feature, so a request that succeeds isn’t proof of coverage. Before you send PHI through a feature, check the guide, not only these tables, for what your BAA covers.
 
 ### Platform features
 
 This section lists features that relate to both the [Messages API](../build-with-claude/working-with-messages.md) and [Claude Managed Agents](../managed-agents/overview.md). Some are available in only one of them. This table gives each feature’s eligibility in the Messages API. In Claude Managed Agents, no feature is eligible for Legacy ZDR or HIPAA readiness, except for self-hosted Managed Agents under Legacy ZDR. See the Claude Managed Agents row under [Managed Agents features](api-and-data-retention.md#managed-agents-features).
 
-| Feature | Endpoint | Legacy ZDR eligible | HIPAA eligible | Details |
+| Feature | Endpoint | ZDR eligible (Legacy and EFS) | HIPAA eligible | Details |
 | :---- | :---- | :---- | :---- | :---- |
 | [Advisor tool](../agents-and-tools/tool-use/advisor-tool.md) | `/v1/messages` with `advisor` tool | Yes | No | Advisor model output is returned in the API response; nothing is stored server-side after the response. |
 | [Agent Skills](../agents-and-tools/agent-skills/overview.md) | `/v1/skills`, `/v1/messages` with `skills` | No | No | Skill data retained according to standard policy. [Learn more](../agents-and-tools/agent-skills/overview.md#data-retention) |
-| [Batch processing](../build-with-claude/batch-processing.md) | `/v1/messages/batches` | No | No | 29-day retention; async storage required. [Learn more](../build-with-claude/batch-processing.md#data-retention) |
+| [Batch processing](../build-with-claude/batch-processing.md) | `/v1/messages/batches` | No | No | 29-day retention; async storage required. [Learn more](../build-with-claude/batch-processing.md#data-retention) Under EFS ZDR or with Anthropic Human Review off, the Batch API refuses new batches. [Learn more](enterprise-frontier-safeguards/human-review-and-access-transparency.md#turn-off-anthropic-human-review) |
 | [Browser use tool](../agents-and-tools/tool-use/browser-use-tool.md) | `/v1/messages` with `browser` toolset | Yes | No | Client-side tool. Anthropic does not run browser actions or retain page content beyond standard API handling. [Learn more](../agents-and-tools/tool-use/browser-use-tool.md#data-retention) Not covered under HIPAA readiness; requests that include the browser use tool are not blocked. |
 | [Citations](../build-with-claude/citations.md) | `/v1/messages` | Yes | Yes |  |
 | [Computer use tool](../agents-and-tools/tool-use/computer-use-tool.md) | `/v1/messages` with `computer` toolset or tool | Yes | Yes | Client-side tool where screenshots and files are captured and stored in your environment, not by Anthropic. [Learn more](../agents-and-tools/tool-use/computer-use-tool.md#data-retention) |
@@ -193,37 +207,39 @@ This section lists features that relate to both the [Messages API](../build-with
 | [Prompt caching](../build-with-claude/prompt-caching.md) | `/v1/messages` | Yes | Yes | Your prompts and Claude’s outputs are not stored. KV cache representations and cryptographic hashes are held in memory for the cache TTL and promptly deleted after expiry. [Learn more](../build-with-claude/prompt-caching.md#data-retention) |
 | ↳ [Cache diagnostics](../build-with-claude/cache-diagnostics.md) | `/v1/messages` with `diagnostics` | Yes (qualified) | No | Your prompts and Claude’s outputs are not stored. A fingerprint of cryptographic hashes and token-count estimates is retained briefly to allow comparison against the next request. [Learn more](../build-with-claude/cache-diagnostics.md#data-retention) |
 | [Search results](../build-with-claude/search-results.md) | `/v1/messages` with `search_results` source | Yes | Yes |  |
-| [Structured outputs](../build-with-claude/structured-outputs.md) | `/v1/messages` | Yes (qualified) | Yes | Your prompts and Claude’s outputs are not stored. Only the JSON schema is cached, for up to 24 hours since last use. This also covers strict tool use (`strict: true` on tools), which uses the same grammar pipeline. [Learn more](../build-with-claude/structured-outputs.md#data-retention) PHI must not be included in JSON schema definitions; see PHI handling guidelines. [Learn more](api-and-data-retention.md#phi-handling-guidelines) |
+| [Structured outputs](../build-with-claude/structured-outputs.md) | `/v1/messages` | Yes (qualified) | Yes | Your prompts and Claude’s outputs are not stored. Only the JSON schema is cached, for up to 24 hours since last use. This also covers strict tool use (`strict: true` on tools), which uses the same grammar pipeline. [Learn more](../build-with-claude/structured-outputs.md#data-retention) Under EFS ZDR, a customer-managed key turns off structured outputs with Covered Models. [Learn more](cmek-coverage-claude-platform.md#turned-off-or-changed) PHI must not be included in JSON schema definitions; see PHI handling guidelines. [Learn more](api-and-data-retention.md#phi-handling-guidelines) |
 | [Thinking](../build-with-claude/thinking.md) | `/v1/messages` with `thinking` | Yes | Yes |  |
 | ↳ [Adaptive thinking](../build-with-claude/thinking-steering-and-cost.md) | `/v1/messages` | Yes | Yes |  |
 | [Threshold compaction](../build-with-claude/compaction-threshold.md) | `/v1/messages` with `context_management` | Yes | No | Server-side compaction results are returned and round-tripped statelessly through the API response. |
 | [Token counting](../build-with-claude/token-counting.md) | `/v1/messages/count_tokens` | Yes | Yes | Count tokens before sending requests. |
 | [Tool search tool](../agents-and-tools/tool-use/tool-search-tool.md) | `/v1/messages` with `tool_search` tool | Yes | No | Server-side tool run by Anthropic; the tool definitions in the request are searched in memory per call and nothing is stored after the response. |
-| [Web fetch tool](../agents-and-tools/tool-use/web-fetch-tool.md) | `/v1/messages` with `web_fetch` tool | Yes | No | Fetched web content returned in the API response. Dynamic filtering for web fetch is not eligible for ZDR or HIPAA. Website publishers might retain request data (such as fetched URLs and request metadata) according to their own policies. |
-| [Web search tool](../agents-and-tools/tool-use/web-search-tool.md) | `/v1/messages` with `web_search` tool | Yes | Yes | Real-time web search results returned in the API response. Dynamic filtering for web search is not eligible for ZDR or HIPAA. |
+| [Web fetch tool](../agents-and-tools/tool-use/web-fetch-tool.md) | `/v1/messages` with `web_fetch` tool | Yes | No | `web_fetch_20260209` and later versions are not eligible for Legacy ZDR or EFS ZDR by default because they use dynamic filtering. To turn off dynamic filtering, set `"allowed_callers": ["direct"]` on the tool. Fetched web content returned in the API response. Website publishers might retain request data (such as fetched URLs and request metadata) according to their own policies. [Learn more](../agents-and-tools/tool-use/server-tools.md#zdr-and-allowed-callers) |
+| ↳ [Dynamic filtering](../agents-and-tools/tool-use/web-fetch-tool.md#dynamic-filtering) | `/v1/messages` with `web_fetch_20260209` or later | No | No | Relies on code execution. [Learn more](../agents-and-tools/tool-use/code-execution-tool.md#data-retention) |
+| [Web search tool](../agents-and-tools/tool-use/web-search-tool.md) | `/v1/messages` with `web_search` tool | Yes | Yes | `web_search_20260209` and later versions are not eligible for Legacy ZDR, EFS ZDR, or HIPAA readiness by default because they use dynamic filtering. To turn off dynamic filtering, set `"allowed_callers": ["direct"]` on the tool. Real-time web search results returned in the API response. [Learn more](../agents-and-tools/tool-use/server-tools.md#zdr-and-allowed-callers) |
+| ↳ [Dynamic filtering](../agents-and-tools/tool-use/web-search-tool.md#dynamic-filtering) | `/v1/messages` with `web_search_20260209` or later | No | No | Relies on code execution. [Learn more](../agents-and-tools/tool-use/code-execution-tool.md#data-retention) |
 
 ### Messages API features
 
-| Feature | Endpoint | Legacy ZDR eligible | HIPAA eligible | Details |
+| Feature | Endpoint | ZDR eligible (Legacy and EFS) | HIPAA eligible | Details |
 | :---- | :---- | :---- | :---- | :---- |
 | [Bash tool](../agents-and-tools/tool-use/bash-tool.md) | `/v1/messages` with `bash` tool | Yes | Yes | Client-side tool run in your environment. |
 | [Code execution tool](../agents-and-tools/tool-use/code-execution-tool.md) | `/v1/messages` with `code_execution` tool | No | No | Container data retained up to 30 days. [Learn more](../agents-and-tools/tool-use/code-execution-tool.md#data-retention) |
 | [Context editing](../build-with-claude/context-editing.md) | `/v1/messages` with `context_management` | Yes | No | Context edits (tool use clearing and thinking clearing) are applied in real time. |
 | [Fine-grained tool streaming](../agents-and-tools/tool-use/fine-grained-tool-streaming.md) | `/v1/messages` | Yes | Yes |  |
 | [Memory tool](../agents-and-tools/tool-use/memory-tool.md) | `/v1/messages` with `memory` tool | Yes | Yes | Client-side memory storage where you control data retention. |
-| [Message threads](../build-with-claude/message-threads.md) | `/v1/messages` with `thread` | No | No | A thread’s contents (the conversation, system prompt, and tools) are held in memory, encrypted under a server-managed key, never written to durable storage, and deleted no more than 1 hour after the thread’s last use. Using this feature does not affect your use of other ZDR eligible features. [Learn more](../build-with-claude/message-threads.md#data-retention) |
+| [Message threads](../build-with-claude/message-threads.md) | `/v1/messages` with `thread` | No | No | A thread’s contents (the conversation, system prompt, and tools) are held in memory, encrypted under a server-managed key, never written to durable storage, and deleted no more than 1 hour after the thread’s last use. Using this feature does not affect your use of other ZDR eligible features. [Learn more](../build-with-claude/message-threads.md#data-retention) Under Legacy ZDR and EFS ZDR, the API blocks some requests that include `thread` and returns a `400` `thread_unsupported_request` error. Send the full conversation without `thread` instead. |
 | [Messages API](../build-with-claude/working-with-messages.md) | `/v1/messages` | Yes | Yes | Standard API calls for generating Claude responses. |
 | [Text editor tool](../agents-and-tools/tool-use/text-editor-tool.md) | `/v1/messages` with `text_editor` tool | Yes | Yes | Client-side tool run in your environment. |
 
 ### Managed Agents features
 
-| Feature | Endpoint | Legacy ZDR eligible | HIPAA eligible | Details |
+| Feature | Endpoint | ZDR eligible (Legacy and EFS) | HIPAA eligible | Details |
 | :---- | :---- | :---- | :---- | :---- |
-| [Claude Managed Agents](../managed-agents/overview.md) | `/v1/agents`, `/v1/sessions`, `/v1/environments` | No | No | Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](../managed-agents/self-hosted-data-and-access.md#how-long-data-is-kept) Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
+| [Claude Managed Agents](../managed-agents/overview.md) | `/v1/agents`, `/v1/sessions`, `/v1/environments` | No | No | Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](../managed-agents/self-hosted-data-and-access.md#how-long-data-is-kept) Under EFS ZDR or with Anthropic Human Review off, Anthropic’s Claude Managed Agents service doesn’t run sessions. [Learn more](enterprise-frontier-safeguards/human-review-and-access-transparency.md#turn-off-anthropic-human-review) Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
 
 ### Other features
 
-| Feature | Endpoint | Legacy ZDR eligible | HIPAA eligible | Details |
+| Feature | Endpoint | ZDR eligible (Legacy and EFS) | HIPAA eligible | Details |
 | ----- | ----- | ----- | ----- | ----- |
 | [1M token context window](../build-with-claude/context-windows.md) | `/v1/messages` | Yes | Yes |  |
 | [OpenTelemetry export](opentelemetry.md) | `/v1/organizations/telemetry_destinations` | Yes | No | Beta. Spans have the same ZDR eligibility as the feature that produces them. HIPAA organizations can export metadata. SDK spans go directly from your environment to your exporter. After delivery, the data is held by the service that you chose, outside Anthropic, under that service’s retention and access controls. |
@@ -245,7 +261,7 @@ Yes. These features retain a minimal, documented set of technical data, not your
 
 **What happens if I use a feature marked &#x22;No&#x22; under Legacy ZDR?**
 
-Nothing blocks the request. But in a workspace with [Anthropic Human Review](enterprise-frontier-safeguards/human-review-and-access-transparency.md#turn-off-anthropic-human-review) off, such as any workspace on [Enterprise Frontier Safeguards](enterprise-frontier-safeguards/overview.md), the Batch API refuses new batches. Anthropic’s Claude Managed Agents service doesn’t run sessions there either. Features marked “No” for Legacy ZDR are fundamentally stateful: the Batch API stores your jobs, the Files API stores your files, and code execution runs in persistent containers. Data for these features is retained according to the feature’s documented policy. Using them is a choice to step outside your Legacy ZDR arrangement for that specific data.
+Nothing blocks the request unless the [feature eligibility table](api-and-data-retention.md#feature-eligibility) says otherwise. Features marked “No” for Legacy ZDR are fundamentally stateful: the Batch API stores your jobs, the Files API stores your files, and code execution runs in persistent containers. Data for these features is retained according to the feature’s documented policy. Using them is a choice to step outside your Legacy ZDR arrangement for that specific data.
 
 **Can I request deletion of data from features that are not ZDR-eligible?**
 
@@ -273,11 +289,14 @@ Eligible organizations can enable HIPAA readiness directly in the Claude Console
 
 **Does this apply to Amazon Bedrock or Google Cloud?**
 
-[Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) follows the same data retention policy as the first-party Claude API, and Anthropic is the data processor. ZDR is available there on request. On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the cloud provider is the data processor; refer to those platforms’ data retention and compliance policies for their equivalent controls.
+It depends on who the data processor is:
+
+* **[Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md):** Anthropic is the data processor, and the data retention policy is the same as for the first-party Claude API. ZDR is available on request. HIPAA readiness is also available. For its requirements, see [HIPAA readiness on Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#hipaa-readiness).
+* **Claude Models on Google Cloud (Google managed) and Amazon Bedrock:** The cloud provider is the data processor. Refer to those platforms’ data retention and compliance policies for their equivalent controls.
 
 **Is Claude Platform on AWS eligible for ZDR or HIPAA readiness?**
 
-Claude Platform on AWS follows the same data retention policy as the first-party Claude API. ZDR is available on request; contact your Anthropic account representative to enable it. HIPAA readiness is not available on Claude Platform on AWS. See [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md) for details.
+Claude Platform on AWS follows the same data retention policy as the first-party Claude API. ZDR is available on request; contact your Anthropic account representative to enable it. HIPAA readiness is also available. For its requirements, see [HIPAA readiness on Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md#hipaa-readiness).
 
 **Is Claude Code eligible for ZDR?**
 
