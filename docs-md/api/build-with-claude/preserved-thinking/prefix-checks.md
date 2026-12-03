@@ -26,7 +26,7 @@ featureMetadata:
 
 Each request that sends thinking blocks back to a [model with preserved thinking](prefix-checks.md#outcomes) gets a prefix check. A prefix check fails if `system`, `tools`, or an earlier message changed after Claude produced a block. It also fails if a thinking block between others was left out or moved.
 
-Failing the prefix check might or might not result in a 400 error, [depending on the model and account](prefix-checks.md#outcomes). The defensive approach is to [handle both cases](prefix-checks.md#handle-either-outcome).
+Failing the prefix check might or might not result in a 400 error, [depending on the model](prefix-checks.md#outcomes). The defensive approach is to [handle both cases](prefix-checks.md#handle-either-outcome).
 
 ## Who the prefix check affects
 
@@ -69,31 +69,32 @@ Other causes, such as skipping thinking blocks whose text is empty or rebuilding
 
 ## What each model does when the prefix check fails
 
-On the Claude API and [some cloud platforms](../preserved-thinking.md#feature-availability), if a request fails the prefix check and leaves [`prefix_mismatch_behavior`](prefix-checks.md#preserved-thinking-controls) unset, whether it gets an error depends on the model and the account:
+On the Claude API and [some cloud platforms](../preserved-thinking.md#feature-availability), the result of failing the prefix check with [`prefix_mismatch_behavior`](prefix-checks.md#preserved-thinking-controls) unset depends on the model:
 
-| Model | Account created | Account created |
-| ----- | ----- | ----- |
-| Name | On or after August 31, 2026 | Before August 31, 2026 |
-| Claude Fable 5.2 | 400 error | 400 error |
-| Claude Mythos 5.2 | 400 error | 400 error |
-| Claude Fable 5.1 | 400 error | No error |
-| Claude Mythos 5.1 | 400 error | 400 error |
-| Claude Opus 5.5 | 400 error | No error |
-| Claude Sonnet 5.5 | 400 error | No error |
-| Claude Haiku 5.5 | 400 error | No error |
+| Model with preserved thinking | Result |
+| ----- | ----- |
+| Claude Fable 5.2 | 400 error |
+| Claude Mythos 5.2 | 400 error |
+| Claude Mythos 5.1 | 400 error |
+| Claude Fable 5.1 | [Possible 400 error](prefix-checks.md#possible-400-error) |
+| Claude Opus 5.5 | [Possible 400 error](prefix-checks.md#possible-400-error) |
+| Claude Sonnet 5.5 | [Possible 400 error](prefix-checks.md#possible-400-error) |
+| Claude Haiku 5.5 | [Possible 400 error](prefix-checks.md#possible-400-error) |
 
-The cutoff is 00:00 UTC on August 31, 2026. In the Message Batches API, an item that leaves the field unset doesn’t get the 400 error. For this and for how to tell which column your account is in, see [Batches and token counting](fix-bound-to-a-different-conversation.md#batches) and [Check which case you get](prefix-checks.md#check-which-case).
+Where the table says “Possible 400 error,” there are two cases: a request that fails the prefix check might get a 400 error or no error. When no error is returned, the failing blocks reach the model. Claude reads them like any other input, you’re billed for them, and Claude works from reasoning about content that has since changed.
 
-Where the table says “No error,” Claude reads the failing blocks like any other input. You’re billed for them, and Claude works from reasoning about content that has since changed.
+On those models, you can [check which case a request gets](prefix-checks.md#check-which-case), but [handle both cases](prefix-checks.md#handle-either-outcome).
 
-[What counts as your account](../preserved-thinking.md#accounts-by-platform) depends on the platform. On two platforms, the “On or after August 31, 2026” column goes by first use of any Claude model on that platform:
+On two platforms, the 400 error on those models depends on when the account or project first used any Claude model on that platform:
 
 * **Amazon Bedrock:** applies to AWS accounts that first used Claude on Bedrock on or after August 31, 2026
 * **Claude Models on Google Cloud (Google managed):** applies to Google Cloud projects that first used Claude there on or after August 31, 2026
 
-Accounts and projects that first used Claude on those platforms before that date are in the “Before August 31, 2026” column.
+On those models, accounts and projects that first used Claude on those platforms before that date can get either case.
 
 Code that follows [the three habits of an append-only integration](prefix-checks.md#prefix-check) doesn’t cause prefix check failures.
+
+[Message Batches items](fix-bound-to-a-different-conversation.md#batches) that leave `prefix_mismatch_behavior` unset get no error, and the API can drop the failing blocks.
 
 ## Handle both cases
 
@@ -140,7 +141,7 @@ The [beta header](../../api/beta-headers.md#beta-features-on-other-platforms) `t
 | ----- | ----- |
 | `"error"` | The API rejects the request with a 400 error that names the first invalid block |
 | `"drop_block"` | The API drops the invalid blocks, and the request succeeds. You aren’t billed for those blocks, but [dropping them can cost more](fix-bound-to-a-different-conversation.md#drop-block-cost) |
-| Not set or `null` | [Depends on the model and account](prefix-checks.md#outcomes) |
+| Not set or `null` | [Depends on the model](prefix-checks.md#outcomes) |
 
 Blocks that fail the prefix check stay invalid on every later request that sends them, while the change is in place. The setting acts on the one request that carries it. With thinking off (`"disabled"` or `"between_tools"`), sending it is a 400 error on every model.
 
@@ -418,7 +419,7 @@ To find the change, see [Find what your code changed](fix-bound-to-a-different-c
 
 ### Check which case you get
 
-To find out which column your account is in, run this test on one of the [models with a “No error” cell](prefix-checks.md#outcomes):
+On [some models](prefix-checks.md#outcomes), a request that fails the prefix check might get the 400 error or no error. This test shows which one a request gets:
 
 1. Take a conversation that holds a thinking block from one of those models. Change or add the system prompt (`system`). The block then fails the prefix check, because the system prompt changed after Claude produced the block.
 2. Send it to the same model with the `thinking-binding-controls-2026-08-01` beta header, and leave `prefix_mismatch_behavior` unset.
@@ -429,7 +430,7 @@ The response is one of these:
 * **A 200 response whose `input_transformations` array has `thinking_mismatch_allowed` entries:** The request got no error. Each entry names a thinking block that failed the prefix check and reached Claude.
 * **A 200 response whose `input_transformations` array is empty:** No block failed the prefix check, so the test shows nothing. Check that the conversation holds a thinking block from that model.
 
-A 400 error means your requests get the outcome in the “On or after August 31, 2026” column. A 200 response with those entries means they get the outcome in the “Before August 31, 2026” column.
+The result describes that one request and promises nothing about later ones, so write your code to [handle both cases](prefix-checks.md#handle-either-outcome).
 
 ## Next steps
 
