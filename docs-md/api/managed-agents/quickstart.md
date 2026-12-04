@@ -90,7 +90,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.15.0
+VERSION=2.16.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -159,7 +159,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.15.0
+VERSION=2.16.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -206,7 +206,7 @@ npm install @anthropic-ai/sdk
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.16.0")
+implementation("com.anthropic:anthropic-java:3.17.0")
 ```
 
 **Maven**
@@ -215,7 +215,7 @@ implementation("com.anthropic:anthropic-java:3.16.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.16.0</version>
+    <version>3.17.0</version>
 </dependency>
 ```
 
@@ -536,6 +536,46 @@ puts "Agent ID: #{agent.id}, version: #{agent.version}"
 
 Save the returned `agent.id`. You’ll reference it in every session you create.
 
+```hcl Terraform
+terraform {
+  required_providers {
+    anthropic = {
+      source = "anthropics/anthropic"
+    }
+  }
+}
+
+provider "anthropic" {
+  organization_id = "00000000-0000-0000-0000-000000000000" # Replace with your organization ID
+}
+
+resource "anthropic_beta_agent" "coding_assistant" {
+  name   = "Coding Assistant"
+  model  = { id = "claude-opus-5-5" }
+  system = "You are a helpful coding assistant. Write clean, well-documented code."
+  tools = [
+    {
+      agent_toolset_20260401 = {
+        configs = [
+          { web_search = { enabled = false } },
+          { web_fetch = { enabled = false } },
+        ]
+      }
+    },
+  ]
+}
+
+output "agent_id" {
+  value = anthropic_beta_agent.coding_assistant.id
+}
+
+output "agent_version" {
+  value = anthropic_beta_agent.coding_assistant.version
+}
+```
+
+`terraform apply` prints the agent’s ID as the `agent_id` output. You’ll reference it in every session you create.
+
 The `agent_toolset_20260401` tool type enables the prebuilt agent tools (bash, file operations, web search, and more). This example disables web search and web fetch because the task in this guide, writing a short Python script, doesn’t use the web. Give an agent [only the tools it needs](secure-deployment.md#give-the-agent-the-smallest-tool-set). See [Tools](tools.md) for the complete list and per-tool configuration options.
 
 **Create an environment**
@@ -700,6 +740,27 @@ puts "Environment ID: #{environment.id}"
 ```
 
 Save the returned `environment.id` too.
+
+```hcl Terraform
+resource "anthropic_beta_environment" "quickstart_env" {
+  name = "quickstart-env"
+  config = {
+    cloud = {
+      networking = {
+        limited = {
+          allow_package_managers = true
+        }
+      }
+    }
+  }
+}
+
+output "environment_id" {
+  value = anthropic_beta_environment.quickstart_env.id
+}
+```
+
+`terraform apply` prints the environment’s ID as the `environment_id` output.
 
 This quickstart uses a cloud environment. To decide whether to run tools on your own infrastructure with a 
 

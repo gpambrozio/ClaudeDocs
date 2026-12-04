@@ -1,4 +1,4 @@
-# The ant CLI's --stream flag emits one event on each line and does not
+# This command emits one event on each line and does not
 
 ---
 title: Streaming messages
@@ -171,7 +171,7 @@ stream.text.each { |text| print(text) }
 If you don’t need to process text as it arrives, the SDK provides a way to use streaming internally while returning the complete `Message` object, identical to what `client.messages.create()` (go: `client.Messages.New()`; java: `client.messages().create()`; csharp: `client.Messages.Create()`; php: `$client->messages->create()`) returns. This is especially useful for requests with large `max_tokens` values, where the SDK requires streaming to avoid HTTP timeouts.
 
 ```bash CLI
-# The ant CLI's --stream flag emits one event on each line and does not
+# This command emits one event on each line and does not
 # accumulate into a final Message. For long generations, stream the
 # raw events:
 ant messages create --stream --format jsonl <<'YAML'

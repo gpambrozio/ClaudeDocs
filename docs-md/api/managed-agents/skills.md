@@ -221,6 +221,22 @@ puts "Created skill: #{skill.id}"
 puts "Latest version: #{skill.latest_version_id}"
 ```
 
+```hcl Terraform
+# Publishes skills/pr-summary/ (SKILL.md at its root) as one skill.
+# Paths are relative to skills/, so the skill's top-level directory
+# is pr-summary/, matching the `name` in SKILL.md's frontmatter.
+resource "anthropic_skill" "pr_summary" {
+  # ...
+  dynamic "file" {
+    for_each = fileset("${path.module}/skills", "pr-summary/**")
+    content {
+      path   = file.value
+      source = "${path.module}/skills/${file.value}"
+    }
+  }
+}
+```
+
 To list, retrieve, delete, and version custom skills, see [Managing custom skills](../build-with-claude/skills-guide.md#managing-custom-skills). For the full request and response schemas, see the [Create Skill](../api/skills/create.md) API reference. Skill bundles upload directly to the Skills API rather than through the [Files API](../build-with-claude/files.md).
 
 ## Attach skills to an agent
@@ -395,6 +411,27 @@ agent = client.beta.agents.create(
     {type: "custom", skill_id: "skill_01AbCdEfGhIjKlMnOpQrStUv", version: "latest"}
   ]
 )
+```
+
+```hcl Terraform
+resource "anthropic_beta_agent" "financial_analyst" {
+  name  = "Financial Analyst"
+  model = { id = "claude-opus-5-5" }
+  skills = [
+    {
+      anthropic = {
+        skill_id = "xlsx"
+      }
+    },
+    {
+      custom = {
+        skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv" # or anthropic_skill.pr_summary.id
+        version  = "latest"
+      }
+    },
+  ]
+  system = "You are a financial analysis agent."
+}
 ```
 
 ## Load skills from a GitHub repository

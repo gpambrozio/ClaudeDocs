@@ -2884,11 +2884,9 @@ end
 The agent appends the user’s message first, then any system messages that are due: the exit notice, the full mode text on entry, or the periodic refresher. Placing the system message after the user turn keeps every cached byte ahead of it untouched, and satisfies the placement rule that a system message follows a user turn.
 
 ```bash cURL
-# One orchestration-mode turn: the mode reminder rides in the messages array as a
-# {"role": "system"} entry placed after the user turn it applies to. The response
-# stops at the first tool call. The agent loop that executes tool calls and fans
-# out subagents is shown in the SDK tabs; the Workflow description is condensed
-# here, the SDK examples carry the full standing-consent text.
+# One turn with the mode on. The response stops at the first tool call. This request
+# shortens the Workflow description and leaves out the agent loop that runs tool calls
+# and fans out subagents. To run the full example, use the Anthropic SDK.
 curl --fail-with-body -sS https://api.anthropic.com/v1/messages \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21" \
@@ -2930,11 +2928,9 @@ curl --fail-with-body -sS https://api.anthropic.com/v1/messages \
 ```
 
 ```bash CLI
-# One orchestration-mode turn: the mode reminder rides in the messages array as a
-# system-role entry placed after the user turn it applies to. The response stops
-# at the first tool call. The agent loop that executes tool calls and fans out
-# subagents is shown in the SDK tabs; the Workflow description is condensed here,
-# the SDK examples carry the full standing-consent text.
+# One turn with the mode on. The response stops at the first tool call. This request
+# shortens the Workflow description and leaves out the agent loop that runs tool calls
+# and fans out subagents. To run the full example, use the Anthropic SDK.
 ant messages create <<'YAML'
 model: claude-opus-5-5
 max_tokens: 64000

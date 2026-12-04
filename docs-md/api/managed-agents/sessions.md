@@ -484,8 +484,6 @@ curl -fsSL https://api.anthropic.com/v1/sessions \
 ```
 
 ```bash CLI
-# The response's `agent` is the resolved snapshot: each override replaces that
-# field for this session only, and the agent resource keeps its ID and version.
 ant beta:sessions create <<YAML
 agent:
   type: agent_with_overrides

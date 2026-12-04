@@ -531,7 +531,8 @@ def evaluate_cosine_similarity(outputs):
 
     norms = np.linalg.norm(embeddings, axis=1)
     cosine_similarities = np.dot(embeddings, embeddings.T) / np.outer(norms, norms)
-    return np.mean(cosine_similarities)
+    distinct_pairs = np.triu_indices(len(outputs), k=1)
+    return np.mean(cosine_similarities[distinct_pairs])
 
 for faq in faq_variations:
     outputs = [get_completion(question) for question in faq["questions"]]
@@ -585,16 +586,18 @@ async function evaluateCosineSimilarity(outputs: string[]): Promise<number> {
   const embeddings = (await extractor(outputs, { pooling: "mean", normalize: true })).tolist();
 
   let total = 0;
-  for (const embeddingA of embeddings) {
-    for (const embeddingB of embeddings) {
+  let pairs = 0;
+  for (const [index, embeddingA] of embeddings.entries()) {
+    for (const embeddingB of embeddings.slice(index + 1)) {
       // Vectors are normalized, so cosine similarity is the dot product
       total += embeddingA.reduce(
         (sum: number, value: number, i: number) => sum + value * embeddingB[i],
         0
       );
+      pairs++;
     }
   }
-  return total / (embeddings.length * embeddings.length);
+  return total / pairs;
 }
 
 for (const faq of faqVariations) {
@@ -670,14 +673,16 @@ async Task<double> EvaluateCosineSimilarity(List<string> outputs)
     var embeddings = await embeddingGenerator.GenerateAsync(outputs);
 
     double total = 0;
-    foreach (var embeddingA in embeddings)
+    var pairs = 0;
+    for (var indexA = 0; indexA < embeddings.Count; indexA++)
     {
-        foreach (var embeddingB in embeddings)
+        for (var indexB = indexA + 1; indexB < embeddings.Count; indexB++)
         {
-            total += TensorPrimitives.CosineSimilarity(embeddingA.Vector.Span, embeddingB.Vector.Span);
+            total += TensorPrimitives.CosineSimilarity(embeddings[indexA].Vector.Span, embeddings[indexB].Vector.Span);
+            pairs++;
         }
     }
-    return total / (embeddings.Count * embeddings.Count);
+    return total / pairs;
 }
 
 foreach (var faq in faqVariations)
@@ -775,12 +780,14 @@ func evaluateCosineSimilarity(embeddingPipeline *pipelines.FeatureExtractionPipe
 	}
 
 	total := 0.0
-	for _, embeddingA := range result.Embeddings {
-		for _, embeddingB := range result.Embeddings {
+	pairs := 0
+	for index, embeddingA := range result.Embeddings {
+		for _, embeddingB := range result.Embeddings[index+1:] {
 			total += cosineSimilarity(embeddingA, embeddingB)
+			pairs++
 		}
 	}
-	return total / float64(len(result.Embeddings)*len(result.Embeddings))
+	return total / float64(pairs)
 }
 
 func main() {
@@ -866,12 +873,15 @@ double evaluateCosineSimilarity(List<String> outputs) {
     var embeddings = embeddingModel.embedAll(segments).content();
 
     double total = 0;
-    for (var embeddingA : embeddings) {
-        for (var embeddingB : embeddings) {
+    int pairs = 0;
+    for (int index = 0; index < embeddings.size(); index++) {
+        var embeddingA = embeddings.get(index);
+        for (var embeddingB : embeddings.subList(index + 1, embeddings.size())) {
             total += CosineSimilarity.between(embeddingA, embeddingB);
+            pairs++;
         }
     }
-    return total / (embeddings.size() * embeddings.size());
+    return total / pairs;
 }
 
 void main() {
@@ -940,13 +950,15 @@ function evaluateCosineSimilarity(array $outputs): float
     $embeddings = $extractor($outputs, normalize: true, pooling: 'mean');
 
     $total = 0.0;
-    foreach ($embeddings as $embeddingA) {
-        foreach ($embeddings as $embeddingB) {
+    $pairs = 0;
+    foreach ($embeddings as $index => $embeddingA) {
+        foreach (array_slice($embeddings, $index + 1) as $embeddingB) {
             // Vectors are normalized, so cosine similarity is the dot product
             $total += array_sum(array_map(fn ($valueA, $valueB) => $valueA * $valueB, $embeddingA, $embeddingB));
+            $pairs++;
         }
     }
-    return $total / count($embeddings) ** 2;
+    return $total / $pairs;
 }
 
 foreach ($faqVariations as $faq) {
@@ -1007,10 +1019,10 @@ def evaluate_cosine_similarity(outputs)
   embeddings = model.(outputs)
 
   # Vectors are normalized, so cosine similarity is the dot product
-  total = embeddings.sum do |embedding_a|
-    embeddings.sum { |embedding_b| embedding_a.zip(embedding_b).sum { |value_a, value_b| value_a * value_b } }
+  similarities = embeddings.combination(2).map do |embedding_a, embedding_b|
+    embedding_a.zip(embedding_b).sum { |value_a, value_b| value_a * value_b }
   end
-  total / embeddings.length**2
+  similarities.sum / similarities.length
 end
 
 faq_variations.each do |faq|

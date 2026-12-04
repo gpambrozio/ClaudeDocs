@@ -45,7 +45,7 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
 - `match: FederationRuleMatch`
 
-  Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient.
+  Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer's own `issuer_url`.
 
   - `audience: optional string or null`
 
@@ -1436,7 +1436,9 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 
   All populated fields must pass; omitted fields are skipped. At least one
   of `subject_prefix` (other than a wildcard-only value like `*`), `claims`,
-  or `condition` is required; `audience` alone is not sufficient.
+  or `condition` is required; `audience` alone is not sufficient, and neither
+  is an `iss` entry in `claims` that equals the issuer's own `issuer_url`,
+  which narrows nothing.
 
   - `audience: optional string or null`
 

@@ -175,6 +175,17 @@ agent = client.beta.agents.create(
 )
 ```
 
+```hcl Terraform
+resource "anthropic_beta_agent" "coding_assistant" {
+  name   = "Coding Assistant"
+  model  = { id = "claude-opus-5-5" }
+  system = "You are a helpful coding agent."
+  tools = [
+    { agent_toolset_20260401 = {} },
+  ]
+}
+```
+
 The response echoes your configuration and adds `id`, `type`, `version`, `created_at`, `updated_at`, and `archived_at` fields, and fills in `model` fields you omit, such as `effort`, with their defaults. The `version` starts at 1 and increments each time an update changes the agent.
 
 ```json
@@ -342,6 +353,21 @@ agent = client.beta.agents.create(
 puts "Inference geo: #{agent.model.inference_geo}"
 ```
 
+```hcl Terraform
+resource "anthropic_beta_agent" "geo_pinned_assistant" {
+  name = "Geo-pinned assistant"
+  model = {
+    id            = "claude-opus-5-5"
+    inference_geo = "us"
+  }
+  system = "You are a helpful assistant."
+}
+
+output "inference_geo" {
+  value = anthropic_beta_agent.geo_pinned_assistant.model.inference_geo
+}
+```
+
 To change or clear the pin later, update the agent’s `model` (csharp, go: `Model`) object. Supplying `model` (csharp, go: `Model`) without `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) clears the pin, as described under [Update semantics](agent-setup.md#update-semantics).
 
 Setting `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) on a model that doesn’t support it returns a 400 error. See [Model availability](../manage-claude/data-residency.md#model-availability) for the models that do.
@@ -456,6 +482,17 @@ updated_agent = client.beta.agents.update(
 )
 
 puts "New version: #{updated_agent.version}"
+```
+
+```hcl Terraform
+resource "anthropic_beta_agent" "coding_assistant" {
+  name   = "Coding Assistant"
+  model  = { id = "claude-opus-5-5" }
+  system = "You are a helpful coding agent. Always write tests."
+  tools = [
+    { agent_toolset_20260401 = {} },
+  ]
+}
 ```
 
 The preceding example supplies `version` (csharp, go: `Version`), so the update only applies if the agent is still at that version. To apply an update unconditionally, omit `version` (csharp, go: `Version`) from the request:

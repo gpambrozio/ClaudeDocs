@@ -1,4 +1,4 @@
-# First request: the toolset isn't pinned, so the API asks the server for
+# First request: the toolset is not pinned, so the API asks the server for
 
 ---
 title: MCP connector
@@ -6,7 +6,7 @@ url: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
 description: Connect to remote MCP servers directly from the Messages API without an MCP client, and allowlist, denylist, or configure individual tools.
 featureMetadata:
   status: beta
-  betaHeader: mcp-client-2026-09-15, mcp-client-2025-11-20
+  betaHeader: mcp-client-2025-11-20
   zdr:
     eligibility: not-eligible
     note: Data retained according to standard policy.
@@ -602,7 +602,7 @@ Each entry in `tools` holds the tool’s `name` as the server lists it (without 
 The following example sends one request with an unpinned toolset, copies the returned list into the toolset’s `tools` field, and sends the request again. The second response has no `mcp_tool_listing` block, because the API doesn’t ask the server:
 
 ```bash cURL
-# First request: the toolset isn't pinned, so the API asks the server for
+# First request: the toolset is not pinned, so the API asks the server for
 # its tools and the response starts with an mcp_tool_listing block.
 curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
@@ -634,9 +634,9 @@ curl https://api.anthropic.com/v1/messages \
     ]
   }'
 
-# Pin the list: copy the block's tools into the toolset. The API uses
-# exactly these entries and doesn't ask the server again, so the response
-# has no mcp_tool_listing block.
+# Pin the list: replace the tools in this toolset with the tools from that block.
+# The API uses exactly these entries and does not ask the server for its tools
+# again, so the response has no mcp_tool_listing block.
 curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
@@ -680,7 +680,7 @@ curl https://api.anthropic.com/v1/messages \
 ```
 
 ```bash CLI
-# First request: the toolset isn't pinned, so the API asks the server for
+# First request: the toolset is not pinned, so the API asks the server for
 # its tools and the response starts with an mcp_tool_listing block.
 ant beta:messages create --beta mcp-client-2026-09-15 <<'YAML'
 model: claude-opus-5-5
@@ -698,9 +698,9 @@ messages:
     content: What tools do you have available?
 YAML
 
-# Pin the list: copy the block's tools into the toolset. The API uses
-# exactly these entries and doesn't ask the server again, so the response
-# has no mcp_tool_listing block.
+# Pin the list: replace the tools in this toolset with the tools from that block.
+# The API uses exactly these entries and does not ask the server for its tools
+# again, so the response has no mcp_tool_listing block.
 ant beta:messages create --beta mcp-client-2026-09-15 <<'YAML'
 model: claude-opus-5-5
 max_tokens: 1024
@@ -1299,8 +1299,8 @@ The helpers live in the separate `anthropic-java-mcp` artifact, which requires J
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.16.0")
-implementation("com.anthropic:anthropic-java-mcp:3.16.0")
+implementation("com.anthropic:anthropic-java:3.17.0")
+implementation("com.anthropic:anthropic-java-mcp:3.17.0")
 ```
 
 **Maven**
@@ -1309,12 +1309,12 @@ implementation("com.anthropic:anthropic-java-mcp:3.16.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.16.0</version>
+    <version>3.17.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-mcp</artifactId>
-    <version>3.16.0</version>
+    <version>3.17.0</version>
 </dependency>
 ```
 

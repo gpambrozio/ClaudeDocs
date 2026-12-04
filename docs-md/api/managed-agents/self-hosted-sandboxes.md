@@ -190,6 +190,15 @@ environment = client.beta.environments.create(
 puts environment.id
 ```
 
+```hcl Terraform
+resource "anthropic_beta_environment" "self_hosted" {
+  name = "self-hosted"
+  config = {
+    self_hosted = {}
+  }
+}
+```
+
 **Generate an environment key**
 
 In the Console, open the environment and click **Generate environment key**. The environment key authenticates the worker to its queue. You can generate one only in the Console, even for an environment you created through the API.
@@ -216,7 +225,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.15.0
+VERSION=2.16.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;

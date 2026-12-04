@@ -133,6 +133,12 @@ vault = client.beta.vaults.create(
 puts vault.id # "vlt_01ABC..."
 ```
 
+```hcl Terraform
+resource "anthropic_beta_vault" "service_accounts" {
+  display_name = "Service accounts"
+}
+```
+
 The response is the full vault record:
 
 ```json
@@ -375,6 +381,53 @@ credential = client.beta.vaults.credentials.create(
 )
 ```
 
+```hcl Terraform
+# Needs Terraform 1.11 or later for write-only arguments.
+variable "slack_access_token" {
+  type      = string
+  sensitive = true
+  ephemeral = true
+}
+
+variable "slack_refresh_token" {
+  type      = string
+  sensitive = true
+  ephemeral = true
+}
+
+variable "slack_client_secret" {
+  type      = string
+  sensitive = true
+  ephemeral = true
+}
+
+resource "anthropic_beta_vault_credential" "slack" {
+  vault_id     = anthropic_beta_vault.service_accounts.id
+  display_name = "Slack"
+
+  auth = {
+    mcp_oauth = {
+      mcp_server_url          = "https://mcp.slack.com/mcp"
+      access_token_wo         = var.slack_access_token
+      access_token_wo_version = 1
+      refresh = {
+        token_endpoint           = "https://slack.com/api/oauth.v2.user.access"
+        client_id                = "1234567890.0987654321"
+        scope                    = "channels:read chat:write"
+        refresh_token_wo         = var.slack_refresh_token
+        refresh_token_wo_version = 1
+        token_endpoint_auth = {
+          client_secret_post = {
+            client_secret_wo         = var.slack_client_secret
+            client_secret_wo_version = 1
+          }
+        }
+      }
+    }
+  }
+}
+```
+
 Set `refresh.token_endpoint` (java, php: `refresh.tokenEndpoint`; csharp, go: `Refresh.TokenEndpoint`) to the token endpoint of the OAuth flow that issued the refresh token, because Anthropic sends every refresh request to that URL and the field can’t be changed after the credential is created.
 
 **MCP static bearer**
@@ -491,6 +544,28 @@ bearer_credential = client.beta.vaults.credentials.create(
     token: "lin_api_your_linear_key"
   }
 )
+```
+
+```hcl Terraform
+# Needs Terraform 1.11 or later for write-only arguments.
+variable "linear_api_key" {
+  type      = string
+  sensitive = true
+  ephemeral = true
+}
+
+resource "anthropic_beta_vault_credential" "linear" {
+  vault_id     = anthropic_beta_vault.service_accounts.id
+  display_name = "Linear API key"
+
+  auth = {
+    static_bearer = {
+      mcp_server_url   = "https://mcp.linear.app/mcp"
+      token_wo         = var.linear_api_key
+      token_wo_version = 1
+    }
+  }
+}
 ```
 
 **Environment variable**
@@ -691,6 +766,36 @@ if env_credential.auth.type == :environment_variable
   env_credential.auth.injection_location => {header:, body:}
   puts "header: #{header}, body: #{body}" # header: true, body: false
 end
+```
+
+```hcl Terraform
+# Needs Terraform 1.11 or later for write-only arguments.
+variable "notion_api_key" {
+  type      = string
+  sensitive = true
+  ephemeral = true
+}
+
+resource "anthropic_beta_vault_credential" "notion" {
+  vault_id     = anthropic_beta_vault.service_accounts.id
+  display_name = "Notion API key for sandbox"
+
+  auth = {
+    environment_variable = {
+      secret_name             = "NOTION_API_KEY"
+      secret_value_wo         = var.notion_api_key
+      secret_value_wo_version = 1
+      injection_location = {
+        header = true
+      }
+      networking = {
+        limited = {
+          allowed_hosts = ["api.notion.com"]
+        }
+      }
+    }
+  }
+}
 ```
 
 Request payloads are often assembled from content the agent is working with, so the request body is the broader exposure surface. Most services read an API key from a request header, so enabling only `header` (csharp, go: `Header`) is the narrower configuration. It scopes substitution to request header values for that credential.

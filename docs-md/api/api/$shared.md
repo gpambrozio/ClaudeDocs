@@ -107,7 +107,7 @@ url: https://platform.claude.com/docs/en/api/$shared
 
 ### Error Details
 
-- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 135 more`
+- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 137 more`
 
   - `AvailableToolsLimitExceededErrorDetails object`
 
@@ -208,6 +208,12 @@ url: https://platform.claude.com/docs/en/api/$shared
     - `error_code: "organization_on_hold"`
 
     - `appeal_url: optional string or null`
+
+  - `OrganizationURLFetchDisabledErrorDetails object`
+
+    Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
+    - `error_code: "organization_url_fetch_disabled"`
 
   - `RequestBodyEncodingInvalidErrorDetails object`
 
@@ -347,7 +353,7 @@ url: https://platform.claude.com/docs/en/api/$shared
 
   - `StorageNotReadyErrorDetails object`
 
-    This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
+    This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
 
     - `error_code: "storage_not_ready"`
 
@@ -922,6 +928,16 @@ url: https://platform.claude.com/docs/en/api/$shared
     The request would leave the Workspace with `inference_data_privacy.safeguards_storage` set to External Storage and `inference_data_privacy.human_review` enabled. Anthropic doesn't offer human review of data in a customer's own storage. Set `human_review` to `disabled`, or `safeguards_storage` to `internal`.
 
     - `error_code: "human_review_on_with_external_storage"`
+
+  - `BetaStorageCapacityReachedErrorDetails object`
+
+    Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
+
+    - `error_code: "storage_capacity_reached"`
+
+    - `field: string`
+
+      The request field at fault.
 
   - `BetaStorageNotAttachableErrorDetails object`
 
@@ -1525,6 +1541,12 @@ url: https://platform.claude.com/docs/en/api/$shared
 
   - `error_code: "organization_type_not_supported"`
 
+### Organization URL Fetch Disabled Error Details
+
+- `OrganizationURLFetchDisabledErrorDetails object`
+
+  - `error_code: "organization_url_fetch_disabled"`
+
 ### Overloaded Error Object
 
 - `OverloadedErrorObject object`
@@ -1697,6 +1719,18 @@ HTTP status 400
 
     - `error_code: "organization_type_not_supported"`
 
+### organization_url_fetch_disabled
+
+HTTP status 400
+
+- `"organization_url_fetch_disabled"`
+
+  Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
+  - `details: OrganizationURLFetchDisabledErrorDetails`
+
+    - `error_code: "organization_url_fetch_disabled"`
+
 ### parent_organization_required
 
 HTTP status 400
@@ -1859,7 +1893,7 @@ HTTP status 503
 
 - `"storage_not_ready"`
 
-  This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
+  This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
 
   - `details: StorageNotReadyErrorDetails`
 

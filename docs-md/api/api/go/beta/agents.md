@@ -1737,6 +1737,10 @@ func main() {
 	betaManagedAgentsAgent, err := client.Beta.Agents.New(context.TODO(), anthropic.BetaAgentNewParams{
 		Model: anthropic.BetaManagedAgentsModelConfigParams{
 			ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+			Effort: anthropic.BetaManagedAgentsModelConfigParamsEffortUnion{
+				OfBetaManagedAgentsModelConfigEffortBetaManagedAgentsEffortLevel: anthropic.String("high"),
+			},
+			Speed: anthropic.BetaManagedAgentsModelConfigParamsSpeedStandard,
 		},
 		Name: "My First Agent",
 	})

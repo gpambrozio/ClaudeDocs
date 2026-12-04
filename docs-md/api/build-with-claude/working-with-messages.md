@@ -54,7 +54,6 @@ For complete API specifications, see the [Messages API reference](../api/message
 The `temperature`, `top_p`, and `top_k` sampling parameters are not supported on Claude 4.7 and later models and Claude Mythos Preview, or on any model starting with [API version `2026-10-21`](../api/migration-2026-10-21.md#sampling-parameters). Setting them to a non-default value returns a 400 error, and starting with `2026-10-21` any value does. Omit them from request payloads and use prompting to guide the model’s behavior instead. See the [breaking changes in the migration guide](../models/opus-5-5/migration-guide.md#opus-46-breaking-changes).
 
 ```bash cURL
-#!/bin/sh
 curl https://api.anthropic.com/v1/messages \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21" \
@@ -191,7 +190,6 @@ By default, the Messages API is stateless, so you send the full conversation his
 Earlier `assistant` messages don’t have to come from Claude. You can write them yourself, as the following example does. In a request, `content` can be a string or an array of blocks. A response has an array of blocks. The last message is a special case. See [Prefilling Claude’s response](working-with-messages.md#putting-words-in-claudes-mouth).
 
 ```bash cURL
-#!/bin/sh
 curl https://api.anthropic.com/v1/messages \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21" \
@@ -348,7 +346,7 @@ puts message
 }
 ```
 
-With [message threads](message-threads.md), in beta, the API can keep the conversation, so that each later request sends only the new messages. A thread expires 5 minutes after its last request and is deleted no more than 1 hour after its last use.
+With [message threads](message-threads.md), in beta, the API can keep the conversation so that each later request sends only the new messages. A thread is best-effort and short-lived, so your application still keeps the whole conversation. Plan for a thread to expire 5 minutes after the last response that the API stored. The API deletes every thread no more than 1 hour after its last use (see [How long a thread lasts](message-threads.md#lifetime)).
 
 ### System role in messages
 
@@ -376,7 +374,6 @@ The recommended replacements for Claude Opus 4.5 and Claude Sonnet 4.5 don’t a
 The following example runs on Claude Opus 4.5 and sets the format of a multiple-choice answer. The prefill, `The answer is (`, ends right before the answer’s letter so that Claude writes the letter first. Because the answer is one letter, the example also sets `max_tokens` to `1`. For a longer answer, set a higher `max_tokens`.
 
 ```bash cURL
-#!/bin/sh
 curl https://api.anthropic.com/v1/messages \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21" \
@@ -562,7 +559,6 @@ The following example sets an output format in the system prompt for the multipl
 Thinking is on for the example’s model even though the request has no `thinking` field. Because thinking tokens count toward `max_tokens`, the example sets `max_tokens` to `1024`, not `1`.
 
 ```bash cURL
-#!/bin/sh
 curl https://api.anthropic.com/v1/messages \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21" \
@@ -798,8 +794,6 @@ Claude can read both text and images in requests. You can supply images using th
 The following example makes two separate requests with the same image, the first as `base64` and the second as a `url`. In your own code, send only one.
 
 ```bash cURL
-#!/bin/sh
-
 # Option 1: base64-encoded image
 IMAGE_BASE64=$(curl "https://platform.claude.com/docs/images/vision-example.jpg" | base64 | tr -d '\n')
 

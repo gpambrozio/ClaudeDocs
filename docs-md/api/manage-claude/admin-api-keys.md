@@ -49,7 +49,7 @@ Before you start:
 
 **Open Admin keys settings**
 
-Sign in to the Claude Console and go to the [Admin keys](https://platform.claude.com/settings/admin-keys) page (`platform.claude.com/settings/admin-keys`).
+Sign in to the Claude Console and go to the [Admin keys](https://platform.claude.com/keys/admin-keys) page (`platform.claude.com/keys/admin-keys`).
 
 **Create the key**
 
@@ -98,7 +98,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.15.0
+VERSION=2.16.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -242,7 +242,7 @@ An Enterprise Admin API key doesn’t expire. To replace a key of either kind, f
 
 3. **Delete the old key.** Where you delete it depends on its kind:
 
-   * **Console Admin API key:** Delete it on the [Admin keys](https://platform.claude.com/settings/admin-keys) page in the Claude Console.
+   * **Console Admin API key:** Delete it on the [Admin keys](https://platform.claude.com/keys/admin-keys) page in the Claude Console.
    * **Enterprise Admin API key:** Delete it in your organization’s [API settings](https://claude.ai/admin-settings/api-access) in claude.ai, at **Organization settings** > **API**.
 
 ---

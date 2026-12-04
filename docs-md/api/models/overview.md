@@ -122,9 +122,9 @@ Current Claude models excel in:
 
 Whether you’re a developer looking to integrate Claude into your applications or a user wanting to experience the power of AI firsthand, the following resources can help.
 
-**Intro to Claude**
+**Start building with Claude**
 
-Explore Claude’s capabilities and development flow.
+Choose a model, pick how you build, and install an SDK.
 
 **Quickstart**
 

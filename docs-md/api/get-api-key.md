@@ -24,7 +24,7 @@ Go to the [Claude Console](https://platform.claude.com/) and sign in or create a
 
 **Open the API keys page**
 
-In the Claude Console, open the [API keys](https://platform.claude.com/settings/keys) page (`platform.claude.com/settings/keys`).
+In the Claude Console, open the [API keys](https://platform.claude.com/keys/api-keys) page (`platform.claude.com/keys/api-keys`).
 
 **Create a key**
 

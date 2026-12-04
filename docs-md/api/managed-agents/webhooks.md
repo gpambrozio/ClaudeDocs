@@ -126,7 +126,7 @@ Individual [memories](memory.md) and memory versions emit no webhook events.
 
 ## Register an endpoint
 
-In the Claude Console, go to the [Webhooks](https://platform.claude.com/settings/workspaces/default/webhooks) page (`platform.claude.com/settings/workspaces/default/webhooks`). Each endpoint belongs to one workspace. Select the workspace you want in the workspace picker.
+In the Claude Console, go to the [Webhooks](https://platform.claude.com/settings/webhooks?workspace=default) page (`platform.claude.com/settings/webhooks?workspace=default`). Each endpoint belongs to one workspace. Select the workspace you want in the workspace picker.
 
 A webhook endpoint consists of:
 

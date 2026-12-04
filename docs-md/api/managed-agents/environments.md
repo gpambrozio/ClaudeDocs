@@ -170,6 +170,21 @@ environment = client.beta.environments.create(
 puts "Environment ID: #{environment.id}"
 ```
 
+```hcl Terraform
+resource "anthropic_beta_environment" "python_dev" {
+  name = "python-dev"
+  config = {
+    cloud = {
+      networking = {
+        limited = {
+          allow_package_managers = true
+        }
+      }
+    }
+  }
+}
+```
+
 Use a unique, descriptive `name` (csharp, go: `Name`) so you can tell environments apart. This example uses `limited` [networking](environments.md#networking) with package managers allowed, so the sandbox can reach the package registries and code hosts. To let it reach other hosts, add them to `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`).
 
 ## Use the environment in a session
@@ -410,6 +425,25 @@ environment = client.beta.environments.create(
 )
 ```
 
+```hcl Terraform
+resource "anthropic_beta_environment" "data_analysis" {
+  name = "data-analysis"
+  config = {
+    cloud = {
+      packages = {
+        pip = ["pandas", "numpy", "scikit-learn"]
+        npm = ["express"]
+      }
+      networking = {
+        limited = {
+          allow_package_managers = true
+        }
+      }
+    }
+  }
+}
+```
+
 Supported package managers:
 
 | Field | Package manager | Example |
@@ -585,6 +619,23 @@ environment = client.beta.environments.create(
     }
   }
 )
+```
+
+```hcl Terraform
+resource "anthropic_beta_environment" "api_access" {
+  name = "api-access"
+  config = {
+    cloud = {
+      networking = {
+        limited = {
+          allowed_hosts          = ["api.example.com"]
+          allow_mcp_servers      = true
+          allow_package_managers = true
+        }
+      }
+    }
+  }
+}
 ```
 
 Use `limited` networking with an explicit `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`) list. Follow the principle of least privilege by granting only the minimum network access your agent requires, and regularly audit your allowed hosts.

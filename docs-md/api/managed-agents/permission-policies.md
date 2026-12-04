@@ -225,6 +225,22 @@ agent = client.beta.agents.create(
 )
 ```
 
+```hcl Terraform
+resource "anthropic_beta_agent" "coding_assistant" {
+  name  = "Coding Assistant"
+  model = { id = "claude-opus-5-5" }
+  tools = [
+    {
+      agent_toolset_20260401 = {
+        default_config = {
+          permission_policy = "always_ask"
+        }
+      }
+    },
+  ]
+}
+```
+
 `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`) is optional. If you omit it, the agent toolset is enabled with the default permission policy, `always_allow`.
 
 ### MCP toolset permissions
@@ -457,6 +473,27 @@ agent = client.beta.agents.create(
 )
 ```
 
+```hcl Terraform
+resource "anthropic_beta_agent" "dev_assistant" {
+  name  = "Dev Assistant"
+  model = { id = "claude-opus-5-5" }
+  mcp_servers = [
+    { url = { name = "github", url = "https://mcp.example.com/github" } },
+  ]
+  tools = [
+    { agent_toolset_20260401 = {} },
+    {
+      mcp_toolset = {
+        mcp_server_name = "github"
+        default_config = {
+          permission_policy = "always_allow"
+        }
+      }
+    },
+  ]
+}
+```
+
 ## Override an individual tool policy
 
 Use the `configs` (csharp, go: `Configs`) array to override the default for individual tools. The `name` (csharp, go: `Name`) values for the agent toolset are listed in [Available tools](tools.md#available-tools). This example allows the full agent toolset by default but requires confirmation before any bash command runs:
@@ -641,6 +678,25 @@ tools = [
     ]
   }
 ]
+```
+
+```hcl Terraform
+resource "anthropic_beta_agent" "bash_review_assistant" {
+  name  = "Coding Assistant"
+  model = { id = "claude-opus-5-5" }
+  tools = [
+    {
+      agent_toolset_20260401 = {
+        default_config = {
+          permission_policy = "always_allow"
+        }
+        configs = [
+          { bash = { permission_policy = "always_ask" } },
+        ]
+      }
+    },
+  ]
+}
 ```
 
 Pass this `tools` (csharp, go: `Tools`) configuration when you create the agent. MCP toolsets support the same per-tool overrides, with `name` (csharp, go: `Name`) set to the tool name reported by the MCP server. See [Configure which MCP tools are available](mcp-connector.md#configure-which-mcp-tools-are-available).
@@ -965,6 +1021,36 @@ agent = client.beta.agents.create(
     }
   ]
 )
+```
+
+```hcl Terraform
+resource "anthropic_beta_agent" "ops_agent" {
+  name  = "Ops Agent"
+  model = { id = "claude-opus-5-5" }
+  mcp_servers = [
+    { url = { name = "github", url = "https://mcp.example.com/github" } },
+  ]
+  tools = [
+    {
+      agent_toolset_20260401 = {
+        default_config = {
+          permission_policy = "auto"
+        }
+        configs = [
+          { bash = { permission_policy = "always_ask" } },
+        ]
+      }
+    },
+    {
+      mcp_toolset = {
+        mcp_server_name = "github"
+        default_config = {
+          permission_policy = "auto"
+        }
+      }
+    },
+  ]
+}
 ```
 
 What you post in `user.message` events counts as your intent, and it can lead the server to allow a call it would otherwise deny. The server does not read intent from a tool result, a fetched webpage, an MCP server’s response, or a message between [session threads](session-threads.md#tool-permissions-and-custom-tools). The server evaluates some calls as high-risk no matter who asks. If you relay untrusted end-user input in `user.message` events, the server reads that input as your intent too, and it can get a call allowed. Configure `always_ask` on the tools you would not let that end user run without review.

@@ -235,6 +235,24 @@ agent = client.beta.agents.create(
 )
 ```
 
+```hcl Terraform
+resource "anthropic_beta_agent" "github_assistant" {
+  name  = "GitHub Assistant"
+  model = { id = "claude-opus-5-5" }
+  mcp_servers = [
+    { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
+  ]
+  tools = [
+    { agent_toolset_20260401 = {} },
+    {
+      mcp_toolset = {
+        mcp_server_name = "github"
+      }
+    },
+  ]
+}
+```
+
 The MCP toolset defaults to a permission policy of `always_ask`, which requires user approval before each tool call. See [Permission policies](permission-policies.md) to configure this behavior.
 
 ### `mcp_servers` field reference
@@ -271,6 +289,24 @@ By default, all tools that the MCP server exposes are enabled. To enable only sp
 }
 ```
 
+With the Terraform provider, this entry goes in the `tools` argument of an `anthropic_beta_agent` resource:
+
+```hcl
+tools = [
+  {
+    mcp_toolset = {
+      mcp_server_name = "github"
+      default_config  = { enabled = false }
+      configs = [
+        { name = "get_issue", enabled = true },
+        { name = "list_issues", enabled = true },
+        { name = "add_issue_comment", enabled = true },
+      ]
+    }
+  },
+]
+```
+
 This pattern is useful when a server exposes many tools but the agent only needs a few, or when you want tools added by the server operator to stay off until you review them.
 
 To disable specific tools while keeping the rest enabled, omit `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`) and set `enabled: false` on individual entries:
@@ -281,6 +317,21 @@ To disable specific tools while keeping the rest enabled, omit `default_config` 
   "mcp_server_name": "github",
   "configs": [{ "name": "delete_repository", "enabled": false }]
 }
+```
+
+With the Terraform provider, this entry goes in the `tools` argument of an `anthropic_beta_agent` resource:
+
+```hcl
+tools = [
+  {
+    mcp_toolset = {
+      mcp_server_name = "github"
+      configs = [
+        { name = "delete_repository", enabled = false },
+      ]
+    }
+  },
+]
 ```
 
 See [Configuring the toolset](tools.md#configuring-the-toolset) for the general `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`) / `configs` (csharp, go: `Configs`) pattern, and [MCP toolset permissions](permission-policies.md#mcp-toolset-permissions) for setting `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) on MCP tools and handling confirmation requests.

@@ -1,298 +1,307 @@
-# Home
+# Start building with Claude
 
 ---
-title: Documentation
+title: Start building with Claude
 url: https://platform.claude.com/docs/en/home
-description: Claude API documentation
+description: Build with Claude models through the Messages API or Claude Managed Agents.
 ---
 
-  
-    Quickstart
+# Start building with Claude
 
-    Get API key in Claude Console
+Claude Platform gives you programmatic access to the same Claude models used in claude.ai and Claude Code.
 
-    API reference
+Quickstart
 
-    ```python Python
-    import anthropic
+API reference
 
-    client = anthropic.Anthropic()
+## Explore Claude models
 
-    message = client.messages.create(
-        model="claude-opus-5-5",
-        max_tokens=1024,
-        messages=[
-            {
-                "role": "user",
-                "content": "Hello, Claude",
-            }
-        ],
-    )
-    for block in message.content:
-        if block.type == "text":
-            print(block.text)
-    ```
+If you’re unsure which model to use, start with [Claude Opus 5.5](models/opus-5-5/overview.md) for most workloads. Use [Claude Fable 5.2](models/fable-5-2/overview.md) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.
 
-    ```typescript TypeScript
-    import Anthropic from "@anthropic-ai/sdk";
+* [Claude Fable 5.2](models/fable-5-2/overview.md) (`claude-fable-5-2`) — Most capable — *For demanding reasoning and long-horizon agentic work* — $8 / input MTok, $40 / output MTok
+* [Claude Opus 5.5](models/opus-5-5/overview.md) (`claude-opus-5-5`) — Complex projects — *For long-running agentic coding and knowledge work* — $4 / input MTok, $20 / output MTok
+* [Claude Sonnet 5.5](models/sonnet-5-5/overview.md) (`claude-sonnet-5-5`) — Everyday tasks — *The best combination of speed and intelligence* — $2 / input MTok, $10 / output MTok
+* [Claude Haiku 5.5](models/haiku-5-5/overview.md) (`claude-haiku-5-5`) — Fastest — *For high-volume, latency-sensitive tasks* — From $0.10 / input MTok, From $0.50 / output MTok
 
-    const client = new Anthropic();
+[Compare models](models/overview.md)
 
-    const msg = await client.messages.create({
-      model: "claude-opus-5-5",
-      max_tokens: 1024,
-      messages: [
-        {
-          role: "user",
-          content: "Hello, Claude"
-        }
-      ]
-    });
-    for (const block of msg.content) {
-      if (block.type === "text") {
-        console.log(block.text);
-      }
-    }
-    ```
+## Choose how you build
 
-    ```go Go
-    import "github.com/anthropics/anthropic-sdk-go/v2"
+Run your own agent loop on the [Messages API](build-with-claude/working-with-messages.md), or let [Claude Managed Agents](managed-agents/overview.md) run the loop, tools, and sandbox for you.
 
-    client := anthropic.NewClient()
-    msg, _ := client.Messages.New(
-      context.TODO(),
-      anthropic.MessageNewParams{
-        Model:     anthropic.ModelClaudeOpus5_5,
-        MaxTokens: 1024,
-        Messages: []anthropic.MessageParam{
-          anthropic.NewUserMessage(
-            anthropic.NewTextBlock("Hello, Claude"),
-          ),
-        },
-      },
-    )
-    for _, block := range msg.Content {
-      if textBlock, ok := block.AsAny().(anthropic.TextBlock); ok {
-        fmt.Println(textBlock.Text)
-      }
-    }
-    ```
+|  | Messages API | Claude Managed Agents |
+| ----- | ----- | ----- |
+| What it is | Direct access to Claude models | A prebuilt agent harness that runs on managed infrastructure |
+| Best for | Single-turn responses and low-level control | Complex, long-running agents |
+| Agent loop | You write the tool loop | Anthropic runs the tool loop and multiagent orchestration |
+| State | You manage the conversation history | Sessions keep history and files for you |
+| Sandbox | Bring your own | Linux container [hosted by Anthropic](managed-agents/environments.md), or a [self-hosted sandbox](managed-agents/self-hosted-sandboxes.md) |
 
-    ```java Java
-    import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+[Messages API quickstart](get-started.md), [Managed Agents quickstart](managed-agents/quickstart.md)
 
-    var client = AnthropicOkHttpClient
-      .fromEnv();
+## Install an SDK
 
-    var msg = client.messages().create(
-      MessageCreateParams.builder()
+Anthropic offers [client SDKs](cli-sdks-libraries/overview.md) in many popular languages, with built-in streaming, retries, and error handling.
+
+### Python
+
+* [Python SDK docs](cli-sdks-libraries/sdks/python.md)
+* [PyPI](https://pypi.org/project/anthropic/)
+
+```bash
+pip install anthropic
+```
+
+```python Python
+import anthropic
+
+client = anthropic.Anthropic()
+message = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Hello, Claude"}],
+)
+print(message.content)
+```
+
+### TypeScript
+
+* [TypeScript SDK docs](cli-sdks-libraries/sdks/typescript.md)
+* [npm](https://www.npmjs.com/package/@anthropic-ai/sdk)
+
+```bash
+npm install @anthropic-ai/sdk
+```
+
+```typescript TypeScript
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic();
+const message = await client.messages.create({
+  model: "claude-opus-5-5",
+  max_tokens: 1024,
+  messages: [{ role: "user", content: "Hello, Claude" }]
+});
+console.log(message.content);
+```
+
+### C\#
+
+* [C# SDK docs](cli-sdks-libraries/sdks/csharp.md)
+* [NuGet](https://www.nuget.org/packages/Anthropic)
+
+```bash
+dotnet add package Anthropic
+```
+
+```csharp C#
+using Anthropic;
+using Anthropic.Models.Messages;
+
+var client = new AnthropicClient();
+var message = await client.Messages.Create(new()
+{
+    Model = Model.ClaudeOpus5_5,
+    MaxTokens = 1024,
+    Messages = [new UserMessageParam { Content = "Hello, Claude" }]
+});
+Console.WriteLine(message);
+```
+
+### Go
+
+* [Go SDK docs](cli-sdks-libraries/sdks/go.md)
+* [pkg.go.dev](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2)
+
+```bash
+go get github.com/anthropics/anthropic-sdk-go/v2
+```
+
+```go Go
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	"github.com/anthropics/anthropic-sdk-go/v2"
+)
+
+func main() {
+	client := anthropic.NewClient()
+	hello := anthropic.NewTextBlock("Hello, Claude")
+	params := anthropic.MessageNewParams{
+		Model:     anthropic.ModelClaudeOpus5_5,
+		MaxTokens: 1024,
+		Messages:  []anthropic.MessageParam{anthropic.NewUserMessage(hello)},
+	}
+	message, err := client.Messages.New(context.TODO(), params)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(message.Content)
+}
+```
+
+### Java
+
+* [Java SDK docs](cli-sdks-libraries/sdks/java.md)
+* [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
+
+```kotlin
+implementation("com.anthropic:anthropic-java:3.17.0")
+```
+
+```java Java
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.messages.MessageCreateParams;
+import com.anthropic.models.messages.Model;
+
+static void main() {
+    var client = AnthropicOkHttpClient.fromEnv();
+    var message = client.messages().create(MessageCreateParams.builder()
         .model(Model.CLAUDE_OPUS_5_5)
         .maxTokens(1024)
         .addUserMessage("Hello, Claude")
-        .build()
-    );
-    for (var block : msg.content()) {
-      block.text().ifPresent(
-        textBlock -> System.out.println(textBlock.text()));
-    }
-    ```
-
-    ```ruby Ruby
-    require "anthropic"
-
-    client = Anthropic::Client.new
-
-    msg = client.messages.create(
-      model: "claude-opus-5-5",
-      max_tokens: 1024,
-      messages: [{
-        role: "user",
-        content: "Hello, Claude"
-      }]
-    )
-    msg.content.each do |block|
-      puts block.text if block.type == :text
-    end
-    ```
-
-    ```php PHP
-    use Anthropic\Client;
-
-    $client = new Client();
-
-    $message = $client->messages->create(
-      model: "claude-opus-5-5",
-      maxTokens: 1024,
-      messages: [['role' => 'user',
-        'content' => 'Hello, Claude']],
-    );
-    foreach ($message->content as $block) {
-      if ($block->type === 'text') {
-        echo $block->text, PHP_EOL;
-      }
-    }
-    ```
+        .build());
+    IO.println(message.content());
+}
+```
 
-    ```csharp C#
-    using Anthropic;
+### PHP
 
-    var client = new AnthropicClient();
+* [PHP SDK docs](cli-sdks-libraries/sdks/php.md)
+* [Packagist](https://packagist.org/packages/anthropic-ai/sdk)
 
-    var msg = await client.Messages
-      .Create(new() {
-        Model = Model.ClaudeOpus5_5,
-        MaxTokens = 1024,
-        Messages = [new UserMessageParam {
-          Content = "Hello, Claude"
-        }]
-      });
-    foreach (var block in msg.Content)
-    {
-      if (block.TryPickText(out var textBlock))
-      {
-        Console.WriteLine(textBlock.Text);
-      }
-    }
-    ```
+```bash
+composer require "anthropic-ai/sdk" "guzzlehttp/guzzle:^7"
+```
 
-    ```bash cURL
-    curl https://api.anthropic.com/v1/messages \
-      -H "content-type: application/json" \
-      -H "x-api-key: $ANTHROPIC_API_KEY" \
-      -H "anthropic-version: 2026-10-21" \
-      -d '{
-        "model": "claude-opus-5-5",
-        "max_tokens": 1024,
-        "messages": [{
-          "role": "user",
-          "content": "Hello, Claude"
-        }]
-      }'
-    ```
+```php PHP
+<?php
 
-    ```bash CLI
-    ant messages create \
-      --model claude-opus-5-5 \
-      --max-tokens 1024 \
-      --message '{
-        role: user,
-        content: "Hello, Claude"
-      }'
-    ```
-  
+require 'vendor/autoload.php';
 
-  Quickstart
+use Anthropic\Client;
+use Anthropic\Messages\Model;
 
-  API reference
+$client = new Client();
+$message = $client->messages->create(
+    model: Model::CLAUDE_OPUS_5_5,
+    maxTokens: 1024,
+    messages: [['role' => 'user', 'content' => 'Hello, Claude']],
+);
+print_r($message->content);
+```
 
-  Client SDKs
+### Ruby
 
-  Quickstart
+* [Ruby SDK docs](cli-sdks-libraries/sdks/ruby.md)
+* [RubyGems](https://rubygems.org/gems/anthropic)
 
-  API reference
+```bash
+bundle add anthropic
+```
 
-  Define your agent
+```ruby Ruby
+require "anthropic"
 
-  Amazon Bedrock
+client = Anthropic::Client.new
+message = client.messages.create(
+  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  max_tokens: 1024,
+  messages: [{ role: "user", content: "Hello, Claude" }]
+)
+puts(message.content)
+```
 
-  Google Cloud
+### CLI
 
-  Microsoft Foundry
+* [CLI docs](cli-sdks-libraries/cli/quickstart.md)
+* [Releases](https://github.com/anthropics/anthropic-cli/releases)
 
-  Quickstart
+```bash
+brew install anthropics/tap/ant
+```
 
-  Connect to the API
+```bash CLI
+ant messages create \
+  --model claude-opus-5-5 \
+  --max-tokens 1024 \
+  --message '{role: user, content: "Hello, Claude"}'
+```
 
-  Choose a model
+### cURL
 
-  Install an SDK
+* [API reference](api/overview.md)
 
-  Try the API in Console playground
+```bash cURL
+curl https://api.anthropic.com/v1/messages \
+  -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "claude-opus-5-5",
+    "max_tokens": 1024,
+    "messages": [{"role": "user", "content": "Hello, Claude"}]
+  }'
+```
 
-  Messages API
+## Explore features
 
-  Thinking
+Connect Claude to your tools and data, and control how it responds. See the [features overview](build-with-claude/overview.md) for the full list.
 
-  Vision
+Claude asks to call them; your code runs them and returns the result.
 
-  Tool use
+Constrains Claude’s response to a JSON schema that you give, so the output is valid and parseable.
 
-  Web search
+Controls how many tokens Claude spends on a response, trading thoroughness for token efficiency.
 
-  Code execution
+Claude can read and analyze images that you send to it.
 
-  Structured outputs
+Connect Claude to remote MCP servers so it can call their tools, without running your own MCP client.
 
-  Prompt caching
+## Use Claude on your cloud
 
-  Streaming
+Use Claude through the cloud account and billing you already have.
 
-  Prompting best practices
+* [Amazon Bedrock](build-with-claude/claude-in-amazon-bedrock.md): Operated by AWS, inside the AWS security boundary.
+* [Claude Platform on AWS](build-with-claude/claude-platform-on-aws.md): Operated by Anthropic and billed through AWS Marketplace.
+* [Claude Models on Google Cloud](build-with-claude/claude-models-on-google-cloud/overview.md): Operated by Anthropic or Google and billed through Google Cloud.
+* [Microsoft Foundry](build-with-claude/claude-in-microsoft-foundry.md): Azure-native endpoints, billed through the Azure Marketplace.
 
-  Run evals
+## Get started
 
-  Batch testing
+1. **Make your first API call:** Set up your environment, install an SDK, and send your first message to Claude. [Go to the quickstart](get-started.md)
+2. **Choose how to authenticate:** Pick a credential by where your code runs. On your own machine, sign in with the CLI. In CI or on a server with an identity provider, use Workload Identity Federation. Use a Developer API key where neither works, such as with a tool that needs a key. [Read the authentication guide](manage-claude/authentication.md)
+3. **Understand the Messages API:** Learn the core request and response structure, including multi-turn conversations, system prompts, and stop reasons. [Read the Messages API guide](build-with-claude/working-with-messages.md)
+4. **Choose the right model:** Compare Claude models by capability and cost to pick the best fit for your use case. [See the models overview](models/overview.md)
+5. **Explore features and tools:** Discover what Claude can do: thinking, web search, file handling, structured outputs, and more. [Browse the features overview](build-with-claude/overview.md)
 
-  Safety and guardrails
+## What’s new
 
-  Rate limits and errors
+* December 4, 2026: [File checks for Inference hooks](release-notes/overview.md#inference-hooks-file-checks) — File checks for Inference hooks are in beta for Claude Enterprise organizations.
+* December 3, 2026: [Terraform provider](release-notes/overview.md#terraform-provider) — We’ve launched the Terraform provider in beta, so you can manage Claude Platform resources as code.
+* December 1, 2026: [Claude Managed Agents for Amazon Bedrock](release-notes/overview.md#claude-managed-agents-for-amazon-bedrock) — We’ve launched Claude Managed Agents in beta on Amazon Bedrock.
+* November 30, 2026: [The new projects experience in the Claude Enterprise Analytics API](release-notes/overview.md#analytics-api-new-projects-experience) — The Claude Enterprise Analytics API now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at GET /v1/organizations/analytics/projects.
+* November 30, 2026: [Claude Sonnet 4.5 retirement](release-notes/overview.md#claude-sonnet-4-5-retirement) — We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929 and claude-sonnet-4-5) on the Claude API.
 
-  Cost optimization
+[Release notes](release-notes/overview.md)
 
-  Administering Claude
+## Additional resources
 
-  API keys in Claude Console
+* [Claude Cookbook](https://platform.claude.com/cookbook): Code samples and patterns
+* [Starter apps](https://github.com/anthropics/claude-quickstarts): Deployable projects to build on
+* [Courses](https://academy.claude.com/courses): Interactive courses to master Claude
+* [Claude Code](https://code.claude.com/docs): An agentic coding assistant
 
-  Usage monitoring
+## Next steps
 
-  Model migration
-
-  Quickstart
-
-  Connect to the API
-
-  Build in Console
-
-  Agent setup
-
-  Tools
-
-  Tool permissions
-
-  Streaming and events
-
-  Sessions API reference
-
-  Administering Claude
-
-  API keys in Claude Console
-
-  Usage monitoring
-
-  * [Claude Fable 5.2](models/fable-5-2/overview.md) (`claude-fable-5-2`) — New — *For demanding reasoning and long-horizon agentic work* — Most capable · Research · Multi-day tasks
-  * [Claude Opus 5.5](models/opus-5-5/overview.md) (`claude-opus-5-5`) — New — *For long-running agentic coding and knowledge work* — Complex projects · Agents · Coding
-  * [Claude Sonnet 5.5](models/sonnet-5-5/overview.md) (`claude-sonnet-5-5`) — New — *The best combination of speed and intelligence* — Everyday tasks · Writing · Cost-efficient
-  * [Claude Haiku 5.5](models/haiku-5-5/overview.md) (`claude-haiku-5-5`) — New — *For high-volume, latency-sensitive tasks such as classification, extraction, and routing* — Fastest · Lowest cost · High volume
-
-  **Courses**
-
-  Interactive courses to master Claude.
-
-  **Claude Cookbook**
-
-  Code samples and patterns.
-
-  **Quickstarts**
-
-  Deployable starter apps.
-
-  **What’s new**
-
-  Latest features and updates.
-
-  **Claude Code**
-
-  An agentic coding assistant in your terminal.
+* [Quickstart](get-started.md): Make your first API call to Claude.
+* [Features overview](build-with-claude/overview.md): Explore Claude’s advanced features and capabilities.
+* [API reference](api/overview.md): Look up endpoints, headers, and rate limits.
+* [Pricing](about-claude/pricing.md): See prices for models and features.
 
 ---
 

@@ -199,11 +199,11 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
   - `actor: BetaComplianceReviewActor or null`
 
-    For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don't know.
+    For a message, who it is attributed to. Null when no sender was recorded. New types can appear, so accept a type that you don't know.
 
     - `BetaComplianceReviewUserActor object`
 
-      A signed-in user.
+      A user: the signed-in user who sent the message, the user that the sending API key is linked to, or the creator of a key in a Claude Code Workspace.
 
       - `type: "user_actor"`
 
@@ -217,7 +217,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
     - `BetaComplianceReviewAPIActor object`
 
-      An API key.
+      An API key, when the message is attributed to no user or service account.
 
       - `type: "api_actor"`
 
@@ -4309,11 +4309,11 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
 - `BetaComplianceReviewActor = BetaComplianceReviewUserActor or BetaComplianceReviewAPIActor or BetaComplianceReviewServiceAccountActor`
 
-  Who sent a message.
+  Who a message is attributed to.
 
   - `BetaComplianceReviewUserActor object`
 
-    A signed-in user.
+    A user: the signed-in user who sent the message, the user that the sending API key is linked to, or the creator of a key in a Claude Code Workspace.
 
     - `type: "user_actor"`
 
@@ -4327,7 +4327,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
   - `BetaComplianceReviewAPIActor object`
 
-    An API key.
+    An API key, when the message is attributed to no user or service account.
 
     - `type: "api_actor"`
 
@@ -4349,7 +4349,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
 - `BetaComplianceReviewAPIActor object`
 
-  An API key.
+  An API key, when the message is attributed to no user or service account.
 
   - `type: "api_actor"`
 
@@ -8275,11 +8275,11 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
   - `actor: BetaComplianceReviewActor or null`
 
-    For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don't know.
+    For a message, who it is attributed to. Null when no sender was recorded. New types can appear, so accept a type that you don't know.
 
     - `BetaComplianceReviewUserActor object`
 
-      A signed-in user.
+      A user: the signed-in user who sent the message, the user that the sending API key is linked to, or the creator of a key in a Claude Code Workspace.
 
       - `type: "user_actor"`
 
@@ -8293,7 +8293,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
     - `BetaComplianceReviewAPIActor object`
 
-      An API key.
+      An API key, when the message is attributed to no user or service account.
 
       - `type: "api_actor"`
 
@@ -23993,7 +23993,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
 - `BetaComplianceReviewUserActor object`
 
-  A signed-in user.
+  A user: the signed-in user who sent the message, the user that the sending API key is linked to, or the creator of a key in a Claude Code Workspace.
 
   - `type: "user_actor"`
 

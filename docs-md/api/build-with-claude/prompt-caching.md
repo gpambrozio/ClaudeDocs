@@ -1625,10 +1625,7 @@ console.log(response.usage);
 ```
 
 ```csharp C#
-AnthropicClient client = new()
-{
-    ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
-};
+AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {
@@ -2641,10 +2638,7 @@ console.log(response.usage);
 ```
 
 ```csharp C#
-AnthropicClient client = new()
-{
-    ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
-};
+AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {

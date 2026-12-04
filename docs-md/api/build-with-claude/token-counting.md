@@ -499,8 +499,6 @@ puts response
 ### Count tokens in messages with images
 
 ```bash cURL
-#!/bin/sh
-
 IMAGE_BASE64=$(curl -s "https://platform.claude.com/docs/images/vision-example.jpg" | base64 | tr -d '\n')
 
 curl https://api.anthropic.com/v1/messages/count_tokens \

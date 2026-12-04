@@ -464,7 +464,7 @@ When a batch is first created, the response has a processing status of `in_progr
 
 ### Tracking your batch
 
-The Message Batch’s [`processing_status`](../api/messages/batches/retrieve.md#message_batch.processing_status) field indicates the stage of processing the batch is in. It starts as `in_progress`, then updates to `ended` once all the requests in the batch have finished processing, and results are ready. You can monitor the state of your batch by visiting the [Console](https://platform.claude.com/settings/workspaces/default/batches), or using the retrieval endpoint.
+The Message Batch’s [`processing_status`](../api/messages/batches/retrieve.md#message_batch.processing_status) field indicates the stage of processing the batch is in. It starts as `in_progress`, then updates to `ended` once all the requests in the batch have finished processing, and results are ready. You can monitor the state of your batch by visiting the [Console](https://platform.claude.com/workspaces/default/messages/batches), or using the retrieval endpoint.
 
 (See the `messages/batches/retrieve` method in [the API reference](../api/messages/batches/retrieve.md).)
 
@@ -1271,10 +1271,7 @@ using Anthropic;
 using Anthropic.Models.Messages;
 using Anthropic.Models.Messages.Batches;
 
-AnthropicClient client = new()
-{
-    ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
-};
+AnthropicClient client = new();
 
 var messageBatch = await client.Messages.Batches.Create(new BatchCreateParams
 {

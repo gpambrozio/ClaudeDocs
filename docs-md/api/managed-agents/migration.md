@@ -1340,6 +1340,17 @@ client.beta.agents.update(
 )
 ```
 
+```hcl Terraform
+resource "anthropic_beta_agent" "task_runner" {
+  name  = "Task Runner"
+  model = { id = "claude-opus-5-5" } # change this, then terraform apply
+  tools = [
+    { agent_toolset_20260401 = {} },
+  ]
+  system = "You are a task automation agent. Complete the task you are given end to end."
+}
+```
+
 Most model-level behavior changes documented in the [Migration guides](../about-claude/models/migration-guide.md) do not require action on your side:
 
 * **Request parameter changes** (`max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) defaults, `thinking` (csharp, go: `Thinking`) configuration) need no action: the Claude Managed Agents runtime handles them. The agent definition does not expose these fields.

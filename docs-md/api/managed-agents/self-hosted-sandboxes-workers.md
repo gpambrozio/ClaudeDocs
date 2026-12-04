@@ -182,7 +182,7 @@ The Ruby SDK does not have `EnvironmentWorker`. Run the `ant` CLI worker instead
 
 **Subscribe to session webhooks**
 
-In the [Claude Console](https://platform.claude.com/settings/workspaces/default/webhooks), define a webhook endpoint that listens for `session.status_run_started` events. See [Subscribe to webhooks](webhooks.md) for details.
+In the [Claude Console](https://platform.claude.com/settings/webhooks?workspace=default), define a webhook endpoint that listens for `session.status_run_started` events. See [Subscribe to webhooks](webhooks.md) for details.
 
 **Export the webhook signing key**
 
