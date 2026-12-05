@@ -64,7 +64,7 @@ When you start a new session in a terminal, Claude Code takes the permission mod
 
 2. `permissions.defaultMode` in a [settings file](https://code.claude.com/docs/en/settings.md#where-settings-live)
 
-   If you set `"auto"` in `.claude/settings.json` or `.claude/settings.local.json`, the value doesn't take effect, and Claude Code then uses the built-in default rather than a `defaultMode` from `~/.claude/settings.json`. If you set `"bypassPermissions"` in those two files, it doesn't take effect either, and the session starts in Manual mode. The other values apply from any settings file.
+   If you set `"auto"` or `"bypassPermissions"` in `.claude/settings.json` or `.claude/settings.local.json`, the value [doesn't take effect](https://code.claude.com/docs/en/settings-reference.md#permissions-defaultmode). If you set `"bypassPermissions"` in one of those files and no other settings file sets `defaultMode`, the session starts in Manual mode.
 
 3. The built-in default
 
@@ -349,8 +349,6 @@ If Claude Code reports auto mode as unavailable, first check these requirements 
 
 A separate message that names a model and says auto mode "cannot determine the safety" of an action means a classifier request failed. That failure is usually transient, but on Amazon Bedrock it can repeat until your account can invoke the named model. See the [error reference](https://code.claude.com/docs/en/errors.md#auto-mode-cannot-determine-the-safety-of-an-action) for the causes and what to do.
 
-If you set `defaultMode: "auto"` in [settings](https://code.claude.com/docs/en/settings-reference.md#all-settings) and a terminal session starts in Manual mode with no error, the setting is likely in `.claude/settings.json` or `.claude/settings.local.json`. `auto` doesn't take effect from those files. Move it to `~/.claude/settings.json`. For a conversation the VS Code extension started, check the extension's own list in [Switch permission modes](#switch-permission-modes) instead.
-
 ### Auto mode on Bedrock, Agent Platform, or Foundry
 
 On [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md), [Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md), [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md), and signed-in [Claude apps gateway](claude-apps-gateway.md) sessions, auto mode is available by default. If you don't set a permission mode there, interactive sessions start in auto mode, and `claude -p` or Agent SDK runs start in Manual mode, whose config value is `default`:
@@ -550,7 +548,7 @@ Boundaries are not stored as rules. The classifier re-reads them from the transc
 If you tell Claude that a blocked action is allowed, the classifier reads that as your approval and can clear the block. How you worded it decides whether the action runs, and how far the approval reaches:
 
 * **Name the action and its specifics**: include the specific thing that makes it dangerous, such as the branch of a force push. If you name only the verb, as in "you can force-push", the block can stay in place.
-* **Expect it to cover one action**: an approval covers the destructive action you named, so a later action is blocked again unless you granted the approval as standing. To stop approving a routine pattern one action at a time, add it to [`autoMode.allow`](auto-mode-config.md#override-the-block-and-allow-rules).
+* **An approval covers one destructive action**: if Claude tries the same action again later, the classifier can block it again unless you granted the approval as standing. To stop approving a routine pattern one action at a time, add it to [`autoMode.allow`](auto-mode-config.md#override-the-block-and-allow-rules).
 * **Some blocks stay in place**: [the classifier's precedence order](https://code.claude.com/docs/en/auto-mode-config.md#override-the-block-and-allow-rules) sets out which blocks your approval can reach. To run a step it won't clear, [leave auto mode](#switch-permission-modes) and answer the permission prompt.
 
 ### When auto mode falls back
@@ -781,7 +779,7 @@ In the modes that route protected-path writes to the classifier, a write that th
 * For the project's `.claude/` folder: **Yes, and allow Claude to edit files in this project's .claude folder for this session**
 * For `~/.claude/`: **Yes, and allow Claude to edit files in its \~/.claude folder for this session**
 
-Protected directories:
+Protected directories include the following:
 
 * `.git`
 * `.config/git`
@@ -801,7 +799,7 @@ Protected directories:
 * A directory you loaded with [`--plugin-dir`](plugins/mods/create.md#change-a-mod-with-claude), because Claude Code reloads and runs a mod's code from it when a file changes
 * `~/.claude/dev-mods/`, or `dev-mods/` in the directory [`CLAUDE_CONFIG_DIR`](env-vars.md) points to, where Claude saves the [mods it writes for you](https://code.claude.com/docs/en/plugins/mods/create.md#ask-claude-for-a-mod)
 
-Protected files:
+Protected files include the following:
 
 * `.gitconfig`, `.gitmodules`
 * `.bashrc`, `.bash_profile`, `.bash_login`, `.bash_aliases`, `.bash_logout`, `.zshrc`, `.zprofile`, `.zshenv`, `.zlogin`, `.zlogout`, `.profile`, `.envrc`

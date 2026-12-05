@@ -898,7 +898,10 @@ const response = await client.messages.parse({
   messages: [
     {
       role: "user",
-      content: "Extract contact info: John Smith, john@example.com, interested in the Pro plan"
+      content:
+        "Extract the key information from this email: " +
+        "John Smith (john@example.com) is interested in our Enterprise plan " +
+        "and wants to schedule a demo for next Tuesday at 2pm."
     }
   ],
   output_config: {
@@ -907,15 +910,17 @@ const response = await client.messages.parse({
       properties: {
         name: { type: "string" },
         email: { type: "string" },
-        planInterest: { type: "string" }
+        plan_interest: { type: "string" },
+        demo_requested: { type: "boolean" }
       },
-      required: ["name", "email", "planInterest"],
+      required: ["name", "email", "plan_interest", "demo_requested"],
       additionalProperties: false
     } as const)
   }
 });
 
-// response.parsed_output is typed as { name: string; email: string; planInterest: string } | null
+// response.parsed_output is typed as
+// { name: string; email: string; plan_interest: string; demo_requested: boolean } | null
 console.log(response.parsed_output);
 ```
 
@@ -926,7 +931,12 @@ By default, the helper [transforms the schema](structured-outputs.md#how-sdk-tra
 The previous example outputs:
 
 ```text Output wrap
-{ name: 'John Smith', email: 'john@example.com', planInterest: 'Pro' }
+{
+  name: 'John Smith',
+  email: 'john@example.com',
+  plan_interest: 'Enterprise',
+  demo_requested: true
+}
 ```
 
 **C#**
@@ -1058,14 +1068,17 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 void main() throws Exception {
     AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
+    Map<String, Object> properties = new LinkedHashMap<>();
+    properties.put("name", Map.of("type", "string"));
+    properties.put("email", Map.of("type", "string"));
+    properties.put("plan_interest", Map.of("type", "string"));
+    properties.put("demo_requested", Map.of("type", "boolean"));
+
     JsonOutputFormat.Schema schema = JsonOutputFormat.Schema.builder()
         .putAdditionalProperty("type", JsonValue.from("object"))
-        .putAdditionalProperty("properties", JsonValue.from(Map.of(
-            "name", Map.of("type", "string"),
-            "email", Map.of("type", "string"),
-            "plan_interest", Map.of("type", "string"))))
+        .putAdditionalProperty("properties", JsonValue.from(properties))
         .putAdditionalProperty("required", JsonValue.from(
-            List.of("name", "email", "plan_interest")))
+            List.of("name", "email", "plan_interest", "demo_requested")))
         .putAdditionalProperty("additionalProperties", JsonValue.from(false))
         .build();
 
@@ -1079,8 +1092,9 @@ void main() throws Exception {
         .model(Model.CLAUDE_OPUS_5_5)
         .maxTokens(1024)
         .outputConfig(outputConfig)
-        .addUserMessage(
-            "John Smith (john@example.com) is interested in our Enterprise plan.")
+        .addUserMessage("Extract the key information from this email: "
+            + "John Smith (john@example.com) is interested in our Enterprise plan "
+            + "and wants to schedule a demo for next Tuesday at 2pm.")
         .build();
 
     String json = client.messages().create(createParams).content().stream()
@@ -1097,7 +1111,7 @@ void main() throws Exception {
 The previous example outputs:
 
 ```json Output
-{"name":"John Smith","email":"john@example.com","plan_interest":"Enterprise"}
+{"name":"John Smith","email":"john@example.com","plan_interest":"Enterprise","demo_requested":true}
 ```
 
 For a more extensive example that builds a nested schema with arrays and descriptions, see [`StructuredOutputsRawExample.java`](https://github.com/anthropics/anthropic-sdk-java/blob/main/anthropic-java-example/src/main/java/com/anthropic/example/StructuredOutputsRawExample.java) in the SDK repository.
@@ -1116,7 +1130,8 @@ $message = $client->messages->create(
         [
             'role' => 'user',
             'content' => 'Extract the key information from this email: '
-                . 'John Smith (john@example.com) is interested in our Enterprise plan.',
+                . 'John Smith (john@example.com) is interested in our Enterprise plan '
+                . 'and wants to schedule a demo for next Tuesday at 2pm.',
         ],
     ],
     model: 'claude-opus-5-5',
@@ -1126,8 +1141,9 @@ $message = $client->messages->create(
             'name' => ['type' => 'string'],
             'email' => ['type' => 'string'],
             'plan_interest' => ['type' => 'string'],
+            'demo_requested' => ['type' => 'boolean'],
         ],
-        'required' => ['name', 'email', 'plan_interest'],
+        'required' => ['name', 'email', 'plan_interest', 'demo_requested'],
         'additionalProperties' => false,
     ])),
 );
@@ -1143,13 +1159,15 @@ Pass the schema as an associative array to `JSONOutputFormat::with()` inside `Ou
 The previous example outputs:
 
 ```text Output wrap
-array(3) {
+array(4) {
   ["name"]=>
   string(10) "John Smith"
   ["email"]=>
   string(16) "john@example.com"
   ["plan_interest"]=>
   string(10) "Enterprise"
+  ["demo_requested"]=>
+  bool(true)
 }
 ```
 
@@ -2416,6 +2434,7 @@ curl https://api.anthropic.com/v1/messages \
     "tools": [
       {
         "name": "search_flights",
+        "description": "Search for available flights to a destination on a specific date",
         "strict": true,
         "input_schema": {
           "type": "object",
@@ -2456,6 +2475,7 @@ output_config:
 # Strict tool use: guaranteed tool parameters
 tools:
   - name: search_flights
+    description: Search for available flights to a destination on a specific date
     strict: true
     input_schema:
       type: object
@@ -2501,6 +2521,7 @@ response = client.messages.create(
     tools=[
         {
             "name": "search_flights",
+            "description": "Search for available flights to a destination on a specific date",
             "strict": True,
             "input_schema": {
                 "type": "object",
@@ -2605,6 +2626,7 @@ var parameters = new MessageCreateParams
         new Tool
         {
             Name = "search_flights",
+            Description = "Search for available flights to a destination on a specific date",
             Strict = true,
             InputSchema = new InputSchema(new Dictionary<string, JsonElement>
             {
@@ -2650,8 +2672,9 @@ response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
 	// Strict tool use: guaranteed tool parameters
 	Tools: []anthropic.ToolUnionParam{
 		{OfTool: &anthropic.ToolParam{
-			Name:   "search_flights",
-			Strict: anthropic.Bool(true),
+			Name:        "search_flights",
+			Description: anthropic.String("Search for available flights to a destination on a specific date"),
+			Strict:      anthropic.Bool(true),
 			InputSchema: anthropic.ToolInputSchemaParam{
 				Properties: map[string]any{
 					"destination": map[string]any{"type": "string"},
@@ -2742,6 +2765,7 @@ $message = $client->messages->create(
     tools: [
         [
             'name' => 'search_flights',
+            'description' => 'Search for available flights to a destination on a specific date',
             'strict' => true,
             'input_schema' => [
                 'type' => 'object',
@@ -2793,6 +2817,7 @@ message = client.messages.create(
   tools: [
     {
       name: "search_flights",
+      description: "Search for available flights to a destination on a specific date",
       strict: true,
       input_schema: {
         type: "object",

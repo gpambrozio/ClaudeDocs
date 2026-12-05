@@ -171,7 +171,7 @@ void main() {
 }
 ```
 
-OpenAI has no official PHP SDK. To use Claude from PHP, use the [Anthropic SDK for PHP](../sdks/php.md) instead.
+OpenAI has no official PHP SDK. To use Claude from PHP, use the Anthropic [PHP SDK](../sdks/php.md) instead.
 
 ```ruby Ruby
 require "openai"
@@ -285,7 +285,7 @@ ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
 ChatCompletion completion = client.chat().completions().create(params);
 ```
 
-OpenAI has no official PHP SDK. To use Claude from PHP, use the [Anthropic SDK for PHP](../sdks/php.md) instead.
+OpenAI has no official PHP SDK. To use Claude from PHP, use the Anthropic [PHP SDK](../sdks/php.md) instead.
 
 ```ruby Ruby
 response = openai.chat.completions.create(

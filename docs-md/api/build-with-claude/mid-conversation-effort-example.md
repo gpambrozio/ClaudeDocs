@@ -60,7 +60,7 @@ JOURNAL_PATH = os.environ.get("ORCH_JOURNAL") or "orchestration_journal.json"
 ```
 
 ```typescript TypeScript
-import { exec } from "node:child_process";
+import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtempDisposable, readFile, rename, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -899,9 +899,11 @@ else:
 def run_bash(command: str) -> tuple[str, bool]:
     """Run a shell command and return (output, is_error). No sandbox: example code only."""
     print(f"[bash] {command}", file=sys.stderr)
+    # Unset the API credentials and skip ~/.bashrc, which could export them again.
+    without_keys = ["env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN"]
     try:
         proc = subprocess.run(
-            ["bash", "-c", command],
+            [*without_keys, "bash", "--norc", "-c", command],
             cwd=WORK_DIR,
             capture_output=True,
             text=True,
@@ -952,14 +954,16 @@ print(fib(10))
 // Run a shell command and return its output. No sandbox: example code only.
 function runBash(command: string): Promise<ToolOutcome> {
   console.error(`[bash] ${command}`);
+  // Unset the API credentials and skip ~/.bashrc, which could export them again.
+  const withoutKeys = ["-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN"];
+  const args = [...withoutKeys, "bash", "--norc", "-c", command];
   const options = {
-    shell: "/bin/bash",
     cwd: WORK_DIR,
     timeout: BASH_TIMEOUT_SECONDS * 1000,
     maxBuffer: 16 * 1024 * 1024
   };
   return new Promise((resolve) => {
-    exec(command, options, (error, stdout, stderr) => {
+    execFile("env", args, options, (error, stdout, stderr) => {
       if (error?.killed) {
         resolve({ output: `command timed out after ${BASH_TIMEOUT_SECONDS}s`, isError: true });
         return;
@@ -1017,9 +1021,10 @@ if (docTestMode)
 async Task<(string Output, bool IsError)> RunBash(string command)
 {
     Console.Error.WriteLine($"[bash] {command}");
-    using var process = Process.Start(new ProcessStartInfo("bash")
+    // Unset the API credentials and skip ~/.bashrc, which could export them again.
+    using var process = Process.Start(new ProcessStartInfo("/usr/bin/env")
     {
-        ArgumentList = { "-c", command },
+        ArgumentList = { "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN", "bash", "--norc", "-c", command },
         WorkingDirectory = workDir,
         RedirectStandardOutput = true,
         RedirectStandardError = true,
@@ -1111,7 +1116,9 @@ func runBash(ctx context.Context, command string) (string, bool) {
 	fmt.Fprintf(os.Stderr, "[bash] %s\n", command)
 	ctx, cancel := context.WithTimeout(ctx, bashTimeoutSeconds*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "bash", "-c", command)
+	// Unset the API credentials and skip ~/.bashrc, which could export them again.
+	cmd := exec.CommandContext(ctx, "env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+		"bash", "--norc", "-c", command)
 	cmd.Dir = workDir
 	combined, err := cmd.CombinedOutput()
 	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
@@ -1190,7 +1197,9 @@ ToolOutput runBash(String command) throws InterruptedException {
     System.err.println("[bash] " + command);
     Process process;
     try {
-        process = new ProcessBuilder("bash", "-c", command)
+        // Unset the API credentials and skip ~/.bashrc, which could export them again.
+        process = new ProcessBuilder("env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+                "bash", "--norc", "-c", command)
             .directory(WORK_DIR.toFile())
             .redirectErrorStream(true)
             .start();
@@ -1275,9 +1284,11 @@ function runBash(string $command): array
 {
     fwrite(STDERR, "[bash] {$command}\n");
     // Requires GNU coreutils 'timeout'. On macOS: brew install coreutils, or replace with gtimeout.
+    // Unset the API credentials and skip ~/.bashrc, which could export them again.
     exec(
         'cd ' . escapeshellarg(WORK_DIR) . ' && timeout ' . BASH_TIMEOUT_SECONDS
-            . ' bash -c ' . escapeshellarg($command) . ' 2>&1',
+            . ' env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN'
+            . ' bash --norc -c ' . escapeshellarg($command) . ' 2>&1',
         $outputLines,
         $exitCode,
     );
@@ -1342,7 +1353,11 @@ end
 def run_bash(command)
   warn "[bash] #{command}"
   begin
-    stdin, stdout_and_stderr, wait_thr = Open3.popen2e("bash", "-c", command, pgroup: true, chdir: WORK_DIR)
+    # Unset the API credentials and skip ~/.bashrc, which could export them again.
+    stdin, stdout_and_stderr, wait_thr = Open3.popen2e(
+      "env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+      "bash", "--norc", "-c", command, pgroup: true, chdir: WORK_DIR
+    )
     stdin.close
     reader = Thread.new { stdout_and_stderr.read.scrub }
     # Enforce the time limit with a monotonic-clock deadline so a timed-out command is

@@ -708,7 +708,7 @@ end
 
 ```bash cURL
 # Get file metadata
-curl "https://api.anthropic.com/v1/files/$FILE_ID" \
+curl "https://api.anthropic.com/v1/files/file_011CNha8iCJcU1wXNR6q4V8w" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21"
 
@@ -718,7 +718,7 @@ curl "https://api.anthropic.com/v1/files" \
   -H "anthropic-version: 2026-10-21"
 
 # Delete a file
-curl -X DELETE "https://api.anthropic.com/v1/files/$FILE_ID" \
+curl -X DELETE "https://api.anthropic.com/v1/files/file_011CNha8iCJcU1wXNR6q4V8w" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21"
 ```
