@@ -2777,7 +2777,7 @@ HTTP status 400, error code `environment_archived`
 
   The environment is archived, so it cannot be updated.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "environment_archived"`
 
   - `BetaEnvironmentArchivedErrorDetails Details`
 
@@ -2791,7 +2791,7 @@ HTTP status 400, error code `invalid_config_type_change`
 
   `config.type` differs from the environment's stored type, which cannot change after creation.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "invalid_config_type_change"`
 
   - `BetaInvalidConfigTypeChangeErrorDetails Details`
 
@@ -2805,7 +2805,7 @@ HTTP status 400, error code `invalid_metadata`
 
   `metadata` has too many keys, a key or value that is too long, or a reserved key. The message names each problem.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "invalid_metadata"`
 
   - `BetaInvalidMetadataErrorDetails Details`
 
@@ -2819,7 +2819,7 @@ HTTP status 403, error code `environment_create_disabled`
 
   Anthropic has turned off creating environments for this organization. Existing environments still work.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "environment_create_disabled"`
 
   - `BetaEnvironmentCreateDisabledErrorDetails Details`
 
@@ -2833,7 +2833,7 @@ HTTP status 403, error code `environment_update_disabled`
 
   Anthropic has turned off updating environments for this organization. Existing environments still work as they are.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "environment_update_disabled"`
 
   - `BetaEnvironmentUpdateDisabledErrorDetails Details`
 
@@ -2847,7 +2847,7 @@ HTTP status 404, error code `environment_not_found`
 
   `settings.environment_id` names no Environment within the organization's reach.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "environment_not_found"`
 
   - `BetaEnvironmentNotFoundErrorDetails Details`
 

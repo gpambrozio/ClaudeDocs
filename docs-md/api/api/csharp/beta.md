@@ -409,7 +409,7 @@ HTTP status 400, error code `cmek_not_approved`
 
   Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "cmek_not_approved"`
 
   - `BetaCmekNotApprovedErrorDetails Details`
 
@@ -423,7 +423,7 @@ HTTP status 400, error code `external_key_not_found`
 
   The organization has no active External Key with this ID. The message names the field.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "external_key_not_found"`
 
   - `BetaExternalKeyNotFoundErrorDetails Details`
 
@@ -437,7 +437,7 @@ HTTP status 400, error code `external_key_provider_mismatch`
 
   The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "external_key_provider_mismatch"`
 
   - `BetaExternalKeyProviderMismatchErrorDetails Details`
 
@@ -451,7 +451,7 @@ HTTP status 400, error code `gcp_project_not_verified`
 
   The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "gcp_project_not_verified"`
 
   - `BetaGcpProjectNotVerifiedErrorDetails Details`
 
@@ -465,7 +465,7 @@ HTTP status 400, error code `organization_not_enrolled_in_beta`
 
   The beta that the endpoint requires is not enabled for the organization. The message names the beta value.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "organization_not_enrolled_in_beta"`
 
   - `BetaOrganizationNotEnrolledInBetaErrorDetails Details`
 
@@ -479,7 +479,7 @@ HTTP status 400, error code `region_not_supported`
 
   The request names a region code that the control does not take from this organization. The message names the field.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "region_not_supported"`
 
   - `BetaRegionNotSupportedErrorDetails Details`
 
@@ -493,7 +493,7 @@ HTTP status 400, error code `request_body_timeout`
 
   The request body did not finish arriving in time, so nothing was done. Send a smaller body, or send it over a faster connection.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "request_body_timeout"`
 
   - `BetaRequestBodyTimeoutErrorDetails Details`
 
@@ -507,7 +507,7 @@ HTTP status 400, error code `storage_not_approved`
 
   Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "storage_not_approved"`
 
   - `BetaStorageNotApprovedErrorDetails Details`
 
@@ -521,7 +521,7 @@ HTTP status 400, error code `unsupported_charset`
 
   The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "unsupported_charset"`
 
   - `BetaUnsupportedCharsetErrorDetails Details`
 
@@ -535,7 +535,7 @@ HTTP status 409, error code `gcp_project_controlled_by_another_organization`
 
   Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "gcp_project_controlled_by_another_organization"`
 
   - `BetaGcpProjectControlledByAnotherOrganizationErrorDetails Details`
 
@@ -549,7 +549,7 @@ HTTP status 409, error code `storage_in_use`
 
   The bucket is already in use, or was in use recently. Name a different bucket.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "storage_in_use"`
 
   - `BetaStorageInUseErrorDetails Details`
 

@@ -2679,6 +2679,8 @@ HTTP status 412, error code `heartbeat_precondition_failed`
 
   `expected_last_heartbeat` does not match the stored heartbeat, so another worker may hold the lease.
 
+  - `Optional<String> errorCode = "heartbeat_precondition_failed"`
+
   - `BetaHeartbeatPreconditionFailedErrorDetails details`
 
     - `BetaWorkLeaseState currentState`
