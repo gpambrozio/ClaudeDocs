@@ -107,7 +107,7 @@ url: https://platform.claude.com/docs/en/api/$shared
 
 ### Error Details
 
-- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 137 more`
+- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 141 more`
 
   - `AvailableToolsLimitExceededErrorDetails object`
 
@@ -200,6 +200,12 @@ url: https://platform.claude.com/docs/en/api/$shared
     - `paths: array of string`
 
       The position of every image over the limit, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for an image in a `tool_result` block.
+
+  - `InferenceGeoRequiredErrorDetails object`
+
+    The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
+    - `error_code: "inference_geo_required"`
 
   - `OrganizationOnHoldErrorDetails object`
 
@@ -561,6 +567,12 @@ url: https://platform.claude.com/docs/en/api/$shared
 
     - `error_code: "workspace_member_limit_exceeded"`
 
+  - `ComplianceAPIInUseErrorDetails object`
+
+    The Compliance API can't be disabled because the organization has a feature that requires it. The error message says which feature. For help, contact Anthropic support.
+
+    - `error_code: "compliance_api_in_use"`
+
   - `OrganizationTypeNotSupportedErrorDetails object`
 
     The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
@@ -645,6 +657,24 @@ url: https://platform.claude.com/docs/en/api/$shared
 
     - `error_code: "invalid_metadata"`
 
+  - `BetaAuthorizationCheckUnavailableErrorDetails object`
+
+    One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
+    - `error_code: "authorization_check_unavailable"`
+
+  - `BetaEligibilityListNotFoundErrorDetails object`
+
+    No version of an eligibility list that the organization can read has this ID.
+
+    - `error_code: "eligibility_list_not_found"`
+
+  - `BetaEligibilityListFileRetiredErrorDetails object`
+
+    The version's file has been retired. List the versions again and download the newest.
+
+    - `error_code: "eligibility_list_file_retired"`
+
   - `BetaGrantRequiredErrorDetails object`
 
     Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team.
@@ -674,12 +704,6 @@ url: https://platform.claude.com/docs/en/api/$shared
     The organization already has External Storage for this bucket that it has not deleted. List the organization's External Storage to find it.
 
     - `error_code: "storage_already_registered"`
-
-  - `BetaAuthorizationCheckUnavailableErrorDetails object`
-
-    One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
-
-    - `error_code: "authorization_check_unavailable"`
 
   - `BetaInvalidStorageARNErrorDetails object`
 
@@ -1021,7 +1045,7 @@ url: https://platform.claude.com/docs/en/api/$shared
 
   - `BetaSkillNameTakenErrorDetails object`
 
-    One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+    One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
     - `error_code: "skill_name_taken"`
 
@@ -1483,6 +1507,12 @@ url: https://platform.claude.com/docs/en/api/$shared
 
     default: Request timeout
 
+### Inference Geo Required Error Details
+
+- `InferenceGeoRequiredErrorDetails object`
+
+  - `error_code: "inference_geo_required"`
+
 ### Invalid Request Error Object
 
 - `InvalidRequestErrorObject object`
@@ -1692,6 +1722,18 @@ HTTP status 400
   - `details: CMEKKeyNetworkBlockedErrorDetails`
 
     - `error_code: "cmek_key_network_blocked"`
+
+### inference_geo_required
+
+HTTP status 400
+
+- `error_code: "inference_geo_required"`
+
+  The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
+  - `details: InferenceGeoRequiredErrorDetails`
+
+    - `error_code: "inference_geo_required"`
 
 ### organization_on_hold
 

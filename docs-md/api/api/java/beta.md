@@ -115,6 +115,8 @@ url: https://platform.claude.com/docs/en/api/java/beta
 
   - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+  - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
   - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -849,6 +851,8 @@ The Models API response can be used to determine which models are available for 
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -1371,6 +1375,8 @@ The Models API response can be used to determine information about a specific mo
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -1885,6 +1891,8 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -4978,12 +4986,6 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
                           - `CLAUDE_HAIKU_4_5("claude-haiku-4-5")`
 
                           - `CLAUDE_HAIKU_4_5_20251001("claude-haiku-4-5-20251001")`
-
-                          - `CLAUDE_MYTHOS_PREVIEW("claude-mythos-preview")`
-
-                            **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                            New class of intelligence, strongest in coding and cybersecurity
 
                           - `CLAUDE_OPUS_4_5("claude-opus-4-5")`
 
@@ -8449,12 +8451,6 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
                     - `CLAUDE_HAIKU_4_5_20251001("claude-haiku-4-5-20251001")`
 
-                    - `CLAUDE_MYTHOS_PREVIEW("claude-mythos-preview")`
-
-                      **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      New class of intelligence, strongest in coding and cybersecurity
-
                     - `CLAUDE_OPUS_4_5("claude-opus-4-5")`
 
                       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
@@ -9820,6 +9816,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
 
+- `InferenceGeoRequiredException` (HTTP status 400, error code `inference_geo_required`)
+
+  The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
 - `OrganizationOnHoldException` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -10148,6 +10148,8 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -13230,12 +13232,6 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
 
                           - `CLAUDE_HAIKU_4_5_20251001("claude-haiku-4-5-20251001")`
 
-                          - `CLAUDE_MYTHOS_PREVIEW("claude-mythos-preview")`
-
-                            **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                            New class of intelligence, strongest in coding and cybersecurity
-
                           - `CLAUDE_OPUS_4_5("claude-opus-4-5")`
 
                             **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
@@ -14116,6 +14112,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -17230,12 +17228,6 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
                               - `CLAUDE_HAIKU_4_5_20251001("claude-haiku-4-5-20251001")`
 
-                              - `CLAUDE_MYTHOS_PREVIEW("claude-mythos-preview")`
-
-                                **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                                New class of intelligence, strongest in coding and cybersecurity
-
                               - `CLAUDE_OPUS_4_5("claude-opus-4-5")`
 
                                 **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
@@ -18662,6 +18654,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -18996,6 +18990,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -19327,6 +19323,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -19651,6 +19649,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -19876,6 +19876,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -22644,12 +22646,6 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
                           - `CLAUDE_HAIKU_4_5_20251001("claude-haiku-4-5-20251001")`
 
-                          - `CLAUDE_MYTHOS_PREVIEW("claude-mythos-preview")`
-
-                            **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                            New class of intelligence, strongest in coding and cybersecurity
-
                           - `CLAUDE_OPUS_4_5("claude-opus-4-5")`
 
                             **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
@@ -23920,6 +23916,8 @@ Create Agent
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -25752,6 +25750,8 @@ List Agents
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -26796,6 +26796,8 @@ Get Agent
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -27828,6 +27830,8 @@ Update Agent
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -29638,6 +29642,8 @@ Archive Agent
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -30683,6 +30689,8 @@ List Agent Versions
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -31719,6 +31727,8 @@ Create a new environment with the specified configuration.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -32218,6 +32228,8 @@ List environments with pagination support.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -32589,6 +32601,8 @@ Retrieve a specific environment by ID.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -32954,6 +32968,8 @@ Update an existing environment's configuration.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -33447,6 +33463,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -33666,6 +33684,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -34039,6 +34059,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -34359,6 +34381,8 @@ Long poll for work items in the queue.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -34651,6 +34675,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -34952,6 +34978,8 @@ Record a heartbeat for a work item to maintain the lease.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -35192,6 +35220,8 @@ Stop a work item, initiating graceful or forced shutdown.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -35517,6 +35547,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -35809,6 +35841,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -36129,6 +36163,8 @@ Get statistics about the work queue for an environment.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -36363,6 +36399,8 @@ Create Session
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -39014,6 +39052,8 @@ List Sessions
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -40474,6 +40514,8 @@ Get Session
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -41927,6 +41969,8 @@ Update Session
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -43404,6 +43448,8 @@ Delete Session
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -43607,6 +43653,8 @@ Archive Session
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -45189,6 +45237,8 @@ List Events
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -48383,6 +48433,8 @@ Send Events
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -49409,6 +49461,8 @@ Stream Events
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -52640,6 +52694,8 @@ Add Session Resource
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -52880,6 +52936,8 @@ List Session Resources
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -53206,6 +53264,8 @@ Get Session Resource
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -53523,6 +53583,8 @@ Update Session Resource
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -53849,6 +53911,8 @@ Delete Session Resource
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -54082,6 +54146,8 @@ List Session Threads
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -55183,6 +55249,8 @@ Get Session Thread
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -56281,6 +56349,8 @@ Archive Session Thread
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -57388,6 +57458,8 @@ List Session Thread Events
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -60595,6 +60667,8 @@ Stream Session Thread Events
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -63828,6 +63902,8 @@ Create Deployment
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -65005,6 +65081,8 @@ List Deployments
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -65774,6 +65852,8 @@ Get Deployment
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -66537,6 +66617,8 @@ Update Deployment
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -67676,6 +67758,8 @@ Archive Deployment
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -68440,6 +68524,8 @@ Run Deployment Now
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -68875,6 +68961,8 @@ Pause Deployment
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -69639,6 +69727,8 @@ Unpause Deployment
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -70448,6 +70538,8 @@ List Deployment Runs
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -70889,6 +70981,8 @@ Get Deployment Run
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -71323,6 +71417,8 @@ Create a Vault
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -71587,6 +71683,8 @@ List Vaults
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -71833,6 +71931,8 @@ Retrieve a Vault
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -72073,6 +72173,8 @@ Update a Vault
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -72325,6 +72427,8 @@ Delete a Vault
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -72532,6 +72636,8 @@ Archive a Vault
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -72775,6 +72881,8 @@ Create a Credential
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -73338,6 +73446,8 @@ List Credentials
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -73711,6 +73821,8 @@ Retrieve a Credential
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -74082,6 +74194,8 @@ Update a Credential
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -74595,6 +74709,8 @@ Delete a Credential
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -74810,6 +74926,8 @@ Archive a Credential
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -75183,6 +75301,8 @@ Validate an MCP OAuth Credential
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -75487,6 +75607,8 @@ Create a Memory Store
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -75788,6 +75910,8 @@ List Memory Stores
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -76045,6 +76169,8 @@ Retrieve a Memory Store
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -76300,6 +76426,8 @@ Update a Memory Store
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -76577,6 +76705,8 @@ Delete a Memory Store
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -76786,6 +76916,8 @@ Archive a Memory Store
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -77048,6 +77180,8 @@ Create a Memory
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -77368,6 +77502,8 @@ List Memories
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -77667,6 +77803,8 @@ Retrieve a Memory
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -77948,6 +78086,8 @@ Update a Memory
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -78249,6 +78389,8 @@ Delete a Memory
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -78518,6 +78660,8 @@ List Memory Versions
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -78885,6 +79029,8 @@ Retrieve a Memory Version
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -79244,6 +79390,8 @@ Redact a Memory Version
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -79597,6 +79745,8 @@ Upload File
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -79921,6 +80071,8 @@ List Files
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -80214,6 +80366,8 @@ Download File
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -80428,6 +80582,8 @@ Get File Metadata
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -80717,6 +80873,8 @@ Delete File
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -80944,6 +81102,8 @@ Create Skill
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -81276,6 +81436,8 @@ List Skills
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -81566,6 +81728,8 @@ Get Skill
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -81851,6 +82015,8 @@ Delete Skill
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -82078,6 +82244,8 @@ Create Skill Version
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -82369,6 +82537,8 @@ List Skill Versions
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -82634,6 +82804,8 @@ Download a skill version's content as a zip archive.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -82832,6 +83004,8 @@ Get Skill Version
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -83096,6 +83270,8 @@ Delete Skill Version
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -84728,6 +84904,8 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#create-a-prof
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -84788,21 +84966,9 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#create-a-prof
 
       The user profile represents a company that the platform resells Claude access to.
 
-  - `Optional<String> externalId`
-
-    Platform's own identifier for this user. Not enforced unique. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.
-
-    minLength: 1, maxLength: 255
-
   - `Optional<BetaUserProfileExternalUserDetailsParams> externalUserDetails`
 
     Details about the entity this profile represents, as the platform states them. Every field is optional. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which take the top-level `external_id` (and, under `user-profiles-2026-08-18`, `external_user_onboarded_at`) instead.
-
-  - `Optional<OffsetDateTime> externalUserOnboardedAt`
-
-    When the entity this profile represents opened its account with the platform, in RFC 3339 format: for an `application` profile, when the end-user signed up; for a `passthrough` profile, when the company became the platform's customer. Must be a complete timestamp no more than 1 minute in the future. Optional. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`.
-
-    format: date-time
 
   - `Optional<Metadata> metadata`
 
@@ -84813,6 +84979,26 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#create-a-prof
     Optional for all profiles. Real-world name of the entity this profile represents (company or individual); for a company the platform resells Claude access to (`access_type` `passthrough`), that company's name where known. Maximum 255 characters.
 
     minLength: 1, maxLength: 255
+
+  - `Optional<PolicyAttestations> policyAttestations`
+
+    Policy attestations to record on the new profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. A key sent with `null` records nothing. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it.
+
+    - `class BetaUserProfilePolicyAttestationListMatch`
+
+      The platform found the end customer in a version of the attestation key's eligibility list.
+
+      - `JsonValue type = "list"`
+
+      - `String eligibilityListId`
+
+        ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+    - `class BetaUserProfilePolicyAttestationDefinition`
+
+      The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+      - `JsonValue type = "policy"`
 
 #### Returns
 
@@ -84830,41 +85016,7 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#create-a-prof
 
     Unique identifier for this user profile, prefixed `uprof_`.
 
-  - `OffsetDateTime createdAt`
-
-    When this user profile was created, in RFC 3339 format.
-
-    format: date-time
-
-  - `Metadata metadata`
-
-    Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
-
-  - `Optional<String> name`
-
-    Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
-
-  - `TrustGrants trustGrants`
-
-    Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
-
-    - `Status status`
-
-      Status of the trust grant.
-
-      - `ACTIVE("active")`
-
-      - `PENDING("pending")`
-
-      - `REJECTED("rejected")`
-
-  - `OffsetDateTime updatedAt`
-
-    When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
-
-    format: date-time
-
-  - `Optional<AccessType> accessType`
+  - `AccessType accessType`
 
     How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
 
@@ -84876,11 +85028,101 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#create-a-prof
 
       The user profile represents a company that the platform resells Claude access to.
 
-  - `Optional<String> externalId`
+  - `OffsetDateTime createdAt`
 
-    Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`.
+    When this user profile was created, in RFC 3339 format.
 
-  - `Optional<BetaUserProfileExternalUserDetails> externalUserDetails`
+    format: date-time
+
+  - `List<BetaUserProfileEnforcementAction> enforcementActions`
+
+    The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+    - `class BetaUserProfileEnforcementActionRestriction`
+
+      Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part.
+
+      - `JsonValue type = "restriction"`
+
+      - `String id`
+
+        The action's ID (`enac_...`), stable while the action is open.
+
+      - `Optional<BetaUserProfileEnforcementActionNextStep> action`
+
+        The next step on the action: `verify` or `null`. `verify`: the end user can clear it now by passing an identity check. `null`: there is nothing the end user can do now to clear it, including while Anthropic reviews an identity check the end user submitted.
+
+      - `Optional<OffsetDateTime> expiresAt`
+
+        When the action ends on its own, in RFC 3339 format; it stops showing once this time has passed. `null` when it has no end date, and always `null` when `reason` is `account_compromise`.
+
+        format: date-time
+
+      - `OffsetDateTime openedAt`
+
+        When Anthropic opened the action, in RFC 3339 format.
+
+        format: date-time
+
+      - `BetaUserProfileEnforcementActionReason reason`
+
+        Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+        - `UNSUPPORTED_REGION("unsupported_region")`
+
+        - `FRAUD_OR_ABUSE("fraud_or_abuse")`
+
+        - `HIGH_HARM("high_harm")`
+
+        - `USAGE_POLICY_VIOLATION("usage_policy_violation")`
+
+        - `ACCOUNT_COMPROMISE("account_compromise")`
+
+        - `UNSPECIFIED("unspecified")`
+
+    - `class BetaUserProfileEnforcementActionBan`
+
+      Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again.
+
+      - `JsonValue type = "ban"`
+
+      - `String id`
+
+        The action's ID (`enac_...`), stable while the action is open.
+
+      - `Optional<BetaUserProfileEnforcementActionNextStep> action`
+
+        Always `null`: the end user cannot clear a ban.
+
+      - `Optional<OffsetDateTime> expiresAt`
+
+        Always `null`: a ban has no end date.
+
+        format: date-time
+
+      - `OffsetDateTime openedAt`
+
+        When Anthropic opened the action, in RFC 3339 format.
+
+        format: date-time
+
+      - `BetaUserProfileEnforcementActionReason reason`
+
+        Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+  - `BetaUserProfileEnforcementStatus enforcementStatus`
+
+    Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+    - `UNRESTRICTED("unrestricted")`
+
+    - `PENDING("pending")`
+
+    - `RESTRICTED("restricted")`
+
+    - `BANNED("banned")`
+
+  - `BetaUserProfileExternalUserDetails externalUserDetails`
 
     Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
 
@@ -84934,9 +85176,111 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#create-a-prof
 
       The platform's own reference for the entity. `null` until the platform supplies one.
 
-  - `Optional<OffsetDateTime> externalUserOnboardedAt`
+  - `Metadata metadata`
 
-    When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
+    Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+
+  - `Optional<String> name`
+
+    Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
+
+  - `PolicyAttestations policyAttestations`
+
+    Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds.
+
+    - `class BetaUserProfilePolicyAttestationListMatch`
+
+      The platform found the end customer in a version of the attestation key's eligibility list.
+
+      - `JsonValue type = "list"`
+
+      - `String eligibilityListId`
+
+        ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+    - `class BetaUserProfilePolicyAttestationDefinition`
+
+      The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+      - `JsonValue type = "policy"`
+
+    - `class BetaUserProfilePolicyAttestationUnspecified`
+
+      The attestation was recorded without saying how it was established.
+
+      - `JsonValue type = "unspecified"`
+
+  - `BetaUserProfilePrograms programs`
+
+    The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead.
+
+    - `Optional<BetaUserProfileCyberProgram> cyber`
+
+      The profile's standing in the Cyber Verification Program. `null` when the profile has no status in it. Only retrieving the profile gives the full answer: a list or update response can show `null`, or a status other than `active`, for a profile that reads `active` when retrieved.
+
+      - `Optional<BetaUserProfileCyberRequirements> requirements`
+
+        What a request that names the profile must allow to get the relaxed safeguards of every `active` tier. `null` when no tier is `active`, and wherever `tiers` is `{}`.
+
+        - `boolean dataRetention`
+
+          Whether Anthropic must be able to retain the request's inference data.
+
+        - `boolean humanReview`
+
+          Whether Anthropic personnel must be allowed to review the data retained from the request.
+
+      - `BetaUserProfileProgramStatus status`
+
+        `active` when at least one tier is `active`, or when the profile has the program's access to earlier models. That access is not a tier: a profile that has it alone reads `active` with every tier `inactive`, or with `tiers` `{}` on a response that does not report tiers. When nothing is `active`, `pending` means that an application or enrollment is under review, or that what Anthropic approved does not yet apply to this profile, and `rejected` means that the application or enrollment was declined.
+
+        - `ACTIVE("active")`
+
+          The profile is in the program.
+
+        - `PENDING("pending")`
+
+          The profile is not in the program yet, and something is still awaited.
+
+        - `REJECTED("rejected")`
+
+          The profile is not in the program and nothing is awaited: Anthropic has declined, or has withdrawn an earlier approval.
+
+      - `Tiers tiers`
+
+        The program's tiers, keyed by tier: `a` (Specialized Access), `b` (Red Team Access) and `c` (Defense Access). A response reports either every tier or none. When it reports them, as retrieving the profile normally does, every tier has a key, whether or not it applies to the profile. When it does not, as in the list of user profiles, `tiers` is `{}`, which does not mean that the tiers are inactive. No tier implies another, so read the tier you need. Anthropic may add tiers; ignore a key you do not recognize.
+
+        - `Status status`
+
+          `active` when the tier applies to the profile, otherwise `inactive`. The response does not say why a tier is `inactive`: it can be in review, declined, withdrawn, never applied for, or approved but not applied to this profile.
+
+          - `ACTIVE("active")`
+
+          - `INACTIVE("inactive")`
+
+    - `Optional<BetaUserProfileEfsProgram> efs`
+
+      The profile's standing in Enterprise Frontier Safeguards. `null` unless the platform's attestation for the program is in place on this profile, or the entity it represents has applied to the program. A list of user profiles does not report this program: there it reads `null` for every profile, so retrieve the profile to read it.
+
+      - `Features features`
+
+        The program's features, keyed by feature: `data_retention_exemption` (use of models that normally require data retention, without the data being retained), `cmek` (customer-managed encryption keys) and `storage` (customer-owned storage). Every feature that the caller's organization may read has a key, whether or not it is approved; a missing key does not mean that the feature is inactive. Anthropic may add features; ignore a key you do not recognize.
+
+        - `Status status`
+
+          `active` when Anthropic has approved the entity the profile represents to use the feature, otherwise `inactive`. `active` does not mean that the feature is set up or switched on, which is a separate step.
+
+          - `ACTIVE("active")`
+
+          - `INACTIVE("inactive")`
+
+      - `BetaUserProfileProgramStatus status`
+
+        Anthropic's decision on the entity the profile represents: `pending` while it is awaited, `active` once Anthropic has approved the entity for the program, or `rejected` once Anthropic has declined or has removed the entity from the program. `active` does not mean that any one feature is approved: read the feature you need in `features`.
+
+  - `OffsetDateTime updatedAt`
+
+    When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
 
     format: date-time
 
@@ -84966,18 +85310,10 @@ public final class Main {
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -84987,7 +85323,29 @@ public final class Main {
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
@@ -85004,6 +85362,18 @@ See the [User profiles guide](../../manage-claude/user-profiles.md) for how to s
 #### Parameters
 
 - `UserProfileListParams params`
+
+  - `Optional<List<BetaUserProfileEnforcementStatus>> enforcementStatus` (query parameter)
+
+    Return only the user profiles whose `enforcement_status` is one of these values: `unrestricted`, `pending`, `restricted` or `banned`. Repeat the parameter to match any of several. With it set, a page may hold fewer than `limit` profiles, or none, and still carry a `next_page`: the service examines a bounded number of profiles per request, and only a null `next_page` means the listing is complete. Rejected with `invalid_request_error` under the `user-profiles-2026-09-04` and earlier beta headers. Fails with `overloaded_error` when a profile's enforcement actions cannot be read for the moment.
+
+    - `UNRESTRICTED("unrestricted")`
+
+    - `PENDING("pending")`
+
+    - `RESTRICTED("restricted")`
+
+    - `BANNED("banned")`
 
   - `Optional<Integer> limit` (query parameter)
 
@@ -85143,6 +85513,8 @@ See the [User profiles guide](../../manage-claude/user-profiles.md) for how to s
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -85207,41 +85579,7 @@ See the [User profiles guide](../../manage-claude/user-profiles.md) for how to s
 
     Unique identifier for this user profile, prefixed `uprof_`.
 
-  - `OffsetDateTime createdAt`
-
-    When this user profile was created, in RFC 3339 format.
-
-    format: date-time
-
-  - `Metadata metadata`
-
-    Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
-
-  - `Optional<String> name`
-
-    Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
-
-  - `TrustGrants trustGrants`
-
-    Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
-
-    - `Status status`
-
-      Status of the trust grant.
-
-      - `ACTIVE("active")`
-
-      - `PENDING("pending")`
-
-      - `REJECTED("rejected")`
-
-  - `OffsetDateTime updatedAt`
-
-    When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
-
-    format: date-time
-
-  - `Optional<AccessType> accessType`
+  - `AccessType accessType`
 
     How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
 
@@ -85253,11 +85591,101 @@ See the [User profiles guide](../../manage-claude/user-profiles.md) for how to s
 
       The user profile represents a company that the platform resells Claude access to.
 
-  - `Optional<String> externalId`
+  - `OffsetDateTime createdAt`
 
-    Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`.
+    When this user profile was created, in RFC 3339 format.
 
-  - `Optional<BetaUserProfileExternalUserDetails> externalUserDetails`
+    format: date-time
+
+  - `List<BetaUserProfileEnforcementAction> enforcementActions`
+
+    The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+    - `class BetaUserProfileEnforcementActionRestriction`
+
+      Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part.
+
+      - `JsonValue type = "restriction"`
+
+      - `String id`
+
+        The action's ID (`enac_...`), stable while the action is open.
+
+      - `Optional<BetaUserProfileEnforcementActionNextStep> action`
+
+        The next step on the action: `verify` or `null`. `verify`: the end user can clear it now by passing an identity check. `null`: there is nothing the end user can do now to clear it, including while Anthropic reviews an identity check the end user submitted.
+
+      - `Optional<OffsetDateTime> expiresAt`
+
+        When the action ends on its own, in RFC 3339 format; it stops showing once this time has passed. `null` when it has no end date, and always `null` when `reason` is `account_compromise`.
+
+        format: date-time
+
+      - `OffsetDateTime openedAt`
+
+        When Anthropic opened the action, in RFC 3339 format.
+
+        format: date-time
+
+      - `BetaUserProfileEnforcementActionReason reason`
+
+        Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+        - `UNSUPPORTED_REGION("unsupported_region")`
+
+        - `FRAUD_OR_ABUSE("fraud_or_abuse")`
+
+        - `HIGH_HARM("high_harm")`
+
+        - `USAGE_POLICY_VIOLATION("usage_policy_violation")`
+
+        - `ACCOUNT_COMPROMISE("account_compromise")`
+
+        - `UNSPECIFIED("unspecified")`
+
+    - `class BetaUserProfileEnforcementActionBan`
+
+      Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again.
+
+      - `JsonValue type = "ban"`
+
+      - `String id`
+
+        The action's ID (`enac_...`), stable while the action is open.
+
+      - `Optional<BetaUserProfileEnforcementActionNextStep> action`
+
+        Always `null`: the end user cannot clear a ban.
+
+      - `Optional<OffsetDateTime> expiresAt`
+
+        Always `null`: a ban has no end date.
+
+        format: date-time
+
+      - `OffsetDateTime openedAt`
+
+        When Anthropic opened the action, in RFC 3339 format.
+
+        format: date-time
+
+      - `BetaUserProfileEnforcementActionReason reason`
+
+        Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+  - `BetaUserProfileEnforcementStatus enforcementStatus`
+
+    Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+    - `UNRESTRICTED("unrestricted")`
+
+    - `PENDING("pending")`
+
+    - `RESTRICTED("restricted")`
+
+    - `BANNED("banned")`
+
+  - `BetaUserProfileExternalUserDetails externalUserDetails`
 
     Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
 
@@ -85311,9 +85739,111 @@ See the [User profiles guide](../../manage-claude/user-profiles.md) for how to s
 
       The platform's own reference for the entity. `null` until the platform supplies one.
 
-  - `Optional<OffsetDateTime> externalUserOnboardedAt`
+  - `Metadata metadata`
 
-    When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
+    Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+
+  - `Optional<String> name`
+
+    Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
+
+  - `PolicyAttestations policyAttestations`
+
+    Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds.
+
+    - `class BetaUserProfilePolicyAttestationListMatch`
+
+      The platform found the end customer in a version of the attestation key's eligibility list.
+
+      - `JsonValue type = "list"`
+
+      - `String eligibilityListId`
+
+        ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+    - `class BetaUserProfilePolicyAttestationDefinition`
+
+      The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+      - `JsonValue type = "policy"`
+
+    - `class BetaUserProfilePolicyAttestationUnspecified`
+
+      The attestation was recorded without saying how it was established.
+
+      - `JsonValue type = "unspecified"`
+
+  - `BetaUserProfilePrograms programs`
+
+    The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead.
+
+    - `Optional<BetaUserProfileCyberProgram> cyber`
+
+      The profile's standing in the Cyber Verification Program. `null` when the profile has no status in it. Only retrieving the profile gives the full answer: a list or update response can show `null`, or a status other than `active`, for a profile that reads `active` when retrieved.
+
+      - `Optional<BetaUserProfileCyberRequirements> requirements`
+
+        What a request that names the profile must allow to get the relaxed safeguards of every `active` tier. `null` when no tier is `active`, and wherever `tiers` is `{}`.
+
+        - `boolean dataRetention`
+
+          Whether Anthropic must be able to retain the request's inference data.
+
+        - `boolean humanReview`
+
+          Whether Anthropic personnel must be allowed to review the data retained from the request.
+
+      - `BetaUserProfileProgramStatus status`
+
+        `active` when at least one tier is `active`, or when the profile has the program's access to earlier models. That access is not a tier: a profile that has it alone reads `active` with every tier `inactive`, or with `tiers` `{}` on a response that does not report tiers. When nothing is `active`, `pending` means that an application or enrollment is under review, or that what Anthropic approved does not yet apply to this profile, and `rejected` means that the application or enrollment was declined.
+
+        - `ACTIVE("active")`
+
+          The profile is in the program.
+
+        - `PENDING("pending")`
+
+          The profile is not in the program yet, and something is still awaited.
+
+        - `REJECTED("rejected")`
+
+          The profile is not in the program and nothing is awaited: Anthropic has declined, or has withdrawn an earlier approval.
+
+      - `Tiers tiers`
+
+        The program's tiers, keyed by tier: `a` (Specialized Access), `b` (Red Team Access) and `c` (Defense Access). A response reports either every tier or none. When it reports them, as retrieving the profile normally does, every tier has a key, whether or not it applies to the profile. When it does not, as in the list of user profiles, `tiers` is `{}`, which does not mean that the tiers are inactive. No tier implies another, so read the tier you need. Anthropic may add tiers; ignore a key you do not recognize.
+
+        - `Status status`
+
+          `active` when the tier applies to the profile, otherwise `inactive`. The response does not say why a tier is `inactive`: it can be in review, declined, withdrawn, never applied for, or approved but not applied to this profile.
+
+          - `ACTIVE("active")`
+
+          - `INACTIVE("inactive")`
+
+    - `Optional<BetaUserProfileEfsProgram> efs`
+
+      The profile's standing in Enterprise Frontier Safeguards. `null` unless the platform's attestation for the program is in place on this profile, or the entity it represents has applied to the program. A list of user profiles does not report this program: there it reads `null` for every profile, so retrieve the profile to read it.
+
+      - `Features features`
+
+        The program's features, keyed by feature: `data_retention_exemption` (use of models that normally require data retention, without the data being retained), `cmek` (customer-managed encryption keys) and `storage` (customer-owned storage). Every feature that the caller's organization may read has a key, whether or not it is approved; a missing key does not mean that the feature is inactive. Anthropic may add features; ignore a key you do not recognize.
+
+        - `Status status`
+
+          `active` when Anthropic has approved the entity the profile represents to use the feature, otherwise `inactive`. `active` does not mean that the feature is set up or switched on, which is a separate step.
+
+          - `ACTIVE("active")`
+
+          - `INACTIVE("inactive")`
+
+      - `BetaUserProfileProgramStatus status`
+
+        Anthropic's decision on the entity the profile represents: `pending` while it is awaited, `active` once Anthropic has approved the entity for the program, or `rejected` once Anthropic has declined or has removed the entity from the program. `active` does not mean that any one feature is approved: read the feature you need in `features`.
+
+  - `OffsetDateTime updatedAt`
+
+    When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
 
     format: date-time
 
@@ -85345,18 +85875,10 @@ public final class Main {
   "data": [
     {
       "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-      "created_at": "2026-03-15T10:00:00Z",
-      "metadata": {},
-      "name": "Example User",
-      "trust_grants": {
-        "cyber": {
-          "status": "active"
-        }
-      },
-      "type": "user_profile",
-      "updated_at": "2026-03-15T10:00:00Z",
       "access_type": "application",
-      "external_id": "user_12345",
+      "created_at": "2026-03-15T10:00:00Z",
+      "enforcement_actions": [],
+      "enforcement_status": "unrestricted",
       "external_user_details": {
         "account_status": "active",
         "country": "US",
@@ -85366,7 +85888,19 @@ public final class Main {
         "onboarded_at": "2024-11-02T08:15:00Z",
         "reference_id": "user_12345"
       },
-      "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+      "metadata": {},
+      "name": "Example User",
+      "policy_attestations": {},
+      "programs": {
+        "cyber": {
+          "requirements": null,
+          "status": "active",
+          "tiers": {}
+        },
+        "efs": null
+      },
+      "type": "user_profile",
+      "updated_at": "2026-03-15T10:00:00Z"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
@@ -85493,6 +86027,8 @@ See the [User profiles guide](../../manage-claude/user-profiles.md) for how to s
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -85557,41 +86093,7 @@ See the [User profiles guide](../../manage-claude/user-profiles.md) for how to s
 
     Unique identifier for this user profile, prefixed `uprof_`.
 
-  - `OffsetDateTime createdAt`
-
-    When this user profile was created, in RFC 3339 format.
-
-    format: date-time
-
-  - `Metadata metadata`
-
-    Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
-
-  - `Optional<String> name`
-
-    Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
-
-  - `TrustGrants trustGrants`
-
-    Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
-
-    - `Status status`
-
-      Status of the trust grant.
-
-      - `ACTIVE("active")`
-
-      - `PENDING("pending")`
-
-      - `REJECTED("rejected")`
-
-  - `OffsetDateTime updatedAt`
-
-    When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
-
-    format: date-time
-
-  - `Optional<AccessType> accessType`
+  - `AccessType accessType`
 
     How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
 
@@ -85603,11 +86105,101 @@ See the [User profiles guide](../../manage-claude/user-profiles.md) for how to s
 
       The user profile represents a company that the platform resells Claude access to.
 
-  - `Optional<String> externalId`
+  - `OffsetDateTime createdAt`
 
-    Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`.
+    When this user profile was created, in RFC 3339 format.
 
-  - `Optional<BetaUserProfileExternalUserDetails> externalUserDetails`
+    format: date-time
+
+  - `List<BetaUserProfileEnforcementAction> enforcementActions`
+
+    The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+    - `class BetaUserProfileEnforcementActionRestriction`
+
+      Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part.
+
+      - `JsonValue type = "restriction"`
+
+      - `String id`
+
+        The action's ID (`enac_...`), stable while the action is open.
+
+      - `Optional<BetaUserProfileEnforcementActionNextStep> action`
+
+        The next step on the action: `verify` or `null`. `verify`: the end user can clear it now by passing an identity check. `null`: there is nothing the end user can do now to clear it, including while Anthropic reviews an identity check the end user submitted.
+
+      - `Optional<OffsetDateTime> expiresAt`
+
+        When the action ends on its own, in RFC 3339 format; it stops showing once this time has passed. `null` when it has no end date, and always `null` when `reason` is `account_compromise`.
+
+        format: date-time
+
+      - `OffsetDateTime openedAt`
+
+        When Anthropic opened the action, in RFC 3339 format.
+
+        format: date-time
+
+      - `BetaUserProfileEnforcementActionReason reason`
+
+        Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+        - `UNSUPPORTED_REGION("unsupported_region")`
+
+        - `FRAUD_OR_ABUSE("fraud_or_abuse")`
+
+        - `HIGH_HARM("high_harm")`
+
+        - `USAGE_POLICY_VIOLATION("usage_policy_violation")`
+
+        - `ACCOUNT_COMPROMISE("account_compromise")`
+
+        - `UNSPECIFIED("unspecified")`
+
+    - `class BetaUserProfileEnforcementActionBan`
+
+      Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again.
+
+      - `JsonValue type = "ban"`
+
+      - `String id`
+
+        The action's ID (`enac_...`), stable while the action is open.
+
+      - `Optional<BetaUserProfileEnforcementActionNextStep> action`
+
+        Always `null`: the end user cannot clear a ban.
+
+      - `Optional<OffsetDateTime> expiresAt`
+
+        Always `null`: a ban has no end date.
+
+        format: date-time
+
+      - `OffsetDateTime openedAt`
+
+        When Anthropic opened the action, in RFC 3339 format.
+
+        format: date-time
+
+      - `BetaUserProfileEnforcementActionReason reason`
+
+        Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+  - `BetaUserProfileEnforcementStatus enforcementStatus`
+
+    Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+    - `UNRESTRICTED("unrestricted")`
+
+    - `PENDING("pending")`
+
+    - `RESTRICTED("restricted")`
+
+    - `BANNED("banned")`
+
+  - `BetaUserProfileExternalUserDetails externalUserDetails`
 
     Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
 
@@ -85661,9 +86253,111 @@ See the [User profiles guide](../../manage-claude/user-profiles.md) for how to s
 
       The platform's own reference for the entity. `null` until the platform supplies one.
 
-  - `Optional<OffsetDateTime> externalUserOnboardedAt`
+  - `Metadata metadata`
 
-    When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
+    Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+
+  - `Optional<String> name`
+
+    Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
+
+  - `PolicyAttestations policyAttestations`
+
+    Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds.
+
+    - `class BetaUserProfilePolicyAttestationListMatch`
+
+      The platform found the end customer in a version of the attestation key's eligibility list.
+
+      - `JsonValue type = "list"`
+
+      - `String eligibilityListId`
+
+        ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+    - `class BetaUserProfilePolicyAttestationDefinition`
+
+      The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+      - `JsonValue type = "policy"`
+
+    - `class BetaUserProfilePolicyAttestationUnspecified`
+
+      The attestation was recorded without saying how it was established.
+
+      - `JsonValue type = "unspecified"`
+
+  - `BetaUserProfilePrograms programs`
+
+    The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead.
+
+    - `Optional<BetaUserProfileCyberProgram> cyber`
+
+      The profile's standing in the Cyber Verification Program. `null` when the profile has no status in it. Only retrieving the profile gives the full answer: a list or update response can show `null`, or a status other than `active`, for a profile that reads `active` when retrieved.
+
+      - `Optional<BetaUserProfileCyberRequirements> requirements`
+
+        What a request that names the profile must allow to get the relaxed safeguards of every `active` tier. `null` when no tier is `active`, and wherever `tiers` is `{}`.
+
+        - `boolean dataRetention`
+
+          Whether Anthropic must be able to retain the request's inference data.
+
+        - `boolean humanReview`
+
+          Whether Anthropic personnel must be allowed to review the data retained from the request.
+
+      - `BetaUserProfileProgramStatus status`
+
+        `active` when at least one tier is `active`, or when the profile has the program's access to earlier models. That access is not a tier: a profile that has it alone reads `active` with every tier `inactive`, or with `tiers` `{}` on a response that does not report tiers. When nothing is `active`, `pending` means that an application or enrollment is under review, or that what Anthropic approved does not yet apply to this profile, and `rejected` means that the application or enrollment was declined.
+
+        - `ACTIVE("active")`
+
+          The profile is in the program.
+
+        - `PENDING("pending")`
+
+          The profile is not in the program yet, and something is still awaited.
+
+        - `REJECTED("rejected")`
+
+          The profile is not in the program and nothing is awaited: Anthropic has declined, or has withdrawn an earlier approval.
+
+      - `Tiers tiers`
+
+        The program's tiers, keyed by tier: `a` (Specialized Access), `b` (Red Team Access) and `c` (Defense Access). A response reports either every tier or none. When it reports them, as retrieving the profile normally does, every tier has a key, whether or not it applies to the profile. When it does not, as in the list of user profiles, `tiers` is `{}`, which does not mean that the tiers are inactive. No tier implies another, so read the tier you need. Anthropic may add tiers; ignore a key you do not recognize.
+
+        - `Status status`
+
+          `active` when the tier applies to the profile, otherwise `inactive`. The response does not say why a tier is `inactive`: it can be in review, declined, withdrawn, never applied for, or approved but not applied to this profile.
+
+          - `ACTIVE("active")`
+
+          - `INACTIVE("inactive")`
+
+    - `Optional<BetaUserProfileEfsProgram> efs`
+
+      The profile's standing in Enterprise Frontier Safeguards. `null` unless the platform's attestation for the program is in place on this profile, or the entity it represents has applied to the program. A list of user profiles does not report this program: there it reads `null` for every profile, so retrieve the profile to read it.
+
+      - `Features features`
+
+        The program's features, keyed by feature: `data_retention_exemption` (use of models that normally require data retention, without the data being retained), `cmek` (customer-managed encryption keys) and `storage` (customer-owned storage). Every feature that the caller's organization may read has a key, whether or not it is approved; a missing key does not mean that the feature is inactive. Anthropic may add features; ignore a key you do not recognize.
+
+        - `Status status`
+
+          `active` when Anthropic has approved the entity the profile represents to use the feature, otherwise `inactive`. `active` does not mean that the feature is set up or switched on, which is a separate step.
+
+          - `ACTIVE("active")`
+
+          - `INACTIVE("inactive")`
+
+      - `BetaUserProfileProgramStatus status`
+
+        Anthropic's decision on the entity the profile represents: `pending` while it is awaited, `active` once Anthropic has approved the entity for the program, or `rejected` once Anthropic has declined or has removed the entity from the program. `active` does not mean that any one feature is approved: read the feature you need in `features`.
+
+  - `OffsetDateTime updatedAt`
+
+    When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
 
     format: date-time
 
@@ -85693,18 +86387,10 @@ public final class Main {
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -85714,7 +86400,29 @@ public final class Main {
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
@@ -85838,6 +86546,8 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#update-a-prof
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -85898,21 +86608,9 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#update-a-prof
 
       The user profile represents a company that the platform resells Claude access to.
 
-  - `Optional<String> externalId`
-
-    If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.
-
-    minLength: 1, maxLength: 255
-
   - `Optional<BetaUserProfileExternalUserDetailsParams> externalUserDetails`
 
     Details about the entity this profile represents, as the platform states them. Each field sent replaces the stored value; omit a field to leave it unchanged. Once set, a value cannot be cleared and `null` is rejected. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers.
-
-  - `Optional<OffsetDateTime> externalUserOnboardedAt`
-
-    If present, replaces the stored account creation time. Omit to leave unchanged; once set, the value cannot be cleared and `null` is rejected. Must be a complete RFC 3339 timestamp no more than 1 minute in the future. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`.
-
-    format: date-time
 
   - `Optional<Metadata> metadata`
 
@@ -85923,6 +86621,26 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#update-a-prof
     If present, replaces the stored name. Omit to leave unchanged. Maximum 255 characters.
 
     minLength: 1, maxLength: 255
+
+  - `Optional<PolicyAttestations> policyAttestations`
+
+    Policy attestations to merge into the stored set, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation, and replaces the stored value whole. A key sent with `null` is withdrawn. Keys not provided are left unchanged. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it.
+
+    - `class BetaUserProfilePolicyAttestationListMatch`
+
+      The platform found the end customer in a version of the attestation key's eligibility list.
+
+      - `JsonValue type = "list"`
+
+      - `String eligibilityListId`
+
+        ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+    - `class BetaUserProfilePolicyAttestationDefinition`
+
+      The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+      - `JsonValue type = "policy"`
 
 #### Returns
 
@@ -85940,41 +86658,7 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#update-a-prof
 
     Unique identifier for this user profile, prefixed `uprof_`.
 
-  - `OffsetDateTime createdAt`
-
-    When this user profile was created, in RFC 3339 format.
-
-    format: date-time
-
-  - `Metadata metadata`
-
-    Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
-
-  - `Optional<String> name`
-
-    Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
-
-  - `TrustGrants trustGrants`
-
-    Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
-
-    - `Status status`
-
-      Status of the trust grant.
-
-      - `ACTIVE("active")`
-
-      - `PENDING("pending")`
-
-      - `REJECTED("rejected")`
-
-  - `OffsetDateTime updatedAt`
-
-    When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
-
-    format: date-time
-
-  - `Optional<AccessType> accessType`
+  - `AccessType accessType`
 
     How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
 
@@ -85986,11 +86670,101 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#update-a-prof
 
       The user profile represents a company that the platform resells Claude access to.
 
-  - `Optional<String> externalId`
+  - `OffsetDateTime createdAt`
 
-    Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`.
+    When this user profile was created, in RFC 3339 format.
 
-  - `Optional<BetaUserProfileExternalUserDetails> externalUserDetails`
+    format: date-time
+
+  - `List<BetaUserProfileEnforcementAction> enforcementActions`
+
+    The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+    - `class BetaUserProfileEnforcementActionRestriction`
+
+      Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part.
+
+      - `JsonValue type = "restriction"`
+
+      - `String id`
+
+        The action's ID (`enac_...`), stable while the action is open.
+
+      - `Optional<BetaUserProfileEnforcementActionNextStep> action`
+
+        The next step on the action: `verify` or `null`. `verify`: the end user can clear it now by passing an identity check. `null`: there is nothing the end user can do now to clear it, including while Anthropic reviews an identity check the end user submitted.
+
+      - `Optional<OffsetDateTime> expiresAt`
+
+        When the action ends on its own, in RFC 3339 format; it stops showing once this time has passed. `null` when it has no end date, and always `null` when `reason` is `account_compromise`.
+
+        format: date-time
+
+      - `OffsetDateTime openedAt`
+
+        When Anthropic opened the action, in RFC 3339 format.
+
+        format: date-time
+
+      - `BetaUserProfileEnforcementActionReason reason`
+
+        Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+        - `UNSUPPORTED_REGION("unsupported_region")`
+
+        - `FRAUD_OR_ABUSE("fraud_or_abuse")`
+
+        - `HIGH_HARM("high_harm")`
+
+        - `USAGE_POLICY_VIOLATION("usage_policy_violation")`
+
+        - `ACCOUNT_COMPROMISE("account_compromise")`
+
+        - `UNSPECIFIED("unspecified")`
+
+    - `class BetaUserProfileEnforcementActionBan`
+
+      Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again.
+
+      - `JsonValue type = "ban"`
+
+      - `String id`
+
+        The action's ID (`enac_...`), stable while the action is open.
+
+      - `Optional<BetaUserProfileEnforcementActionNextStep> action`
+
+        Always `null`: the end user cannot clear a ban.
+
+      - `Optional<OffsetDateTime> expiresAt`
+
+        Always `null`: a ban has no end date.
+
+        format: date-time
+
+      - `OffsetDateTime openedAt`
+
+        When Anthropic opened the action, in RFC 3339 format.
+
+        format: date-time
+
+      - `BetaUserProfileEnforcementActionReason reason`
+
+        Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+  - `BetaUserProfileEnforcementStatus enforcementStatus`
+
+    Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+    - `UNRESTRICTED("unrestricted")`
+
+    - `PENDING("pending")`
+
+    - `RESTRICTED("restricted")`
+
+    - `BANNED("banned")`
+
+  - `BetaUserProfileExternalUserDetails externalUserDetails`
 
     Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
 
@@ -86044,9 +86818,111 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#update-a-prof
 
       The platform's own reference for the entity. `null` until the platform supplies one.
 
-  - `Optional<OffsetDateTime> externalUserOnboardedAt`
+  - `Metadata metadata`
 
-    When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
+    Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+
+  - `Optional<String> name`
+
+    Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
+
+  - `PolicyAttestations policyAttestations`
+
+    Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds.
+
+    - `class BetaUserProfilePolicyAttestationListMatch`
+
+      The platform found the end customer in a version of the attestation key's eligibility list.
+
+      - `JsonValue type = "list"`
+
+      - `String eligibilityListId`
+
+        ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+    - `class BetaUserProfilePolicyAttestationDefinition`
+
+      The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+      - `JsonValue type = "policy"`
+
+    - `class BetaUserProfilePolicyAttestationUnspecified`
+
+      The attestation was recorded without saying how it was established.
+
+      - `JsonValue type = "unspecified"`
+
+  - `BetaUserProfilePrograms programs`
+
+    The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead.
+
+    - `Optional<BetaUserProfileCyberProgram> cyber`
+
+      The profile's standing in the Cyber Verification Program. `null` when the profile has no status in it. Only retrieving the profile gives the full answer: a list or update response can show `null`, or a status other than `active`, for a profile that reads `active` when retrieved.
+
+      - `Optional<BetaUserProfileCyberRequirements> requirements`
+
+        What a request that names the profile must allow to get the relaxed safeguards of every `active` tier. `null` when no tier is `active`, and wherever `tiers` is `{}`.
+
+        - `boolean dataRetention`
+
+          Whether Anthropic must be able to retain the request's inference data.
+
+        - `boolean humanReview`
+
+          Whether Anthropic personnel must be allowed to review the data retained from the request.
+
+      - `BetaUserProfileProgramStatus status`
+
+        `active` when at least one tier is `active`, or when the profile has the program's access to earlier models. That access is not a tier: a profile that has it alone reads `active` with every tier `inactive`, or with `tiers` `{}` on a response that does not report tiers. When nothing is `active`, `pending` means that an application or enrollment is under review, or that what Anthropic approved does not yet apply to this profile, and `rejected` means that the application or enrollment was declined.
+
+        - `ACTIVE("active")`
+
+          The profile is in the program.
+
+        - `PENDING("pending")`
+
+          The profile is not in the program yet, and something is still awaited.
+
+        - `REJECTED("rejected")`
+
+          The profile is not in the program and nothing is awaited: Anthropic has declined, or has withdrawn an earlier approval.
+
+      - `Tiers tiers`
+
+        The program's tiers, keyed by tier: `a` (Specialized Access), `b` (Red Team Access) and `c` (Defense Access). A response reports either every tier or none. When it reports them, as retrieving the profile normally does, every tier has a key, whether or not it applies to the profile. When it does not, as in the list of user profiles, `tiers` is `{}`, which does not mean that the tiers are inactive. No tier implies another, so read the tier you need. Anthropic may add tiers; ignore a key you do not recognize.
+
+        - `Status status`
+
+          `active` when the tier applies to the profile, otherwise `inactive`. The response does not say why a tier is `inactive`: it can be in review, declined, withdrawn, never applied for, or approved but not applied to this profile.
+
+          - `ACTIVE("active")`
+
+          - `INACTIVE("inactive")`
+
+    - `Optional<BetaUserProfileEfsProgram> efs`
+
+      The profile's standing in Enterprise Frontier Safeguards. `null` unless the platform's attestation for the program is in place on this profile, or the entity it represents has applied to the program. A list of user profiles does not report this program: there it reads `null` for every profile, so retrieve the profile to read it.
+
+      - `Features features`
+
+        The program's features, keyed by feature: `data_retention_exemption` (use of models that normally require data retention, without the data being retained), `cmek` (customer-managed encryption keys) and `storage` (customer-owned storage). Every feature that the caller's organization may read has a key, whether or not it is approved; a missing key does not mean that the feature is inactive. Anthropic may add features; ignore a key you do not recognize.
+
+        - `Status status`
+
+          `active` when Anthropic has approved the entity the profile represents to use the feature, otherwise `inactive`. `active` does not mean that the feature is set up or switched on, which is a separate step.
+
+          - `ACTIVE("active")`
+
+          - `INACTIVE("inactive")`
+
+      - `BetaUserProfileProgramStatus status`
+
+        Anthropic's decision on the entity the profile represents: `pending` while it is awaited, `active` once Anthropic has approved the entity for the program, or `rejected` once Anthropic has declined or has removed the entity from the program. `active` does not mean that any one feature is approved: read the feature you need in `features`.
+
+  - `OffsetDateTime updatedAt`
+
+    When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
 
     format: date-time
 
@@ -86076,18 +86952,10 @@ public final class Main {
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -86097,7 +86965,29 @@ public final class Main {
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
@@ -86220,6 +87110,8 @@ Stop sending the profile's ID first. See the [User profiles guide](../../manage-
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -86430,6 +87322,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -86652,6 +87546,8 @@ See [Send an end customer a link to the Verification Portal](../../manage-claude
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -86757,6 +87653,737 @@ public final class Main {
   "expires_at": "2026-03-15T10:15:00Z",
   "type": "user_profile_action_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
+}
+```
+
+## Beta › User Profiles › Eligibility Lists
+
+### List Eligibility Lists
+
+`EligibilityListListPage beta().userProfiles().eligibilityLists().list(params, requestOptions = RequestOptions.none())`
+
+**GET** `/v1/user_profiles/eligibility_lists`
+
+List the versions of the eligibility list that `policy` names, newest first. To learn whether the newest version has changed from the one you hold, send `limit=1` and compare the `id`. Only platforms that Anthropic has approved for this can call it.
+
+#### Parameters
+
+- `EligibilityListListParams params`
+
+  - `String policy` (query parameter)
+
+    The policy attestation key that names the list. A value that names no list returns no versions.
+
+  - `Optional<Integer> limit` (query parameter)
+
+    The maximum number of versions to return, from 1 to 1000. Defaults to 20.
+
+    format: int32
+
+  - `Optional<String> page` (query parameter)
+
+    The cursor for the page to return, taken from `next_page` in a previous response.
+
+    Leave it out to get the first page.
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `Optional<String> workspaceId` (header parameter)
+
+    Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+    Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class BetaEligibilityList`
+
+  One version of an eligibility list: the organizations that Anthropic has determined meet the definition in one of its policies. Each version is complete, is one file, and never changes.
+
+  - `JsonValue type = "eligibility_list"`
+
+    Object type. Always `eligibility_list`.
+
+  - `String id`
+
+    Unique identifier for this version, prefixed `elst_`. Each version of a list has a new one.
+
+  - `OffsetDateTime createdAt`
+
+    When Anthropic published this version, in RFC 3339 format.
+
+    format: date-time
+
+  - `BetaEligibilityListFile file`
+
+    The length and hash of this version's file, for checking a downloaded copy.
+
+    - `String sha256`
+
+      The SHA-256 of the file's bytes, as 64 lowercase hexadecimal characters.
+
+    - `int sizeBytes`
+
+      The file's length in bytes.
+
+      format: int32
+
+  - `String policy`
+
+    The policy attestation key that names this version's list.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](../errors.md).
+
+- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.userprofiles.eligibilitylists.EligibilityListListPage;
+import com.anthropic.models.beta.userprofiles.eligibilitylists.EligibilityListListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        EligibilityListListParams params = EligibilityListListParams.builder()
+            .policy("policy")
+            .build();
+        EligibilityListListPage page = client.beta().userProfiles().eligibilityLists().list(params);
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "elst_011CZkZEw1jJdr7oATSiWoB2",
+      "created_at": "2026-11-20T17:00:00Z",
+      "file": {
+        "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+        "size_bytes": 5641440
+      },
+      "policy": "efs_edc_20261119",
+      "type": "eligibility_list"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Eligibility List
+
+`BetaEligibilityList beta().userProfiles().eligibilityLists().retrieve(params = EligibilityListRetrieveParams.none(), requestOptions = RequestOptions.none())`
+
+**GET** `/v1/user_profiles/eligibility_lists/{eligibility_list_id}`
+
+Read one version of an eligibility list. Only platforms that Anthropic has approved for this can call it.
+
+#### Parameters
+
+- `EligibilityListRetrieveParams params`
+
+  - `Optional<String> eligibilityListId` (path parameter)
+
+    The ID of the version to read (`elst_...`).
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `Optional<String> workspaceId` (header parameter)
+
+    Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+    Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class BetaEligibilityList`
+
+  One version of an eligibility list: the organizations that Anthropic has determined meet the definition in one of its policies. Each version is complete, is one file, and never changes.
+
+  - `JsonValue type = "eligibility_list"`
+
+    Object type. Always `eligibility_list`.
+
+  - `String id`
+
+    Unique identifier for this version, prefixed `elst_`. Each version of a list has a new one.
+
+  - `OffsetDateTime createdAt`
+
+    When Anthropic published this version, in RFC 3339 format.
+
+    format: date-time
+
+  - `BetaEligibilityListFile file`
+
+    The length and hash of this version's file, for checking a downloaded copy.
+
+    - `String sha256`
+
+      The SHA-256 of the file's bytes, as 64 lowercase hexadecimal characters.
+
+    - `int sizeBytes`
+
+      The file's length in bytes.
+
+      format: int32
+
+  - `String policy`
+
+    The policy attestation key that names this version's list.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](../errors.md).
+
+- `BetaEligibilityListNotFoundException` (HTTP status 404, error code `eligibility_list_not_found`)
+
+  No version of an eligibility list that the organization can read has this ID.
+
+- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.userprofiles.eligibilitylists.BetaEligibilityList;
+import com.anthropic.models.beta.userprofiles.eligibilitylists.EligibilityListRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        BetaEligibilityList betaEligibilityList = client.beta().userProfiles().eligibilityLists().retrieve("elst_011CZkZEw1jJdr7oATSiWoB2");
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "elst_011CZkZEw1jJdr7oATSiWoB2",
+  "created_at": "2026-11-20T17:00:00Z",
+  "file": {
+    "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "size_bytes": 5641440
+  },
+  "policy": "efs_edc_20261119",
+  "type": "eligibility_list"
+}
+```
+
+### Download Eligibility List
+
+`HttpResponse beta().userProfiles().eligibilityLists().download(params = EligibilityListDownloadParams.none(), requestOptions = RequestOptions.none())`
+
+**GET** `/v1/user_profiles/eligibility_lists/{eligibility_list_id}/content`
+
+Download the file of one version of an eligibility list. Compare the copy's length and SHA-256 with the version's `file.size_bytes` and `file.sha256`, and download again if either differs. Only platforms that Anthropic has approved for this can call it.
+
+#### Parameters
+
+- `EligibilityListDownloadParams params`
+
+  - `Optional<String> eligibilityListId` (path parameter)
+
+    The ID of the version whose file to download (`elst_...`).
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `Optional<String> workspaceId` (header parameter)
+
+    Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+    Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](../errors.md).
+
+- `BetaEligibilityListFileRetiredException` (HTTP status 404, error code `eligibility_list_file_retired`)
+
+  The version's file has been retired. List the versions again and download the newest.
+
+- `BetaEligibilityListNotFoundException` (HTTP status 404, error code `eligibility_list_not_found`)
+
+  No version of an eligibility list that the organization can read has this ID.
+
+- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.core.http.HttpResponse;
+import com.anthropic.models.beta.userprofiles.eligibilitylists.EligibilityListDownloadParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        HttpResponse response = client.beta().userProfiles().eligibilityLists().download("elst_011CZkZEw1jJdr7oATSiWoB2");
+    }
 }
 ```
 
@@ -86879,6 +88506,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -87481,6 +89110,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -88094,6 +89725,8 @@ See the [Dreams guide](../../managed-agents/dreams.md#create-a-dream) to learn m
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -88691,6 +90324,8 @@ See the [Dreams guide](../../managed-agents/dreams.md#list-dreams) for how to pa
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -89153,6 +90788,8 @@ See the [Dreams guide](../../managed-agents/dreams.md#track-progress) for how to
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -89609,6 +91246,8 @@ See the [Dreams guide](../../managed-agents/dreams.md#cancel-a-dream) to learn m
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -90067,6 +91706,8 @@ See the [Dreams guide](../../managed-agents/dreams.md#archive-a-dream) to learn 
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -90520,6 +92161,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -90759,6 +92402,8 @@ Fetches a tunnel by ID.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -91004,6 +92649,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -91243,6 +92890,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -91477,6 +93126,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -91691,6 +93342,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -91914,6 +93567,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -92169,6 +93824,8 @@ Fetches a tunnel certificate by ID.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -92429,6 +94086,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -92678,6 +94337,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -93000,6 +94661,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -93068,7 +94731,7 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `String type`
 
-      The kind of action. New values can appear, so accept a value that you don't know.
+      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
 
   - `String organizationId`
 
@@ -93344,6 +95007,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -93412,7 +95077,7 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `String type`
 
-      The kind of action. New values can appear, so accept a value that you don't know.
+      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
 
   - `String organizationId`
 
@@ -93685,6 +95350,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -93853,7 +95520,7 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
     - `String type`
 
-      The kind of action. New values can appear, so accept a value that you don't know.
+      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
 
   - `String organizationId`
 
@@ -94169,6 +95836,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -94433,6 +96102,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -97266,12 +98937,6 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
                               - `CLAUDE_HAIKU_4_5("claude-haiku-4-5")`
 
                               - `CLAUDE_HAIKU_4_5_20251001("claude-haiku-4-5-20251001")`
-
-                              - `CLAUDE_MYTHOS_PREVIEW("claude-mythos-preview")`
-
-                                **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                                New class of intelligence, strongest in coding and cybersecurity
 
                               - `CLAUDE_OPUS_4_5("claude-opus-4-5")`
 
@@ -100224,6 +101889,8 @@ matched as the JWT's `iss` claim and is not fetched.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -100670,6 +102337,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -101024,6 +102693,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -101381,6 +103052,8 @@ session.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -101821,6 +103494,8 @@ issuer cannot be changed), or recreate them against another issuer.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -102190,6 +103865,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -102629,6 +104306,8 @@ unless `include_archived=true`.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -102989,6 +104668,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -103361,6 +105042,8 @@ Console session.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -103778,6 +105461,8 @@ other scopes require a Console session.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -104153,6 +105838,8 @@ other scopes require a Console session.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -104409,6 +106096,8 @@ rules with `applies_to_all_workspaces` or a legacy single
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -104646,6 +106335,8 @@ Console session.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -105435,6 +107126,8 @@ create `developer`-role service accounts.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -105742,6 +107435,8 @@ archived service accounts.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -106009,6 +107704,8 @@ Retrieve a service account by its ID (`svac_...`).
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -106275,6 +107972,8 @@ interactive credential (a user OAuth token or a Console session).
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -106565,6 +108264,8 @@ those rules first or change their target to another service account.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -106848,6 +108549,8 @@ rejected.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -107126,6 +108829,8 @@ page to recover.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -107375,6 +109080,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -107590,6 +109297,8 @@ as `pending_configuration` and verified when activated.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -107848,7 +109557,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
 - `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 #### Example
 
@@ -108031,6 +109740,8 @@ List the organization's External Storage, newest first.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -108373,6 +110084,8 @@ Get one External Storage in the organization.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -108718,6 +110431,8 @@ Rename External Storage or clear its name, in any status.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -109082,6 +110797,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -109304,6 +111021,8 @@ check.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -109513,7 +111232,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
 - `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 #### Example
 
@@ -109680,6 +111399,8 @@ Your organization must have proved that it owns the project.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -110283,6 +112004,8 @@ Your organization must have proved that it owns the project. Only one organizati
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -110769,7 +112492,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
 - `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 #### Example
 
@@ -111388,6 +113111,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -111699,6 +113424,8 @@ List Workspaces
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -112057,6 +113784,8 @@ Create Workspace
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -112361,7 +114090,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
 - `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 - `WorkspaceCreatedIncompleteException` (HTTP status 503, error code `workspace_created_incomplete`)
 
@@ -112544,6 +114273,8 @@ Get Workspace
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -112897,6 +114628,8 @@ Update Workspace
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -113221,7 +114954,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
 - `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 - `ChangeOutcomeUnknownException` (HTTP status 503, error code `change_outcome_unknown`)
 
@@ -113399,6 +115132,8 @@ Archive Workspace
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -114758,6 +116493,8 @@ omitted from the results.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -115003,6 +116740,8 @@ accounts cannot be added and are rejected.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -115269,6 +117008,8 @@ account returns 404.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -115515,6 +117256,8 @@ rejected.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -115775,6 +117518,8 @@ membership. Archived workspaces return 400.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -116195,6 +117940,8 @@ organization reads the state inherited from the parent's configuration.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -116316,13 +118063,12 @@ activity feed returns them once it is enabled again. `state` reflects
 whether the Compliance API is enabled.
 
 A request that sets `state` to its current value succeeds and leaves the
-resource unchanged. A `disabled` request stays in effect until a later
-`enabled` request or the organization's next provisioning action that
-enables Access Transparency: enabling Access Transparency also enables
-the Compliance API, which serves its activity events, so such
-provisioning (including re-runs) re-enables the Compliance API even
-after a `disabled` request. Automated provisioning never disables
-compliance settings.
+resource unchanged. Automated provisioning never disables compliance
+settings.
+
+A `disabled` request that would turn the Compliance API off can be refused
+with a 400 error (`error_code` `compliance_api_in_use`) if the organization
+has a feature that requires it. The error message says which feature.
 
 #### Parameters
 
@@ -116430,6 +118176,8 @@ compliance settings.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -116507,6 +118255,10 @@ compliance settings.
 #### Errors
 
 Any method can also return the general [HTTP errors](../errors.md).
+
+- `ComplianceApiInUseException` (HTTP status 400, error code `compliance_api_in_use`)
+
+  The Compliance API can't be disabled because the organization has a feature that requires it. The error message says which feature. For help, contact Anthropic support.
 
 - `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
 
@@ -117744,8 +119496,7 @@ sorted by project ID. Classic projects are reported by
 `/apps/chat/projects` instead. Use `group_by[]` to break projects out per
 member or per RBAC group, and `filter[]` to scope results; the parameter
 descriptions list the supported dimensions. Available to organizations on
-a Claude Enterprise plan that have these projects turned on; other
-organizations get a 404. Requires an API key with the `read:analytics`
+a Claude Enterprise plan. Requires an API key with the `read:analytics`
 scope.
 
 #### Parameters
@@ -119265,6 +121016,8 @@ returns a 400 error.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -120071,6 +121824,8 @@ returns a 400 error.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -122118,6 +123873,8 @@ Anthropic account team.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -122765,6 +124522,8 @@ come in a fixed order that is not creation order.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -125922,6 +127681,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -126196,7 +127957,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
 - `BetaSkillNameTakenException` (HTTP status 409, error code `skill_name_taken`)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 - `BetaRegistrationPendingException` (HTTP status 503, error code `registration_pending`)
 
@@ -126394,6 +128155,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -126718,8 +128481,8 @@ with a 400 (`error_code` `scan_failed`); a `warn` is accepted. If the scan outco
 cannot be read at that moment, the request fails with a retryable 503 instead.
 When the Plugin is in the organization's
 library marketplace, a version other than the one served is also refused with a 409
-when an organization skill that this API does not list has since taken the name of
-one of its skills: `error_code` `skill_name_taken`, with that name in
+when it would add a skill with the name of an organization skill that this API does
+not list: `error_code` `skill_name_taken`, with that name in
 `details.skill_name`. A member-owned Plugin cannot be updated here (403).
 
 This endpoint does not write installation settings; they are written at
@@ -126838,6 +128601,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -127103,7 +128868,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
 - `BetaSkillNameTakenException` (HTTP status 409, error code `skill_name_taken`)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 #### Example
 
@@ -127354,6 +129119,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -127792,6 +129559,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -128030,6 +129799,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -128238,7 +130009,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
 - `BetaSkillNameTakenException` (HTTP status 409, error code `skill_name_taken`)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 - `BetaRegistrationPendingException` (HTTP status 503, error code `registration_pending`)
 
@@ -128445,6 +130216,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -128810,6 +130583,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -129193,6 +130968,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -129430,6 +131207,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -129721,6 +131500,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -130037,6 +131818,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -130326,6 +132109,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -130625,6 +132410,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -130933,6 +132720,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -131235,6 +133024,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -131569,6 +133360,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -131891,6 +133684,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -132091,7 +133886,7 @@ Register an OpenTelemetry destination for the organization.
 
 The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.
 
-See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#add-a-destination) to learn more about adding a destination.
+See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#add-a-destination) to learn more about adding a destination.
 
 #### Parameters
 
@@ -132199,6 +133994,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#add-a-
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -132303,7 +134100,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#add-a-
 
       `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delivery-errors) to learn the likely cause of each error.
+      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#delivery-errors) to learn the likely cause of each error.
 
     - `Optional<OffsetDateTime> lastErrorAt`
 
@@ -132403,7 +134200,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#add-a-
 
       The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
 
-      When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+      When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
 
     - `Optional<Integer> maxContentBytes`
 
@@ -132510,7 +134307,7 @@ public final class Main {
 
 List the organization's destinations, newest first, optionally only those that cover given workspaces.
 
-See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#set-up-api-tracing) to learn more about destinations.
+See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md) to learn more about destinations.
 
 #### Parameters
 
@@ -132634,6 +134431,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#set-up
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -132706,7 +134505,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#set-up
 
       `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delivery-errors) to learn the likely cause of each error.
+      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#delivery-errors) to learn the likely cause of each error.
 
     - `Optional<OffsetDateTime> lastErrorAt`
 
@@ -132806,7 +134605,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#set-up
 
       The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
 
-      When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+      When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
 
     - `Optional<Integer> maxContentBytes`
 
@@ -132913,7 +134712,7 @@ public final class Main {
 
 Read a destination's configuration, state, and most recent delivery results.
 
-See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
+See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
 
 #### Parameters
 
@@ -133025,6 +134824,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delive
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -133097,7 +134898,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delive
 
       `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delivery-errors) to learn the likely cause of each error.
+      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#delivery-errors) to learn the likely cause of each error.
 
     - `Optional<OffsetDateTime> lastErrorAt`
 
@@ -133197,7 +134998,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delive
 
       The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
 
-      When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+      When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
 
     - `Optional<Integer> maxContentBytes`
 
@@ -133303,7 +135104,7 @@ Send at least one field. Omitted fields keep their stored values, except the reg
 
 If another request changes the destination while the update runs, the API returns a 409 `conflict_error`. Read the destination again, then retry the update.
 
-See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delivery-and-health) to learn more about changing a destination.
+See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#delivery-and-health) to learn more about changing a destination.
 
 #### Parameters
 
@@ -133415,6 +135216,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delive
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -133525,7 +135328,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delive
 
       `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delivery-errors) to learn the likely cause of each error.
+      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#delivery-errors) to learn the likely cause of each error.
 
     - `Optional<OffsetDateTime> lastErrorAt`
 
@@ -133625,7 +135428,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delive
 
       The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
 
-      When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+      When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
 
     - `Optional<Integer> maxContentBytes`
 
@@ -133729,7 +135532,7 @@ Delete a destination and its workspace list.
 
 The API stops sending spans to the destination. The spans of the workspaces it covered still go to the other destinations that cover them. A deleted destination can't be read, listed, or restored.
 
-See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delivery-and-health) to learn more about managing a destination.
+See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#delivery-and-health) to learn more about managing a destination.
 
 #### Parameters
 
@@ -133840,6 +135643,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#delive
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -134043,6 +135848,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -134157,7 +135964,7 @@ List the workspaces on a destination's workspace list, newest entry first.
 
 A destination whose `workspaces.type` is `all` doesn't have a list, so its page is empty. The list includes archived workspaces.
 
-See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Parameters
 
@@ -134279,6 +136086,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#choose
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -134394,7 +136203,7 @@ Under `include` the workspace's spans start going to the destination. Under `exc
 
 Adding a workspace that is already on the list changes nothing and returns the existing entry. An archived workspace that isn't on the list yet can't be added. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400. To change which workspaces such a destination covers, update its `workspaces`.
 
-See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Parameters
 
@@ -134510,6 +136319,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#choose
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -134624,7 +136435,7 @@ Under `include` the workspace's spans stop going to the destination. Under `excl
 
 The API returns 404 when the workspace isn't on the list. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400.
 
-See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Parameters
 
@@ -134739,6 +136550,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry.md#choose
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -134956,6 +136769,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -135285,6 +137100,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -135560,6 +137377,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -135827,6 +137646,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -136136,6 +137957,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -136353,6 +138176,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -136561,6 +138386,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -136804,6 +138631,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -137092,6 +138921,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -137341,6 +139172,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -137615,6 +139448,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -137919,6 +139754,8 @@ A write that returns `503` may have applied. Retrying it is safe.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -138142,6 +139979,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -138367,6 +140206,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -138614,6 +140455,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -139134,6 +140977,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -139616,6 +141461,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -140085,6 +141932,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -140577,6 +142426,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -140818,6 +142669,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -141301,6 +143154,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -141773,6 +143628,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -142276,6 +144133,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -142532,6 +144391,8 @@ Get one Bundle. What the Bundle grants (connectors, repositories and credentials
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -142782,6 +144643,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -143062,6 +144925,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -143324,6 +145189,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -143593,6 +145460,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -143858,6 +145727,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 

@@ -143,6 +143,8 @@ Create a Memory Store
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -411,6 +413,8 @@ List Memory Stores
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -661,6 +665,8 @@ Retrieve a Memory Store
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -933,6 +939,8 @@ Update a Memory Store
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -1184,6 +1192,8 @@ Delete a Memory Store
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -1388,6 +1398,8 @@ Archive a Memory Store
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -1724,6 +1736,8 @@ Create a Memory
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -2021,6 +2035,8 @@ List Memories
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -2314,6 +2330,8 @@ Retrieve a Memory
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -2606,6 +2624,8 @@ Update a Memory
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -2880,6 +2900,8 @@ Delete a Memory
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -3141,6 +3163,8 @@ List Memory Versions
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -3505,6 +3529,8 @@ Retrieve a Memory Version
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -3855,6 +3881,8 @@ Redact a Memory Version
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 

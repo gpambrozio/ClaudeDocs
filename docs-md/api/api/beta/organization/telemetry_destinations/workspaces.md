@@ -15,7 +15,7 @@ List the workspaces on a destination's workspace list, newest entry first.
 
 A destination whose `workspaces.type` is `all` doesn't have a list, so its page is empty. The list includes archived workspaces.
 
-See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry/api.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 ### Path parameters
 
@@ -147,6 +147,8 @@ See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry.md#
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -250,7 +252,7 @@ Under `include` the workspace's spans start going to the destination. Under `exc
 
 Adding a workspace that is already on the list changes nothing and returns the existing entry. An archived workspace that isn't on the list yet can't be added. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400. To change which workspaces such a destination covers, update its `workspaces`.
 
-See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry/api.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 ### Path parameters
 
@@ -374,6 +376,8 @@ See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry.md#
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -471,7 +475,7 @@ Under `include` the workspace's spans stop going to the destination. Under `excl
 
 The API returns 404 when the workspace isn't on the list. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400.
 
-See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry/api.md#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 ### Path parameters
 
@@ -594,6 +598,8 @@ See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry.md#
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

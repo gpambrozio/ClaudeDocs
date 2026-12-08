@@ -127,6 +127,8 @@ Learn more about the Message Batches API in our [user guide](../../../../../buil
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -2893,12 +2895,6 @@ Learn more about the Message Batches API in our [user guide](../../../../../buil
                           - `ClaudeHaiku4_5("claude-haiku-4-5")`
 
                           - `ClaudeHaiku4_5_20251001("claude-haiku-4-5-20251001")`
-
-                          - `ClaudeMythosPreview("claude-mythos-preview")`
-
-                            **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                            New class of intelligence, strongest in coding and cybersecurity
 
                           - `ClaudeOpus4_5("claude-opus-4-5")`
 

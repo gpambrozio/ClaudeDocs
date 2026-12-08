@@ -12,7 +12,7 @@ Claude Platform gives you programmatic access to the same Claude models used in 
 
 Quickstart
 
-API reference
+Get API key
 
 ## Explore Claude models
 
@@ -264,7 +264,7 @@ Connect Claude to remote MCP servers so it can call their tools, without running
 
 ## Use Claude on your cloud
 
-Use Claude through the cloud account and billing you already have.
+Keep the account and billing you already have.
 
 * [Amazon Bedrock](build-with-claude/claude-in-amazon-bedrock.md): Operated by AWS, inside the AWS security boundary.
 * [Claude Platform on AWS](build-with-claude/claude-platform-on-aws.md): Operated by Anthropic and billed through AWS Marketplace.
@@ -281,11 +281,11 @@ Use Claude through the cloud account and billing you already have.
 
 ## What’s new
 
+* December 8, 2026: [Centralized Management](release-notes/overview.md#centralized-management) — Centralized Management is out of beta.
+* December 8, 2026: [Compliance API sign-in and security setting activities for each organization](release-notes/overview.md#compliance-organization-activity-copies) — Compliance API keys restricted to one organization can read more of the Activity Feed.
+* December 8, 2026: [Workload authorization grants in Claude Managed Agents](release-notes/overview.md#managed-agents-workload-authorization-grants) — We’ve launched workload authorization grants in beta for Claude Managed Agents on the Claude API, as part of agent identity.
 * December 4, 2026: [File checks for Inference hooks](release-notes/overview.md#inference-hooks-file-checks) — File checks for Inference hooks are in beta for Claude Enterprise organizations.
 * December 3, 2026: [Terraform provider](release-notes/overview.md#terraform-provider) — We’ve launched the Terraform provider in beta, so you can manage Claude Platform resources as code.
-* December 1, 2026: [Claude Managed Agents for Amazon Bedrock](release-notes/overview.md#claude-managed-agents-for-amazon-bedrock) — We’ve launched Claude Managed Agents in beta on Amazon Bedrock.
-* November 30, 2026: [The new projects experience in the Claude Enterprise Analytics API](release-notes/overview.md#analytics-api-new-projects-experience) — The Claude Enterprise Analytics API now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at GET /v1/organizations/analytics/projects.
-* November 30, 2026: [Claude Sonnet 4.5 retirement](release-notes/overview.md#claude-sonnet-4-5-retirement) — We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929 and claude-sonnet-4-5) on the Claude API.
 
 [Release notes](release-notes/overview.md)
 
