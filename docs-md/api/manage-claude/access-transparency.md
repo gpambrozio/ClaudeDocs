@@ -58,7 +58,7 @@ Anthropic confirms your organization meets the eligibility criteria and enables 
 
 `anthropic_access` activities appear in your existing Activity Feed under your existing Compliance Access Key; no new endpoint or credentials are required.
 
-Access Transparency is enabled at the organization level and covers all workspaces. Per-workspace enrollment is not currently available.
+When Anthropic enables Access Transparency for your organization, it covers all workspaces.
 
 ### Access Transparency with customer-managed keys
 
@@ -253,10 +253,6 @@ Within 2 business days of the access. Configure any SIEM alerting or scheduled e
 **How do I know which request an anthropic_access event refers to?**
 
 Use the `resource_details.id` field. It contains the same message ID (`msg_...`) that the [Messages API](../api/messages/create.md) returns in the `id` field of every response body. To make this useful, log `id` in your own systems alongside your internal metadata, such as the application, end user, or conversation that produced the request. When an event arrives, join its `resource_details.id` against your logs to identify exactly which request was viewed.
-
-**Can I enable Access Transparency for a single workspace?**
-
-Access Transparency is enabled at the organization level and covers all workspaces.
 
 **How does Access Transparency relate to CMEK?**
 
