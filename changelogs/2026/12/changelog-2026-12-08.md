@@ -1,58 +1,54 @@
-# [Claude docs changes for December 8th, 2026](https://github.com/gpambrozio/ClaudeDocs/tree/ae90677b40c38134c3566016643deb8ee22033a3) [[diff](https://github.com/gpambrozio/ClaudeDocs/commit/ae90677b40c38134c3566016643deb8ee22033a3)]
+# [Claude docs changes for December 8th, 2026](https://github.com/gpambrozio/ClaudeDocs/tree/bf29f493e6025cc76d3fd36793ee6cf13e10ceec) [[diff](https://github.com/gpambrozio/ClaudeDocs/commit/bf29f493e6025cc76d3fd36793ee6cf13e10ceec)]
 
 ## Executive Summary
-- Claude Code 2.1.339 changes auto mode: its built-in safety check is ending for sessions that don't get the server-side check, and auto mode now asks you in more cases instead of refusing. New docs explain how to stop approval prompts behind a gateway and the new `fallback_check` marker on classifier requests.
-- `/ship` watches now work on native Windows (Git for Windows and v2.1.339 or later). There is also a new guide for saving a git sign-in so a watch can push without prompting.
-- The VS Code extension's new look is now the default for new installs. It adds suggested tasks, Find in chat, session renaming and MCP input forms, and the Web tab is now called Cloud.
-- Self-hosted Managed Agents docs add a procedure for applying settings changes and detailed rules for rotating agent-identity signing keys, including after a leak.
-- The Workspaces API gains a `user_profile_ids` list filter, and a user profile can't be deleted until every Workspace that uses it is archived.
+- Claude Code 2.1.340 adds `lockedEffortLevel` for admins and Google sign-in for Vertex AI organizations. It also changes permission behavior: accept edits mode now asks before every `mv`, and auto mode blocks flagged browser and simulator MCP actions.
+- Claude Managed Agents gets workload authorization grants (beta). An agent can call an OAuth-protected MCP server as itself, with no secret for you to store. Two new guides cover the feature.
+- Centralized Management is out of beta, with Admin API keys that work across all organizations under a parent organization. The Compliance API Activity Feed also copies sign-in and security-setting activities to each linked organization.
+- Claude Code docs add Desktop-managed MCP list scoping (`desktopMcpServersListScope`), `/plugin install` from a git address, and mobile "start a session from a link" URLs.
+- The Agent SDK adds `askWhenAutoModeCannotCheck` and `decisionClassification` for permission callbacks.
 
 ## New Claude Code versions
 
-### [2.1.339](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/versions/2.1.339.md)
+### [2.1.340](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/versions/2.1.340.md)
 
 #### New features
 
-* Added Haiku 5.5 to `/model` on Bedrock, Vertex and Foundry
-* Added a prompt before a conversation continues on a different account or organization than it started on, plus `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` to turn the account dialog off
-* Added Remote Control, `/background` and `/fork` to Code Mode, and live output for running commands in Remote Control sessions
-* Added warnings that auto mode's built-in safety check is ending, including what changes for hooks that edit tool input
-* Mods: `$.model.complete` and `$.model.stream` accept messages, tools and a `from` option that continues a conversation from its cached prefix
-* VS Code: the new look is the default for new installs (turn off `claudeCode.newLook` to go back). It adds suggested tasks, Find in chat (Ctrl/Cmd+F), session renaming by Claude, MCP input forms, and next/previous session and prompt commands
-* Claude Code on the web: added Copy session ID to the session menu
-* Remote Control: added a folder picker for new sessions at claude.ai/code
+* Added `lockedEffortLevel` to managed settings so admins can lock the effort level for their organization
+* Added Google sign-in in `/login` for Vertex AI organizations managed in the Enterprise Admin Console
+* Added warnings when an organization-configured plugin can't be installed, and when `claude -p` can't save its transcript
+* Gateway: added `managed.require_loaded_settings`, sign-ins plus request IP address and user agent in audit events, and startup warnings for four settings Claude Desktop stops accepting on December 17, 2026
+* Claude Tag: added a Compliance API record when Claude is first added to or used in a Slack channel (Enterprise plans)
+* Claude Code on the web: live output for more commands in some cloud sessions
 
 #### Existing feature improvements
 
-* Subagent launches are less likely to pick a costlier model than the session's
-* Lower memory use, especially in folders with very many files
-* Multiple-choice questions: type on any option to answer in your own words. Option previews and the "Chat about this" row were removed
-* Switching to auto mode mid-reply on a direct connection asks for approval less often
-* Auto mode now asks instead of refusing in more cases when its safety check can't run, including new hosts that sandboxed commands try to reach
-* Better retry behavior on Vertex and Foundry when a server error cuts off a response
-* Binaries are now compiled ahead of time for every platform. They ignore `BUN_INSPECT` and most `BUN_OPTIONS`, and Linux and macOS need a stack limit of at least 540 KB
-* Permission prompts and questions now wait while you have an unsent message
-* Remote Control asks in the terminal before turning on by default. Remove `disableRemoteControl: true` to get it back where it is now off
-* Edits to a plugin loaded from a local marketplace folder ask first in default and accept edits modes
-* `/plugin install <name>@<marketplace>` installs at user scope immediately, and open sessions load newly installed plugins on their own
-* HTTP hooks behind a company proxy with the Bash sandbox on need each hook's host in `sandbox.network.allowedDomains`
-* macOS: computer use requires macOS 14 or later
-* Self-hosted runner (breaking): `--trust-workspace false` and read-only Kubernetes ConfigMap or Secret config are now handled differently. Review your settings before updating
-* Removed auto mode's one-time question before its first read outside the working directories
+* Computer use on macOS 15 or later now works in the background, so you can keep using your Mac (change it under "How Claude uses the apps you allow" in `/config`)
+* Faster diffs for small edits in very large files
+* Windows: about a quarter less memory per session, and faster hook startup on Bedrock, Vertex and Foundry
+* Cloud scheduled tasks search for a page if nobody answers a request to open a web page
+* Accept edits mode now asks before every `mv`. Headless, background and scheduled runs in that mode need an allow rule such as `Bash(mv *)`
+* Auto mode blocks browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them
+* Team or Enterprise logins that expire now usually stop Claude Code instead of continuing on a saved Console sign-in
+* Remote Control stops when the computer signs in to a different account
+* Skills, commands and agents with frontmatter over 64 KB no longer load (`/status` names the file)
+* Windows: Bash commands now treat backslashes the way Git Bash does
+* Self-hosted runner (breaking): sessions use the cloud provider and sign-in command in `managed-settings.json`, billed to your cloud account
+* VS Code: lower memory use, faster first start on macOS 14+, and a start screen showing which recent session needs your input
 
 #### Major bug fixes
 
-* Fixed worktrees being removed while work had just been saved in them or a workflow was running
-* Fixed Edit rewriting every line ending in files that mix CRLF and LF
-* Fixed the first message after a pause or resume being sent and counted twice
-* Fixed recurring scheduled tasks skipping runs and firing extra times on `*/11` and `*/55` schedules
-* Fixed conversations not being saved on encrypted Linux home folders with long project paths
-* Fixed Ctrl+C and Ctrl+D doing nothing at permission prompts, and CJK text pasted at permission prompts being lost
-* Fixed numeric environment variables dropping units (`64k` is now 64000)
-* Fixed Stop hooks receiving an earlier turn's reply in `last_assistant_message`
-* Fixed `.claude.json` being replaced with defaults on Windows when it was online-only in a cloud drive
-* Fixed many VS Code issues: lost queued messages, edits lost when typing in a file Claude is editing, merge conflicts being lost, chat tabs not restoring, and permission prompts ignoring early clicks
-* Reverted the 2.1.337 fix for repeated refused requests at a usage limit in cloud sessions, because it could make Claude restart after Stop
+* Fixed crashes in Intel Linux containers on Apple silicon Macs, with an invalid `~/.claude.json`, and when `NODE_OPTIONS` has `--inspect`
+* Fixed messages missing from a resumed conversation after Claude Code was killed mid-response
+* Fixed hangs when git doesn't respond
+* Fixed pasted text lost on a double paste
+* Fixed MCP tools staying unavailable after a slow remote reply
+* Fixed auto mode refusing many actions that a hook had changed
+* Fixed artifacts that couldn't be published after `/clear`, a rewind or a fork
+* Fixed a killed `grep` or `diff` being reported as "No matches found" or "Files differ"
+* Fixed some plugins being turned off by an update (regression in 2.1.339)
+* Fixed `claude respawn --all` repeating shell commands that had already run
+* Fixed a mistyped `maxEffortLevel` or `forceLoginMethod` in managed settings being silently ignored
+* Remote Control: fixed messages being lost when Claude Code closed before reading them
 
 -----
 
@@ -60,102 +56,199 @@
 
 ### Changed documents
 
-#### [auto-mode-classifier-billing](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/auto-mode-classifier-billing.md) [[Source](https://code.claude.com/docs/en/auto-mode-classifier-billing)]
+#### [agent-sdk/claude-code-features](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/agent-sdk/claude-code-features.md) [[Source](https://code.claude.com/docs/en/agent-sdk/claude-code-features)]
 
-* Classifier requests now count toward token usage unless the API has stopped accepting them. [[line 11](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/auto-mode-classifier-billing.md?plain=1#L11)] [[Source](https://code.claude.com/docs/en/auto-mode-classifier-billing#auto-mode-classifier-request-charges)]
-* New section "Stop approval prompts behind a gateway". When the API stops accepting fallback classifier requests, you approve each action auto mode would check. The fix is to have your gateway pass the server's checks through and restart Claude Code. [[lines 26-33](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/auto-mode-classifier-billing.md?plain=1#L26-L33)] [[Source](https://code.claude.com/docs/en/auto-mode-classifier-billing#stop-approval-prompts-behind-a-gateway)]
-* The `CLAUDE_CODE_AUTO_MODE_SERVER=0` workaround is no longer recommended. The doc now says to remove it if set. [[lines 41-43](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/auto-mode-classifier-billing.md?plain=1#L41-L43)] [[Source](https://code.claude.com/docs/en/auto-mode-classifier-billing#make-the-session-eligible)]
+* Clarified that project and local sources load CLAUDE.md, rules and CLAUDE.local.md from parent directories. [[lines 70-106](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/agent-sdk/claude-code-features.md?plain=1#L70-L106)] [[Source](https://code.claude.com/docs/en/agent-sdk/claude-code-features#control-filesystem-settings-with-settingsources)]
 
-#### [computer-use](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/computer-use.md) [[Source](https://code.claude.com/docs/en/computer-use)]
+#### [agent-sdk/typescript](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/agent-sdk/typescript.md) [[Source](https://code.claude.com/docs/en/agent-sdk/typescript)]
 
-* The CLI now requires macOS 14 or later. [[line 7](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/computer-use.md?plain=1#L7)] [[Source](https://code.claude.com/docs/en/computer-use#let-claude-use-your-computer-from-the-cli)]
-* Reworked the stop instructions: Esc stops the turn and restores hidden apps, and Ctrl+C is the fallback. The per-turn macOS notifications were removed. [[line 118](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/computer-use.md?plain=1#L118)] [[Source](https://code.claude.com/docs/en/computer-use#stop-at-any-time)]
+* New `askWhenAutoModeCannotCheck` option sends tool calls to `canUseTool` when auto mode's safety check doesn't run; the callback gets `autoModeUnchecked: true`. [[line 547](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/agent-sdk/typescript.md?plain=1#L547)] [[Source](https://code.claude.com/docs/en/agent-sdk/typescript#options)]
+* New `decisionClassification` field on `PermissionResult` (`user_temporary`, `user_permanent`, `user_reject`, `config`) sets the `source` reported by the `tool_decision` event. [[lines 1452-1469](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/agent-sdk/typescript.md?plain=1#L1452-L1469)] [[Source](https://code.claude.com/docs/en/agent-sdk/typescript#permissionresult)]
+* New fields: `toolsUsed` on agent output, `lastViewedAt` on artifact output, and `subagent_type`, `workflow_name` and `prompt` on task-started messages. [[line 4198](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/agent-sdk/typescript.md?plain=1#L4198)] [[Source](https://code.claude.com/docs/en/agent-sdk/typescript#agent)]
 
-#### [errors](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/errors.md) [[Source](https://code.claude.com/docs/en/errors)]
+#### [approvals-setup](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/approvals-setup.md) [[Source](https://code.claude.com/docs/en/approvals-setup)]
 
-* The auto mode unavailable guidance no longer suggests `CLAUDE_CODE_AUTO_MODE_SERVER=0`, and points `-p` runs to the auto-approve docs. [[line 946](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/errors.md?plain=1#L946)] [[Source](https://code.claude.com/docs/en/errors#the-server-returned-no-safety-verdict)]
-* Simplified the guidance for interrupted responses to "reply with `continue`". [[line 839](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/errors.md?plain=1#L839)] [[Source](https://code.claude.com/docs/en/errors#the-response-above-may-be-incomplete)]
-* Clarified when a generic spend-limit error appears. [[line 1191](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/errors.md?plain=1#L1191)] [[Source](https://code.claude.com/docs/en/errors#could-not-update-your-spend-limit)]
+* Explains that naming `claude/code_review` in a policy can trigger billed Code Reviews, and lists ways to stop those runs. [[lines 142-149](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/approvals-setup.md?plain=1#L142-L149)] [[Source](https://code.claude.com/docs/en/approvals-setup#control-what-approvals-spends)]
 
-#### [llm-gateway-protocol](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/llm-gateway-protocol.md) [[Source](https://code.claude.com/docs/en/llm-gateway-protocol)]
+#### [artifacts](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/artifacts.md) [[Source](https://code.claude.com/docs/en/artifacts)]
 
-* New section on `fallback_check` in `metadata.user_id`. Claude Code adds `"fallback_check":1` to some of its own classifier requests, and the API can reject them with a `400` error code for organizations where it has stopped accepting them. [[lines 298-303](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/llm-gateway-protocol.md?plain=1#L298-L303)] [[Source](https://code.claude.com/docs/en/llm-gateway-protocol#fallback_check-in-metadatauser_id)]
+* Artifacts can load Google Fonts and scripts from six public CDN hosts. Other external requests are still blocked by the CSP. [[lines 320-412](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/artifacts.md?plain=1#L320-L412)] [[Source](https://code.claude.com/docs/en/artifacts#improve-the-visual-design)]
 
-#### [model-config](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/model-config.md) [[Source](https://code.claude.com/docs/en/model-config)]
+#### [best-practices](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/best-practices.md) [[Source](https://code.claude.com/docs/en/best-practices)]
 
-* New admin setting, "Always start with the default model and effort level", which Owners can turn on to override other default levels. [[line 692](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/model-config.md?plain=1#L692)] [[Source](https://code.claude.com/docs/en/model-config#adjust-effort-level)]
+* Mentions `/code-review` as a fresh-subagent review, and adds a caution that auto mode is a classifier that can be wrong, so "never" rules belong in deny rules or hooks. [[line 246](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/best-practices.md?plain=1#L246)] [[Source](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run)]
+* Notes that `--allowedTools` combined with `--permission-mode dontAsk` refuses other prompting calls in scripts. [[line 544](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/best-practices.md?plain=1#L544)] [[Source](https://code.claude.com/docs/en/best-practices#run-claude-from-a-script)]
 
-#### [monitoring-usage](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/monitoring-usage.md) [[Source](https://code.claude.com/docs/en/monitoring-usage)]
+#### [claude-directory](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/claude-directory.md) [[Source](https://code.claude.com/docs/en/claude-directory)]
 
-* New `delivery.mode` attribute (`mid_turn`) on `user_prompt` events for prompts taken from the queue during a turn. More than one `user_prompt` event can share a `prompt.id`. [[lines 833-846](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/monitoring-usage.md?plain=1#L833-L846)] [[Source](https://code.claude.com/docs/en/monitoring-usage#user-prompt-event)]
-* `ttft_ms` is now defined as the time until the first stream event, which comes before the first token. It was added to the API request event. [[line 925](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/monitoring-usage.md?plain=1#L925)] [[Source](https://code.claude.com/docs/en/monitoring-usage#api-request-event)]
-* Clarified `tool_input` truncation for nesting and large collections, and which MCP calls produce `tool_result` events. [[line 907](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/monitoring-usage.md?plain=1#L907)] [[Source](https://code.claude.com/docs/en/monitoring-usage#tool-result-event)]
+* New "Directory locations" section covering project versus `~/.claude`, and `CLAUDE_CONFIG_DIR`. [[lines 210-218](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/claude-directory.md?plain=1#L210-L218)] [[Source](https://code.claude.com/docs/en/claude-directory#directory-locations)]
+* Scratchpad now documents per-platform temp paths, `CLAUDE_CODE_TMPDIR`, and the `scratchpad_dir` hook field. [[lines 359-367](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/claude-directory.md?plain=1#L359-L367)] [[Source](https://code.claude.com/docs/en/claude-directory#session-scratchpad-directory)]
+* Added `child-logs/`, `session-env/`, and other cleanup entries, and the `claude purge` confirmation prompt. [[lines 316-318](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/claude-directory.md?plain=1#L316-L318)] [[Source](https://code.claude.com/docs/en/claude-directory#cleaned-up-automatically)]
 
-#### [permission-modes](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/permission-modes.md) [[Source](https://code.claude.com/docs/en/permission-modes)]
+#### [common-workflows](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/common-workflows.md) [[Source](https://code.claude.com/docs/en/common-workflows)]
 
-* Replaced the `CLAUDE_CODE_AUTO_MODE_SERVER=0` advice with guidance to have your gateway pass server review through. Explained how `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` interacts with it. [[lines 386-388](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/permission-modes.md?plain=1#L386-L388)] [[Source](https://code.claude.com/docs/en/permission-modes#server-side-classifier-review)]
-* Clarified how sandboxed network access is judged in one review together with the command. [[line 658](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/permission-modes.md?plain=1#L658)] [[Source](https://code.claude.com/docs/en/permission-modes#how-auto-mode-evaluates-actions)]
+* Added a "Plan before editing" entry and a note that Claude Code works in any directory of markdown files, such as a notes vault. [[lines 12-276](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/common-workflows.md?plain=1#L12-L276)] [[Source](https://code.claude.com/docs/en/common-workflows#common-workflows)]
 
-#### [plugins/components](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/plugins/components.md) [[Source](https://code.claude.com/docs/en/plugins/components)]
+#### [context-window](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/context-window.md) [[Source](https://code.claude.com/docs/en/context-window)]
 
-* New "Configure a slow language server" section on `startupTimeout`, `requestTimeout` and `maxRestarts` for LSP servers. [[lines 457-463](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/plugins/components.md?plain=1#L457-L463)] [[Source](https://code.claude.com/docs/en/plugins/components#configure-a-slow-language-server)]
+* In fullscreen mode, `/context all` shows the per-file list. [[line 99](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/context-window.md?plain=1#L99)] [[Source](https://code.claude.com/docs/en/context-window#check-your-own-session)]
 
-#### [plugins/mods/overview](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/plugins/mods/overview.md) [[Source](https://code.claude.com/docs/en/plugins/mods/overview)]
+#### [deep-links](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/deep-links.md) [[Source](https://code.claude.com/docs/en/deep-links)]
 
-* Built-in mods now appear on a **Built-in** tab in `/plugin` (v2.1.333 and later). The doc also shows how to check that the `cc-plugin-sec-default` guard is loaded. [[lines 77-82](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/plugins/mods/overview.md?plain=1#L77-L82)] [[Source](https://code.claude.com/docs/en/plugins/mods/overview#what-a-mod-can-reach)]
+* New section pointing to mobile session links. [[line 170](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/deep-links.md?plain=1#L170)] [[Source](https://code.claude.com/docs/en/deep-links#open-a-session-in-the-claude-mobile-app)]
 
-#### [remote-control](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/remote-control.md) [[Source](https://code.claude.com/docs/en/remote-control)]
+#### [desktop](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/desktop.md) [[Source](https://code.claude.com/docs/en/desktop)]
 
-* Reorganized how to bring back a session. In the desktop app and VS Code, run `/remote-control` to reattach. In the terminal, use `--continue` or `--resume`, and run `/remote-control` in a second terminal to move Remote Control there. [[lines 235-240](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/remote-control.md?plain=1#L235-L240)] [[Source](https://code.claude.com/docs/en/remote-control#resume-sessions-after-stopping-the-server)]
+* New managed setting `desktopMcpServersListScope`. [[line 2326](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/desktop.md?plain=1#L2326)] [[Source](https://code.claude.com/docs/en/desktop#managed-settings)]
+* Notes that artifacts can load fonts and libraries from third-party hosts. [[line 2525](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/desktop.md?plain=1#L2525)] [[Source](https://code.claude.com/docs/en/desktop#network-access-requirements)]
 
-#### [ship-command](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/ship-command.md) [[Source](https://code.claude.com/docs/en/ship-command)]
+#### [env-vars](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/env-vars.md) [[Source](https://code.claude.com/docs/en/env-vars)]
 
-* `/ship` watches now work on native Windows with Git for Windows and Claude Code v2.1.339 or later. [[lines 48-58](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/ship-command.md?plain=1#L48-L58)] [[Source](https://code.claude.com/docs/en/ship-command#prerequisites-for-ship-and-steward)]
-* `Bash(git push *)` ask rules now also apply to forms such as `git -c ... push`. Rules are checked at the start of each turn, and the watch waits for your answer when one prompts. [[lines 266-267](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/ship-command.md?plain=1#L266-L267)] [[Source](https://code.claude.com/docs/en/ship-command#permission-rules-and-hooks-that-apply-to-ship-and-steward)]
+* New `CLAUDE_CODE_WEBFETCH_SILENCE_MS` (WebFetch no-data timeout) and `IS_DEMO` (hides email and organization name). [[lines 448-500](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/env-vars.md?plain=1#L448-L500)] [[Source](https://code.claude.com/docs/en/env-vars#variables)]
 
-#### [ship-command-troubleshooting](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/ship-command-troubleshooting.md) [[Source](https://code.claude.com/docs/en/ship-command-troubleshooting)]
+#### [errors](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/errors.md) [[Source](https://code.claude.com/docs/en/errors)]
 
-* New "Save a git sign-in for a watch" section covering `terminal prompts disabled` and `Cannot prompt because user interactivity has been disabled`, with `gh auth setup-git` and credential helper steps. [[lines 217-229](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/ship-command-troubleshooting.md?plain=1#L217-L229)] [[Source](https://code.claude.com/docs/en/ship-command-troubleshooting#messages-during-a-watch)]
-* New watch messages (`has stalled`, `is waiting. Claude's last turn`) and updated stop-reason guidance. [[lines 176-190](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/ship-command-troubleshooting.md?plain=1#L176-L190)] [[Source](https://code.claude.com/docs/en/ship-command-troubleshooting#a-watch-stopped)]
-* Native Windows is no longer a blanket "no watch" case. It needs Git for Windows and v2.1.339 or later. [[line 161](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/ship-command-troubleshooting.md?plain=1#L161)] [[Source](https://code.claude.com/docs/en/ship-command-troubleshooting#cases-where-no-watch-can-start)]
+* New entries for "Trusted devices now required" and the WebFetch "No data for <n>s" error. [[lines 96-491](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/errors.md?plain=1#L96-L491)] [[Source](https://code.claude.com/docs/en/errors#find-your-error)]
 
-#### [tools-reference](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/tools-reference.md) [[Source](https://code.claude.com/docs/en/tools-reference)]
+#### [features-overview](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/features-overview.md) [[Source](https://code.claude.com/docs/en/features-overview)]
 
-* The `/feedback` queue review now offers "Send feedback, report only" or "Send feedback with transcript" instead of a `yes`/`no` transcript toggle. The report also includes metadata such as the session ID. [[lines 592-605](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/tools-reference.md?plain=1#L592-L605)] [[Source](https://code.claude.com/docs/en/tools-reference#review-and-edit-a-draft)]
+* Rewrote the precedence section: CLAUDE.md and hooks all apply, while same-name skills, subagents and MCP servers resolve to one, with organization-managed ones winning. [[lines 189-198](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/features-overview.md?plain=1#L189-L198)] [[Source](https://code.claude.com/docs/en/features-overview#precedence-among-personal-project-and-organization-features)]
 
-#### [vs-code](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/vs-code.md) [[Source](https://code.claude.com/docs/en/vs-code)]
+#### [how-claude-code-works](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/how-claude-code-works.md) [[Source](https://code.claude.com/docs/en/how-claude-code-works)]
 
-* The session history **Web** tab is now the **Cloud** tab (before v2.1.333, Web). [[lines 338-352](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/vs-code.md?plain=1#L338-L352)] [[Source](https://code.claude.com/docs/en/vs-code#resume-cloud-sessions-from-claudeai)]
-* Command menu items are no longer grouped by section names such as Customize or Context. [[lines 154-178](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/vs-code.md?plain=1#L154-L178)] [[Source](https://code.claude.com/docs/en/vs-code#use-the-prompt-box)]
-* Rewrote the TLS-inspecting proxy troubleshooting for dictation and the Cloud tab with new error messages and retry steps. [[lines 1128-1165](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/claude-code/vs-code.md?plain=1#L1128-L1165)] [[Source](https://code.claude.com/docs/en/vs-code#dictation-or-the-cloud-tab-fails-behind-a-tls-inspecting-proxy)]
+* Clarified execution environment versus interface, added Plan to the permission modes list, and linked to model configuration. [[lines 23-163](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/how-claude-code-works.md?plain=1#L23-L163)] [[Source](https://code.claude.com/docs/en/how-claude-code-works#models)]
+
+#### [keybindings](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/keybindings.md) [[Source](https://code.claude.com/docs/en/keybindings)]
+
+* New `PermissionPrompt` context and `permissionPrompt:reportUnwanted` action (Ctrl+X R, Ctrl+X Ctrl+R) for reporting unwanted permission prompts, plus unbind instructions. [[lines 51-189](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/keybindings.md?plain=1#L51-L189)] [[Source](https://code.claude.com/docs/en/keybindings#contexts)]
+
+#### [llm-gateway-protocol](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/llm-gateway-protocol.md) [[Source](https://code.claude.com/docs/en/llm-gateway-protocol)]
+
+* Documents auto mode's server-side classifier review: the `anthropic-beta` value and `safeguards` body field that gateways must pass through, and how `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` interacts with it. [[lines 223-325](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/llm-gateway-protocol.md?plain=1#L223-L325)] [[Source](https://code.claude.com/docs/en/llm-gateway-protocol#beta-header-and-body-field-pairs)]
+
+#### [managed-mcp](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/managed-mcp.md) [[Source](https://code.claude.com/docs/en/managed-mcp)]
+
+* New section on how managed allow/deny lists apply to servers users add to Claude Desktop, controlled by `desktopMcpServersListScope`. [[lines 516-528](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/managed-mcp.md?plain=1#L516-L528)] [[Source](https://code.claude.com/docs/en/managed-mcp#how-managed-lists-apply-to-servers-users-add-to-claude-desktop)]
+* Clarified what an empty `managed-mcp.json` blocks and which in-process servers still load. [[lines 47-140](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/managed-mcp.md?plain=1#L47-L140)] [[Source](https://code.claude.com/docs/en/managed-mcp#exclusive-control-with-managed-mcpjson)]
+
+#### [managed-settings](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/managed-settings.md) [[Source](https://code.claude.com/docs/en/managed-settings)]
+
+* Added the `pluginTrustMessage` setting to the table. [[line 450](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/managed-settings.md?plain=1#L450)] [[Source](https://code.claude.com/docs/en/managed-settings#keys-only-a-managed-source-can-set)]
+
+#### [memory](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/memory.md) [[Source](https://code.claude.com/docs/en/memory)]
+
+* Imports skip code spans and fenced code blocks, so wrapping a path in backticks keeps it literal. [[line 110](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/memory.md?plain=1#L110)] [[Source](https://code.claude.com/docs/en/memory#import-additional-files)]
+* Worked example of which CLAUDE.md files load at launch versus on demand, with a diagram; clarified ordering and the filesystem root being skipped. [[lines 140-156](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/memory.md?plain=1#L140-L156)] [[Source](https://code.claude.com/docs/en/memory#how-claudemd-files-load)]
+* `.claude/rules/` supports symlinks. [[line 264](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/memory.md?plain=1#L264)] [[Source](https://code.claude.com/docs/en/memory#share-rules-across-projects-with-symlinks)]
+* Clarified when `AGENTS.md` is read instead of `CLAUDE.md`. [[lines 378-383](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/memory.md?plain=1#L378-L383)] [[Source](https://code.claude.com/docs/en/memory#when-claude-code-reads-agentsmd)]
+
+#### [mobile](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/mobile.md) [[Source](https://code.claude.com/docs/en/mobile)]
+
+* New "Start a session from a link" section: `claude.ai/code/new` URL parameters `q`/`prompt`, `repo`, `branch`, `mode` and `model`, and when the app ignores `model`. [[lines 69-98](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/mobile.md?plain=1#L69-L98)] [[Source](https://code.claude.com/docs/en/mobile#start-a-session-from-a-link)]
+
+#### [monitoring-usage](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/monitoring-usage.md) [[Source](https://code.claude.com/docs/en/monitoring-usage)]
+
+* The `tool_decision` event source can now be `config` when an SDK callback sets `decisionClassification: "config"`. [[line 1062](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/monitoring-usage.md?plain=1#L1062)] [[Source](https://code.claude.com/docs/en/monitoring-usage#tool-decision-event)]
+
+#### [network-config](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/network-config.md) [[Source](https://code.claude.com/docs/en/network-config)]
+
+* Lists the six CDN hosts artifacts may load libraries from, and warns that a blocked library has no fallback. [[lines 288-297](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/network-config.md?plain=1#L288-L297)] [[Source](https://code.claude.com/docs/en/network-config#third-party-hosts-for-artifact-fonts-and-libraries)]
+
+#### [permission-modes](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/permission-modes.md) [[Source](https://code.claude.com/docs/en/permission-modes)]
+
+* New "Reads outside the working directories" section: auto mode reads such files without a prompt by default. [[line 530](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/permission-modes.md?plain=1#L530)] [[Source](https://code.claude.com/docs/en/permission-modes#reads-outside-the-working-directories)]
+
+#### [permissions](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/permissions.md) [[Source](https://code.claude.com/docs/en/permissions)]
+
+* Documents `permissions.blockReadsOutsideWorkingDirectories`, which makes file tools refuse reads outside the working directories. [[line 714](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/permissions.md?plain=1#L714)] [[Source](https://code.claude.com/docs/en/permissions#block-file-tool-reads-and-writes-outside-the-working-directories)]
+
+#### [plugins/cli-reference](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/plugins/cli-reference.md) [[Source](https://code.claude.com/docs/en/plugins/cli-reference)]
+
+* New `/plugin help` (v2.1.337+), `/plugin install <git address>`, and an `errors` field in JSON output. [[lines 338-886](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/plugins/cli-reference.md?plain=1#L338-L886)] [[Source](https://code.claude.com/docs/en/plugins/cli-reference#json-output)]
+
+#### [plugins/install](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/plugins/install.md) [[Source](https://code.claude.com/docs/en/plugins/install)]
+
+* New "Install from a git address" section: `/plugin install owner/repo` installs at user scope. [[lines 233-244](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/plugins/install.md?plain=1#L233-L244)] [[Source](https://code.claude.com/docs/en/plugins/install#install-from-a-git-address)]
+* The install summary now says whether the plugin is usable yet, and a "Configure options" action was added. [[lines 66-290](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/plugins/install.md?plain=1#L66-L290)] [[Source](https://code.claude.com/docs/en/plugins/install#install-a-plugin)]
+
+#### [plugins/org](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/plugins/org.md) [[Source](https://code.claude.com/docs/en/plugins/org)]
+
+* New `pluginTrustMessage` policy key appends custom text to the trust warning. [[line 190](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/plugins/org.md?plain=1#L190)] [[Source](https://code.claude.com/docs/en/plugins/org#control-matrix)]
+
+#### [plugins/troubleshooting](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/plugins/troubleshooting.md) [[Source](https://code.claude.com/docs/en/plugins/troubleshooting)]
+
+* "Marketplace not found" now covers git-address installs, and the VS Code form for required `userConfig` options. [[lines 123-1048](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/plugins/troubleshooting.md?plain=1#L123-L1048)] [[Source](https://code.claude.com/docs/en/plugins/troubleshooting#marketplace-name-not-found)]
+
+#### [remote-control](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/remote-control.md) [[Source](https://code.claude.com/docs/en/remote-control)]
+
+* Detailed how `remoteControlAtStartup` behaves by settings source (user, managed, server-managed, project/local) and how `off` and `default` choices work. [[lines 202-217](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/remote-control.md?plain=1#L202-L217)] [[Source](https://code.claude.com/docs/en/remote-control#enable-remote-control-for-all-sessions)]
+* New troubleshooting entry "Trusted devices now required". [[line 557](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/remote-control.md?plain=1#L557)] [[Source](https://code.claude.com/docs/en/remote-control#trusted-devices-now-required-run-remote-control-to-start-a-new-session)]
+
+#### [sandboxing](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/sandboxing.md) [[Source](https://code.claude.com/docs/en/sandboxing)]
+
+* Clarified which sandbox settings still apply from a developer's own settings under an admin-required sandbox. [[line 783](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/sandboxing.md?plain=1#L783)] [[Source](https://code.claude.com/docs/en/sandboxing#repository-settings-under-an-admin-required-sandbox)]
+
+#### [settings](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/settings.md) [[Source](https://code.claude.com/docs/en/settings)]
+
+* `disableRemoteControl: true` from any scope is honored even over a managed `false` (v2.1.339+), and `remoteControlAtStartup` project/local rules were clarified. [[lines 323-330](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/settings.md?plain=1#L323-L330)] [[Source](https://code.claude.com/docs/en/settings#exceptions-to-managed-settings-precedence)]
+* Added a `/status` tip for finding which managed source applies. [[line 94](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/settings.md?plain=1#L94)] [[Source](https://code.claude.com/docs/en/settings#check-what-your-organization-enforces)]
+
+#### [settings-reference](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/settings-reference.md) [[Source](https://code.claude.com/docs/en/settings-reference)]
+
+* New `desktopMcpServersListScope` setting (`code`, `all`, `off`) with an example. [[lines 4554-4575](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/settings-reference.md?plain=1#L4554-L4575)] [[Source](https://code.claude.com/docs/en/settings-reference#desktopmcpserverslistscope)]
+* `excludedCommands` merging now depends on whether the sandbox is admin-required; repo settings are ignored in that case. [[lines 1415-1419](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/settings-reference.md?plain=1#L1415-L1419)] [[Source](https://code.claude.com/docs/en/settings-reference#sandboxexcludedcommands)]
+* `pluginTrustMessage`, `disableRemoteControl` and `remoteControlAtStartup` entries updated. [[lines 4015-5153](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/settings-reference.md?plain=1#L4015-L5153)] [[Source](https://code.claude.com/docs/en/settings-reference#plugintrustmessage)]
+
+#### [vs-code](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/vs-code.md) [[Source](https://code.claude.com/docs/en/vs-code)]
+
+* New prompt cache clock showing time left before the cache expires. [[lines 183-186](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/vs-code.md?plain=1#L183-L186)] [[Source](https://code.claude.com/docs/en/vs-code#use-the-prompt-box)]
+* With New Look on (v2.1.334+), `mermaid` blocks render as diagrams. [[line 285](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/vs-code.md?plain=1#L285)] [[Source](https://code.claude.com/docs/en/vs-code#mermaid-diagrams-in-responses)]
+* New "Rewind session to here" checkpoint option. [[line 382](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/vs-code.md?plain=1#L382)] [[Source](https://code.claude.com/docs/en/vs-code#rewind-with-checkpoints)]
+* New shortcuts: Go to Previous/Next Prompt, Next/Previous Session, and Review Session Changes. [[lines 700-711](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/vs-code.md?plain=1#L700-L711)] [[Source](https://code.claude.com/docs/en/vs-code#vs-code-commands-and-shortcuts)]
+* New `respectGitIgnore` setting for @-mention suggestions. [[line 818](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/vs-code.md?plain=1#L818)] [[Source](https://code.claude.com/docs/en/vs-code#extension-settings)]
+* Plugin install form for required options, with masked secrets. [[lines 525-527](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/vs-code.md?plain=1#L525-L527)] [[Source](https://code.claude.com/docs/en/vs-code#install-plugins)]
+* New troubleshooting for the "managed by your organization and must be completed in the terminal" sign-in message and for rebinding `Claude Code: Focus Input`. [[lines 858-1058](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/claude-code/vs-code.md?plain=1#L858-L1058)] [[Source](https://code.claude.com/docs/en/vs-code#sign-in-to-a-claude-apps-gateway)]
 
 -----
 
 ## API changes
 
+### New Documents
+
+#### [managed-agents/accept-workload-authorization-grants](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/managed-agents/accept-workload-authorization-grants.md) [[Source](https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants)]
+
+Guide for MCP server owners on setting up an OAuth authorization server and an MCP server so that Claude Managed Agents can access them through workload authorization grants (beta).
+
+#### [managed-agents/workload-authorization-grants](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/managed-agents/workload-authorization-grants.md) [[Source](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants)]
+
+New beta feature, part of agent identity, that lets a Managed Agent call an OAuth-protected MCP server as itself, with no secret for you to store. Access is by request.
+
+#### [api/beta/user_profiles/eligibility_lists](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/api/beta/user_profiles/eligibility_lists.md) [[Source](https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists)]
+
+New API reference for user profile eligibility lists, with list, retrieve and download endpoints (`eligibility_lists/list`, `eligibility_lists/retrieve`, `eligibility_lists/download`). Only platforms that Anthropic has approved can call them.
+
 ### Changed documents
 
-#### [api/beta/organization/workspaces](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/api/beta/organization/workspaces.md) [[Source](https://platform.claude.com/docs/en/api/beta/organization/workspaces)]
+#### [home](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/home.md) [[Source](https://platform.claude.com/docs/en/home)]
 
-* The List Workspaces endpoint gets a `user_profile_ids` filter (up to 10 IDs, not usable with `before_id`). The same change appears in the non-beta workspaces docs and the SDK reference pages. [[lines 50-55](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/api/beta/organization/workspaces.md?plain=1#L50-L55)] [[Source](https://platform.claude.com/docs/en/api/beta/organization/workspaces#query-parameters)]
-* A user profile attached to a Workspace can't be deleted until every Workspace that has it is archived. This replaces "only deleting the user profile clears it". [[line 677](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/api/beta/organization/workspaces.md?plain=1#L677)] [[Source](https://platform.claude.com/docs/en/api/beta/organization/workspaces#body-parameters)]
+* What's new list updated with the December 8 items: Centralized Management, Compliance activity copies, and workload authorization grants. [[lines 284-287](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/home.md?plain=1#L284-L287)] [[Source](https://platform.claude.com/docs/en/home#whats-new)]
 
-#### [managed-agents/self-hosted/agent-identity](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/agent-identity.md) [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity)]
+#### [manage-claude/admin-api-keys](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/manage-claude/admin-api-keys.md) [[Source](https://platform.claude.com/docs/en/manage-claude/admin-api-keys)]
 
-* Receivers should accept an agent's tokens before the agent starts sending them. [[line 19](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/agent-identity.md?plain=1#L19)] [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#agent-identity)]
-* New rules for changing the signing key: planned rotation, a leaked key, what receivers must do, and rollbacks. [[lines 71-80](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/agent-identity.md?plain=1#L71-L80)] [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#set-up-the-issuer)]
-* Receivers must check that an access rule allows the `agent_id`, and subagents need rules for their own IDs. [[line 129](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/agent-identity.md?plain=1#L129)] [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#what-the-receiver-checks)]
+* New "Keys under Centralized Management" section. Cross-organization keys are created at admin.claude.com, and the roles required depend on the key's scopes. Replacement scopes for `read:org_audit` are listed. [[lines 222-233](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/manage-claude/admin-api-keys.md?plain=1#L222-L233)] [[Source](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#keys-under-centralized-management)]
 
-#### [managed-agents/self-hosted/configuration-reference](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/configuration-reference.md) [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference)]
+#### [manage-claude/compliance-activity-feed](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/manage-claude/compliance-activity-feed.md) [[Source](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed)]
 
-* New "Apply a change to the settings file" section with restart and verification steps for Docker Compose and Kubernetes, including a warning that `helm upgrade` can drop values you leave out. [[lines 24-38](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/configuration-reference.md?plain=1#L24-L38)] [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file)]
-* Warning against setting an environment variable for a setting that belongs in the settings file. [[line 41](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/configuration-reference.md?plain=1#L41)] [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#pass-a-credential-to-the-compose-stack)]
-* Expanded the `published_key_files` and `jwks_uri` descriptions for key rotation. [[lines 227-229](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/configuration-reference.md?plain=1#L227-L229)] [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#agent-identity)]
+* New "Activities copied to each organization" section: sign-in, sign-out and security-setting activities are copied to linked organizations, visible to single-organization keys but not to parent keys. [[lines 182-204](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/manage-claude/compliance-activity-feed.md?plain=1#L182-L204)] [[Source](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#activities-copied-to-each-organization)]
+* Pages can hold fewer than `limit` activities while `has_more` is true, so keep paging. Filtering by `organization_ids[]` excludes account-level activities. [[lines 61-96](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/manage-claude/compliance-activity-feed.md?plain=1#L61-L96)] [[Source](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#filter-activities)]
+* `user_actor` does not always mean the user acted, and memory activities with IP `0.0.0.0` mean no address was recorded. [[lines 166-170](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/manage-claude/compliance-activity-feed.md?plain=1#L166-L170)] [[Source](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#understand-the-activity-object)]
 
-#### [managed-agents/self-hosted/differences](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/differences.md) [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences)]
+#### [managed-agents/environments](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/managed-agents/environments.md) [[Source](https://platform.claude.com/docs/en/managed-agents/environments)]
 
-* Two new differences. A new session that can't connect to an MCP server can stay without its tools. Archiving a vault or credential can leave the secret in the database or secret manager, so delete it instead. [[lines 45-46](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/differences.md?plain=1#L45-L46)] [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#features-that-behave-differently)]
+* New "Risks of allowed hosts" section: host-based network access can let a prompt injection exfiltrate files, with mitigations (`always_ask`/`auto` bash policy, minimal `allowed_hosts`). [[lines 670-690](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/managed-agents/environments.md?plain=1#L670-L690)] [[Source](https://platform.claude.com/docs/en/managed-agents/environments#risks-of-allowed-hosts)]
+* New "Go modules" section: limited networking only allows some `GET`/`HEAD` requests to Go module services, and `proxy.golang.org` and `sum.golang.org` are now in the package manager hosts list. [[lines 663-695](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/managed-agents/environments.md?plain=1#L663-L695)] [[Source](https://platform.claude.com/docs/en/managed-agents/environments#package-manager-hosts)]
 
-#### [managed-agents/self-hosted/upgrade](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/upgrade.md) [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade)]
+#### [release-notes/overview](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/release-notes/overview.md) [[Source](https://platform.claude.com/docs/en/release-notes/overview)]
 
-* Backup steps now warn that `age` overwrites an earlier backup with the same name after `-o`, and this applies to every upgrade except a patch. [[lines 78-113](https://github.com/gpambrozio/ClaudeDocs/blob/ae90677b40c38134c3566016643deb8ee22033a3/docs-md/api/managed-agents/self-hosted/upgrade.md?plain=1#L78-L113)] [[Source](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#upgrade-on-kubernetes)]
+* December 8 entries: Centralized Management out of beta, Compliance API Activity Feed organization copies, and workload authorization grants in beta. [[lines 15-20](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/release-notes/overview.md?plain=1#L15-L20)] [[Source](https://platform.claude.com/docs/en/release-notes/overview#december-8-2026)]
+* Compliance Activity Feed now records a `system_actor` (`memory-migration`) on memory activities from the legacy memory migration. [[line 219](https://github.com/gpambrozio/ClaudeDocs/blob/bf29f493e6025cc76d3fd36793ee6cf13e10ceec/docs-md/api/release-notes/overview.md?plain=1#L219)] [[Source](https://platform.claude.com/docs/en/release-notes/overview#september-28-2026)]
