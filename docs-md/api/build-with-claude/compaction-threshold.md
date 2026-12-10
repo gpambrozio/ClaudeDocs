@@ -67,6 +67,19 @@ On subsequent requests, append the response to your messages. The API automatica
 
 ![Compaction flow: when input tokens reach the trigger, Claude writes a summary into a compaction block and continues](https://platform.claude.com/docs/images/compaction-flow.svg)
 
+* Where each step runs
+  * Server
+    * Server steps
+      * Input tokens exceed trigger threshold
+      * Conversation is summarized
+      * Compaction block created with summary
+      * Response continues with compacted context
+  * next request
+    * Client
+    * Client steps
+      * Append response to messages
+* Messages before the compaction block are dropped on next request
+
 ## Basic usage
 
 Enable compaction by adding the `compact_20260112` strategy to `context_management.edits` in your Messages API request.
@@ -1664,6 +1677,8 @@ When the API receives a `compaction` block, all content blocks before it are ign
 * Keep the original messages in your list and let the API handle removing the compacted content
 * Manually drop the compacted messages and only include the compaction block onward
 
+With async tools, only the first option is always safe because a tool call can still be running at the `compaction` block. Before you drop messages, see [When an async tool call is still running](compaction-threshold.md#when-an-async-tool-call-is-still-running).
+
 If no summary is generated, the block’s `content` is `null` and the API ignores the block. Nothing is compacted, so keep the original messages.
 
 Thinking blocks from before a `compaction` block aren’t carried forward, so the summary is all the model has of that earlier work. If you write your own `instructions`, tell the model what the summary must retain; see [Tell the model what to preserve in compaction summaries](prompt-engineering/prompting-claude-fable-5-1.md#tell-the-model-what-to-preserve-in-compaction-summaries).
@@ -2315,6 +2330,8 @@ A [message thread](message-threads.md) accepts the `compact_20260112` edit in on
 
 A thread is append-only, so you can’t replace its earlier turns with a summary. The API doesn’t store the response that contains the `compaction` block, so you can’t append that response and continue the thread. Instead, start a new thread from the summary. For create requests, continue requests, and replay, see [How message threads work](message-threads.md#how-message-threads-work).
 
+With async tools, a new thread from the summary can’t accept the later results of a tool call that’s still running. Before you follow these steps, see [When an async tool call is still running](compaction-threshold.md#when-an-async-tool-call-is-still-running).
+
 Follow these steps:
 
 1. Send the edit and the beta headers `message-threads-2026-08-12` and `compact-2026-01-12` on every request of the thread, starting with the create request. They are fixed fields, so keep them the same, `trigger` included (see [What to send on each request](message-threads.md#what-to-send)). Below the trigger, the thread works as usual.
@@ -2367,8 +2384,36 @@ Don’t start a thread from a block whose `content` is `null`. The API ignores s
 Do one of the following:
 
 * Send the same request again. For a continue request, keep the same `previous_message_id`. The API makes another summary call, which might fail again, for example when the request has `tools` (see [Current limitations](compaction-threshold.md#current-limitations)). If `stop_reason` is `"refusal"`, the same request might be refused again, so prefer the other two options.
-* Write your own summary (see [Compact a conversation](message-threads.md#compaction)).
+* Write your own summary (see [Compact a conversation](message-threads.md#compaction)). With async tools, don’t use this option while a tool call is running: see [When an async tool call is still running](compaction-threshold.md#when-an-async-tool-call-is-still-running).
 * Send the full conversation without `thread`. That request accepts `instructions`.
+
+### When an async tool call is still running
+
+With [async tools](../agents-and-tools/tool-use/async-tools.md), a tool call can still be running at the `compaction` block. An async call can have several `tool_result` blocks, and it’s running while the latest one before the `compaction` block has `status: "running"`.
+
+In that case, pass the block back as usual and keep all the original messages before it. Keep them even after the call ends. The call then accepts its later results as usual with or without a summary in the block. Claude still receives the call and its latest result. Of those messages, only that call and that result count toward input tokens if the block has a summary. Without those messages, the API can’t pair the call’s later `tool_result` blocks with the call, and the request returns the [`unexpected tool_use_id` error](../agents-and-tools/tool-use/async-tool-errors.md#unexpected-tool-use-id-found-in-tool-result-blocks).
+
+If a later `compaction` block has a summary and no call was running at it, you can drop all the messages before that later block. That also undoes any [`tool_addition` or `tool_removal` block](mid-conversation-system-messages.md#mid-conversation-tool-changes) among them.
+
+#### On a message thread
+
+Each time a response contains a `compaction` block, do the following after step 3 and before step 4 of [Message threads](compaction-threshold.md#message-threads):
+
+* Look for a tool call whose latest `tool_result` block has `status: "running"`. Search your own copy of every message that you sent on the thread, including the request that reached the trigger.
+* If you find one, skip steps 4 and 5. Send the full conversation without `thread` but still with the edit: keep the messages before the block and pass the block back after them. Go on without `thread` until a later `compaction` block has a summary and no call is running at it. Then, take steps 4 and 5 from that block. [Async tools on a message thread](../agents-and-tools/tool-use/async-tools-with-other-features.md#async-tools-on-a-message-thread) has the other rules for threads.
+
+A new thread that starts from the block can’t accept such a call’s later results even if you add the call’s turns after the block. Such a thread keeps no record of running calls. If the block has a summary, the API serves a create request that keeps the messages before the block. But it doesn’t store that request as a thread, and the response doesn’t say so. Each continue request after it returns a 404 error.
+
+If the block has no summary (see [When a thread gets no summary](compaction-threshold.md#when-a-thread-gets-no-summary)), don’t write your own while a call is running. A thread that starts from your summary doesn’t contain the call, so the call’s later results have no call to answer. Sending the same request again or sending the full conversation without `thread` keeps the call. If `stop_reason` is `"refusal"`, send the full conversation without `thread`.
+
+#### When you keep only the last messages
+
+The second example in [Examples](compaction-threshold.md#examples) replaces your message list with the block and the last three messages. Before it does, run two more checks at each compaction:
+
+* Check whether a tool call was still running at the `compaction` block. The start of [When an async tool call is still running](compaction-threshold.md#when-an-async-tool-call-is-still-running) describes this check.
+* Check whether one of the last three messages has a `tool_result` block for a call from before them.
+
+In either case, the calls need the original messages, so keep your list, append the response, and continue the request. The sample in [Pausing after compaction](compaction-threshold.md#pausing-after-compaction) shows those last two steps. Find the block as the second example does rather than by `stop_reason`.
 
 ### Token counting
 
@@ -2846,6 +2891,8 @@ To avoid the failure, do one of the following:
 * **Don’t reinsert earlier turns:** Let the API summarize everything.
 
 On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those two models, strip the blocks.
+
+With async tools, the next example needs two more checks at each compaction: see [When you keep only the last messages](compaction-threshold.md#when-you-keep-only-the-last-messages).
 
 Here’s an example that uses `pause_after_compaction` to preserve the prior exchange and the current user message (three messages total) instead of summarizing them. It keeps their text and tool blocks unchanged, removes the `thinking` and `redacted_thinking` blocks from the preserved assistant turn, and drops that turn if nothing else is left:
 
@@ -3520,7 +3567,11 @@ Threshold compaction is in beta on select models and eligible for zero data rete
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md), [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](claude-in-microsoft-foundry.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
+| Beta | Claude API | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
+| Beta | [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
+| Beta | [Claude Platform on AWS](claude-platform-on-aws.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
+| Beta | [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
+| Beta | [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md) | [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md) |
 | Beta | [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
 | Beta | [Amazon Bedrock](claude-in-amazon-bedrock.md) | [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md) |
 
@@ -3531,7 +3582,8 @@ Threshold compaction is in beta on select models and eligible for zero data rete
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Haiku 4.5](../models/haiku-4-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
+| Beta | Claude API | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Haiku 4.5](../models/haiku-4-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
+| Beta | [Claude Platform on AWS](claude-platform-on-aws.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Haiku 4.5](../models/haiku-4-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
 | Beta | [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Haiku 4.5](../models/haiku-4-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
 
 ### Required beta headers

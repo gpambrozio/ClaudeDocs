@@ -7,6 +7,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/sessions/update
 
 # Update Session
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/sessions/update.md) of this page.
+
 `$client->beta->sessions->update(string sessionID, ?BetaManagedAgentsSessionAgentUpdate agent, ?BetaManagedAgentsBudgetLimit budget, ?array<string,string> metadata, ?string title, ?list<string> vaultIDs, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsSession`
 
 **POST** `/v1/sessions/{session_id}`
@@ -62,6 +64,10 @@ Update Session
   - `?\Datetime archivedAt`
 
     When the session was archived. Null if not archived.
+
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
 
   - `?BetaManagedAgentsBudgetLimit budget`
 
@@ -216,6 +222,9 @@ var_dump($betaManagedAgentsSession);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

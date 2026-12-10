@@ -273,6 +273,22 @@ Create Deployment
 
   minLength: 1, maxLength: 256
 
+- `--async-tools: optional BetaManagedAgentsSessionAsyncToolsParams`
+
+  Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Defaults to `{"type": "disabled"}`.
+
+  - `beta_managed_agents_session_async_tools_enabled_params: object`
+
+    The agent can keep working while its tool calls run.
+
+    - `type: "enabled"`
+
+  - `beta_managed_agents_session_async_tools_disabled_params: object`
+
+    The agent waits for the results of its tool calls before resuming work.
+
+    - `type: "disabled"`
+
 - `--budget: optional BetaManagedAgentsBudgetLimit`
 
   Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
@@ -517,7 +533,11 @@ Create Deployment
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -602,6 +622,22 @@ Create Deployment
     Time the deployment was archived. Null if not archived.
 
     format: date-time
+
+  - `async_tools: BetaManagedAgentsSessionAsyncToolsEnabled or BetaManagedAgentsSessionAsyncToolsDisabled`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+    - `beta_managed_agents_session_async_tools_enabled: object`
+
+      The agent can keep working while its tool calls run.
+
+      - `type: "enabled"`
+
+    - `beta_managed_agents_session_async_tools_disabled: object`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `type: "disabled"`
 
   - `created_at: string`
 
@@ -1116,6 +1152,9 @@ ant beta:deployments create \
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -1308,7 +1347,11 @@ List Deployments
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -1397,6 +1440,22 @@ List Deployments
       Time the deployment was archived. Null if not archived.
 
       format: date-time
+
+    - `async_tools: BetaManagedAgentsSessionAsyncToolsEnabled or BetaManagedAgentsSessionAsyncToolsDisabled`
+
+      Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+      - `beta_managed_agents_session_async_tools_enabled: object`
+
+        The agent can keep working while its tool calls run.
+
+        - `type: "enabled"`
+
+      - `beta_managed_agents_session_async_tools_disabled: object`
+
+        The agent waits for the results of its tool calls before resuming work.
+
+        - `type: "disabled"`
 
     - `created_at: string`
 
@@ -1913,6 +1972,9 @@ ant beta:deployments list
         "version": 1
       },
       "archived_at": null,
+      "async_tools": {
+        "type": "disabled"
+      },
       "created_at": "2026-03-15T10:00:00Z",
       "description": "Compiles yesterday's orders into a report every weekday morning.",
       "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -2070,7 +2132,11 @@ Get Deployment
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -2155,6 +2221,22 @@ Get Deployment
     Time the deployment was archived. Null if not archived.
 
     format: date-time
+
+  - `async_tools: BetaManagedAgentsSessionAsyncToolsEnabled or BetaManagedAgentsSessionAsyncToolsDisabled`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+    - `beta_managed_agents_session_async_tools_enabled: object`
+
+      The agent can keep working while its tool calls run.
+
+      - `type: "enabled"`
+
+    - `beta_managed_agents_session_async_tools_disabled: object`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `type: "disabled"`
 
   - `created_at: string`
 
@@ -2666,6 +2748,9 @@ ant beta:deployments retrieve \
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -2747,6 +2832,22 @@ Update Deployment
       The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
 
       format: int32
+
+- `--async-tools: optional BetaManagedAgentsSessionAsyncToolsParams`
+
+  Whether the agent in future sessions can keep working and respond to messages while its tool calls run. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Omit to preserve; cannot be null. Applies from the next run.
+
+  - `beta_managed_agents_session_async_tools_enabled_params: object`
+
+    The agent can keep working while its tool calls run.
+
+    - `type: "enabled"`
+
+  - `beta_managed_agents_session_async_tools_disabled_params: object`
+
+    The agent waits for the results of its tool calls before resuming work.
+
+    - `type: "disabled"`
 
 - `--budget: optional BetaManagedAgentsBudgetLimit`
 
@@ -3224,7 +3325,11 @@ Update Deployment
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -3309,6 +3414,22 @@ Update Deployment
     Time the deployment was archived. Null if not archived.
 
     format: date-time
+
+  - `async_tools: BetaManagedAgentsSessionAsyncToolsEnabled or BetaManagedAgentsSessionAsyncToolsDisabled`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+    - `beta_managed_agents_session_async_tools_enabled: object`
+
+      The agent can keep working while its tool calls run.
+
+      - `type: "enabled"`
+
+    - `beta_managed_agents_session_async_tools_disabled: object`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `type: "disabled"`
 
   - `created_at: string`
 
@@ -3820,6 +3941,9 @@ ant beta:deployments update \
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -3974,7 +4098,11 @@ Archive Deployment
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -4059,6 +4187,22 @@ Archive Deployment
     Time the deployment was archived. Null if not archived.
 
     format: date-time
+
+  - `async_tools: BetaManagedAgentsSessionAsyncToolsEnabled or BetaManagedAgentsSessionAsyncToolsDisabled`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+    - `beta_managed_agents_session_async_tools_enabled: object`
+
+      The agent can keep working while its tool calls run.
+
+      - `type: "enabled"`
+
+    - `beta_managed_agents_session_async_tools_disabled: object`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `type: "disabled"`
 
   - `created_at: string`
 
@@ -4570,6 +4714,9 @@ ant beta:deployments archive \
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -4724,7 +4871,11 @@ Run Deployment Now
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -5146,7 +5297,11 @@ Pause Deployment
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -5231,6 +5386,22 @@ Pause Deployment
     Time the deployment was archived. Null if not archived.
 
     format: date-time
+
+  - `async_tools: BetaManagedAgentsSessionAsyncToolsEnabled or BetaManagedAgentsSessionAsyncToolsDisabled`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+    - `beta_managed_agents_session_async_tools_enabled: object`
+
+      The agent can keep working while its tool calls run.
+
+      - `type: "enabled"`
+
+    - `beta_managed_agents_session_async_tools_disabled: object`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `type: "disabled"`
 
   - `created_at: string`
 
@@ -5742,6 +5913,9 @@ ant beta:deployments pause \
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -5896,7 +6070,11 @@ Unpause Deployment
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -5981,6 +6159,22 @@ Unpause Deployment
     Time the deployment was archived. Null if not archived.
 
     format: date-time
+
+  - `async_tools: BetaManagedAgentsSessionAsyncToolsEnabled or BetaManagedAgentsSessionAsyncToolsDisabled`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+    - `beta_managed_agents_session_async_tools_enabled: object`
+
+      The agent can keep working while its tool calls run.
+
+      - `type: "enabled"`
+
+    - `beta_managed_agents_session_async_tools_disabled: object`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `type: "disabled"`
 
   - `created_at: string`
 
@@ -6492,6 +6686,9 @@ ant beta:deployments unpause \
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -6625,6 +6822,22 @@ ant beta:deployments unpause \
     Time the deployment was archived. Null if not archived.
 
     format: date-time
+
+  - `async_tools: BetaManagedAgentsSessionAsyncToolsEnabled or BetaManagedAgentsSessionAsyncToolsDisabled`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+    - `beta_managed_agents_session_async_tools_enabled: object`
+
+      The agent can keep working while its tool calls run.
+
+      - `type: "enabled"`
+
+    - `beta_managed_agents_session_async_tools_disabled: object`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `type: "disabled"`
 
   - `created_at: string`
 

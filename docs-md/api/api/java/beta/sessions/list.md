@@ -7,6 +7,8 @@ url: https://platform.claude.com/docs/en/api/java/beta/sessions/list
 
 # List Sessions
 
+See the [Amazon Bedrock version](/docs/en/api/java/beta/bedrock/sessions/list.md) of this page.
+
 `SessionListPage beta().sessions().list(params = SessionListParams.none(), requestOptions = RequestOptions.none())`
 
 **GET** `/v1/sessions`
@@ -197,7 +199,11 @@ List Sessions
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -921,6 +927,22 @@ List Sessions
 
                 - `String name`
 
+                - `Optional<PermissionPolicy> permissionPolicy`
+
+                  Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+                  - `class BetaManagedAgentsAlwaysAllowPolicy`
+
+                    Tool calls are automatically approved without user confirmation.
+
+                  - `class BetaManagedAgentsAlwaysAskPolicy`
+
+                    Tool calls require user confirmation before execution.
+
+                  - `class BetaManagedAgentsAutoPolicy`
+
+                    The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
+
             - `int version`
 
               format: int32
@@ -1110,6 +1132,22 @@ List Sessions
     When the session was archived. Null if not archived.
 
     format: date-time
+
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
+
+    - `class BetaManagedAgentsSessionAsyncToolsEnabled`
+
+      The agent can keep working while its tool calls run.
+
+      - `JsonValue type = "enabled"`
+
+    - `class BetaManagedAgentsSessionAsyncToolsDisabled`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `JsonValue type = "disabled"`
 
   - `Optional<BetaManagedAgentsBudgetLimit> budget`
 
@@ -1475,6 +1513,9 @@ public final class Main {
         "version": 1
       },
       "archived_at": null,
+      "async_tools": {
+        "type": "disabled"
+      },
       "budget": null,
       "created_at": "2026-03-15T10:00:00Z",
       "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

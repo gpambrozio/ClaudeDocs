@@ -7,6 +7,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/sessions/retrieve
 
 # Get Session
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/sessions/retrieve.md) of this page.
+
 `$client->beta->sessions->retrieve(string sessionID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsSession`
 
 **GET** `/v1/sessions/{session_id}`
@@ -42,6 +44,10 @@ Get Session
   - `?\Datetime archivedAt`
 
     When the session was archived. Null if not archived.
+
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
 
   - `?BetaManagedAgentsBudgetLimit budget`
 
@@ -163,6 +169,9 @@ var_dump($betaManagedAgentsSession);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

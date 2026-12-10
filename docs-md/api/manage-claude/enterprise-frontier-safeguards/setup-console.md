@@ -24,6 +24,12 @@ Plan your setup first, because you can’t undo some of the choices.
 
 First, decide which [workspaces](../workspaces.md) use Enterprise Frontier Safeguards. On Claude Platform, EFS covers [every request to every model in a workspace](overview.md#workspace-scope). To use EFS for only some traffic, use separate workspaces. The Default Workspace can’t use EFS.
 
+EFS is not a [HIPAA-eligible service](../api-and-data-retention.md#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
+
+If your company has a BAA and already has access to EFS, decide where workloads that process PHI run. If your BAA coverage relies on a [Legacy Zero Data Retention (ZDR)](faq.md#glossary) arrangement, continue to use a Legacy ZDR workspace for them. Otherwise, use a separate organization with HIPAA readiness turned on. To check what your BAA covers, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+
+HIPAA readiness needs a BAA with Anthropic, and EFS is not currently available to a company that has one. Ask your Anthropic account team before you turn on HIPAA readiness.
+
 Then, check which steps you can undo and what else each step changes. Only a [customer-managed key](customer-managed-keys.md) is optional.
 
 | Step | Can you undo it? | What else it changes |
@@ -62,6 +68,8 @@ To set up Enterprise Frontier Safeguards, you need the following:
 * The Organization Admin role in the Claude Console.
 
 ## 1. Get access
+
+If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
 
 To get access on Claude Platform, an Organization Admin accepts the terms for your organization. Accepting the terms also enables an Organization Admin to turn off Anthropic Human Review. If your Anthropic account team has already given your organization access, skip this section.
 
@@ -120,6 +128,8 @@ With EFS, Anthropic Human Review is always off, so your organization is responsi
 
 Decide who on your team reviews Safety Cases. To learn how Safety Cases reach your team, see [Get Safety Cases](flagged-cases.md#prepare).
 
+Some organizations that already have access to EFS have one more step. It applies if your organization has both a [Legacy Zero Data Retention (ZDR)](faq.md#glossary) arrangement and a Business Associate Agreement (BAA) with Anthropic. Each time you turn on EFS for a workspace, the Claude Console shows a required checkbox about protected health information.
+
 **Select Enterprise Frontier Safeguards**
 
 To select the **Enterprise Frontier Safeguards** card as you create a workspace, first read the rest of this part. Then, create the workspace on the [Workspaces](https://platform.claude.com/settings/workspaces) page and select **Enterprise Frontier Safeguards**, your storage, and your key if you use one. Then, go to [Check your setup](setup-console.md#check-your-setup).
@@ -128,7 +138,9 @@ If you can’t select your bucket as you create the workspace, check that it pas
 
 To select the card for a workspace that you already have, switch from **Organization** to the workspace at the top of the [Data retention](https://platform.claude.com/data-controls/retention) page. You can’t select **Enterprise Frontier Safeguards** for the Default Workspace, which always follows your organization’s data retention setting.
 
-Then, select the **Enterprise Frontier Safeguards** card. If the Claude Console marks the card **Ineligible**, the badge’s tooltip says why and what to do.
+If the workspace handles PHI, don’t move it to EFS. EFS is not a HIPAA-eligible service. A BAA with Anthropic doesn’t cover EFS (see [Plan your setup](setup-console.md#plan-your-setup)).
+
+Otherwise, select the **Enterprise Frontier Safeguards** card. If the Claude Console marks the card **Ineligible**, the badge’s tooltip says why and what to do.
 
 **Select your storage**
 

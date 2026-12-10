@@ -115,7 +115,11 @@ Create a new environment with the specified configuration.
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -616,7 +620,11 @@ List environments with pagination support.
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -989,7 +997,11 @@ Retrieve a specific environment by ID.
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -1357,7 +1369,11 @@ Update an existing environment's configuration.
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -1851,7 +1867,11 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -2073,7 +2093,11 @@ Archive an environment by ID. Archived environments cannot be used to create new
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -3018,7 +3042,11 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -3340,7 +3368,11 @@ Long poll for work items in the queue.
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -3635,7 +3667,11 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -3937,7 +3973,11 @@ Record a heartbeat for a work item to maintain the lease.
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -4180,7 +4220,11 @@ Stop a work item, initiating graceful or forced shutdown.
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -4506,7 +4550,11 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -4801,7 +4849,11 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -5122,7 +5174,11 @@ Get statistics about the work queue for an environment.
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 

@@ -90,7 +90,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.17.0
+VERSION=2.18.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -159,7 +159,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.17.0
+VERSION=2.18.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -206,7 +206,7 @@ npm install @anthropic-ai/sdk
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.18.0")
+implementation("com.anthropic:anthropic-java:3.19.0")
 ```
 
 **Maven**
@@ -215,7 +215,7 @@ implementation("com.anthropic:anthropic-java:3.18.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.18.0</version>
+    <version>3.19.0</version>
 </dependency>
 ```
 

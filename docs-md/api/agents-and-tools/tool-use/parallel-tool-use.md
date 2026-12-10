@@ -55,6 +55,8 @@ Whichever strategy you use, return one `tool_result` for each `tool_use` block, 
 
 The [computer use tool](computer-use-tool.md#batch-actions) and the [browser use tool](browser-use-tool.md#batch-actions) are stricter. When Claude returns several of their member tool calls in one turn (a batch action), run them sequentially in the order they appear and stop at the first failure; each tool defines the exact text to return for the calls you skip.
 
+With [async tools](async-tools.md), an optional feature for slow custom tools, a call’s `tool_result` block in the next user message can have `status: "running"`. Send the tool’s output in later messages.
+
 ## Test parallel tool calls
 
 **Use the Tool Runner for most applications:** the SDK [Tool Runner](tool-runner.md) handles responses with multiple tool calls and formats the results for you, so you don’t write this handling yourself. Use the manual pattern on this page when you need direct control over how the calls run, such as custom batching, ordering, or error handling.
@@ -1437,6 +1439,8 @@ Specifically for parallel tool use:
 
 * **Wrong:** a separate user message for each tool result
 * **Correct:** all tool results together in a single user message
+
+With [async tools](async-tools.md), this rule applies to each call’s first `tool_result` block. The later blocks of a running call go in later messages.
 
 ```json
 // Wrong: separate user messages reduce parallel tool use

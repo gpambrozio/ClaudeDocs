@@ -46,6 +46,9 @@ console.log(betaManagedAgentsDeployment.id);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -102,6 +105,8 @@ interface DeploymentCreateParams {
   initial_events: Array<BetaManagedAgentsDeploymentInitialEventParams>;
   /** Human-readable name for the deployment. */
   name: string; // minLength: 1, maxLength: 256
+  /** Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Defaults to `{"type": "disabled"}`. */
+  async_tools?: BetaManagedAgentsSessionAsyncToolsParams;
   /** Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way. */
   budget?: BetaManagedAgentsBudgetLimit | null;
   /** Description of what the deployment does. */
@@ -133,6 +138,8 @@ interface BetaManagedAgentsDeployment {
   agent: BetaManagedAgentsAgentReference;
   /** Time the deployment was archived. Null if not archived. */
   archived_at: string | null; // format: date-time
+  /** Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. */
+  async_tools: BetaManagedAgentsSessionAsyncTools;
   /** Time the deployment was created. */
   created_at: string; // format: date-time
   /** Description of what the deployment does. */
@@ -175,6 +182,8 @@ interface BetaManagedAgentsAgentParams {
 }
 
 type BetaManagedAgentsDeploymentInitialEventParams = BetaManagedAgentsUserMessageEventParams | BetaManagedAgentsUserDefineOutcomeEventParams | BetaManagedAgentsSystemMessageEventParams;
+
+type BetaManagedAgentsSessionAsyncToolsParams = BetaManagedAgentsSessionAsyncToolsEnabledParams | BetaManagedAgentsSessionAsyncToolsDisabledParams;
 
 interface BetaManagedAgentsBudgetLimit {
   type: "limit";
@@ -271,7 +280,9 @@ type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
   | "platform-efs-attestation-2026-11-05"
@@ -303,6 +314,8 @@ interface BetaManagedAgentsAgentReference {
   version: number; // format: int32
 }
 
+type BetaManagedAgentsSessionAsyncTools = BetaManagedAgentsSessionAsyncToolsEnabled | BetaManagedAgentsSessionAsyncToolsDisabled;
+
 type BetaManagedAgentsDeploymentInitialEvent = BetaManagedAgentsDeploymentUserMessageEvent | BetaManagedAgentsDeploymentUserDefineOutcomeEvent | BetaManagedAgentsDeploymentSystemMessageEvent;
 
 type BetaManagedAgentsDeploymentPausedReason = BetaManagedAgentsManualDeploymentPausedReason | BetaManagedAgentsErrorDeploymentPausedReason;
@@ -327,6 +340,16 @@ type BetaManagedAgentsDeploymentStatus =
   /** The deployment is paused. Autonomous triggers are suppressed; manual runs are still permitted. */
   | "paused";
 
+/** The agent can keep working while its tool calls run. */
+interface BetaManagedAgentsSessionAsyncToolsEnabledParams {
+  type: "enabled";
+}
+
+/** The agent waits for the results of its tool calls before resuming work. */
+interface BetaManagedAgentsSessionAsyncToolsDisabledParams {
+  type: "disabled";
+}
+
 interface BetaMonetaryAmount {
   /** Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied. */
   amount: string; // maxLength: 19, pattern: ^(0|[1-9]\d*)$
@@ -346,6 +369,16 @@ interface BetaManagedAgentsCommitCheckout {
   type: "commit";
   /** Full commit SHA to check out. */
   sha: string; // minLength: 7, maxLength: 64, pattern: ^[0-9a-fA-F]+$
+}
+
+/** The agent can keep working while its tool calls run. */
+interface BetaManagedAgentsSessionAsyncToolsEnabled {
+  type: "enabled";
+}
+
+/** The agent waits for the results of its tool calls before resuming work. */
+interface BetaManagedAgentsSessionAsyncToolsDisabled {
+  type: "disabled";
 }
 
 /** A user message sent to the session. */

@@ -55,6 +55,49 @@ Take an app that puts today’s date in its system prompt. At midnight the date 
 
 ![An update at the end keeps all thinking valid; a change to turn 2, or to system, invalidates the thinking after it](https://platform.claude.com/docs/images/preserved-thinking-add-or-change.svg)
 
+* Three versions of the conversation
+  * Add an update at the end
+    * Add an update at the end
+      * system
+        * tools
+      * message 1
+        * thinking 1, valid
+      * message 2
+        * thinking 2, valid
+      * message 3
+        * thinking 3, valid
+      * message 4, added
+        * thinking 4, valid
+  * Change turn 2’s message
+    * Change turn 2’s message
+      * system
+        * tools
+      * message 1
+        * thinking 1, valid
+      * message 2, changed
+        * thinking 2, invalid
+      * message 3
+        * thinking 3, invalid
+      * message 4
+        * thinking 4, valid
+  * Change system or tools
+    * Change system or tools
+      * system
+        * tools
+      * message 1
+        * thinking 1, invalid
+      * message 2
+        * thinking 2, invalid
+      * message 3
+        * thinking 3, invalid
+      * message 4
+        * thinking 4, valid
+* Key
+  * your message
+  * thinking, valid
+  * changed or added
+  * thinking, invalid
+
 A change makes only the thinking that already follows it invalid. The thinking before it and the thinking Claude produces afterward stay valid.
 
 ## If your code changes the system prompt, tools, or history
@@ -119,7 +162,7 @@ The prefix check runs on the Claude API and on [some cloud platforms](../preserv
 ### What counts as a change
 
 * **Each block is checked against its own record.** The API compares what’s before a block in this request with what its signature recorded when Claude produced it. Your last request plays no part. The prefix check looks only at content, not at sessions, IDs, or users. The same content in a new request or a fork passes it.
-* **The prefix check compares what you sent, not what Claude read.** [Compaction at a token threshold](../compaction-threshold.md) and context editing change only what Claude reads, so they never count. After a threshold compaction block, the API compares only the messages from that block on, plus `system` and `tools`. On-demand compaction has its own conditions: see [Conditions for kept thinking to stay valid](../compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid). For a file sent by URL and, on the Claude API, [an MCP tool list](../../agents-and-tools/mcp-connector.md#pin-mcp-tool-list), the API compares what it fetched instead.
+* **The prefix check compares what you sent, not what Claude read.** [Compaction at a token threshold](../compaction-threshold.md) and context editing change only what Claude reads, so they never count. After a threshold compaction block, the API compares only the messages from that block on, plus `system` and `tools`. With [async tools](../../agents-and-tools/tool-use/async-tools-with-other-features.md#preserved-thinking), it also compares each tool call that was still running at that block and the call’s last result before it. On-demand compaction has its own conditions: see [Conditions for kept thinking to stay valid](../compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid). For a file sent by URL and, on the Claude API, [an MCP tool list](../../agents-and-tools/mcp-connector.md#pin-mcp-tool-list), the API compares what it fetched instead.
 * **The thinking you send must be an unbroken run.** Thinking blocks aren’t compared as content. But each one you send, apart from the first, must have the same previous thinking block as when Claude produced it. So you can [leave out the oldest, the newest, or all of them](change-tools-or-instructions.md#leave-out-thinking), but not one in between.
 
 A change can be as small as one word of a tool description. Changing, inserting, moving, or deleting an earlier message counts, whatever its role. So does changing text before a thinking block in its own message.

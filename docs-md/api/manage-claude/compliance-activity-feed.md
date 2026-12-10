@@ -226,6 +226,10 @@ If your parent organization requires SSO, a newly verified domain requires it to
 
 To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Each subdomain counts separately: verifying `example.com` does not cover `eu.example.com`. Recording starts when you verify a domain, and the feed does not backfill earlier activity. The feed does not record these activities for members whose domain you cannot verify, such as `gmail.com`.
 
+## Microsoft Purview sensitivity labels (MIP labels)
+
+The Activity Feed shows the sensitivity labels of files that members upload to a chat or project. See [Microsoft Purview sensitivity labels (MIP labels)](compliance-content-data.md#sensitivity-labels).
+
 ## Next steps
 
 **API reference**

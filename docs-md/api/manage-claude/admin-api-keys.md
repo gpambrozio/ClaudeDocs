@@ -74,6 +74,8 @@ A Console Admin API key manages the Claude Console organization it was created i
 | [Claude Code Analytics API](claude-code-analytics-api.md) | Report on Claude Code productivity |
 | [Compliance API Activity Feed](compliance-activity-feed.md) | Read organization-wide activity events |
 
+A Console Admin API key can also read and replace the IP allowlist through endpoints that are in beta. See [Manage the IP allowlist with the Admin API](ip-allowlist-api.md).
+
 A key that you create while the [Safety Cases API](enterprise-frontier-safeguards/safety-cases-api.md#get-access) is available to your organization also reaches that API.
 
 ## Get an access token with the `org:admin` scope
@@ -98,7 +100,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.17.0
+VERSION=2.18.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;

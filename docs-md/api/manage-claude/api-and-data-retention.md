@@ -64,11 +64,21 @@ This page covers HIPAA readiness for the Claude API. For the full HIPAA Implemen
 ### What HIPAA readiness does not cover
 
 * **Claude consumer products:** Claude Free, Pro, Max, and Ultra plans.
+
 * **Claude Console:** Usage through the Claude Console interface (enabling HIPAA readiness from Console settings is supported; processing PHI through the Console is not covered).
+
 * **Partner-operated platforms:** Claude Models on Google Cloud (Google managed) and Amazon Bedrock. Refer to those platforms’ compliance documentation.
+
 * **Third-party integrations:** Data processed by external tools or services connected to your application.
+
 * **Claude Code:** Claude Code is not covered under HIPAA readiness.
+
+* **[Enterprise Frontier Safeguards](enterprise-frontier-safeguards/overview.md) (EFS):**
+
+  EFS is not a [HIPAA-eligible service](api-and-data-retention.md#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
+
 * **Beta features:** Features in beta are generally not covered under the BAA unless explicitly listed as eligible in the [feature eligibility table](api-and-data-retention.md#feature-eligibility).
+
 * **Flagged content and legal holds:** See [Retention regardless of arrangement](api-and-data-retention.md#retention-regardless-of-arrangement).
 
 ### PHI handling guidelines
@@ -222,6 +232,7 @@ This section lists features that relate to both the [Messages API](../build-with
 
 | Feature | Endpoint | ZDR eligible (Legacy and EFS) | HIPAA eligible | Details |
 | :---- | :---- | :---- | :---- | :---- |
+| [Async tools](../agents-and-tools/tool-use/async-tools.md) | `/v1/messages` with the wait tool or `status: "running"` tool results | Yes | No | Without a message thread, async tools add no storage of their own. On a message thread, which isn’t ZDR eligible, the thread’s own retention applies to the whole conversation, running calls included. |
 | [Bash tool](../agents-and-tools/tool-use/bash-tool.md) | `/v1/messages` with `bash` tool | Yes | Yes | Client-side tool run in your environment. |
 | [Code execution tool](../agents-and-tools/tool-use/code-execution-tool.md) | `/v1/messages` with `code_execution` tool | No | No | Container data retained up to 30 days. [Learn more](../agents-and-tools/tool-use/code-execution-tool.md#data-retention) |
 | [Context editing](../build-with-claude/context-editing.md) | `/v1/messages` with `context_management` | Yes | No | Context edits (tool use clearing and thinking clearing) are applied in real time. |

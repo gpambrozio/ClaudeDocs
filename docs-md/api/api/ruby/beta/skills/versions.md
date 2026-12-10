@@ -127,7 +127,11 @@ Create Skill Version
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
 
   - `:"efs-2026-10-01"`
 
@@ -398,7 +402,11 @@ List Skill Versions
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
 
   - `:"efs-2026-10-01"`
 
@@ -656,7 +664,11 @@ Download a skill version's content as a zip archive.
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
 
   - `:"efs-2026-10-01"`
 
@@ -848,7 +860,11 @@ Get Skill Version
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
 
   - `:"efs-2026-10-01"`
 
@@ -1101,7 +1117,11 @@ Delete Skill Version
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
 
   - `:"efs-2026-10-01"`
 

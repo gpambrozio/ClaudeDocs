@@ -7,6 +7,8 @@ url: https://platform.claude.com/docs/en/api/java/beta/sessions/threads/retrieve
 
 # Get Session Thread
 
+See the [Amazon Bedrock version](/docs/en/api/java/beta/bedrock/sessions/threads/retrieve.md) of this page.
+
 `BetaManagedAgentsSessionThread beta().sessions().threads().retrieve(params, requestOptions = RequestOptions.none())`
 
 **GET** `/v1/sessions/{session_id}/threads/{thread_id}`
@@ -117,7 +119,11 @@ Get Session Thread
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -806,6 +812,22 @@ Get Session Thread
             - `Optional<List<String>> required`
 
           - `String name`
+
+          - `Optional<PermissionPolicy> permissionPolicy`
+
+            Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+            - `class BetaManagedAgentsAlwaysAllowPolicy`
+
+              Tool calls are automatically approved without user confirmation.
+
+            - `class BetaManagedAgentsAlwaysAskPolicy`
+
+              Tool calls require user confirmation before execution.
+
+            - `class BetaManagedAgentsAutoPolicy`
+
+              The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
 
       - `int version`
 

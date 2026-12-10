@@ -632,6 +632,16 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
 
           - `is_error: Optional[bool]`
 
+          - `status: Optional[Literal["running", "completed", "failed"]]`
+
+            The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+            - `"running"`
+
+            - `"completed"`
+
+            - `"failed"`
+
           - `toolset_name: Optional[str]`
 
             For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -2965,6 +2975,39 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
 
       When true, guarantees schema validation on tool names and inputs
 
+  - `class WaitTool20261101Param`
+
+    The tool that the model calls when it has nothing to do until a running
+    tool call has a result.
+
+    Declare it from the first request of a conversation, so that `tools` does not
+    change midway. A request must declare it once `messages` holds a `tool_result`
+    whose `status` is `running`, or a later result for the same call.
+
+    The API does not wait. After a `wait` call, send your next request when a
+    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+    with a `tool_result` of its own, and send each ready result as a `tool_result`
+    with the `tool_use_id` of the call that it belongs to.
+
+    - `type: Literal["wait_20261101"]`
+
+    - `name: Literal["wait"]`
+
+      Name of the tool.
+
+      This is how the tool will be called by the model and in `tool_use` blocks.
+
+    - `cache_control: Optional[CacheControlEphemeralParam]`
+
+      Create a cache control breakpoint at this content block.
+
+    - `max_wait_seconds: Optional[int]`
+
+      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+      minimum: 1, maximum: 86400
+
 - `user_profile_id: Optional[str]` (header parameter)
 
   The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
@@ -3019,6 +3062,14 @@ Any method can also return the general [HTTP errors](../../errors.md).
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `DocumentTextLimitExceededError` (HTTP status 400, error code `document_text_limit_exceeded`)
+
+  The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `MediaProcessingFailedError` (HTTP status 400, error code `media_processing_failed`)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `OrganizationOnHoldError` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -3034,6 +3085,10 @@ Any method can also return the general [HTTP errors](../../errors.md).
 - `RequestBodyEncodingUnsupportedError` (HTTP status 400, error code `request_body_encoding_unsupported`)
 
   The request's `Content-Encoding` is not supported.
+
+- `RequestJSONValuesLimitExceededError` (HTTP status 400, error code `request_json_values_limit_exceeded`)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `ToolNameConflictError` (HTTP status 400, error code `tool_name_conflict`)
 
@@ -3084,6 +3139,24 @@ print(message_tokens_count.input_tokens)
 {
   "input_tokens": 2095
 }
+```
+
+## Example (Amazon Bedrock)
+
+```python
+from anthropic import AnthropicBedrockMantle
+
+client = AnthropicBedrockMantle()
+message_tokens_count = client.messages.count_tokens(
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="anthropic.claude-opus-5-5",
+)
+print(message_tokens_count.input_tokens)
 ```
 
 ---

@@ -42,9 +42,9 @@ auth:
 
 For the other fields, see [Issuer entries](configuration-reference.md#issuer-entries). If your provider is Microsoft Entra ID, also see [Microsoft Entra ID](configure.md#microsoft-entra-id).
 
-**Restart the server and check sign-in**
+**Restart your servers and check sign-in**
 
-Restart the server. A caller sends the token as `Authorization: Bearer <token>`, on any route that accepts the server API key.
+[Restart your servers](configuration-reference.md#apply-a-change-to-the-settings-file). A caller sends the token as `Authorization: Bearer <token>` on any route that accepts the server API key.
 
 For every request that a token authenticated, the server logs `auth=oidc`, the issuer’s `name`, and the caller’s subject (`sub=`).
 
@@ -92,7 +92,7 @@ Some providers need one of the [other redirect URIs](configure.md#other-redirect
 
 **Add the application to the issuer entry**
 
-Add `login_client_id` and `login_scopes` to the issuer entry, and restart the server:
+Add `login_client_id` and `login_scopes` to the issuer entry:
 
 ```yaml
 login_client_id: 0oa1b2c3d4e5f6g7h8i9
@@ -100,6 +100,8 @@ login_scopes: [openid, cma-server.access]
 ```
 
 `login_scopes` lists the scopes that your provider needs to issue a token whose `aud` claim is in the issuer entry’s `audiences` list.
+
+Then, [restart your servers](configuration-reference.md#apply-a-change-to-the-settings-file).
 
 **Log in**
 

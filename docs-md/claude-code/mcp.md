@@ -570,10 +570,10 @@ Use a terminal session in these cases:
   * **VS Code**: you can't answer, so Claude Code asks the server to cancel the task
   * **Desktop app**: a prompt for your answer can open if the task asks while Claude is still replying to your message. If none opens or you decline, Claude Code asks the server to cancel the task.
 
-Once the server accepts the job, you can see or stop the task in VS Code's [`/tasks`](vs-code.md#monitor-background-processes) or the desktop app's [**Background tasks** pane](https://code.claude.com/docs/en/desktop.md#watch-background-tasks). If no row appears while Claude waits on the call, or the tool fails, check these causes:
+Once the server accepts the job, you can see or stop the task in VS Code's [`/tasks`](vs-code-guide.md#monitor-background-processes) or the desktop app's [**Background tasks** pane](https://code.claude.com/docs/en/desktop.md#watch-background-tasks). If no row appears while Claude waits on the call, or the tool fails, check these causes:
 
 * **`CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` at `0` or `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` at `1`**: remove it, for example from `env` in [`settings.json`](settings.md), and start a new session
-* **Claude Code earlier than v2.1.331**: check the version in [VS Code](https://code.claude.com/docs/en/vs-code.md#install-the-extension) or the [desktop app](https://code.claude.com/docs/en/desktop.md#claude-code-version-in-the-code-tab), then update the extension or app and start a new session. If the latest update still carries an earlier version, use a terminal session until an update brings v2.1.331 or later.
+* **Claude Code earlier than v2.1.331**: check the version in [VS Code](https://code.claude.com/docs/en/vs-code-troubleshooting.md#a-button-or-command-is-missing) or the [desktop app](https://code.claude.com/docs/en/desktop.md#claude-code-version-in-the-code-tab), then update the extension or app and start a new session. If the latest update still carries an earlier version, use a terminal session until an update brings v2.1.331 or later.
 * **First session after an update**: MCP tasks [can be missing in that session](https://code.claude.com/docs/en/env-vars.md#first-session-after-an-install-or-upgrade), so start another one
 
 If the call still doesn't become a task after these checks, use a terminal session. If it doesn't become one there either, see [What a call needs to become an MCP task](#requirements-for-mcp-tasks).
@@ -1573,7 +1573,7 @@ The command stops at the message unless the row says it continues:
 | `works without a sign-in, but claude.ai hasn't marked it as connected` | Claude Code won't load the connector's tools. Add the server to your Claude Code configuration with `--transport http`. |
 | `claude.ai didn't say whether` | Check at [claude.ai/customize/connectors](https://claude.ai/customize/connectors) that the connector is connected, then run `/reload-plugins` |
 | `Claude Code can't tell if` | Check at [claude.ai/customize/connectors](https://claude.ai/customize/connectors) that the connector is connected, then run `/reload-plugins` |
-| `Claude Code couldn't check the claude.ai connector directory` | The command continues. The link the command prints opens the custom connector form, even for a listed server. Check the name and address before you add it. |
+| `Claude Code couldn't check the claude.ai connector directory` | The command continues. The command prints a link that opens the custom connector form, even for a server listed in the directory. Check the name and address before you add it. |
 | `Your claude.ai account already has a connector` | The command continues. If claude.ai says the address is already added, connect that connector instead. |
 | `MCP server has the same address` | The command continues. Interactive sessions keep using the server in your Claude Code configuration, so to use the connector, remove that server or [turn it off](#disable-a-server-without-removing-it). |
 | `isn't connected yet` | Unless the message starts `Stopped waiting`, the command continues. Finish on claude.ai with the account and organization Claude Code is signed in to. |
@@ -1998,7 +1998,7 @@ With `deny` rules, normal [resource reads](#use-mcp-resources) from the server a
 Anthropic scans skills from some connectors, with [exceptions and limitations](#limitations-of-mcp-skills). For these connectors, a version loads only after it passes the scan:
 
 * Third-party [Directory](https://claude.ai/directory) connectors you add on claude.ai
-* Custom connectors, while your Enterprise organization keeps the **Skill and plugin security scanning** setting on in [**Organization settings > Plugins & skills > Policy**](https://claude.ai/admin-settings/skills?tab=policy). In the newer layout, the setting is **Plugin security scanning** in **Organization settings > Policy**
+* Custom connectors, while your Enterprise organization keeps security scanning turned on in the [**Policy** tab or page of **Organization settings**](https://claude.ai/admin-settings/skills?tab=policy). The setting is named **Plugin security scanning** or **Skill and plugin security scanning**.
 
 Anthropic doesn't scan skills from other connectors or servers, including Directory servers added with `claude mcp add`.
 
@@ -2014,7 +2014,7 @@ With a [long-lived token](https://code.claude.com/docs/en/authentication.md#gene
 
 #### Where MCP skills are supported
 
-You can use MCP skills in a terminal, including in JetBrains IDEs, and in local sessions you start in the Desktop app. In the VS Code extension, they're rolling out and turn on without a setting. When you control an interactive terminal session over [Remote Control](https://code.claude.com/docs/en/remote-control.md), ask Claude to use a skill instead of sending its command.
+You can use MCP skills in a terminal, including in JetBrains IDEs, and in local sessions you start in the Desktop app. In the VS Code extension, they're rolling out and turn on without a setting.
 
 You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later, and a direct connection to Anthropic with [feature flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren't supported:
 
@@ -2022,6 +2022,8 @@ You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later, 
 * **Servers in the Desktop app**: connectors, Desktop extensions, and servers from [`claude_desktop_config.json`](desktop.md#mcp-servers-from-the-claude-desktop-chat-app)
 * **Connections**: cloud providers, a custom `ANTHROPIC_BASE_URL`, `apiKeyHelper`, and `ANTHROPIC_AUTH_TOKEN`
 * **Compliance settings**: organizations with a setting such as [HIPAA](https://code.claude.com/docs/en/hipaa-setup.md) or [zero data retention](https://code.claude.com/docs/en/zero-data-retention.md). For connectors, this includes [customer-managed encryption keys](../api/manage-claude/cmek.md).
+
+To use an MCP skill from your phone or browser, connect to an interactive terminal session over [Remote Control](https://code.claude.com/docs/en/remote-control.md), then ask Claude to use the skill. In Claude Code v2.1.332 or later, you can also send the skill's command. A command you send needs the same [approval](#approvals-for-mcp-skills) as a skill Claude loads.
 
 ### MCP skill limitations
 
@@ -2071,6 +2073,7 @@ If skills from MCP servers are missing, check the [supported setups](#requiremen
 | `scan cannot take it` or `scan stopped this version` | Tell the server's owner |
 | A connector shows tools but no skills | Ask its provider whether it serves skills to Claude Code. During the beta, Anthropic keeps skills off for some connectors, and no setting changes that. |
 | No **Protocol** row on a connected server's `/mcp` page | Confirm the server supports [MCP revision](#mcp-client-runtimes) 2026-07-28 or later, over HTTP or stdio. If a stdio server takes over 3 seconds to start, change its command from `npx` to the installed program, then select **Reconnect**. |
+| On v2.1.331, a **Protocol** row but no **View skills** option on a connected server's `/mcp` page | Update to Claude Code v2.1.332 or later. Some servers don't list skills to earlier versions. |
 
 ## Scale with MCP tool search
 

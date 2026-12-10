@@ -634,6 +634,16 @@ Learn more about token counting in our [user guide](../../../../build-with-claud
 
             - `bool IsError`
 
+            - `BetaToolResultBlockParamStatus Status`
+
+              The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+              - `Running("running")`
+
+              - `Completed("completed")`
+
+              - `Failed("failed")`
+
             - `string? ToolsetName`
 
               For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -3231,6 +3241,39 @@ Learn more about token counting in our [user guide](../../../../build-with-claud
 
                             The tool's description as the MCP server lists it.
 
+                      - `class BetaWaitTool20261101`
+
+                        The tool that the model calls when it has nothing to do until a running
+                        tool call has a result.
+
+                        Declare it from the first request of a conversation, so that `tools` does not
+                        change midway. A request must declare it once `messages` holds a `tool_result`
+                        whose `status` is `running`, or a later result for the same call.
+
+                        The API does not wait. After a `wait` call, send your next request when a
+                        result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                        your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                        with a `tool_result` of its own, and send each ready result as a `tool_result`
+                        with the `tool_use_id` of the call that it belongs to.
+
+                        - `JsonElement Type = "wait_20261101"`
+
+                        - `JsonElement Name = "wait"`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `BetaCacheControlEphemeral? CacheControl`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `long MaxWaitSeconds`
+
+                          The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                          minimum: 1, maximum: 86400
+
                 - `BetaCacheControlEphemeral? CacheControl`
 
                   Create a cache control breakpoint at this content block.
@@ -3678,6 +3721,21 @@ Learn more about token counting in our [user guide](../../../../build-with-claud
       Allows configuring enabled status and defer_loading for all tools
       from an MCP server, with optional per-tool overrides.
 
+    - `class BetaWaitTool20261101`
+
+      The tool that the model calls when it has nothing to do until a running
+      tool call has a result.
+
+      Declare it from the first request of a conversation, so that `tools` does not
+      change midway. A request must declare it once `messages` holds a `tool_result`
+      whose `status` is `running`, or a later result for the same call.
+
+      The API does not wait. After a `wait` call, send your next request when a
+      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+      with a `tool_result` of its own, and send each ready result as a `tool_result`
+      with the `tool_use_id` of the call that it belongs to.
+
   - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
 
     Optional header to specify the beta version(s) you want to use.
@@ -3774,7 +3832,11 @@ Learn more about token counting in our [user guide](../../../../build-with-claud
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -3836,11 +3898,9 @@ Learn more about token counting in our [user guide](../../../../build-with-claud
 
   - `BetaJsonOutputFormat? outputFormat`
 
-    **Deprecated**
+    **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-    Deprecated: Use `output_config.format` instead. See [structured outputs](../../../../build-with-claude/structured-outputs.md)
-
-    A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+    A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](../../../../build-with-claude/structured-outputs.md)
 
 ## Returns
 
@@ -3894,6 +3954,14 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `AnthropicDocumentTextLimitExceededException` (HTTP status 400, error code `document_text_limit_exceeded`)
+
+  The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `AnthropicMediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `AnthropicOrganizationOnHoldException` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -3909,6 +3977,10 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 - `AnthropicRequestBodyEncodingUnsupportedException` (HTTP status 400, error code `request_body_encoding_unsupported`)
 
   The request's `Content-Encoding` is not supported.
+
+- `AnthropicRequestJsonValuesLimitExceededException` (HTTP status 400, error code `request_json_values_limit_exceeded`)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `AnthropicToolNameConflictException` (HTTP status 400, error code `tool_name_conflict`)
 
@@ -3960,6 +4032,30 @@ Console.WriteLine(betaMessageTokensCount);
   },
   "input_tokens": 2095
 }
+```
+
+## Example (Amazon Bedrock)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+
+using Anthropic.Bedrock;
+
+var client = new AnthropicBedrockMantleClient();
+
+MessageCountTokensParams parameters = new()
+{
+    Messages =
+    [
+        new BetaUserMessageParam("Hello, world")
+    ],
+    Model = "anthropic.claude-opus-5-5",
+};
+
+var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);
+
+Console.WriteLine(betaMessageTokensCount);
 ```
 
 ---

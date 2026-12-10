@@ -119,7 +119,11 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -803,6 +807,16 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
                         maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
             - `Optional<Boolean> isError`
+
+            - `Optional<Status> status`
+
+              The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+              - `RUNNING("running")`
+
+              - `COMPLETED("completed")`
+
+              - `FAILED("failed")`
 
             - `Optional<String> toolsetName`
 
@@ -3401,6 +3415,39 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
                             The tool's description as the MCP server lists it.
 
+                      - `class BetaWaitTool20261101`
+
+                        The tool that the model calls when it has nothing to do until a running
+                        tool call has a result.
+
+                        Declare it from the first request of a conversation, so that `tools` does not
+                        change midway. A request must declare it once `messages` holds a `tool_result`
+                        whose `status` is `running`, or a later result for the same call.
+
+                        The API does not wait. After a `wait` call, send your next request when a
+                        result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                        your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                        with a `tool_result` of its own, and send each ready result as a `tool_result`
+                        with the `tool_use_id` of the call that it belongs to.
+
+                        - `JsonValue type = "wait_20261101"`
+
+                        - `JsonValue name = "wait"`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `Optional<Long> maxWaitSeconds`
+
+                          The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                          minimum: 1, maximum: 86400
+
                 - `Optional<BetaCacheControlEphemeral> cacheControl`
 
                   Create a cache control breakpoint at this content block.
@@ -3977,13 +4024,26 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
       Allows configuring enabled status and defer_loading for all tools
       from an MCP server, with optional per-tool overrides.
 
+    - `class BetaWaitTool20261101`
+
+      The tool that the model calls when it has nothing to do until a running
+      tool call has a result.
+
+      Declare it from the first request of a conversation, so that `tools` does not
+      change midway. A request must declare it once `messages` holds a `tool_result`
+      whose `status` is `running`, or a later result for the same call.
+
+      The API does not wait. After a `wait` call, send your next request when a
+      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+      with a `tool_result` of its own, and send each ready result as a `tool_result`
+      with the `tool_use_id` of the call that it belongs to.
+
   - `Optional<BetaJsonOutputFormat> outputFormat`
 
-    **Deprecated**
+    **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-    Deprecated: Use `output_config.format` instead. See [structured outputs](../../../build-with-claude/structured-outputs.md)
-
-    A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+    A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](../../../build-with-claude/structured-outputs.md)
 
 ### Returns
 
@@ -6865,6 +6925,39 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
                       The tool's description as the MCP server lists it.
 
+                - `class BetaWaitTool20261101`
+
+                  The tool that the model calls when it has nothing to do until a running
+                  tool call has a result.
+
+                  Declare it from the first request of a conversation, so that `tools` does not
+                  change midway. A request must declare it once `messages` holds a `tool_result`
+                  whose `status` is `running`, or a later result for the same call.
+
+                  The API does not wait. After a `wait` call, send your next request when a
+                  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                  with a `tool_result` of its own, and send each ready result as a `tool_result`
+                  with the `tool_use_id` of the call that it belongs to.
+
+                  - `JsonValue type = "wait_20261101"`
+
+                  - `JsonValue name = "wait"`
+
+                    Name of the tool.
+
+                    This is how the tool will be called by the model and in `tool_use` blocks.
+
+                  - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                    Create a cache control breakpoint at this content block.
+
+                  - `Optional<Long> maxWaitSeconds`
+
+                    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                    minimum: 1, maximum: 86400
+
         - `class BetaResponseToolRemovalBlock`
 
           An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -6955,6 +7048,10 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
           - `GENERAL_HARMS("general_harms")`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `CRYPTANALYSIS("cryptanalysis")`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `class BetaMcpToolListingBlock`
 
@@ -7142,6 +7239,10 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
       - `GENERAL_HARMS("general_harms")`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `CRYPTANALYSIS("cryptanalysis")`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `Optional<String> explanation`
 
@@ -8053,6 +8154,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
 
+- `MediaDownloadFailedException` (HTTP status 400, error code `media_download_failed`)
+
+  One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+
+- `MediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `OrganizationOnHoldException` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -8068,6 +8177,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RequestBodyEncodingUnsupportedException` (HTTP status 400, error code `request_body_encoding_unsupported`)
 
   The request's `Content-Encoding` is not supported.
+
+- `RequestJsonValuesLimitExceededException` (HTTP status 400, error code `request_json_values_limit_exceeded`)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `ThreadAlreadyContinuedException` (HTTP status 400, error code `thread_already_continued`)
 
@@ -8104,6 +8217,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `LinkedOrganizationSpendLimitReachedException` (HTTP status 402, error code `linked_organization_spend_limit_reached`)
 
   The organization linked to the request's user profile has reached a spend limit that it set, or lacks credit for the request. The response does not say which applies.
+
+- `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
+
+  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `UserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
@@ -8143,7 +8260,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `StorageNotReadyException` (HTTP status 503, error code `storage_not_ready`)
 
-  This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
+  This workspace's storage isn't ready. Try again in a minute. If it still isn't ready after 10 minutes, check its status under Storage destinations in the Claude Console, then contact your Anthropic account team.
 
 - `CompactionUnavailableException` (HTTP status 529, error code `compaction_unavailable`)
 
@@ -8264,6 +8381,36 @@ public final class Main {
 }
 ```
 
+### Example (Amazon Bedrock)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.bedrock.backends.BedrockMantleBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.messages.BetaMessage;
+import com.anthropic.models.beta.messages.MessageCreateParams;
+import com.anthropic.models.messages.Model;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(BedrockMantleBackend.fromEnv())
+            .build();
+
+        MessageCreateParams params = MessageCreateParams.builder()
+            .maxTokens(1024L)
+            .addUserMessage("Hello, world")
+            .model(Model.of("anthropic.claude-opus-5-5"))
+            .build();
+        BetaMessage betaMessage = client.beta().messages().create(params);
+    }
+}
+```
+
 ## Count tokens in a Message
 
 `BetaMessageTokensCount beta().messages().countTokens(params, requestOptions = RequestOptions.none())`
@@ -8376,7 +8523,11 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -9048,6 +9199,16 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
                         maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
             - `Optional<Boolean> isError`
+
+            - `Optional<Status> status`
+
+              The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+              - `RUNNING("running")`
+
+              - `COMPLETED("completed")`
+
+              - `FAILED("failed")`
 
             - `Optional<String> toolsetName`
 
@@ -11646,6 +11807,39 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
 
                             The tool's description as the MCP server lists it.
 
+                      - `class BetaWaitTool20261101`
+
+                        The tool that the model calls when it has nothing to do until a running
+                        tool call has a result.
+
+                        Declare it from the first request of a conversation, so that `tools` does not
+                        change midway. A request must declare it once `messages` holds a `tool_result`
+                        whose `status` is `running`, or a later result for the same call.
+
+                        The API does not wait. After a `wait` call, send your next request when a
+                        result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                        your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                        with a `tool_result` of its own, and send each ready result as a `tool_result`
+                        with the `tool_use_id` of the call that it belongs to.
+
+                        - `JsonValue type = "wait_20261101"`
+
+                        - `JsonValue name = "wait"`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `Optional<Long> maxWaitSeconds`
+
+                          The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                          minimum: 1, maximum: 86400
+
                 - `Optional<BetaCacheControlEphemeral> cacheControl`
 
                   Create a cache control breakpoint at this content block.
@@ -12093,13 +12287,26 @@ Learn more about token counting in our [user guide](../../../build-with-claude/t
       Allows configuring enabled status and defer_loading for all tools
       from an MCP server, with optional per-tool overrides.
 
+    - `class BetaWaitTool20261101`
+
+      The tool that the model calls when it has nothing to do until a running
+      tool call has a result.
+
+      Declare it from the first request of a conversation, so that `tools` does not
+      change midway. A request must declare it once `messages` holds a `tool_result`
+      whose `status` is `running`, or a later result for the same call.
+
+      The API does not wait. After a `wait` call, send your next request when a
+      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+      with a `tool_result` of its own, and send each ready result as a `tool_result`
+      with the `tool_use_id` of the call that it belongs to.
+
   - `Optional<BetaJsonOutputFormat> outputFormat`
 
-    **Deprecated**
+    **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-    Deprecated: Use `output_config.format` instead. See [structured outputs](../../../build-with-claude/structured-outputs.md)
-
-    A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+    A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](../../../build-with-claude/structured-outputs.md)
 
 ### Returns
 
@@ -12153,6 +12360,14 @@ Any method can also return the general [HTTP errors](../../errors.md).
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `DocumentTextLimitExceededException` (HTTP status 400, error code `document_text_limit_exceeded`)
+
+  The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `MediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `OrganizationOnHoldException` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -12168,6 +12383,10 @@ Any method can also return the general [HTTP errors](../../errors.md).
 - `RequestBodyEncodingUnsupportedException` (HTTP status 400, error code `request_body_encoding_unsupported`)
 
   The request's `Content-Encoding` is not supported.
+
+- `RequestJsonValuesLimitExceededException` (HTTP status 400, error code `request_json_values_limit_exceeded`)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `ToolNameConflictException` (HTTP status 400, error code `tool_name_conflict`)
 
@@ -12223,6 +12442,35 @@ public final class Main {
     "original_input_tokens": 0
   },
   "input_tokens": 2095
+}
+```
+
+### Example (Amazon Bedrock)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.bedrock.backends.BedrockMantleBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.messages.BetaMessageTokensCount;
+import com.anthropic.models.beta.messages.MessageCountTokensParams;
+import com.anthropic.models.messages.Model;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(BedrockMantleBackend.fromEnv())
+            .build();
+
+        MessageCountTokensParams params = MessageCountTokensParams.builder()
+            .addUserMessage("Hello, world")
+            .model(Model.of("anthropic.claude-opus-5-5"))
+            .build();
+        BetaMessageTokensCount betaMessageTokensCount = client.beta().messages().countTokens(params);
+    }
 }
 ```
 
@@ -13295,6 +13543,16 @@ public final class Main {
                     maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
         - `Optional<Boolean> isError`
+
+        - `Optional<Status> status`
+
+          The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+          - `RUNNING("running")`
+
+          - `COMPLETED("completed")`
+
+          - `FAILED("failed")`
 
         - `Optional<String> toolsetName`
 
@@ -15892,6 +16150,39 @@ public final class Main {
                       - `Optional<String> description`
 
                         The tool's description as the MCP server lists it.
+
+                  - `class BetaWaitTool20261101`
+
+                    The tool that the model calls when it has nothing to do until a running
+                    tool call has a result.
+
+                    Declare it from the first request of a conversation, so that `tools` does not
+                    change midway. A request must declare it once `messages` holds a `tool_result`
+                    whose `status` is `running`, or a later result for the same call.
+
+                    The API does not wait. After a `wait` call, send your next request when a
+                    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                    with a `tool_result` of its own, and send each ready result as a `tool_result`
+                    with the `tool_use_id` of the call that it belongs to.
+
+                    - `JsonValue type = "wait_20261101"`
+
+                    - `JsonValue name = "wait"`
+
+                      Name of the tool.
+
+                      This is how the tool will be called by the model and in `tool_use` blocks.
+
+                    - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                      Create a cache control breakpoint at this content block.
+
+                    - `Optional<Long> maxWaitSeconds`
+
+                      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                      minimum: 1, maximum: 86400
 
             - `Optional<BetaCacheControlEphemeral> cacheControl`
 
@@ -25232,6 +25523,39 @@ public final class Main {
 
                   The tool's description as the MCP server lists it.
 
+            - `class BetaWaitTool20261101`
+
+              The tool that the model calls when it has nothing to do until a running
+              tool call has a result.
+
+              Declare it from the first request of a conversation, so that `tools` does not
+              change midway. A request must declare it once `messages` holds a `tool_result`
+              whose `status` is `running`, or a later result for the same call.
+
+              The API does not wait. After a `wait` call, send your next request when a
+              result is ready, or when any `timeout_seconds` in the `wait` call's input or
+              your `max_wait_seconds` has passed. In that request, answer the `wait` call
+              with a `tool_result` of its own, and send each ready result as a `tool_result`
+              with the `tool_use_id` of the call that it belongs to.
+
+              - `JsonValue type = "wait_20261101"`
+
+              - `JsonValue name = "wait"`
+
+                Name of the tool.
+
+                This is how the tool will be called by the model and in `tool_use` blocks.
+
+              - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                Create a cache control breakpoint at this content block.
+
+              - `Optional<Long> maxWaitSeconds`
+
+                The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                minimum: 1, maximum: 86400
+
     - `class BetaResponseToolRemovalBlock`
 
       An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -27365,6 +27689,39 @@ public final class Main {
                 - `Optional<String> description`
 
                   The tool's description as the MCP server lists it.
+
+            - `class BetaWaitTool20261101`
+
+              The tool that the model calls when it has nothing to do until a running
+              tool call has a result.
+
+              Declare it from the first request of a conversation, so that `tools` does not
+              change midway. A request must declare it once `messages` holds a `tool_result`
+              whose `status` is `running`, or a later result for the same call.
+
+              The API does not wait. After a `wait` call, send your next request when a
+              result is ready, or when any `timeout_seconds` in the `wait` call's input or
+              your `max_wait_seconds` has passed. In that request, answer the `wait` call
+              with a `tool_result` of its own, and send each ready result as a `tool_result`
+              with the `tool_use_id` of the call that it belongs to.
+
+              - `JsonValue type = "wait_20261101"`
+
+              - `JsonValue name = "wait"`
+
+                Name of the tool.
+
+                This is how the tool will be called by the model and in `tool_use` blocks.
+
+              - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                Create a cache control breakpoint at this content block.
+
+              - `Optional<Long> maxWaitSeconds`
+
+                The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                minimum: 1, maximum: 86400
 
       - `Optional<BetaCacheControlEphemeral> cacheControl`
 
@@ -32828,6 +33185,39 @@ public final class Main {
 
                     The tool's description as the MCP server lists it.
 
+              - `class BetaWaitTool20261101`
+
+                The tool that the model calls when it has nothing to do until a running
+                tool call has a result.
+
+                Declare it from the first request of a conversation, so that `tools` does not
+                change midway. A request must declare it once `messages` holds a `tool_result`
+                whose `status` is `running`, or a later result for the same call.
+
+                The API does not wait. After a `wait` call, send your next request when a
+                result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                with a `tool_result` of its own, and send each ready result as a `tool_result`
+                with the `tool_use_id` of the call that it belongs to.
+
+                - `JsonValue type = "wait_20261101"`
+
+                - `JsonValue name = "wait"`
+
+                  Name of the tool.
+
+                  This is how the tool will be called by the model and in `tool_use` blocks.
+
+                - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                  Create a cache control breakpoint at this content block.
+
+                - `Optional<Long> maxWaitSeconds`
+
+                  The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                  minimum: 1, maximum: 86400
+
       - `class BetaResponseToolRemovalBlock`
 
         An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -32918,6 +33308,10 @@ public final class Main {
         - `GENERAL_HARMS("general_harms")`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `CRYPTANALYSIS("cryptanalysis")`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
   - `class BetaMcpToolListingBlock`
 
@@ -33495,6 +33889,16 @@ public final class Main {
                 maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
     - `Optional<Boolean> isError`
+
+    - `Optional<Status> status`
+
+      The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+      - `RUNNING("running")`
+
+      - `COMPLETED("completed")`
+
+      - `FAILED("failed")`
 
     - `Optional<String> toolsetName`
 
@@ -36093,6 +36497,39 @@ public final class Main {
 
                     The tool's description as the MCP server lists it.
 
+              - `class BetaWaitTool20261101`
+
+                The tool that the model calls when it has nothing to do until a running
+                tool call has a result.
+
+                Declare it from the first request of a conversation, so that `tools` does not
+                change midway. A request must declare it once `messages` holds a `tool_result`
+                whose `status` is `running`, or a later result for the same call.
+
+                The API does not wait. After a `wait` call, send your next request when a
+                result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                with a `tool_result` of its own, and send each ready result as a `tool_result`
+                with the `tool_use_id` of the call that it belongs to.
+
+                - `JsonValue type = "wait_20261101"`
+
+                - `JsonValue name = "wait"`
+
+                  Name of the tool.
+
+                  This is how the tool will be called by the model and in `tool_use` blocks.
+
+                - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                  Create a cache control breakpoint at this content block.
+
+                - `Optional<Long> maxWaitSeconds`
+
+                  The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                  minimum: 1, maximum: 86400
+
         - `Optional<BetaCacheControlEphemeral> cacheControl`
 
           Create a cache control breakpoint at this content block.
@@ -37121,6 +37558,10 @@ public final class Main {
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+      - `CRYPTANALYSIS("cryptanalysis")`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
 ### Beta Fallback Block Param
 
 - `class BetaFallbackBlockParam`
@@ -37981,6 +38422,10 @@ public final class Main {
     - `GENERAL_HARMS("general_harms")`
 
       The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+    - `CRYPTANALYSIS("cryptanalysis")`
+
+      The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
 ### Beta Fallbacks Param
 
@@ -41956,6 +42401,39 @@ public final class Main {
 
                       The tool's description as the MCP server lists it.
 
+                - `class BetaWaitTool20261101`
+
+                  The tool that the model calls when it has nothing to do until a running
+                  tool call has a result.
+
+                  Declare it from the first request of a conversation, so that `tools` does not
+                  change midway. A request must declare it once `messages` holds a `tool_result`
+                  whose `status` is `running`, or a later result for the same call.
+
+                  The API does not wait. After a `wait` call, send your next request when a
+                  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                  with a `tool_result` of its own, and send each ready result as a `tool_result`
+                  with the `tool_use_id` of the call that it belongs to.
+
+                  - `JsonValue type = "wait_20261101"`
+
+                  - `JsonValue name = "wait"`
+
+                    Name of the tool.
+
+                    This is how the tool will be called by the model and in `tool_use` blocks.
+
+                  - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                    Create a cache control breakpoint at this content block.
+
+                  - `Optional<Long> maxWaitSeconds`
+
+                    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                    minimum: 1, maximum: 86400
+
         - `class BetaResponseToolRemovalBlock`
 
           An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -42046,6 +42524,10 @@ public final class Main {
           - `GENERAL_HARMS("general_harms")`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `CRYPTANALYSIS("cryptanalysis")`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `class BetaMcpToolListingBlock`
 
@@ -42233,6 +42715,10 @@ public final class Main {
       - `GENERAL_HARMS("general_harms")`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `CRYPTANALYSIS("cryptanalysis")`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `Optional<String> explanation`
 
@@ -43343,6 +43829,16 @@ public final class Main {
                   maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
       - `Optional<Boolean> isError`
+
+      - `Optional<Status> status`
+
+        The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+        - `RUNNING("running")`
+
+        - `COMPLETED("completed")`
+
+        - `FAILED("failed")`
 
       - `Optional<String> toolsetName`
 
@@ -45941,6 +46437,39 @@ public final class Main {
 
                       The tool's description as the MCP server lists it.
 
+                - `class BetaWaitTool20261101`
+
+                  The tool that the model calls when it has nothing to do until a running
+                  tool call has a result.
+
+                  Declare it from the first request of a conversation, so that `tools` does not
+                  change midway. A request must declare it once `messages` holds a `tool_result`
+                  whose `status` is `running`, or a later result for the same call.
+
+                  The API does not wait. After a `wait` call, send your next request when a
+                  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                  with a `tool_result` of its own, and send each ready result as a `tool_result`
+                  with the `tool_use_id` of the call that it belongs to.
+
+                  - `JsonValue type = "wait_20261101"`
+
+                  - `JsonValue name = "wait"`
+
+                    Name of the tool.
+
+                    This is how the tool will be called by the model and in `tool_use` blocks.
+
+                  - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                    Create a cache control breakpoint at this content block.
+
+                  - `Optional<Long> maxWaitSeconds`
+
+                    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                    minimum: 1, maximum: 86400
+
           - `Optional<BetaCacheControlEphemeral> cacheControl`
 
             Create a cache control breakpoint at this content block.
@@ -47173,6 +47702,16 @@ public final class Main {
                       maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
           - `Optional<Boolean> isError`
+
+          - `Optional<Status> status`
+
+            The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+            - `RUNNING("running")`
+
+            - `COMPLETED("completed")`
+
+            - `FAILED("failed")`
 
           - `Optional<String> toolsetName`
 
@@ -49770,6 +50309,39 @@ public final class Main {
                         - `Optional<String> description`
 
                           The tool's description as the MCP server lists it.
+
+                    - `class BetaWaitTool20261101`
+
+                      The tool that the model calls when it has nothing to do until a running
+                      tool call has a result.
+
+                      Declare it from the first request of a conversation, so that `tools` does not
+                      change midway. A request must declare it once `messages` holds a `tool_result`
+                      whose `status` is `running`, or a later result for the same call.
+
+                      The API does not wait. After a `wait` call, send your next request when a
+                      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                      with a `tool_result` of its own, and send each ready result as a `tool_result`
+                      with the `tool_use_id` of the call that it belongs to.
+
+                      - `JsonValue type = "wait_20261101"`
+
+                      - `JsonValue name = "wait"`
+
+                        Name of the tool.
+
+                        This is how the tool will be called by the model and in `tool_use` blocks.
+
+                      - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                        Create a cache control breakpoint at this content block.
+
+                      - `Optional<Long> maxWaitSeconds`
+
+                        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                        minimum: 1, maximum: 86400
 
               - `Optional<BetaCacheControlEphemeral> cacheControl`
 
@@ -53250,6 +53822,39 @@ public final class Main {
 
                       The tool's description as the MCP server lists it.
 
+                - `class BetaWaitTool20261101`
+
+                  The tool that the model calls when it has nothing to do until a running
+                  tool call has a result.
+
+                  Declare it from the first request of a conversation, so that `tools` does not
+                  change midway. A request must declare it once `messages` holds a `tool_result`
+                  whose `status` is `running`, or a later result for the same call.
+
+                  The API does not wait. After a `wait` call, send your next request when a
+                  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                  with a `tool_result` of its own, and send each ready result as a `tool_result`
+                  with the `tool_use_id` of the call that it belongs to.
+
+                  - `JsonValue type = "wait_20261101"`
+
+                  - `JsonValue name = "wait"`
+
+                    Name of the tool.
+
+                    This is how the tool will be called by the model and in `tool_use` blocks.
+
+                  - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                    Create a cache control breakpoint at this content block.
+
+                  - `Optional<Long> maxWaitSeconds`
+
+                    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                    minimum: 1, maximum: 86400
+
         - `class BetaResponseToolRemovalBlock`
 
           An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -53340,6 +53945,10 @@ public final class Main {
           - `GENERAL_HARMS("general_harms")`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `CRYPTANALYSIS("cryptanalysis")`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `class BetaMcpToolListingBlock`
 
@@ -53495,6 +54104,10 @@ public final class Main {
         - `GENERAL_HARMS("general_harms")`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `CRYPTANALYSIS("cryptanalysis")`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `Optional<String> explanation`
 
@@ -56958,6 +57571,39 @@ public final class Main {
 
                         The tool's description as the MCP server lists it.
 
+                  - `class BetaWaitTool20261101`
+
+                    The tool that the model calls when it has nothing to do until a running
+                    tool call has a result.
+
+                    Declare it from the first request of a conversation, so that `tools` does not
+                    change midway. A request must declare it once `messages` holds a `tool_result`
+                    whose `status` is `running`, or a later result for the same call.
+
+                    The API does not wait. After a `wait` call, send your next request when a
+                    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                    with a `tool_result` of its own, and send each ready result as a `tool_result`
+                    with the `tool_use_id` of the call that it belongs to.
+
+                    - `JsonValue type = "wait_20261101"`
+
+                    - `JsonValue name = "wait"`
+
+                      Name of the tool.
+
+                      This is how the tool will be called by the model and in `tool_use` blocks.
+
+                    - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                      Create a cache control breakpoint at this content block.
+
+                    - `Optional<Long> maxWaitSeconds`
+
+                      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                      minimum: 1, maximum: 86400
+
           - `class BetaResponseToolRemovalBlock`
 
             An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -57048,6 +57694,10 @@ public final class Main {
             - `GENERAL_HARMS("general_harms")`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `CRYPTANALYSIS("cryptanalysis")`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `class BetaMcpToolListingBlock`
 
@@ -57235,6 +57885,10 @@ public final class Main {
         - `GENERAL_HARMS("general_harms")`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `CRYPTANALYSIS("cryptanalysis")`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `Optional<String> explanation`
 
@@ -60676,6 +61330,39 @@ public final class Main {
 
                           The tool's description as the MCP server lists it.
 
+                    - `class BetaWaitTool20261101`
+
+                      The tool that the model calls when it has nothing to do until a running
+                      tool call has a result.
+
+                      Declare it from the first request of a conversation, so that `tools` does not
+                      change midway. A request must declare it once `messages` holds a `tool_result`
+                      whose `status` is `running`, or a later result for the same call.
+
+                      The API does not wait. After a `wait` call, send your next request when a
+                      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                      with a `tool_result` of its own, and send each ready result as a `tool_result`
+                      with the `tool_use_id` of the call that it belongs to.
+
+                      - `JsonValue type = "wait_20261101"`
+
+                      - `JsonValue name = "wait"`
+
+                        Name of the tool.
+
+                        This is how the tool will be called by the model and in `tool_use` blocks.
+
+                      - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                        Create a cache control breakpoint at this content block.
+
+                      - `Optional<Long> maxWaitSeconds`
+
+                        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                        minimum: 1, maximum: 86400
+
             - `class BetaResponseToolRemovalBlock`
 
               An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -60766,6 +61453,10 @@ public final class Main {
               - `GENERAL_HARMS("general_harms")`
 
                 The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+              - `CRYPTANALYSIS("cryptanalysis")`
+
+                The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
         - `class BetaMcpToolListingBlock`
 
@@ -60953,6 +61644,10 @@ public final class Main {
           - `GENERAL_HARMS("general_harms")`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `CRYPTANALYSIS("cryptanalysis")`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
         - `Optional<String> explanation`
 
@@ -61847,6 +62542,10 @@ public final class Main {
     - `GENERAL_HARMS("general_harms")`
 
       The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+    - `CRYPTANALYSIS("cryptanalysis")`
+
+      The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
   - `Optional<String> explanation`
 
@@ -64438,6 +65137,39 @@ public final class Main {
 
               The tool's description as the MCP server lists it.
 
+        - `class BetaWaitTool20261101`
+
+          The tool that the model calls when it has nothing to do until a running
+          tool call has a result.
+
+          Declare it from the first request of a conversation, so that `tools` does not
+          change midway. A request must declare it once `messages` holds a `tool_result`
+          whose `status` is `running`, or a later result for the same call.
+
+          The API does not wait. After a `wait` call, send your next request when a
+          result is ready, or when any `timeout_seconds` in the `wait` call's input or
+          your `max_wait_seconds` has passed. In that request, answer the `wait` call
+          with a `tool_result` of its own, and send each ready result as a `tool_result`
+          with the `tool_use_id` of the call that it belongs to.
+
+          - `JsonValue type = "wait_20261101"`
+
+          - `JsonValue name = "wait"`
+
+            Name of the tool.
+
+            This is how the tool will be called by the model and in `tool_use` blocks.
+
+          - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+            Create a cache control breakpoint at this content block.
+
+          - `Optional<Long> maxWaitSeconds`
+
+            The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+            minimum: 1, maximum: 86400
+
   - `Optional<BetaCacheControlEphemeral> cacheControl`
 
     Create a cache control breakpoint at this content block.
@@ -66635,6 +67367,39 @@ public final class Main {
 
               The tool's description as the MCP server lists it.
 
+        - `class BetaWaitTool20261101`
+
+          The tool that the model calls when it has nothing to do until a running
+          tool call has a result.
+
+          Declare it from the first request of a conversation, so that `tools` does not
+          change midway. A request must declare it once `messages` holds a `tool_result`
+          whose `status` is `running`, or a later result for the same call.
+
+          The API does not wait. After a `wait` call, send your next request when a
+          result is ready, or when any `timeout_seconds` in the `wait` call's input or
+          your `max_wait_seconds` has passed. In that request, answer the `wait` call
+          with a `tool_result` of its own, and send each ready result as a `tool_result`
+          with the `tool_use_id` of the call that it belongs to.
+
+          - `JsonValue type = "wait_20261101"`
+
+          - `JsonValue name = "wait"`
+
+            Name of the tool.
+
+            This is how the tool will be called by the model and in `tool_use` blocks.
+
+          - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+            Create a cache control breakpoint at this content block.
+
+          - `Optional<Long> maxWaitSeconds`
+
+            The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+            minimum: 1, maximum: 86400
+
 ### Beta Response Tool Change MCP Tool Reference
 
 - `class BetaResponseToolChangeMcpToolReference`
@@ -68746,6 +69511,39 @@ public final class Main {
       - `Optional<String> description`
 
         The tool's description as the MCP server lists it.
+
+  - `class BetaWaitTool20261101`
+
+    The tool that the model calls when it has nothing to do until a running
+    tool call has a result.
+
+    Declare it from the first request of a conversation, so that `tools` does not
+    change midway. A request must declare it once `messages` holds a `tool_result`
+    whose `status` is `running`, or a later result for the same call.
+
+    The API does not wait. After a `wait` call, send your next request when a
+    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+    with a `tool_result` of its own, and send each ready result as a `tool_result`
+    with the `tool_use_id` of the call that it belongs to.
+
+    - `JsonValue type = "wait_20261101"`
+
+    - `JsonValue name = "wait"`
+
+      Name of the tool.
+
+      This is how the tool will be called by the model and in `tool_use` blocks.
+
+    - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+      Create a cache control breakpoint at this content block.
+
+    - `Optional<Long> maxWaitSeconds`
+
+      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+      minimum: 1, maximum: 86400
 
 ### Beta Search Result Block Param
 
@@ -71412,6 +72210,39 @@ public final class Main {
                   - `Optional<String> description`
 
                     The tool's description as the MCP server lists it.
+
+              - `class BetaWaitTool20261101`
+
+                The tool that the model calls when it has nothing to do until a running
+                tool call has a result.
+
+                Declare it from the first request of a conversation, so that `tools` does not
+                change midway. A request must declare it once `messages` holds a `tool_result`
+                whose `status` is `running`, or a later result for the same call.
+
+                The API does not wait. After a `wait` call, send your next request when a
+                result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                with a `tool_result` of its own, and send each ready result as a `tool_result`
+                with the `tool_use_id` of the call that it belongs to.
+
+                - `JsonValue type = "wait_20261101"`
+
+                - `JsonValue name = "wait"`
+
+                  Name of the tool.
+
+                  This is how the tool will be called by the model and in `tool_use` blocks.
+
+                - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                  Create a cache control breakpoint at this content block.
+
+                - `Optional<Long> maxWaitSeconds`
+
+                  The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                  minimum: 1, maximum: 86400
 
         - `Optional<BetaCacheControlEphemeral> cacheControl`
 
@@ -74885,6 +75716,39 @@ public final class Main {
 
           The tool's description as the MCP server lists it.
 
+    - `class BetaWaitTool20261101`
+
+      The tool that the model calls when it has nothing to do until a running
+      tool call has a result.
+
+      Declare it from the first request of a conversation, so that `tools` does not
+      change midway. A request must declare it once `messages` holds a `tool_result`
+      whose `status` is `running`, or a later result for the same call.
+
+      The API does not wait. After a `wait` call, send your next request when a
+      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+      with a `tool_result` of its own, and send each ready result as a `tool_result`
+      with the `tool_use_id` of the call that it belongs to.
+
+      - `JsonValue type = "wait_20261101"`
+
+      - `JsonValue name = "wait"`
+
+        Name of the tool.
+
+        This is how the tool will be called by the model and in `tool_use` blocks.
+
+      - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+        Create a cache control breakpoint at this content block.
+
+      - `Optional<Long> maxWaitSeconds`
+
+        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+        minimum: 1, maximum: 86400
+
 ### Beta Tool Change Tool Definition Param
 
 - `class BetaToolChangeToolDefinitionParam`
@@ -76907,6 +77771,39 @@ public final class Main {
 
           The tool's description as the MCP server lists it.
 
+    - `class BetaWaitTool20261101`
+
+      The tool that the model calls when it has nothing to do until a running
+      tool call has a result.
+
+      Declare it from the first request of a conversation, so that `tools` does not
+      change midway. A request must declare it once `messages` holds a `tool_result`
+      whose `status` is `running`, or a later result for the same call.
+
+      The API does not wait. After a `wait` call, send your next request when a
+      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+      with a `tool_result` of its own, and send each ready result as a `tool_result`
+      with the `tool_use_id` of the call that it belongs to.
+
+      - `JsonValue type = "wait_20261101"`
+
+      - `JsonValue name = "wait"`
+
+        Name of the tool.
+
+        This is how the tool will be called by the model and in `tool_use` blocks.
+
+      - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+        Create a cache control breakpoint at this content block.
+
+      - `Optional<Long> maxWaitSeconds`
+
+        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+        minimum: 1, maximum: 86400
+
 ### Beta Tool Change Tool Reference
 
 - `class BetaToolChangeToolReference`
@@ -77764,6 +78661,16 @@ public final class Main {
               maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
   - `Optional<Boolean> isError`
+
+  - `Optional<Status> status`
+
+    The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+    - `RUNNING("running")`
+
+    - `COMPLETED("completed")`
+
+    - `FAILED("failed")`
 
   - `Optional<String> toolsetName`
 
@@ -80302,6 +81209,39 @@ public final class Main {
       - `Optional<String> description`
 
         The tool's description as the MCP server lists it.
+
+  - `class BetaWaitTool20261101`
+
+    The tool that the model calls when it has nothing to do until a running
+    tool call has a result.
+
+    Declare it from the first request of a conversation, so that `tools` does not
+    change midway. A request must declare it once `messages` holds a `tool_result`
+    whose `status` is `running`, or a later result for the same call.
+
+    The API does not wait. After a `wait` call, send your next request when a
+    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+    with a `tool_result` of its own, and send each ready result as a `tool_result`
+    with the `tool_use_id` of the call that it belongs to.
+
+    - `JsonValue type = "wait_20261101"`
+
+    - `JsonValue name = "wait"`
+
+      Name of the tool.
+
+      This is how the tool will be called by the model and in `tool_use` blocks.
+
+    - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+      Create a cache control breakpoint at this content block.
+
+    - `Optional<Long> maxWaitSeconds`
+
+      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+      minimum: 1, maximum: 86400
 
 ### Beta Tool Use Block
 
@@ -83046,6 +83986,16 @@ public final class Main {
 
         - `Optional<Boolean> isError`
 
+        - `Optional<Status> status`
+
+          The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+          - `RUNNING("running")`
+
+          - `COMPLETED("completed")`
+
+          - `FAILED("failed")`
+
         - `Optional<String> toolsetName`
 
           For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -85643,6 +86593,39 @@ public final class Main {
 
                         The tool's description as the MCP server lists it.
 
+                  - `class BetaWaitTool20261101`
+
+                    The tool that the model calls when it has nothing to do until a running
+                    tool call has a result.
+
+                    Declare it from the first request of a conversation, so that `tools` does not
+                    change midway. A request must declare it once `messages` holds a `tool_result`
+                    whose `status` is `running`, or a later result for the same call.
+
+                    The API does not wait. After a `wait` call, send your next request when a
+                    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                    with a `tool_result` of its own, and send each ready result as a `tool_result`
+                    with the `tool_use_id` of the call that it belongs to.
+
+                    - `JsonValue type = "wait_20261101"`
+
+                    - `JsonValue name = "wait"`
+
+                      Name of the tool.
+
+                      This is how the tool will be called by the model and in `tool_use` blocks.
+
+                    - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                      Create a cache control breakpoint at this content block.
+
+                    - `Optional<Long> maxWaitSeconds`
+
+                      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                      minimum: 1, maximum: 86400
+
             - `Optional<BetaCacheControlEphemeral> cacheControl`
 
               Create a cache control breakpoint at this content block.
@@ -85776,6 +86759,58 @@ public final class Main {
           The response block's `trigger`, echoed verbatim. Accepted and ignored by the server; any object or `null` is allowed.
 
   - `JsonValue role = "user"`
+
+### Beta Wait Tool 20261101
+
+- `class BetaWaitTool20261101`
+
+  The tool that the model calls when it has nothing to do until a running
+  tool call has a result.
+
+  Declare it from the first request of a conversation, so that `tools` does not
+  change midway. A request must declare it once `messages` holds a `tool_result`
+  whose `status` is `running`, or a later result for the same call.
+
+  The API does not wait. After a `wait` call, send your next request when a
+  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+  with a `tool_result` of its own, and send each ready result as a `tool_result`
+  with the `tool_use_id` of the call that it belongs to.
+
+  - `JsonValue type = "wait_20261101"`
+
+  - `JsonValue name = "wait"`
+
+    Name of the tool.
+
+    This is how the tool will be called by the model and in `tool_use` blocks.
+
+  - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+    Create a cache control breakpoint at this content block.
+
+    - `JsonValue type = "ephemeral"`
+
+    - `Optional<Ttl> ttl`
+
+      The time-to-live for the cache control breakpoint.
+
+      This may be one the following values:
+
+      - `5m`: 5 minutes
+      - `1h`: 1 hour
+
+      Defaults to `5m`. See [prompt caching pricing](../../../build-with-claude/prompt-caching.md) for details.
+
+      - `TTL_5M("5m")`
+
+      - `TTL_1H("1h")`
+
+  - `Optional<Long> maxWaitSeconds`
+
+    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+    minimum: 1, maximum: 86400
 
 ### Beta Web Fetch Block
 
@@ -88177,7 +89212,11 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -88881,6 +89920,16 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
                             maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
                 - `Optional<Boolean> isError`
+
+                - `Optional<Status> status`
+
+                  The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+                  - `RUNNING("running")`
+
+                  - `COMPLETED("completed")`
+
+                  - `FAILED("failed")`
 
                 - `Optional<String> toolsetName`
 
@@ -91479,6 +92528,39 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
                                 The tool's description as the MCP server lists it.
 
+                          - `class BetaWaitTool20261101`
+
+                            The tool that the model calls when it has nothing to do until a running
+                            tool call has a result.
+
+                            Declare it from the first request of a conversation, so that `tools` does not
+                            change midway. A request must declare it once `messages` holds a `tool_result`
+                            whose `status` is `running`, or a later result for the same call.
+
+                            The API does not wait. After a `wait` call, send your next request when a
+                            result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                            your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                            with a `tool_result` of its own, and send each ready result as a `tool_result`
+                            with the `tool_use_id` of the call that it belongs to.
+
+                            - `JsonValue type = "wait_20261101"`
+
+                            - `JsonValue name = "wait"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Long> maxWaitSeconds`
+
+                              The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                              minimum: 1, maximum: 86400
+
                     - `Optional<BetaCacheControlEphemeral> cacheControl`
 
                       Create a cache control breakpoint at this content block.
@@ -92419,13 +93501,26 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
           Allows configuring enabled status and defer_loading for all tools
           from an MCP server, with optional per-tool overrides.
 
+        - `class BetaWaitTool20261101`
+
+          The tool that the model calls when it has nothing to do until a running
+          tool call has a result.
+
+          Declare it from the first request of a conversation, so that `tools` does not
+          change midway. A request must declare it once `messages` holds a `tool_result`
+          whose `status` is `running`, or a later result for the same call.
+
+          The API does not wait. After a `wait` call, send your next request when a
+          result is ready, or when any `timeout_seconds` in the `wait` call's input or
+          your `max_wait_seconds` has passed. In that request, answer the `wait` call
+          with a `tool_result` of its own, and send each ready result as a `tool_result`
+          with the `tool_use_id` of the call that it belongs to.
+
       - `Optional<BetaJsonOutputFormat> outputFormat`
 
-        **Deprecated**
+        **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-        Deprecated: Use `output_config.format` instead. See [structured outputs](../../../build-with-claude/structured-outputs.md)
-
-        A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+        A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](../../../build-with-claude/structured-outputs.md)
 
 #### Returns
 
@@ -92544,6 +93639,10 @@ Any method can also return the general [HTTP errors](../../errors.md).
 - `WorkspaceHumanReviewDisabledException` (HTTP status 400, error code `workspace_human_review_disabled`)
 
   The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
+
+- `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
+
+  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `EnforcedSpendLimitReachedException` (HTTP status 429, error code `enforced_spend_limit_reached`)
 
@@ -92718,7 +93817,11 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -93054,7 +94157,11 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -93387,7 +94494,11 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -93713,7 +94824,11 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -93941,7 +95056,11 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -96897,6 +98016,39 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
                             The tool's description as the MCP server lists it.
 
+                      - `class BetaWaitTool20261101`
+
+                        The tool that the model calls when it has nothing to do until a running
+                        tool call has a result.
+
+                        Declare it from the first request of a conversation, so that `tools` does not
+                        change midway. A request must declare it once `messages` holds a `tool_result`
+                        whose `status` is `running`, or a later result for the same call.
+
+                        The API does not wait. After a `wait` call, send your next request when a
+                        result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                        your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                        with a `tool_result` of its own, and send each ready result as a `tool_result`
+                        with the `tool_use_id` of the call that it belongs to.
+
+                        - `JsonValue type = "wait_20261101"`
+
+                        - `JsonValue name = "wait"`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `Optional<Long> maxWaitSeconds`
+
+                          The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                          minimum: 1, maximum: 86400
+
               - `class BetaResponseToolRemovalBlock`
 
                 An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -96987,6 +98139,10 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
                 - `GENERAL_HARMS("general_harms")`
 
                   The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+                - `CRYPTANALYSIS("cryptanalysis")`
+
+                  The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `class BetaMcpToolListingBlock`
 
@@ -97174,6 +98330,10 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
             - `GENERAL_HARMS("general_harms")`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `CRYPTANALYSIS("cryptanalysis")`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `Optional<String> explanation`
 

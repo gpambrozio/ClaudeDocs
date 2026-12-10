@@ -647,6 +647,8 @@ Attach your bucket to each workspace that should use it. Attaching tells Anthrop
 
 If the workspace is on [Legacy Zero Data Retention (ZDR)](faq.md#glossary), do this step in the Claude Console instead, as [Turn on EFS for a workspace](setup-console.md#turn-on-efs-for-a-workspace) describes.
 
+Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](setup-console.md#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
+
 Before you send this request, check that your key or token belongs to the organization whose workspaces will use this bucket. The first attach request that succeeds [ties your bucket](external-storage.md#before-you-begin), its name, its KMS key, and its IAM roles to that organization. Treat this as permanent.
 
 To attach your bucket, update the workspace with `POST /v1/organizations/workspaces/{workspace_id}` and set `inference_data_privacy.safeguards_storage` to type `external` with your bucket’s ID. This field is the Claude Console’s **Sealed Safety Data storage**.
@@ -1695,6 +1697,10 @@ If the delete fails, check `error.details.error_code`:
 Once your bucket passes its test, select it for each workspace that should use it. If your organization has a Legacy Zero Data Retention (ZDR) arrangement, use a new workspace, and select the **Enterprise Frontier Safeguards** card and your bucket as you create it.
 
 Once your bucket is activated, attach it to each workspace that should use it. If a workspace is on [Legacy Zero Data Retention (ZDR)](faq.md#glossary), do this step in the Claude Console instead, as [Turn on EFS for a workspace](setup-console.md#turn-on-efs-for-a-workspace) describes.
+
+Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](setup-console.md#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
+
+Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](setup-console.md#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
 
 With EFS, Anthropic Human Review is always off, so reviewing [Safety Cases](flagged-cases.md) is your own team’s job.
 

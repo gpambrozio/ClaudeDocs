@@ -10,6 +10,18 @@ Building a successful LLM-based application starts with clearly defining your su
 
 ![Flowchart of prompt engineering: test cases, preliminary prompt, iterative testing and refinement, final validation, ship](https://platform.claude.com/docs/images/how-to-prompt-eng.svg)
 
+* Steps, in order
+  * Develop test cases
+    * Note
+      * Don’t forget edge cases!
+  * Engineer preliminary prompt
+  * Test prompt against cases
+  * Refine prompt
+    * This step and the one before it repeat in a loop
+    * EVALS!
+  * Test against held-out evals
+  * Ship polished prompt
+
 ## Define your success criteria
 
 Good success criteria are:

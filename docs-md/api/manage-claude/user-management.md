@@ -23,12 +23,13 @@ The Admin API is a single set of endpoints under `https://api.anthropic.com/v1/o
 
 | Endpoints | Claude Console (Claude Platform) | Claude Enterprise (claude.ai) |
 | ----- | ----- | ----- |
-| [Members](user-management.md#members) and [invites](user-management.md#invites) | Available; see the [Admin API](admin-api.md) page | Available (this page) |
+| [Members](user-management.md#members) and [invites](user-management.md#invites) | Available (see the [Admin API](admin-api.md) page) | Available (this page) |
 | [Groups](user-management.md#groups) | Not available | Available (this page) |
 | [Custom roles](user-management.md#custom-roles) | Not available | Available, read-only (this page) |
 | [Plugins](plugins-api.md) and [Claude Tag](claude-tag-api.md) | Not available | Available in beta |
+| [IP allowlist](ip-allowlist-api.md) | Available in beta | Available in beta |
 | [Spend limits](spend-limits-api.md) | Not available | Available |
-| Usage and cost reports | Available; see the [Usage and Cost Analytics API](usage-cost-analytics-api.md) | Available through the [Usage and Cost Analytics API](usage-cost-analytics-api.md) and the [Claude Enterprise Analytics API](analytics-api.md#get-access-to-the-claude-enterprise-analytics-api) |
+| Usage and cost reports | Available through the [Usage and Cost Analytics API](usage-cost-analytics-api.md) | Available through the [Usage and Cost Analytics API](usage-cost-analytics-api.md) and the [Claude Enterprise Analytics API](analytics-api.md#get-access-to-the-claude-enterprise-analytics-api) |
 | [Workspaces](workspaces.md), [API keys](admin-api.md#api-keys), [rate limits](rate-limits-api.md), and the other endpoints on the [Admin API](admin-api.md) page | Available | Not available |
 
 Members and invites are the same endpoints for both organization types; this page documents their Claude Enterprise behavior, including the Claude Enterprise [organization roles](user-management.md#organization-roles). The group and custom-role endpoints exist only for Claude Enterprise.
@@ -211,7 +212,7 @@ Send the `anthropic-version` header on every request; see [API versions](../api/
 
 ## Rate limits
 
-Admin API endpoints share a per-organization limit of **100 requests per minute**; invite creation has its own limit of **1,200 requests per hour** instead. Requests over a limit return **429 Too Many Requests**.
+Admin API endpoints share one limit of **100 requests per minute** for each organization; invite creation has its own limit of **1,200 requests per hour** instead. Requests over a limit return **429 Too Many Requests**.
 
 ## Pagination
 

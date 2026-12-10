@@ -27,6 +27,36 @@ The following diagram traces one example (a Cowork request where Claude also cal
 
 ![Flow diagram: the prompt, the tool call, and the tool result are each checked by the AI security server; the response is not](https://platform.claude.com/docs/images/inference-hooks-flow-2.svg)
 
+* Hooked flows, highlighted
+* Highlighted flows are checked by your security server before Claude Inference uses them.
+* Legend
+  * Highlighted: hooked. Sent for validation to the AI server.
+  * Grey: not hooked today.
+* Components
+  * Application / Harness Cowork
+  * Claude Inference
+    * Anthropic-hosted
+  * MCP connector
+    * O365
+* Steps, in order
+  * 1
+    * Prompt
+    * “Find my calendar for tomorrow”
+    * Hooked: from Application / Harness to Claude Inference
+  * 2 Tool call
+    * “Check calendar”
+    * New
+    * Requires tool call setting
+    * Hooked: from Claude Inference to MCP connector
+  * 3
+    * Tool result
+    * “Return meetings”
+    * Hooked: from MCP connector to Claude Inference
+  * 4
+    * Response
+    * “Schedule for tomorrow”
+    * Not hooked today: from Claude Inference to Application / Harness
+
 A verdict is a small JSON object: `{"action": "allow"}` lets the request proceed, and a deny carries the user-facing reason. For the full verdict schema, see [Return a verdict](inference-hooks-endpoint.md#return-a-verdict).
 
 In prompt and tool call frames, your AI security server can see message text, tool calls and their results, and text extracted from attachments. These frames never hold system prompts, raw file bytes, or raw image bytes. A file frame holds a file’s metadata and sensitivity labels, and it holds the whole file only if an Owner turns on **Send file content**.
@@ -99,6 +129,7 @@ These calls and their results stay in the conversation, so the next `prompt` eve
 
 Some features that Anthropic runs for your organization make model calls of their own. Your organization sees the results of those calls but not their transcripts. These calls aren’t governed requests and aren’t sent to your endpoint. They include the following:
 
+* **Claude Approvals (beta).** [Claude Approvals](../../claude-code/approvals.md) makes model calls to evaluate your GitHub pull requests, including runs of the [custom classifiers](../../claude-code/approvals-classifiers.md) that your repositories define. The pull request content, classifier prompts, and tool calls in these calls aren’t sent to your endpoint.
 * **Claude Security scans (beta).** [Claude Security](https://claude.com/product/claude-security) runs hosted scans on your connected repositories. A session a user opens to fix a finding, and the Claude Security plugin in Claude Code, are governed.
 * **Code Review (research preview).** [Code Review](../../claude-code/code-review.md) runs reviews on your GitHub pull requests. A review a user runs locally in Claude Code with `/code-review` is governed.
 * **Smart reports.** Anthropic makes model calls to build your organization’s [smart reports](https://support.claude.com/en/articles/16893491-get-started-with-smart-reports). What a user types or uploads when creating a report is governed.
