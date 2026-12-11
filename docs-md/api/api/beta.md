@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/en/api/beta
 
 ### Anthropic Beta
 
-- `AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 60 more`
+- `AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 61 more`
 
   Beta names you can send in the `anthropic-beta` header.
 
@@ -116,6 +116,8 @@ url: https://platform.claude.com/docs/en/api/beta
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1021,6 +1023,8 @@ The Models API response can be used to determine which models are available for 
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1567,6 +1571,8 @@ The Models API response can be used to determine information about a specific mo
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -2091,6 +2097,8 @@ Learn more about the Messages API in our [user guide](../get-started.md)
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -10710,7 +10718,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `linked_billing_required` (HTTP status 403)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `user_profile_billing_not_authorized` (HTTP status 403)
 
@@ -10885,13 +10893,7 @@ curl https://api.anthropic.com/v1/messages \
     "service_tier": "standard",
     "speed": "standard"
   },
-  "input_transformations": [
-    {
-      "path": "path",
-      "reason": "model_binding_mismatch",
-      "type": "thinking_dropped"
-    }
-  ]
+  "input_transformations": []
 }
 ```
 
@@ -11069,6 +11071,8 @@ Learn more about token counting in our [user guide](../build-with-claude/token-c
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -15459,6 +15463,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -19902,7 +19908,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `linked_billing_required` (HTTP status 403)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `enforced_spend_limit_reached` (HTTP status 429)
 
@@ -20082,6 +20088,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -20429,6 +20437,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -20786,6 +20796,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -21124,6 +21136,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -21353,6 +21367,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -25629,6 +25645,8 @@ Create Agent
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -27687,6 +27705,8 @@ List Agents
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -28755,6 +28775,8 @@ Get Agent
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -29805,6 +29827,8 @@ Update Agent
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -31829,6 +31853,8 @@ Archive Agent
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -32895,6 +32921,8 @@ List Agent Versions
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -33951,6 +33979,8 @@ Create a new environment with the specified configuration.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -34480,6 +34510,8 @@ List environments with pagination support.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -34861,6 +34893,8 @@ Retrieve a specific environment by ID.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -35232,6 +35266,8 @@ Update an existing environment's configuration.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -35739,6 +35775,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -35963,6 +36001,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -36343,6 +36383,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -36665,6 +36707,8 @@ Long poll for work items in the queue.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -36958,6 +37002,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -37260,6 +37306,8 @@ Record a heartbeat for a work item to maintain the lease.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -37501,6 +37549,8 @@ Stop a work item, initiating graceful or forced shutdown.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -37832,6 +37882,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -38130,6 +38182,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -38453,6 +38507,8 @@ Get statistics about the work queue for an environment.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -38691,6 +38747,8 @@ Create Session
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -41440,6 +41498,8 @@ List Sessions
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -42945,6 +43005,8 @@ Get Session
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -44435,6 +44497,8 @@ Update Session
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -46533,6 +46597,8 @@ Delete Session
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -46737,6 +46803,8 @@ Archive Session
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -48359,6 +48427,8 @@ List Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -51765,6 +51835,8 @@ Send Events
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -52803,6 +52875,8 @@ Stream Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -56241,6 +56315,8 @@ Add Session Resource
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -56496,6 +56572,8 @@ List Session Resources
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -56828,6 +56906,8 @@ Get Session Resource
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -57137,6 +57217,8 @@ Update Session Resource
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -57460,6 +57542,8 @@ Delete Session Resource
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -57692,6 +57776,8 @@ List Session Threads
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -58815,6 +58901,8 @@ Get Session Thread
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -59927,6 +60015,8 @@ Archive Session Thread
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -61051,6 +61141,8 @@ List Session Thread Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -64468,6 +64560,8 @@ Stream Session Thread Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -67902,6 +67996,8 @@ Create Deployment
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -69170,6 +69266,8 @@ List Deployments
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -69962,6 +70060,8 @@ Get Deployment
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -70744,6 +70844,8 @@ Update Deployment
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -71958,6 +72060,8 @@ Archive Deployment
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -72742,6 +72846,8 @@ Run Deployment Now
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -73178,6 +73284,8 @@ Pause Deployment
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -73962,6 +74070,8 @@ Unpause Deployment
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -74799,6 +74909,8 @@ List Deployment Runs
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -75244,6 +75356,8 @@ Get Deployment Run
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -75676,6 +75790,8 @@ Create a Vault
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -75946,6 +76062,8 @@ List Vaults
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -76196,6 +76314,8 @@ Retrieve a Vault
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -76436,6 +76556,8 @@ Update a Vault
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -76697,6 +76819,8 @@ Delete a Vault
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -76905,6 +77029,8 @@ Archive a Vault
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -77149,6 +77275,8 @@ Create a Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -77720,6 +77848,8 @@ List Credentials
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -78097,6 +78227,8 @@ Retrieve a Credential
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -78464,6 +78596,8 @@ Update a Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -78982,6 +79116,8 @@ Delete a Credential
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -79194,6 +79330,8 @@ Archive a Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -79564,6 +79702,8 @@ Validate an MCP OAuth Credential
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -79862,6 +80002,8 @@ Create a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -80167,6 +80309,8 @@ List Memory Stores
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -80428,6 +80572,8 @@ Retrieve a Memory Store
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -80683,6 +80829,8 @@ Update a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -80964,6 +81112,8 @@ Delete a Memory Store
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -81174,6 +81324,8 @@ Archive a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -81447,6 +81599,8 @@ Create a Memory
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -81779,6 +81933,8 @@ List Memories
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -82092,6 +82248,8 @@ Retrieve a Memory
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -82379,6 +82537,8 @@ Update a Memory
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -82690,6 +82850,8 @@ Delete a Memory
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -82978,6 +83140,8 @@ List Memory Versions
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -83353,6 +83517,8 @@ Retrieve a Memory Version
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -83708,6 +83874,8 @@ Redact a Memory Version
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -84056,6 +84224,8 @@ Upload File
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -84383,6 +84553,8 @@ List Files
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -84685,6 +84857,8 @@ Download File
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -84900,6 +85074,8 @@ Get File Metadata
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -85192,6 +85368,8 @@ Delete File
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -85421,6 +85599,8 @@ Create Skill
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -85755,6 +85935,8 @@ List Skills
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -86056,6 +86238,8 @@ Get Skill
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -86344,6 +86528,8 @@ Delete Skill
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -86575,6 +86761,8 @@ Create Skill Version
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -86869,6 +87057,8 @@ List Skill Versions
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -87145,6 +87335,8 @@ Download a skill version's content as a zip archive.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -87338,6 +87530,8 @@ Get Skill Version
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -87602,6 +87796,8 @@ Delete Skill Version
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -87828,6 +88024,8 @@ See the [User profiles guide](../manage-claude/user-profiles.md#create-a-profile
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -88507,6 +88705,8 @@ See the [User profiles guide](../manage-claude/user-profiles.md) for how to set 
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -89019,6 +89219,8 @@ See the [User profiles guide](../manage-claude/user-profiles.md) for how to set 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -89535,6 +89737,8 @@ See the [User profiles guide](../manage-claude/user-profiles.md#update-a-profile
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -90164,6 +90368,8 @@ Stop sending the profile's ID first. See the [User profiles guide](../manage-cla
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -90373,6 +90579,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -90594,6 +90802,8 @@ See [Send an end customer a link to the Verification Portal](../manage-claude/us
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -90842,6 +91052,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -91103,6 +91315,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -91357,6 +91571,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -91563,6 +91779,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -92165,6 +92383,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -92827,6 +93047,8 @@ See the [Dreams guide](../managed-agents/dreams.md#create-a-dream) to learn more
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -93454,6 +93676,8 @@ See the [Dreams guide](../managed-agents/dreams.md#list-dreams) for how to page 
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -93916,6 +94140,8 @@ See the [Dreams guide](../managed-agents/dreams.md#track-progress) for how to po
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -94372,6 +94598,8 @@ See the [Dreams guide](../managed-agents/dreams.md#cancel-a-dream) to learn more
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -94831,6 +95059,8 @@ See the [Dreams guide](../managed-agents/dreams.md#archive-a-dream) to learn mor
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -95283,6 +95513,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -95529,6 +95761,8 @@ Fetches a tunnel by ID.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -95773,6 +96007,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -96016,6 +96252,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -96251,6 +96489,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -96466,6 +96706,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -96693,6 +96935,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -96951,6 +97195,8 @@ Fetches a tunnel certificate by ID.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -97208,6 +97454,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -97461,6 +97709,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -97803,6 +98053,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -98153,6 +98405,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -98494,6 +98748,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -98989,6 +99245,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -99256,6 +99514,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -103438,13 +103698,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
           "service_tier": "standard",
           "speed": "standard"
         },
-        "input_transformations": [
-          {
-            "path": "path",
-            "reason": "model_binding_mismatch",
-            "type": "thinking_dropped"
-          }
-        ]
+        "input_transformations": []
       },
       "type": "create_message"
     },
@@ -105221,6 +105475,8 @@ matched as the JWT's `iss` claim and is not fetched.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -105675,6 +105931,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -106029,6 +106287,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -106387,6 +106647,8 @@ session.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -106834,6 +107096,8 @@ issuer cannot be changed), or recreate them against another issuer.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -107205,6 +107469,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -107693,6 +107959,8 @@ unless `include_archived=true`.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -108047,6 +108315,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -108420,6 +108690,8 @@ Console session.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -108876,6 +109148,8 @@ other scopes require a Console session.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -109255,6 +109529,8 @@ other scopes require a Console session.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -109518,6 +109794,8 @@ rules with `applies_to_all_workspaces` or a legacy single
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -109760,6 +110038,8 @@ Console session.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -110533,6 +110813,8 @@ create `developer`-role service accounts.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -110848,6 +111130,8 @@ archived service accounts.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -111114,6 +111398,8 @@ Retrieve a service account by its ID (`svac_...`).
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -111382,6 +111668,8 @@ interactive credential (a user OAuth token or a Console session).
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -111679,6 +111967,8 @@ those rules first or change their target to another service account.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -111965,6 +112255,8 @@ rejected.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -112258,6 +112550,8 @@ page to recover.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -112512,6 +112806,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -112723,6 +113019,8 @@ as `pending_configuration` and verified when activated.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -113187,6 +113485,8 @@ List the organization's External Storage, newest first.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -113545,6 +113845,8 @@ Get one External Storage in the organization.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -113908,6 +114210,8 @@ Rename External Storage or clear its name, in any status.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -114292,6 +114596,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -114518,6 +114824,8 @@ check.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -114914,6 +115222,8 @@ Your organization must have proved that it owns the project.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -115546,6 +115856,8 @@ Your organization must have proved that it owns the project. Only one organizati
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -116717,6 +117029,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -117037,6 +117351,8 @@ List Workspaces
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -117409,6 +117725,8 @@ Create Workspace
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -117977,6 +118295,8 @@ Get Workspace
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -118333,6 +118653,8 @@ Update Workspace
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -118914,6 +119236,8 @@ Archive Workspace
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -120309,6 +120633,8 @@ omitted from the results.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -120559,6 +120885,8 @@ accounts cannot be added and are rejected.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -120837,6 +121165,8 @@ account returns 404.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -121080,6 +121410,8 @@ rejected.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -121351,6 +121683,8 @@ membership. Archived workspaces return 400.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -121778,6 +122112,8 @@ organization reads the state inherited from the parent's configuration.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -122014,6 +122350,8 @@ has a feature that requires it. The error message says which feature.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -122278,6 +122616,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -122562,6 +122902,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -123016,6 +123358,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -123682,6 +124026,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -124049,6 +124395,8 @@ archived tunnels are excluded unless `include_archived` is set.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -124299,6 +124647,8 @@ Retrieve a single tunnel in the caller's organization by ID.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -124544,6 +124894,8 @@ tunnel returns the existing record unchanged.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -124802,6 +125154,8 @@ access logs.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -125030,6 +125384,8 @@ restarted after rotation must use the new value. An optional
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -125270,6 +125626,8 @@ holds at most two non-archived certificates.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -125557,6 +125915,8 @@ Archived certificates are excluded unless `include_archived` is set.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -125811,6 +126171,8 @@ Retrieve a single certificate registered on a tunnel by ID.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -126059,6 +126421,8 @@ certificate is added.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -126856,7 +127220,7 @@ the `read:analytics` scope.
 
       - `distinct_conversation_count: number or null`
 
-        Same measure as `chat_metrics.distinct_conversation_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `distinct_files_uploaded_count: number or null`
 
@@ -126880,7 +127244,11 @@ the `read:analytics` scope.
 
       - `message_count: number`
 
-        Same measure as `chat_metrics.message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+        Number of chat messages sent while members had Chat and Cowork unified
+        turned on. A chat can start counting as a Cowork session, for example when
+        Claude runs code or edits a file in it. Later messages in that chat can then
+        count in `sessions.message_count` instead of here. So don't compare this
+        count directly with `chat_metrics.message_count`.
 
       - `shared_conversations_viewed_count: number`
 
@@ -126888,7 +127256,9 @@ the `read:analytics` scope.
 
       - `thinking_message_count: number`
 
-        Same measure as `chat_metrics.thinking_message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+        Number of chat messages that used extended thinking while members had
+        Chat and Cowork unified turned on. It leaves out messages that count in
+        `sessions.message_count`, and `sessions` has no thinking count.
 
     - `sessions: BetaAnalyticsChatCoworkUnifiedSessionsMetrics`
 
@@ -127841,15 +128211,30 @@ curl https://api.anthropic.com/v1/organizations/analytics/connectors \
 
 Get per-plugin install + invocation usage for a given day, with pagination.
 
-Returns plugin usage metrics for the organization across Cowork and Claude
-Code, sorted by plugin name. The `plugin_name` value `third-party` is
-an aggregate bucket, not a plugin: it collects plugin activity, from
-either surface, for which the reporting client did not provide a plugin
-name — so an organization's own plugins can contribute both to their own
-named rows and to this bucket. Use `group_by[]` to break usage out per
-member, per RBAC group, or per product surface (Cowork / Claude Code),
-and `filter[]` to scope results; the parameter descriptions list the
-supported dimensions. Requires an API key with the
+Returns plugin usage metrics for the organization across Claude Code,
+Cowork, and Chat and Cowork unified (Cowork's features inside claude.ai
+chat), sorted by plugin name. The `plugin_name` value `third-party` is an
+aggregate bucket, not a plugin: it collects plugin activity, from any
+surface, for which the reporting client did not provide a plugin name — so
+an organization's own plugins can contribute both to their own named rows
+and to this bucket.
+
+The `plugin_name` value `anthropic-skills` is usually not a plugin that
+members installed. It collects use of skills that the Claude desktop app
+adds to some of the Cowork and Claude Code sessions it runs, such as
+Anthropic's built-in skills and skills enabled on a member's account.
+Skills used in chat or in cloud sessions almost never add to this row. So
+it can fall even when skill use does not, for example when work moves to
+chat or cloud sessions after Chat and Cowork unified is turned on.
+
+Skill use recorded without any plugin is in no `/plugins` row.
+`third-party` does not collect it, because that row is for plugins whose
+name was not provided. Outside those desktop sessions, this can include
+skills enabled on a member's account. Use `/skills` to track skill use.
+
+Use `group_by[]` to break usage out per member, per RBAC group, or per
+product surface, and `filter[]` to scope results; the parameter
+descriptions list the supported dimensions. Requires an API key with the
 `read:analytics` scope. `starting_date` / `ending_date` select
 range-rollup mode like `/skills`.
 
@@ -128877,6 +129262,8 @@ returns a 400 error.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -129714,6 +130101,8 @@ returns a 400 error.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -131826,6 +132215,8 @@ Anthropic account team.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -132512,6 +132903,8 @@ come in a fixed order that is not creation order.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -135765,6 +136158,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -136246,6 +136641,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -136693,6 +137090,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -137218,6 +137617,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -137663,6 +138064,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -137899,6 +138302,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -138319,6 +138724,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -138689,6 +139096,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -139070,6 +139479,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -139301,6 +139712,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -139594,6 +140007,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -139915,6 +140330,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -140207,6 +140624,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -140508,6 +140927,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -140822,6 +141243,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -141124,6 +141547,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -141460,6 +141885,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -141781,6 +142208,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -142148,6 +142577,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -142562,6 +142993,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -142987,6 +143420,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -143271,6 +143706,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -143627,6 +144064,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -144004,6 +144443,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -144394,6 +144835,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -144800,6 +145243,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -145138,6 +145583,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -145396,6 +145843,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -145658,6 +146107,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -145924,6 +146375,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -146138,6 +146591,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#add-a
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -146656,6 +147111,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md) to l
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -147051,6 +147508,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#deliv
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -147440,6 +147899,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#deliv
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -147965,6 +148426,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#deliv
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -148167,6 +148630,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -148407,6 +148872,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#choos
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -148640,6 +149107,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#choos
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -148867,6 +149336,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#choos
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -149078,6 +149549,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -149413,6 +149886,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -149699,6 +150174,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -149966,6 +150443,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -150279,6 +150758,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -150501,6 +150982,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -150584,6 +151067,1590 @@ curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID/re
 ```json
 {
   "signing_secret": "signing_secret"
+}
+```
+
+## Beta › Organization › Apps › Project Tag Keys
+
+### List Project Tag Keys
+
+**GET** `/v1/organizations/apps/project_tag_keys`
+
+List the organization's tag keys, newest first.
+
+**Accepted credentials:** an organization-level Admin API key with the `read:project_tags` scope.
+
+Every request must include the beta header `anthropic-beta: ce-project-tags-2026-10-09`. The SDKs and the `ant` CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns `404`. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See [Before you begin](../manage-claude/project-tags.md#before-you-begin).
+
+#### Query parameters
+
+- `include_archived: optional boolean`
+
+  Whether to include archived tag keys. Defaults to `false`.
+
+  default: false
+
+- `limit: optional number`
+
+  Number of items to return per page.
+
+  Defaults to `20`. Ranges from `1` to `1000`.
+
+  default: 20, minimum: 1, maximum: 1000
+
+- `page: optional string`
+
+  Cursor from the previous response's `next_page`. Send it with the same `include_archived` as that request. Otherwise, the request returns `400`.
+
+  maxLength: 1024
+
+#### Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](versioning.md).
+
+- `"anthropic-beta": array of AnthropicBeta`
+
+  This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in this header.
+
+  - `string`
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `data: array of BetaProjectTagKey`
+
+  Tag keys on this page, newest first.
+
+  - `type: "project_tag_key"`
+
+    Object type. Always `project_tag_key`.
+
+    default: project_tag_key
+
+  - `id: string`
+
+    ID of the tag key (prefixed `tkey_`).
+
+  - `allow_any_value: boolean`
+
+    Whether a project can be given a value that is not on the key's list. If `true`, it can be given any valid value except the key's archived listed values. If `false`, it can be given only the key's active listed values.
+
+  - `archived_at: string or null`
+
+    RFC 3339 datetime at which the tag key was archived, or `null` while it is active.
+
+    format: date-time
+
+  - `created_at: string`
+
+    RFC 3339 datetime at which the tag key was created.
+
+    format: date-time
+
+  - `key: string`
+
+    The key's name, as it appears in a project's `tags`.
+
+- `next_page: string or null`
+
+  Opaque cursor for the next page, or `null` if there are no more results. Pass it as `page`.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+#### Example
+
+```bash
+curl https://api.anthropic.com/v1/organizations/apps/project_tag_keys \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: ce-project-tags-2026-10-09' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "allow_any_value": true,
+      "archived_at": "2019-12-27T18:11:19.117Z",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "key": "key",
+      "type": "project_tag_key"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Project Tag Key
+
+**GET** `/v1/organizations/apps/project_tag_keys/{project_tag_key_id}`
+
+Retrieve a tag key, archived or not.
+
+**Accepted credentials:** an organization-level Admin API key with the `read:project_tags` scope.
+
+Every request must include the beta header `anthropic-beta: ce-project-tags-2026-10-09`. The SDKs and the `ant` CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns `404`. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See [Before you begin](../manage-claude/project-tags.md#before-you-begin).
+
+#### Path parameters
+
+- `project_tag_key_id: string`
+
+  ID of the tag key (prefixed `tkey_`).
+
+#### Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](versioning.md).
+
+- `"anthropic-beta": array of AnthropicBeta`
+
+  This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in this header.
+
+  - `string`
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `BetaProjectTagKey object`
+
+  One tag key the organization defined in claude.ai.
+
+  - `type: "project_tag_key"`
+
+    Object type. Always `project_tag_key`.
+
+    default: project_tag_key
+
+  - `id: string`
+
+    ID of the tag key (prefixed `tkey_`).
+
+  - `allow_any_value: boolean`
+
+    Whether a project can be given a value that is not on the key's list. If `true`, it can be given any valid value except the key's archived listed values. If `false`, it can be given only the key's active listed values.
+
+  - `archived_at: string or null`
+
+    RFC 3339 datetime at which the tag key was archived, or `null` while it is active.
+
+    format: date-time
+
+  - `created_at: string`
+
+    RFC 3339 datetime at which the tag key was created.
+
+    format: date-time
+
+  - `key: string`
+
+    The key's name, as it appears in a project's `tags`.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+#### Example
+
+```bash
+curl https://api.anthropic.com/v1/organizations/apps/project_tag_keys/$PROJECT_TAG_KEY_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: ce-project-tags-2026-10-09' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "allow_any_value": true,
+  "archived_at": "2019-12-27T18:11:19.117Z",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "key": "key",
+  "type": "project_tag_key"
+}
+```
+
+## Beta › Organization › Apps › Project Tag Keys › Values
+
+### List Project Tag Values
+
+**GET** `/v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values`
+
+List the values on a tag key's list, ordered by their lower-case form.
+
+If the key's `allow_any_value` is `true`, the request returns a `400` with error code `tag_key_not_list`, even if the key still has a list from before it was switched to allow any value.
+
+**Accepted credentials:** an organization-level Admin API key with the `read:project_tags` scope.
+
+Every request must include the beta header `anthropic-beta: ce-project-tags-2026-10-09`. The SDKs and the `ant` CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns `404`. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See [Before you begin](../manage-claude/project-tags.md#before-you-begin).
+
+#### Path parameters
+
+- `project_tag_key_id: string`
+
+  ID of the tag key (prefixed `tkey_`).
+
+#### Query parameters
+
+- `include_archived: optional boolean`
+
+  Whether to include archived values. Defaults to `false`.
+
+  default: false
+
+- `limit: optional number`
+
+  Number of items to return per page.
+
+  Defaults to `20`. Ranges from `1` to `100`.
+
+  default: 20, minimum: 1, maximum: 100
+
+- `page: optional string`
+
+  Cursor from the previous response's `next_page`. Send it with the same `include_archived` and `prefix` as that request. Otherwise, the request returns `400`.
+
+  maxLength: 48000
+
+- `prefix: optional string`
+
+  Only return values that begin with this text, ignoring letter case. Must be 1 to 256 characters.
+
+  minLength: 1, maxLength: 256
+
+#### Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](versioning.md).
+
+- `"anthropic-beta": array of AnthropicBeta`
+
+  This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in this header.
+
+  - `string`
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `data: array of BetaProjectTagValue`
+
+  Listed values on this page, ordered by their lower-case form.
+
+  - `type: "project_tag_value"`
+
+    Object type. Always `project_tag_value`.
+
+    default: project_tag_value
+
+  - `archived_at: string or null`
+
+    RFC 3339 datetime at which the value was archived, or `null` while it is active.
+
+    format: date-time
+
+  - `created_at: string`
+
+    RFC 3339 datetime at which the tag key first had this value, whether it was added to the list or set on a project.
+
+    format: date-time
+
+  - `project_tag_key_id: string`
+
+    ID of the tag key the value belongs to (prefixed `tkey_`).
+
+  - `value: string`
+
+    The value's text. Unique within its tag key and matched exactly, including letter case.
+
+- `next_page: string or null`
+
+  Opaque cursor for the next page, or `null` if there are no more results. Pass it as `page`.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `tag_key_not_list` (HTTP status 400)
+
+  The tag key accepts any value, so this API does not list its values or add values to it. An owner can switch it to a list in claude.ai's settings.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+#### Example
+
+```bash
+curl https://api.anthropic.com/v1/organizations/apps/project_tag_keys/$PROJECT_TAG_KEY_ID/values \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: ce-project-tags-2026-10-09' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "archived_at": "2019-12-27T18:11:19.117Z",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "project_tag_key_id": "project_tag_key_id",
+      "type": "project_tag_value",
+      "value": "value"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Add Project Tag Value
+
+**POST** `/v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values`
+
+Add a value to a tag key's list. A value that's already on the list is returned unchanged. If it's archived, it stays archived, so check `archived_at` in the response.
+
+If the key's `allow_any_value` is `true`, the request returns a `400` with error code `tag_key_not_list`. If the key is archived, it returns a `400` with error code `tag_key_archived`.
+
+**Accepted credentials:** an organization-level Admin API key with the `write:project_tags` scope.
+
+Every request must include the beta header `anthropic-beta: ce-project-tags-2026-10-09`. The SDKs and the `ant` CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns `404`. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See [Before you begin](../manage-claude/project-tags.md#before-you-begin).
+
+A write that returns `503` may have applied. Retrying it is safe.
+
+#### Path parameters
+
+- `project_tag_key_id: string`
+
+  ID of the tag key (prefixed `tkey_`).
+
+#### Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](versioning.md).
+
+- `"anthropic-beta": array of AnthropicBeta`
+
+  This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in this header.
+
+  - `string`
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Body parameters
+
+- `value: string`
+
+  The value to add, 1 to 256 characters. A value that's already on the list, compared exactly and case-sensitively, is returned unchanged. If it's archived, it stays archived, so check `archived_at` in the response.
+
+  minLength: 1, maxLength: 256
+
+#### Returns
+
+- `BetaProjectTagValue object`
+
+  One of a tag key's listed values.
+
+  - `type: "project_tag_value"`
+
+    Object type. Always `project_tag_value`.
+
+    default: project_tag_value
+
+  - `archived_at: string or null`
+
+    RFC 3339 datetime at which the value was archived, or `null` while it is active.
+
+    format: date-time
+
+  - `created_at: string`
+
+    RFC 3339 datetime at which the tag key first had this value, whether it was added to the list or set on a project.
+
+    format: date-time
+
+  - `project_tag_key_id: string`
+
+    ID of the tag key the value belongs to (prefixed `tkey_`).
+
+  - `value: string`
+
+    The value's text. Unique within its tag key and matched exactly, including letter case.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `invalid_tag_value` (HTTP status 400)
+
+  A tag value is not a string of 1 to 256 characters with no leading or trailing whitespace, no `anthropic:` prefix in any letter case, and no control, line-break, invisible or blank-looking characters. A project's tags also take `null`, which removes a key's value.
+
+- `tag_key_archived` (HTTP status 400)
+
+  The tag key is archived. Values cannot be added to it, and a project's value for it can only be removed or sent back unchanged.
+
+- `tag_key_not_list` (HTTP status 400)
+
+  The tag key accepts any value, so this API does not list its values or add values to it. An owner can switch it to a list in claude.ai's settings.
+
+- `too_many_listed_tag_values` (HTTP status 400)
+
+  The tag key already has the maximum number of active values on its list. Archive values in claude.ai's settings first.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+#### Example
+
+```bash
+curl https://api.anthropic.com/v1/organizations/apps/project_tag_keys/$PROJECT_TAG_KEY_ID/values \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: ce-project-tags-2026-10-09' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d '{
+          "value": "x"
+        }'
+```
+
+##### Response (200)
+
+```json
+{
+  "archived_at": "2019-12-27T18:11:19.117Z",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "project_tag_key_id": "project_tag_key_id",
+  "type": "project_tag_value",
+  "value": "value"
+}
+```
+
+## Beta › Organization › Apps › Projects › Tags
+
+### Get Project Tags
+
+**GET** `/v1/organizations/apps/projects/{claude_project_id}/tags`
+
+Retrieve a project's tags.
+
+Not every project can have tags. See [Which projects can have tags](../manage-claude/project-tags.md#which-projects-can-have-tags).
+
+**Accepted credentials:** an organization-level Admin API key with the `read:project_tags` scope.
+
+Every request must include the beta header `anthropic-beta: ce-project-tags-2026-10-09`. The SDKs and the `ant` CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns `404`. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See [Before you begin](../manage-claude/project-tags.md#before-you-begin).
+
+#### Path parameters
+
+- `claude_project_id: string`
+
+  ID of the project. Treat it as an opaque string. These endpoints don't list projects. To get the ID, see [Find a project's ID](../manage-claude/project-tags.md#find-a-projects-id).
+
+#### Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](versioning.md).
+
+- `"anthropic-beta": array of AnthropicBeta`
+
+  This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in this header.
+
+  - `string`
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `BetaProjectTags object`
+
+  A project's tags.
+
+  - `type: "project_tags"`
+
+    Object type. Always `project_tags`.
+
+    default: project_tags
+
+  - `claude_project_id: string`
+
+    The project's ID. Treat it as an opaque string.
+
+  - `tags: map[string]`
+
+    The project's tags. Each name is a tag key's `key`, and each value is the project's value for that key. Archived keys are included. A key with no value is absent, and the object is empty when the project has no tags.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+#### Example
+
+```bash
+curl https://api.anthropic.com/v1/organizations/apps/projects/$CLAUDE_PROJECT_ID/tags \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: ce-project-tags-2026-10-09' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+##### Response (200)
+
+```json
+{
+  "claude_project_id": "claude_project_id",
+  "tags": {
+    "foo": "string"
+  },
+  "type": "project_tags"
+}
+```
+
+### Update Project Tags
+
+**POST** `/v1/organizations/apps/projects/{claude_project_id}/tags`
+
+Set or remove a project's tags, merging the changes into the tags it has. Values for keys you don't name are kept.
+
+Not every project can have tags. See [Which projects can have tags](../manage-claude/project-tags.md#which-projects-can-have-tags).
+
+A tag set with an upgraded project's classic ID stays on the classic project and doesn't reach the upgraded project.
+
+On the project that the request names, all of the changes apply, or none do. A project can have values for at most 16 tag keys, archived keys included. The limit applies to the result, so one request can remove a tag and add another.
+
+**Accepted credentials:** an organization-level Admin API key with the `write:project_tags` scope.
+
+Every request must include the beta header `anthropic-beta: ce-project-tags-2026-10-09`. The SDKs and the `ant` CLI send it for you. A request without it, or from an organization that doesn't have access to project tags, returns `404`. The Admin API for project tags is in beta for eligible Claude Enterprise organizations. See [Before you begin](../manage-claude/project-tags.md#before-you-begin).
+
+A write that returns `503` may have applied. Retrying it is safe.
+
+#### Path parameters
+
+- `claude_project_id: string`
+
+  ID of the project. Treat it as an opaque string. These endpoints don't list projects. To get the ID, see [Find a project's ID](../manage-claude/project-tags.md#find-a-projects-id).
+
+#### Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](versioning.md).
+
+- `"anthropic-beta": array of AnthropicBeta`
+
+  This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in this header.
+
+  - `string`
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Body parameters
+
+- `tags: map[string]`
+
+  Changes to merge into the project's tags, at most 64 tag keys. Each name must match a tag key's `key` exactly, including letter case. A string of 1 to 256 characters sets or replaces the tag key's value, and `null` removes it. Tag keys that you don't name keep their values, and `{}` changes nothing.
+
+#### Returns
+
+- `BetaProjectTags object`
+
+  A project's tags.
+
+  - `type: "project_tags"`
+
+    Object type. Always `project_tags`.
+
+    default: project_tags
+
+  - `claude_project_id: string`
+
+    The project's ID. Treat it as an opaque string.
+
+  - `tags: map[string]`
+
+    The project's tags. Each name is a tag key's `key`, and each value is the project's value for that key. Archived keys are included. A key with no value is absent, and the object is empty when the project has no tags.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `invalid_tag_value` (HTTP status 400)
+
+  A tag value is not a string of 1 to 256 characters with no leading or trailing whitespace, no `anthropic:` prefix in any letter case, and no control, line-break, invisible or blank-looking characters. A project's tags also take `null`, which removes a key's value.
+
+- `tag_key_archived` (HTTP status 400)
+
+  The tag key is archived. Values cannot be added to it, and a project's value for it can only be removed or sent back unchanged.
+
+- `tag_value_archived` (HTTP status 400)
+
+  The tag key accepts any value except the archived values on its list, and this is one of them, so only a project that already has it can keep it. Use another value.
+
+- `tag_value_not_on_list` (HTTP status 400)
+
+  The tag key accepts only its active listed values, or the value the project already has. Add the value to the list first; an archived value must be made active again in claude.ai's settings.
+
+- `too_many_unlisted_tag_values` (HTTP status 400)
+
+  The tag key accepts any value and has reached its limit of different values that are not on its list. Use a value it has had before, use another tag key, or have an owner switch it to a list in claude.ai's settings and add the value to the list.
+
+- `unknown_tag_key` (HTTP status 400)
+
+  A key in `tags` does not exactly match the name of one of the organization's tag keys (case-sensitive).
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+#### Example
+
+```bash
+curl https://api.anthropic.com/v1/organizations/apps/projects/$CLAUDE_PROJECT_ID/tags \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: ce-project-tags-2026-10-09' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d '{
+          "tags": {
+            "foo": "x"
+          }
+        }'
+```
+
+##### Response (200)
+
+```json
+{
+  "claude_project_id": "claude_project_id",
+  "tags": {
+    "foo": "string"
+  },
+  "type": "project_tags"
 }
 ```
 
@@ -150710,6 +152777,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -150957,6 +153026,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -151265,6 +153336,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -151528,6 +153601,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -151812,6 +153887,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -152127,6 +154204,8 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -152354,6 +154433,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -152580,6 +154661,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -152831,6 +154914,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -153441,6 +155526,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -153929,6 +156016,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -154400,6 +156489,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -154965,6 +157056,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -155209,6 +157302,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -155700,6 +157795,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -156174,6 +158271,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -156753,6 +158852,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -157015,6 +159116,8 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -157267,6 +159370,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -157543,6 +159648,8 @@ Get the identifiers of the Plugins a Bundle holds.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -157773,6 +159880,8 @@ Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null o
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -158051,6 +160160,8 @@ Get the GitHub repositories a Bundle grants Claude read and write access to, by 
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -158282,6 +160393,8 @@ Replace the GitHub repositories a Bundle grants Claude read and write access to.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -158582,6 +160695,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -158850,6 +160965,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -159148,6 +161265,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -159412,6 +161531,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -159634,6 +161755,8 @@ Create Agent
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -161571,6 +163694,8 @@ List Agents
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -161914,6 +164039,8 @@ Get Agent
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -162989,6 +165116,8 @@ Update Agent
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -164874,6 +167003,8 @@ Archive Agent
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -165964,6 +168095,8 @@ List Agent Versions
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -166297,6 +168430,8 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -169049,6 +171184,8 @@ List Sessions
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -169396,6 +171533,8 @@ Get Session
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -170925,6 +173064,8 @@ Update Session
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -173119,6 +175260,8 @@ Delete Session
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -173321,6 +175464,8 @@ Archive Session
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -174973,6 +177118,8 @@ List Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -178043,6 +180190,8 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -179098,6 +181247,8 @@ Stream Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -182221,6 +184372,8 @@ List Session Threads
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -183347,6 +185500,8 @@ Get Session Thread
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -184461,6 +186616,8 @@ Archive Session Thread
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -185591,6 +187748,8 @@ List Session Thread Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -188674,6 +190833,8 @@ Stream Session Thread Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -191781,6 +193942,8 @@ Create a Memory Store
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -192147,6 +194310,8 @@ List Memory Stores
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -192401,6 +194566,8 @@ Retrieve a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -192708,6 +194875,8 @@ Update a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -193040,6 +195209,8 @@ Delete a Memory Store
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -193244,6 +195415,8 @@ Archive a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -193570,6 +195743,8 @@ Create a Memory
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -193898,6 +196073,8 @@ List Memories
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -194207,6 +196384,8 @@ Retrieve a Memory
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -194490,6 +196669,8 @@ Update a Memory
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -194795,6 +196976,8 @@ Delete a Memory
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -195079,6 +197262,8 @@ List Memory Versions
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -195465,6 +197650,8 @@ Retrieve a Memory Version
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -195824,6 +198011,8 @@ Redact a Memory Version
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

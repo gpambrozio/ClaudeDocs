@@ -1,5 +1,19 @@
 # Troubleshoot installation and login
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Troubleshoot installation and login
+
 > Fix command not found, PATH, permission, network, and authentication errors when installing or signing in to Claude Code.
 
 If installation fails or you can't sign in, find your error below. For runtime issues after Claude Code is working, see [Troubleshooting](https://code.claude.com/docs/en/troubleshooting.md). For configuration problems such as settings not applying or hooks not firing, see [Debug your configuration](https://code.claude.com/docs/en/debug-your-config.md).
@@ -1179,27 +1193,7 @@ To get access:
 
 ### This organization has been disabled with an active subscription
 
-If you see `API Error: 400 ... "This organization has been disabled"` despite having an active Claude subscription, an `ANTHROPIC_API_KEY` environment variable is overriding your subscription. This commonly happens when an old API key from a previous employer or project is still set in your shell profile.
-
-When `ANTHROPIC_API_KEY` is present and you have approved it, Claude Code uses that key instead of your subscription's OAuth credentials. In non-interactive mode with the `-p` flag, the key is always used when present. See [authentication precedence](https://code.claude.com/docs/en/authentication.md#authentication-precedence) for the full resolution order.
-
-To use your subscription instead, unset the environment variable and remove it from your shell profile:
-
-> [tab] macOS/Linux
->
-> ```bash theme={null}
-> unset ANTHROPIC_API_KEY
-> claude
-> ```
-
-> [tab] Windows PowerShell
->
-> ```powershell theme={null}
-> Remove-Item Env:ANTHROPIC_API_KEY
-> claude
-> ```
-
-Check `~/.zshrc`, `~/.bashrc`, or `~/.profile` for `export ANTHROPIC_API_KEY=...` lines and remove them to make the change permanent. On Windows, check your PowerShell profile at `$PROFILE` and your User environment variables for `ANTHROPIC_API_KEY`. Run `/status` inside Claude Code to confirm which authentication method is active.
+The API rejected the request because the credential Claude Code sent belongs to a disabled organization. That credential can be an API key that overrides your subscription login. To find and replace it, see [This organization has been disabled](https://code.claude.com/docs/en/errors.md#this-organization-has-been-disabled) in the error reference.
 
 ### OAuth login fails in WSL2, SSH, or containers
 
@@ -1237,6 +1231,11 @@ claude
 If Claude Code prompts you to log in again after a session, your OAuth token may have expired.
 
 Run `/login` to re-authenticate. If this happens frequently, check that your system clock is accurate, as token validation depends on correct timestamps.
+
+If you keep seeing `Login expired · Please run /login`, check what else uses your saved login:
+
+* **Copied login**: if you copied your saved login, such as the [`.credentials.json` file](authentication.md#credential-management), to another machine, run `/login` on each machine and don't copy it again.
+* **Another program**: if you run a program other than Claude Code that can use your saved login, such as a tool that shows your usage, quit it and run `/login`. If the logouts stop, keep that program from starting again.
 
 Parallel sessions on one machine share a saved login and coordinate its renewal so that only one process refreshes the token at a time. For what the other sessions do after you sign in again in one of them, see [Not logged in](https://code.claude.com/docs/en/errors.md#not-logged-in).
 

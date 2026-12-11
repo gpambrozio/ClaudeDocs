@@ -66,14 +66,15 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $messageBatchIndividualResponse = $client->messages->batches->resultsStream(
-  'message_batch_id', workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy'
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
 );
 
 var_dump($messageBatchIndividualResponse);

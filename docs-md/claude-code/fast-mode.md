@@ -1,5 +1,19 @@
 # Speed up responses with fast mode
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Speed up responses with fast mode
+
 > Get faster Opus and Fable responses in Claude Code by toggling fast mode with `/fast`.
 
 > [!NOTE]
@@ -88,7 +102,9 @@ Fast mode has higher per-token pricing than standard speed. These are Anthropic'
 
 Fast mode pricing is flat across the full 1M token context window. For the standard rate to compare against, see the [Claude pricing reference](../api/about-claude/pricing.md).
 
-The first time you enable fast mode in a conversation, you pay the full fast mode uncached input token price for the entire conversation context. The deeper into a conversation you are, the more this costs, so the charge is smallest when you enable fast mode at the start. Fast mode and standard speed keep [separate caches](https://code.claude.com/docs/en/prompt-caching.md#turning-on-fast-mode), so each later switch reads part or all of the conversation uncached again.
+> [!NOTE]
+>
+> The first time you enable fast mode in a conversation, the conversation so far is billed as a [cache write](../api/about-claude/pricing.md#prompt-caching) at fast mode pricing. The charge is smallest at the start. Part or all of the conversation is billed again on each later switch, because fast mode and standard speed keep [separate caches](https://code.claude.com/docs/en/prompt-caching.md#turning-on-fast-mode).
 
 ### See where fast mode spend appears
 

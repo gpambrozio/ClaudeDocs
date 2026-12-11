@@ -1,5 +1,19 @@
 # Claude Code GitHub Actions
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Claude Code GitHub Actions
+
 > Run Claude Code in GitHub Actions workflows to respond to @claude mentions, automate tasks, and turn issues into pull requests
 
 [Claude Code GitHub Actions](https://github.com/anthropics/claude-code-action) is a GitHub Action that runs Claude Code inside your repository's workflows. Mention `@claude` in a pull request or issue comment to have Claude analyze code, implement changes, and push commits. You can also give the Claude Code GitHub Action a prompt to run automatically on any GitHub event. Use it to turn issues into pull requests, fix bugs from a comment, or automate recurring tasks.
@@ -279,7 +293,7 @@ Claude skips draft and closed pull requests, pull requests it judges not to need
 
 ### Run on a schedule
 
-With a `prompt` input, the Claude Code GitHub Action runs in automation mode on any GitHub event, including a cron schedule. For a plain-text prompt, Claude has no shell or GitHub API access until you grant the tools the prompt needs, with `--allowedTools` in `claude_args` or a [`permissions.allow` rule](permissions.md#permission-rule-syntax) in the `settings` input. If you invoke a skill instead, Claude can use the tools its [`allowed-tools` frontmatter](skills.md#pre-approve-tools-for-a-skill) grants. GitHub runs scheduled workflows only from the default branch and, in public repositories, disables the schedule after 60 days without repository activity.
+To run the Claude Code GitHub Action on a cron schedule, add a `schedule` trigger and a `prompt` input. GitHub runs scheduled workflows only from the default branch and disables the schedule in public repositories after 60 days without repository activity.
 
 This workflow generates a report in the workflow run log at 09:00 UTC each day. Its `claude_args` line [passes CLI arguments](#pass-cli-arguments) that select the model and allow two GitHub MCP tools. Claude reads commits and issues through the GitHub API with those tools, so you can omit the checkout step:
 
@@ -407,8 +421,10 @@ Common arguments:
 * `--max-turns`: limit the number of conversation turns
 * `--model`: model to use, for example `claude-sonnet-5`. Without this argument, the Claude Code GitHub Action uses the Claude Code [default model](https://code.claude.com/docs/en/model-config.md)
 * `--mcp-config`: path to [MCP configuration](https://code.claude.com/docs/en/mcp.md)
-* `--allowedTools`: comma-separated list of allowed tools. The `--allowed-tools` alias also works
+* `--allowedTools`: comma-separated list of tools to pre-approve. The `--allowed-tools` alias also works
 * `--debug`: enable debug output
+
+To pre-approve built-in tools through settings, add a [`permissions.allow` rule](permissions.md#permission-rule-syntax) to the `settings` input.
 
 ## Upgrade from beta
 

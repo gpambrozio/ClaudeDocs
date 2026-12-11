@@ -150,7 +150,7 @@ func main() {
 * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.19.0")
+implementation("com.anthropic:anthropic-java:3.21.0")
 ```
 
 ```java Java
@@ -281,11 +281,11 @@ Keep the account and billing you already have.
 
 ## What’s new
 
+* December 10, 2026: [Admin API project tags](release-notes/overview.md#admin-api-project-tags) — You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost.
+* December 10, 2026: [OpenTelemetry spans for Message Batch requests](release-notes/overview.md#opentelemetry-message-batch-spans) — The API emits anthropic.messages.create spans for the requests in a Message Batch when it processes them.
 * December 9, 2026: [Permission policies on custom tools](release-notes/overview.md#custom-tool-permission-policies) — We’ve added permission policies to custom tools in Claude Managed Agents.
 * December 9, 2026: [Admin API IP allowlist](release-notes/overview.md#admin-api-ip-allowlist) — You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise (claude.ai) organization with the Admin API.
 * December 9, 2026: [Async tools](release-notes/overview.md#async-tools) — We’ve launched async tools on the Messages API.
-* December 9, 2026: [Connectors and connector requests for Compliance Access Keys](release-notes/overview.md#compliance-api-connector-requests) — A Compliance Access Key with the read:compliance\_org\_data scope can now read your organization’s connectors and connector requests through the Admin API’s Connectors API.
-* December 9, 2026: [Sensitivity labels in the Compliance API](release-notes/overview.md#compliance-api-sensitivity-labels) — The Compliance API Activity Feed now shows the Microsoft Purview sensitivity labels (MIP labels) of files that members upload to a chat or project.
 
 [Release notes](release-notes/overview.md)
 

@@ -109,7 +109,7 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 
 - `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `EnforcedSpendLimitReachedException` (HTTP status 429, error code `enforced_spend_limit_reached`)
 
@@ -120,7 +120,7 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 use Anthropic\Messages\Model;
@@ -139,7 +139,7 @@ $messageBatch = $client->messages->batches->create(
         'container' => [
           'id' => 'id',
           'skills' => [
-            ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest']
+            ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
           ],
         ],
         'diagnostics' => ['previousMessageID' => 'previous_message_id'],

@@ -108,10 +108,10 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md#create-a-p
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -129,7 +129,7 @@ $betaUserProfile = $client->beta->userProfiles->create(
   metadata: [],
   name: 'Example User',
   policyAttestations: [
-    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list']
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
   ],
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
   workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -283,11 +283,11 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md) for how t
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\UserProfiles\BetaUserProfileEnforcementStatus;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -426,10 +426,10 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md) for how t
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -589,10 +589,10 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md#update-a-p
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -611,7 +611,7 @@ $betaUserProfile = $client->beta->userProfiles->update(
   metadata: ['foo' => 'string'],
   name: 'x',
   policyAttestations: [
-    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list']
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
   ],
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
   workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -707,10 +707,10 @@ Stop sending the profile's ID first. See the [User profiles guide](../../../mana
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -779,10 +779,10 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -790,10 +790,11 @@ $betaUserProfileEnrollmentURL = $client
   ->beta
   ->userProfiles
   ->createEnrollmentURL(
-  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaUserProfileEnrollmentURL);
 ```
@@ -1285,10 +1286,10 @@ See [Send an end customer a link to the Verification Portal](../../../manage-cla
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1385,10 +1386,10 @@ Any method can also return the general [HTTP errors](../../errors.md).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1488,10 +1489,10 @@ Any method can also return the general [HTTP errors](../../errors.md).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1568,10 +1569,10 @@ Any method can also return the general [HTTP errors](../../errors.md).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1643,10 +1644,10 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1657,10 +1658,11 @@ $betaGoogleManagedDataControls = $client
   ->google
   ->dataControls
   ->retrieve(
-  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaGoogleManagedDataControls);
 ```
@@ -1755,10 +1757,10 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1769,15 +1771,16 @@ $betaGoogleManagedDataControls = $client
   ->google
   ->dataControls
   ->update(
-  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
-  cmek: [
-    'type' => 'enabled',
-    'externalKeyIDs' => ['us' => 'ekey_01SDCCSbTxrXDpWc1phhtcfK'],
-  ],
-  storage: ['type' => 'disabled'],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+    cmek: [
+      'type' => 'enabled',
+      'externalKeyIDs' => ['us' => 'ekey_01SDCCSbTxrXDpWc1phhtcfK'],
+    ],
+    storage: ['type' => 'disabled'],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaGoogleManagedDataControls);
 ```

@@ -106,10 +106,10 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -239,10 +239,10 @@ Long poll for work items in the queue.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -363,10 +363,10 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -469,10 +469,10 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -481,12 +481,13 @@ $betaSelfHostedWorkHeartbeatResponse = $client
   ->environments
   ->work
   ->heartbeat(
-  'work_id',
-  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
-  desiredTTLSeconds: 0,
-  expectedLastHeartbeat: 'expected_last_heartbeat',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'work_id',
+    environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+    desiredTTLSeconds: 0,
+    expectedLastHeartbeat: 'expected_last_heartbeat',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaSelfHostedWorkHeartbeatResponse);
 ```
@@ -606,10 +607,10 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -738,10 +739,10 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -892,10 +893,10 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -998,10 +999,10 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 

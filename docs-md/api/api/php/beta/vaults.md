@@ -70,10 +70,10 @@ Create a Vault
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -170,10 +170,10 @@ List Vaults
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -268,10 +268,10 @@ Retrieve a Vault
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -367,10 +367,10 @@ Update a Vault
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -440,10 +440,10 @@ Delete a Vault
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -524,10 +524,10 @@ Archive a Vault
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -679,10 +679,10 @@ Create a Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -802,10 +802,10 @@ List Credentials
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -918,10 +918,10 @@ Retrieve a Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1039,10 +1039,10 @@ Update a Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1057,7 +1057,7 @@ $betaManagedAgentsCredential = $client->beta->vaults->credentials->update(
       'refreshToken' => 'x',
       'scope' => 'scope',
       'tokenEndpointAuth' => [
-        'type' => 'client_secret_basic', 'clientSecret' => 'x'
+        'type' => 'client_secret_basic', 'clientSecret' => 'x',
       ],
     ],
   ],
@@ -1134,10 +1134,10 @@ Delete a Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1146,11 +1146,12 @@ $betaManagedAgentsDeletedCredential = $client
   ->vaults
   ->credentials
   ->delete(
-  'vcrd_011CZkZEMt8gZan2iYPQfSkw',
-  vaultID: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'vcrd_011CZkZEMt8gZan2iYPQfSkw',
+    vaultID: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaManagedAgentsDeletedCredential);
 ```
@@ -1235,10 +1236,10 @@ Archive a Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1340,10 +1341,10 @@ Validate an MCP OAuth Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1352,11 +1353,12 @@ $betaManagedAgentsCredentialValidation = $client
   ->vaults
   ->credentials
   ->mcpOAuthValidate(
-  'vcrd_011CZkZEMt8gZan2iYPQfSkw',
-  vaultID: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'vcrd_011CZkZEMt8gZan2iYPQfSkw',
+    vaultID: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaManagedAgentsCredentialValidation);
 ```

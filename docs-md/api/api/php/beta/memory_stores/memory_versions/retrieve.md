@@ -110,11 +110,11 @@ Retrieve a Memory Version
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -123,12 +123,13 @@ $betaManagedAgentsMemoryVersion = $client
   ->memoryStores
   ->memoryVersions
   ->retrieve(
-  'memory_version_id',
-  memoryStoreID: 'memory_store_id',
-  view: ManagedAgentsMemoryView::BASIC,
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'memory_version_id',
+    memoryStoreID: 'memory_store_id',
+    view: ManagedAgentsMemoryView::BASIC,
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaManagedAgentsMemoryVersion);
 ```

@@ -233,6 +233,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -582,6 +584,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -923,6 +927,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1418,6 +1424,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1685,6 +1693,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -5867,13 +5877,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
           "service_tier": "standard",
           "speed": "standard"
         },
-        "input_transformations": [
-          {
-            "path": "path",
-            "reason": "model_binding_mismatch",
-            "type": "thinking_dropped"
-          }
-        ]
+        "input_transformations": []
       },
       "type": "create_message"
     },

@@ -539,6 +539,8 @@ defer cancel()
 	)
 ```
 
+By default, a stream that has started fails after 5 minutes with no data. To change that limit, pass `option.WithStreamIdleTimeout()` to the client or the request (`0` for no limit).
+
 ## Long requests
 
 Consider using the streaming Messages API for longer-running requests.

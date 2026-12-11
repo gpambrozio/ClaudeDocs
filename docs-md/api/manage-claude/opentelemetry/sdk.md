@@ -102,7 +102,7 @@ Add the Anthropic SDK to your dependencies, or update it to at least the followi
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.19.0")
+implementation("com.anthropic:anthropic-java:3.21.0")
 ```
 
 **Maven**
@@ -111,7 +111,7 @@ implementation("com.anthropic:anthropic-java:3.19.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.19.0</version>
+    <version>3.21.0</version>
 </dependency>
 ```
 

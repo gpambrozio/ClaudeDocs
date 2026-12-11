@@ -104,10 +104,10 @@ See the [User profiles guide](../../../../manage-claude/user-profiles.md#create-
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -125,7 +125,7 @@ $betaUserProfile = $client->beta->userProfiles->create(
   metadata: [],
   name: 'Example User',
   policyAttestations: [
-    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list']
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
   ],
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
   workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',

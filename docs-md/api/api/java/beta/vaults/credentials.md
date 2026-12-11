@@ -125,6 +125,8 @@ Create a Credential
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -693,6 +695,8 @@ List Credentials
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -1072,6 +1076,8 @@ Retrieve a Credential
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -1449,6 +1455,8 @@ Update a Credential
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -1968,6 +1976,8 @@ Delete a Credential
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -2189,6 +2199,8 @@ Archive a Credential
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -2567,6 +2579,8 @@ Validate an MCP OAuth Credential
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 

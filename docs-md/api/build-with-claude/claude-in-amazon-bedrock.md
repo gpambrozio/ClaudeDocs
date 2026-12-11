@@ -129,8 +129,8 @@ go get github.com/anthropics/anthropic-sdk-go/v2/bedrock
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.19.0")
-implementation("com.anthropic:anthropic-java-bedrock:3.19.0")
+implementation("com.anthropic:anthropic-java:3.21.0")
+implementation("com.anthropic:anthropic-java-bedrock:3.21.0")
 ```
 
 **Maven**
@@ -139,12 +139,12 @@ implementation("com.anthropic:anthropic-java-bedrock:3.19.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.19.0</version>
+    <version>3.21.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-bedrock</artifactId>
-    <version>3.19.0</version>
+    <version>3.21.0</version>
 </dependency>
 ```
 
@@ -367,9 +367,9 @@ Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For
 | Model | Model ID | Access |
 | :---- | :---- | :---- |
 | Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Open |
-| Claude Mythos 5.1 ([limited availability](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-1` | Active (verification required) |
+| Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5-1` | Active (verification required) |
 | Claude Fable 5 | `anthropic.claude-fable-5` | Open |
-| Claude Mythos 5 ([limited availability](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5` | Active (verification required) |
+| Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5` | Active (verification required) |
 | Claude Opus 5.5 | `anthropic.claude-opus-5-5` | [See Access](claude-in-amazon-bedrock.md#access) |
 | Claude Opus 5 | `anthropic.claude-opus-5` | [See Access](claude-in-amazon-bedrock.md#access) |
 | Claude Opus 4.8 | `anthropic.claude-opus-4-8` | Open |

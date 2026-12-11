@@ -1,5 +1,19 @@
 # Install and manage plugins
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Install and manage plugins
+
 > Install Claude Code plugins from a marketplace on any surface you use, choose an install scope, and update or remove them later.
 
 Installing a plugin adds its skills, agents, hooks, and MCP servers to Claude Code on your machine.

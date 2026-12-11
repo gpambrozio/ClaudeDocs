@@ -1,5 +1,19 @@
 # Add components to a plugin
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Add components to a plugin
+
 > Add skills, hooks, MCP servers, and other component types to a Claude Code plugin, with an example that validates for each.
 
 A Claude Code plugin is built from components, such as skills, agents, hooks, and MCP servers. Each component has a default folder in the plugin, an optional manifest key in `.claude-plugin/plugin.json` that replaces or adds to that folder, and a name the user sees. For each key's full field table, see the [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference.md#fields).
@@ -239,7 +253,7 @@ You can also place skills outside the default `skills/` directory:
 
 To include instructions in a plugin, write them as a skill. Claude Code doesn't load a `CLAUDE.md` at the plugin root, and `claude plugin validate` warns `CLAUDE.md at the plugin root is not loaded as project context`.
 
-If a rule must hold every time, such as [blocking edits to protected files](https://code.claude.com/docs/en/hooks-guide.md#block-edits-to-protected-files), add it to the plugin as a [hook](#hooks) rather than a skill. To choose between the two, see the Hook vs Skill tab under [Compare similar features](https://code.claude.com/docs/en/features-overview.md#compare-similar-features).
+If a rule must hold every time, such as [blocking edits to protected files](https://code.claude.com/docs/en/hooks-guide.md#block-edits-to-protected-files), add it to the plugin as a [hook](#hooks). To choose between a hook and a skill, see the Hook vs Skill tab under [Compare similar features](https://code.claude.com/docs/en/features-overview.md#compare-similar-features). If you also publish an MCP server, see [Choose between plugin skills and MCP skills](https://code.claude.com/docs/en/mcp.md#choose-between-plugin-skills-and-mcp-skills) to decide where each skill goes.
 
 For frontmatter fields and supporting files, see [Skills](https://code.claude.com/docs/en/skills.md).
 

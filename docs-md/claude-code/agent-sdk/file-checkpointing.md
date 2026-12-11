@@ -1,5 +1,19 @@
 # Rewind file changes with checkpointing
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Rewind file changes with checkpointing
+
 > Track file changes during agent sessions and restore files to any previous state
 
 File checkpointing tracks file modifications made through the [Write](https://code.claude.com/docs/en/tools-reference.md#write-tool-behavior), [Edit](https://code.claude.com/docs/en/tools-reference.md#edit-tool-behavior), and [NotebookEdit](https://code.claude.com/docs/en/tools-reference.md#notebookedit-tool-behavior) tools during an agent session, allowing you to rewind files to any previous state. To watch a rewind restore a file, jump to the [interactive example](#try-it-out).

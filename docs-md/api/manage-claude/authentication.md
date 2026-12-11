@@ -69,7 +69,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.18.0
+VERSION=2.19.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -83,7 +83,7 @@ You can find all releases on the [GitHub releases page](https://github.com/anthr
 
 **go install**
 
-You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
 ```bash
 go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest

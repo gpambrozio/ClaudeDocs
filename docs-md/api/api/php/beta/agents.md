@@ -124,11 +124,11 @@ Create Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -142,7 +142,7 @@ $betaManagedAgentsAgent = $client->beta->agents->create(
   name: 'My First Agent',
   description: 'A general-purpose starter agent.',
   executionIdentity: [
-    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role'
+    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role',
   ],
   mcpServers: [
     [
@@ -186,7 +186,7 @@ $betaManagedAgentsAgent = $client->beta->agents->create(
         ],
       ],
       'defaultConfig' => [
-        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
       ],
     ],
   ],
@@ -354,10 +354,10 @@ List Agents
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -524,10 +524,10 @@ Get Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -726,11 +726,11 @@ Update Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -738,7 +738,7 @@ $betaManagedAgentsAgent = $client->beta->agents->update(
   'agent_011CZkYpogX7uDKUyvBTophP',
   description: 'updated',
   executionIdentity: [
-    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role'
+    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role',
   ],
   mcpServers: [
     [
@@ -773,7 +773,7 @@ $betaManagedAgentsAgent = $client->beta->agents->update(
         ],
       ],
       'defaultConfig' => [
-        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
       ],
     ],
   ],
@@ -926,10 +926,10 @@ Archive Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -2935,10 +2935,10 @@ List Agent Versions
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 

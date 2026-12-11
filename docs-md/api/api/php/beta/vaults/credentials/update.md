@@ -88,10 +88,10 @@ Update a Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -106,7 +106,7 @@ $betaManagedAgentsCredential = $client->beta->vaults->credentials->update(
       'refreshToken' => 'x',
       'scope' => 'scope',
       'tokenEndpointAuth' => [
-        'type' => 'client_secret_basic', 'clientSecret' => 'x'
+        'type' => 'client_secret_basic', 'clientSecret' => 'x',
       ],
     ],
   ],

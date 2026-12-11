@@ -1,5 +1,19 @@
 # React to events with a mod
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# React to events with a mod
+
 > Handle Claude Code events from a mod: observe, rewrite, or answer tool calls, prompts, and turns, filter which events a hook handles, and plan for other mods.
 
 A hook is an event handler, a function that Claude Code runs when a named event happens. Events include tool calls, submitted prompts, model requests, and the start or end of a session. Register a hook with the [`on(eventName, handler)`](reference.md#the-hook-function) function.
@@ -152,7 +166,7 @@ Hooks in [managed settings](https://code.claude.com/docs/en/server-managed-setti
 
 #### Hold a tool call until the user decides
 
-A hook can pause a tool call and ask the user what to do before it goes ahead. A `tool.call` hook can `await` before it calls `next` or returns, and the tool call stays pending until then. To put the question to the user, call `$.ui.ask`. It shows your question above a numbered list of your options, in the dialog Claude uses to ask you something, and resolves to the label the user picks. After your options, the dialog adds a row for typing a different answer and a **Chat about this** row.
+To ask the user a question before a tool runs, call the `$.ui.ask` method in a `tool.call` hook and wait for the answer.
 
 The `RISKY` pattern in this example matches `rm -r`, `rm -rf`, `git reset --hard`, and `git push` with `--force`, and it misses other spellings such as `git push -f`. This module asks before it runs a Bash command that matches the pattern:
 
@@ -185,7 +199,7 @@ When Claude tries a command such as `rm -rf build`, the question appears with th
 * **The user picks Run it**: the hook calls `next(e)`, and the usual permission check still runs after it
 * **The user picks Refuse**: the command doesn't run, and Claude reads the `deny` text
 * **The user types an answer**: `$.ui.ask` resolves to the typed text. The hook compares it with `Run it`, so any other text refuses the command.
-* **Nobody answers**: `$.ui.ask` rejects when the user dismisses the question or picks **Chat about this**, and in a `claude -p` run, so the `catch` block leaves the answer at `Refuse`
+* **Nobody answers**: `$.ui.ask` rejects in a `claude -p` run or when the user dismisses the question, so the `catch` block leaves the answer at `Refuse`
 
 Keep the wait inside `$.ui.ask`, because that time doesn't count against the hook's [time limit](https://code.claude.com/docs/en/plugins/mods/reference.md#limits). Time spent awaiting a promise of your own does count.
 

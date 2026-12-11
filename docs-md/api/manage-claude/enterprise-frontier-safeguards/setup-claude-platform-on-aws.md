@@ -104,7 +104,9 @@ If another Claude Console organization under the same [parent organization](../c
 
 **The Compliance API turns on and starts recording activity**
 
-If any of those organizations has a [parent organization](../compliance-api-access.md#which-key-do-you-need), this happens in every organization under that parent, even if someone had turned the Compliance API off. Where people sign in to apps such as Claude Code and Cowork with a Claude subscription plan, the Compliance API also stores session transcripts.
+You can’t turn the Compliance API off yourself in a Claude Console organization that has Enterprise Frontier Safeguards. An organization that’s linked to your [Verification Portal](https://portal.anthropic.com) profile after you accept can get the Compliance API too.
+
+If a Claude Console organization has a [parent organization](../compliance-api-access.md#which-key-do-you-need), the Compliance API doesn’t spread to that parent or to the other organizations under it. To learn which key reads the organization’s activity, see [Linked Claude Console organizations with Enterprise Frontier Safeguards](../compliance-api-access.md#linked-organizations-with-efs).
 
 **Anthropic can copy data to your storage**
 

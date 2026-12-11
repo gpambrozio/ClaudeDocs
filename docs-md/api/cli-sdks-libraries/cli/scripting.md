@@ -1,4 +1,4 @@
-# Scripting
+# No agent has this ID, so the API returns an error
 
 ---
 title: CLI scripting and automation
@@ -62,7 +62,7 @@ Summarize the benefits of type safety in one sentence.
 Type safety catches errors at compile time rather than runtime, reducing bugs, improving code clarity, enabling better tooling support, and making codebases easier to maintain and refactor with confidence.
 ```
 
-To watch a session as it runs, use `ant beta:sessions:events stream --session-id session_01JZCh78XvmxJjiXVy3oSi7K --format jsonl`, which writes each event to stdout as it arrives. Without `--format`, a terminal opens the interactive explorer instead.
+To watch a session as it runs, use `ant beta:sessions:events stream --session-id session_01JZCh78XvmxJjiXVy3oSi7K --format jsonl`, which writes each event to stdout as it arrives.
 
 ## Scripting patterns
 
@@ -80,17 +80,22 @@ ant beta:agents:versions list --agent-id "$FIRST_AGENT" --format jsonl
 
 ### Inspect errors
 
-The `--transform-error` and `--format-error` flags apply the same filtering to error responses. `--raw-output` does not apply to errors, so use `--format-error yaml` for an unquoted scalar. Extract only the error message:
+When the API returns an error, the CLI prints the method, URL, and response status, then the response body. All of it goes to stderr, and the command exits with code 1.
+
+The `--transform-error` and `--format-error` flags work like `--transform` and `--format`, but on error responses. In this example, `--transform-error` cuts the response down to its `error.message` field, and `--raw-output` prints that field without quotes:
 
 ```bash
-ant beta:agents retrieve --agent-id bogus \
-  --transform-error error.message --format-error yaml 2>&1
+# No agent has this ID, so the API returns an error
+ant beta:agents retrieve --agent-id agent_011CZZVDfwpymJkThABEftc3 \
+  --transform-error error.message --raw-output
 ```
 
 ```text Output wrap
-GET "https://api.anthropic.com/v1/agents/bogus": 404 Not Found
+GET "https://api.anthropic.com/v1/agents/agent_011CZZVDfwpymJkThABEftc3": 404 Not Found
 Agent not found.
 ```
+
+If `--transform-error` matches nothing, the CLI prints the whole response body.
 
 ## Use the CLI from Claude Code
 

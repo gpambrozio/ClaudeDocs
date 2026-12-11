@@ -1,5 +1,19 @@
 # Configure the sandboxed Bash tool
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Configure the sandboxed Bash tool
+
 > Restrict the files and network hosts Claude Code's shell commands can reach with the built-in sandbox. Turn it on, set the boundary, and fix what it breaks.
 
 The Bash sandbox is a boundary that the operating system enforces around the shell commands Claude runs on your machine. You set which files and network domains those commands can reach, and the limits apply to Bash, PowerShell, and Monitor commands and the processes they start. Sandboxed commands still go through the regular permission flow unless you choose [auto-allow mode](#sandbox-modes), which can run them without asking you.
@@ -741,12 +755,12 @@ Filesystem and network restrictions are configured through both sandbox settings
 | `sandbox.filesystem.allowRead` | Re-allows reading specific paths within a `denyRead` region or a location that's [hidden by default](#credentials-hidden-by-default) |
 | [`sandbox.filesystem.disabled`](#disable-filesystem-isolation) | Turns the filesystem layer off entirely while keeping network isolation |
 | `Edit` allow rules | Grant write access to specific paths, the same way `sandbox.filesystem.allowWrite` does |
-| `Read` and `Edit` deny rules | Block access to specific files or directories |
+| `Read` and `Edit` deny rules | Add paths to the `denyRead` and `denyWrite` lists, respectively |
 | `WebFetch(domain:...)` allow and deny rules | Control domain access |
 | Sandbox `allowedDomains` | Pre-allows domains for sandboxed commands |
 | Sandbox `deniedDomains` | Blocks specific domains even when a broader `allowedDomains` wildcard would otherwise permit them |
 
-Paths and domains from both sandbox settings and permission rules are merged into the final sandbox configuration.
+Claude Code merges paths and domains from sandbox settings and from these rules in your [`permissions.allow`](settings-reference.md#permissions-allow) and [`permissions.deny`](settings-reference.md#permissions-deny) settings into the final sandbox configuration.
 
 The [claude-code repository's examples directory](https://github.com/anthropics/claude-code/tree/main/examples/settings) includes starter settings configurations for common deployment scenarios, including sandbox-specific examples. Use these as starting points and adjust them to fit your needs.
 
@@ -1032,7 +1046,7 @@ On macOS, `git fetch`, `git pull`, and `git push` against an SSH remote can fail
 
 On Linux and WSL2, if the connection fails, check these:
 
-* **The host is allowed on port 22**: an `allowedDomains` entry with no port, such as `"git.example.com"`, covers it
+* **The host is allowed on port 22**: an `allowedDomains` entry with no port, such as `"git.example.com"`, covers it. If your Bitbucket Cloud remote uses `ssh.bitbucket.org`, add that host too, because an entry for `bitbucket.org` doesn't cover it.
 * **Your corporate proxy permits port 22**: if your network requires an upstream proxy, the connection goes through it too
 * **The key is readable as a file**: the sandbox can block the `ssh-agent` socket, and `~/.ssh` is [hidden by default](#credentials-hidden-by-default), apart from its public files. To let Git use a key file, add that file, and `~/.ssh/config` if you use it, to `filesystem.allowRead` in your user settings. Any sandboxed command can then read that key. If your organization [restricts `allowRead` to managed settings](settings-reference.md#sandbox-filesystem-allowmanagedreadpathsonly), ask your administrator.
 
