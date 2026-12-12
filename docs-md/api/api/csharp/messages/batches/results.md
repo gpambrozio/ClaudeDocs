@@ -1231,7 +1231,9 @@ using Anthropic.Models.Messages.Batches;
 
 BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
 
-await foreach (var messageBatchIndividualResponse in client.Messages.Batches.ResultsStreaming(parameters))
+await foreach (
+    var messageBatchIndividualResponse in client.Messages.Batches.ResultsStreaming(parameters)
+)
 {
     Console.WriteLine(messageBatchIndividualResponse);
 }

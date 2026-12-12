@@ -288,7 +288,7 @@ import (
 )
 
 type GetWeatherInput struct {
-	Location string `json:"location" jsonschema:"required,description=The city and state, e.g. San Francisco, CA"`
+	Location string `json:"location" jsonschema:"required" jsonschema_description:"The city and state, for example, San Francisco, CA"`
 	Unit     string `json:"unit,omitempty" jsonschema:"enum=celsius,enum=fahrenheit,description=Temperature unit"`
 }
 

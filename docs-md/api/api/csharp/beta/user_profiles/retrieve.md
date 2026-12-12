@@ -471,10 +471,7 @@ See the [User profiles guide](../../../../manage-claude/user-profiles.md) for ho
 using System;
 using Anthropic.Models.Beta.UserProfiles;
 
-UserProfileRetrieveParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+UserProfileRetrieveParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
 var betaUserProfile = await client.Beta.UserProfiles.Retrieve(parameters);
 

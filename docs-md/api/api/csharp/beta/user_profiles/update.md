@@ -517,10 +517,7 @@ See the [User profiles guide](../../../../manage-claude/user-profiles.md#update-
 using System;
 using Anthropic.Models.Beta.UserProfiles;
 
-UserProfileUpdateParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+UserProfileUpdateParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
 var betaUserProfile = await client.Beta.UserProfiles.Update(parameters);
 

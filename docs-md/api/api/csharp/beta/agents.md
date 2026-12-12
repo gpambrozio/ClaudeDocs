@@ -3978,10 +3978,7 @@ Get Agent
 using System;
 using Anthropic.Models.Beta.Agents;
 
-AgentRetrieveParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+AgentRetrieveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsAgent = await client.Beta.Agents.Retrieve(parameters);
 
@@ -5886,10 +5883,7 @@ Update Agent
 using System;
 using Anthropic.Models.Beta.Agents;
 
-AgentUpdateParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+AgentUpdateParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsAgent = await client.Beta.Agents.Update(parameters);
 
@@ -6938,10 +6932,7 @@ Archive Agent
 using System;
 using Anthropic.Models.Beta.Agents;
 
-AgentArchiveParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+AgentArchiveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsAgent = await client.Beta.Agents.Archive(parameters);
 
@@ -9956,7 +9947,7 @@ Console.WriteLine(betaManagedAgentsAgent);
 
   - `JsonElement Type = "medium"`
 
-### Beta Managed Agents Effort Xhigh
+### Beta Managed Agents Effort XHigh
 
 - `class BetaManagedAgentsEffortXhigh`
 
@@ -14380,10 +14371,7 @@ List Agent Versions
 using System;
 using Anthropic.Models.Beta.Agents.Versions;
 
-VersionListParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+VersionListParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var page = await client.Beta.Agents.Versions.List(parameters);
 await foreach (var item in page.Paginate())

@@ -1837,7 +1837,7 @@ Learn more about the Message Batches API in our [user guide](../../../../build-w
 
                                 Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                            - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                            - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                               `javascript_exec`'s config overrides.
 
@@ -3318,7 +3318,7 @@ Learn more about the Message Batches API in our [user guide](../../../../build-w
 
                             When true, guarantees schema validation on tool names and inputs
 
-                        - `BetaToolSearchToolBm25_20251119 object`
+                        - `BetaToolSearchToolBM25_20251119 object`
 
                           - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -4405,7 +4405,7 @@ Learn more about the Message Batches API in our [user guide](../../../../build-w
 
       - `BetaAdvisorTool20260301 object`
 
-      - `BetaToolSearchToolBm25_20251119 object`
+      - `BetaToolSearchToolBM25_20251119 object`
 
       - `BetaToolSearchToolRegex20251119 object`
 

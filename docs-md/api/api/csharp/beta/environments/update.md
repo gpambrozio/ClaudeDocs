@@ -451,10 +451,7 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 using System;
 using Anthropic.Models.Beta.Environments;
 
-EnvironmentUpdateParams parameters = new()
-{
-    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW"
-};
+EnvironmentUpdateParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
 
 var betaEnvironment = await client.Beta.Environments.Update(parameters);
 

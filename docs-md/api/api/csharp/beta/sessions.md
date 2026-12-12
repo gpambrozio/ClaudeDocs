@@ -5625,10 +5625,7 @@ Get Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionRetrieveParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionRetrieveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsSession = await client.Beta.Sessions.Retrieve(parameters);
 
@@ -7139,10 +7136,7 @@ Update Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionUpdateParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionUpdateParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsSession = await client.Beta.Sessions.Update(parameters);
 
@@ -7467,10 +7461,7 @@ Delete Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionDeleteParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionDeleteParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsDeletedSession = await client.Beta.Sessions.Delete(parameters);
 
@@ -8838,10 +8829,7 @@ Archive Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionArchiveParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionArchiveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsSession = await client.Beta.Sessions.Archive(parameters);
 
@@ -22962,10 +22950,7 @@ List Events
 using System;
 using Anthropic.Models.Beta.Sessions.Events;
 
-EventListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+EventListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Events.List(parameters);
 await foreach (var item in page.Paginate())
@@ -23998,10 +23983,7 @@ EventSendParams parameters = new()
     Events =
     [
         new BetaManagedAgentsUserMessageEventParams(
-
-            [
-                new BetaManagedAgentsTextBlock("Where is my order #1234?")
-            ]
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
         ),
     ],
 };
@@ -27449,12 +27431,13 @@ Stream Events
 using System;
 using Anthropic.Models.Beta.Sessions.Events;
 
-EventStreamParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+EventStreamParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
-await foreach (var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(parameters))
+await foreach (
+    var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaManagedAgentsStreamSessionEvents);
 }
@@ -28016,10 +27999,7 @@ List Session Resources
 using System;
 using Anthropic.Models.Beta.Sessions.Resources;
 
-ResourceListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+ResourceListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Resources.List(parameters);
 await foreach (var item in page.Paginate())
@@ -28897,7 +28877,9 @@ ResourceDeleteParams parameters = new()
     ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
 };
 
-var betaManagedAgentsDeleteSessionResource = await client.Beta.Sessions.Resources.Delete(parameters);
+var betaManagedAgentsDeleteSessionResource = await client.Beta.Sessions.Resources.Delete(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsDeleteSessionResource);
 ```
@@ -29967,10 +29949,7 @@ List Session Threads
 using System;
 using Anthropic.Models.Beta.Sessions.Threads;
 
-ThreadListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+ThreadListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Threads.List(parameters);
 await foreach (var item in page.Paginate())
@@ -39127,7 +39106,11 @@ EventStreamParams parameters = new()
     ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
 };
 
-await foreach (var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(parameters))
+await foreach (
+    var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaManagedAgentsStreamSessionThreadEvents);
 }

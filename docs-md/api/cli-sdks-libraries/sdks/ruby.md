@@ -8,7 +8,7 @@ description: Install and configure the Anthropic Ruby SDK with Sorbet types, str
 
 The Anthropic Ruby library provides convenient access to the Claude API from any Ruby 3.2.0+ application. It ships with comprehensive types and docstrings in YARD, RBS, and RBI. The standard library’s `net/http` is used as the HTTP transport, with connection pooling through the `connection_pool` gem.
 
-For API feature documentation with code examples, see the [API reference](../../api/overview.md). This page covers Ruby-specific SDK features and configuration.
+This page covers what’s specific to the Ruby SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](../../build-with-claude/overview.md). For every API method and parameter, see the [Ruby API Reference](../../api/ruby.md).
 
 ## Installation
 
@@ -98,7 +98,13 @@ class Calculator < Anthropic::BaseTool
   input_schema CalculatorInput
 
   def call(expr)
-    expr.lhs.public_send(expr.operator, expr.rhs)
+    case expr.operator
+    when :+ then expr.lhs + expr.rhs
+    when :- then expr.lhs - expr.rhs
+    when :* then expr.lhs * expr.rhs
+    when :/ then expr.lhs / expr.rhs
+    else raise ArgumentError, "Unsupported operator: #{expr.operator}"
+    end
   end
 end
 
@@ -296,11 +302,11 @@ anthropic.messages.create(
 
 All parameter and response objects inherit from `Anthropic::Internal::Type::BaseModel`, which provides several conveniences, including:
 
-1. All fields, including unknown ones, are accessible with `obj[:prop]` syntax, and can be destructured with `obj => {prop: prop}` or pattern-matching syntax.
+1. Access to all fields, including unknown ones, with `obj[:prop]` syntax. Pattern matching, such as `obj => {prop: prop}`, can destructure known fields.
 
-2. Structural equivalence for equality. If two API calls return the same values, comparing the responses with == will return true.
+2. Structural equivalence for equality. If two API calls return the same values, comparing the responses with `==` returns true.
 
-3. Both instances and the classes themselves can be pretty-printed.
+3. Pretty-printing of both instances and the classes themselves.
 
 4. Helpers such as `#to_h`, `#deep_to_h`, `#to_json`, and `#to_yaml`.
 
@@ -397,7 +403,7 @@ Every request to the Claude API uses an API version. With this SDK, your request
 
 * [GitHub repository](https://github.com/anthropics/anthropic-sdk-ruby)
 * [YARD documentation](https://gemdocs.org/gems/anthropic)
-* [API reference](../../api/overview.md)
+* [Ruby API Reference](../../api/ruby.md)
 * [Streaming Messages](../../build-with-claude/streaming.md)
 
 ---

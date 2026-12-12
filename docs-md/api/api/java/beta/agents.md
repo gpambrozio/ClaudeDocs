@@ -9853,7 +9853,7 @@ public final class Main {
 
   - `JsonValue type = "medium"`
 
-### Beta Managed Agents Effort Xhigh
+### Beta Managed Agents Effort XHigh
 
 - `class BetaManagedAgentsEffortXhigh`
 

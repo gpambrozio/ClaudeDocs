@@ -1720,7 +1720,7 @@ var_dump($betaManagedAgentsAgent);
 
   - `"medium" type`
 
-### Beta Managed Agents Effort Xhigh
+### Beta Managed Agents Effort XHigh
 
 - `class BetaManagedAgentsEffortXhigh`
 

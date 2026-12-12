@@ -730,10 +730,7 @@ Retrieve a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultRetrieveParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultRetrieveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsVault = await client.Beta.Vaults.Retrieve(parameters);
 
@@ -984,10 +981,7 @@ Update a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultUpdateParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultUpdateParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsVault = await client.Beta.Vaults.Update(parameters);
 
@@ -1202,10 +1196,7 @@ Delete a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultDeleteParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultDeleteParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsDeletedVault = await client.Beta.Vaults.Delete(parameters);
 
@@ -1439,10 +1430,7 @@ Archive a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultArchiveParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultArchiveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsVault = await client.Beta.Vaults.Archive(parameters);
 
@@ -2417,10 +2405,7 @@ List Credentials
 using System;
 using Anthropic.Models.Beta.Vaults.Credentials;
 
-CredentialListParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+CredentialListParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var page = await client.Beta.Vaults.Credentials.List(parameters);
 await foreach (var item in page.Paginate())
@@ -4217,7 +4202,9 @@ CredentialMcpOAuthValidateParams parameters = new()
     CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
 };
 
-var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(parameters);
+var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsCredentialValidation);
 ```

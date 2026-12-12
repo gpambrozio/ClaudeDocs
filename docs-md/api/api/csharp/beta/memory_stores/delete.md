@@ -201,10 +201,7 @@ Delete a Memory Store
 using System;
 using Anthropic.Models.Beta.MemoryStores;
 
-MemoryStoreDeleteParams parameters = new()
-{
-    MemoryStoreID = "memory_store_id"
-};
+MemoryStoreDeleteParams parameters = new() { MemoryStoreID = "memory_store_id" };
 
 var betaManagedAgentsDeletedMemoryStore = await client.Beta.MemoryStores.Delete(parameters);
 

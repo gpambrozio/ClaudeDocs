@@ -253,7 +253,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -1181,7 +1181,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -2651,7 +2651,7 @@ Get Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -3630,7 +3630,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -4532,7 +4532,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -5614,7 +5614,7 @@ Archive Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -6556,7 +6556,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/agents/$AGENT_ID/arc
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -8588,7 +8588,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/agents/$AGENT_ID/arc
 
       - `type: "high"`
 
-    - `BetaManagedAgentsEffortXhigh object`
+    - `BetaManagedAgentsEffortXHigh object`
 
       Extra-high effort. Not all models accept this level.
 

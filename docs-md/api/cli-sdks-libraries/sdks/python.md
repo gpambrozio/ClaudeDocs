@@ -8,7 +8,7 @@ description: Install and configure the Anthropic Python SDK with sync and async 
 
 The Anthropic Python SDK provides convenient access to the Claude API from Python applications. It supports both synchronous and asynchronous operations, streaming, and integrations with Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Claude Models on Google Cloud (Google managed), and Microsoft Foundry.
 
-For API feature documentation with code examples, see the [API reference](../../api/overview.md). This page covers Python-specific SDK features and configuration.
+This page covers what’s specific to the Python SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](../../build-with-claude/overview.md). For every API method and parameter, see the [Python API Reference](../../api/python.md).
 
 ## Installation
 
@@ -593,7 +593,9 @@ The context manager is required so that the response is reliably closed.
 
 The SDK uses the standard library `logging` module.
 
-You can enable logging by setting the environment variable `ANTHROPIC_LOG` to `debug` or `info`:
+You can enable logging by setting the environment variable `ANTHROPIC_LOG` to `debug` or `info`. At `info`, the SDK logs a line for each request. At `debug`, it also logs request bodies, so your prompts appear in your logs. Debug logs can include credentials, so keep those logs private.
+
+The following command sets the level to `debug`:
 
 ```bash
 export ANTHROPIC_LOG=debug
@@ -660,6 +662,8 @@ client.with_options(http_client=DefaultHttpxClient(...))
 Use `DefaultHttpxClient` and `DefaultAsyncHttpxClient` instead of raw `httpx2.Client` and `httpx2.AsyncClient` to ensure the SDK’s default configuration (such as timeouts and connection limits) is preserved. The `http_client` argument must be an `httpx2` client. Passing a client from the separate `httpx` package raises a `TypeError`.
 
 Tracing and mocking tools that patch `httpx` itself, such as OpenTelemetry’s `HTTPXClientInstrumentor`, Sentry’s `httpx` integration, `respx`, or `pytest-httpx`, do not see the SDK’s requests by default. To use them, call `httpx2.alias_httpx()` once at startup, before anything imports `httpx`. This makes `import httpx` resolve to `httpx2` for the whole process.
+
+In `pytest`, a call in `conftest.py` runs too late for `respx` and `pytest-httpx` because their plugins import `httpx` first. Call `httpx2.alias_httpx()` in a module of your own, and run `python -m pytest -p <module>` to load that module first.
 
 ### Managing HTTP resources
 
@@ -739,7 +743,7 @@ print(anthropic.__version__)
 ## Additional resources
 
 * [GitHub repository](https://github.com/anthropics/anthropic-sdk-python)
-* [API reference](../../api/overview.md)
+* [Python API Reference](../../api/python.md)
 * [Streaming messages](../../build-with-claude/streaming.md)
 * [Tool use with Claude](../../agents-and-tools/tool-use/overview.md)
 

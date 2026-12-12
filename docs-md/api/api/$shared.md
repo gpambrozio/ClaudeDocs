@@ -107,7 +107,7 @@ url: https://platform.claude.com/docs/en/api/$shared
 
 ### Error Details
 
-- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 184 more`
+- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 185 more`
 
   - `AvailableToolsLimitExceededErrorDetails object`
 
@@ -634,6 +634,12 @@ url: https://platform.claude.com/docs/en/api/$shared
     No RBAC Role with this ID was found.
 
     - `error_code: "rbac_role_not_found"`
+
+  - `BetaMCPServerNameInvalidErrorDetails object`
+
+    The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
+    - `error_code: "mcp_server_name_invalid"`
 
   - `BetaEnvironmentCreateDisabledErrorDetails object`
 

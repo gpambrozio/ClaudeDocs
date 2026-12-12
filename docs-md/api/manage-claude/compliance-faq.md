@@ -86,7 +86,7 @@ The local and remote session endpoints are stable for Cowork, Claude Code, and C
 It depends on the product:
 
 * **Cowork:** Runs appear as [remote sessions](compliance-sessions.md#retrieve-remote-sessions) with the same owner as the task. A session’s `scheduled_task_id` field identifies the task whose run started the session.
-* **Claude Code:** Each run of a [cloud scheduled task](../../claude-code/routines.md) is a Claude Code cloud session, so the session endpoints don’t return it, unless it takes place in the conversation or a thread of a project in the [new projects experience](compliance-content-data.md#the-new-projects-experience).
+* **Claude Code:** Each run of a [cloud scheduled task](../../claude-code/routines.md) is a Claude Code cloud session, so the session endpoints usually don’t return it. They can return a run that belongs to a project in the [new projects experience](compliance-content-data.md#the-new-projects-experience) (see the [`project_ids[]` filter](compliance-sessions.md#list-a-projects-sessions)).
 
 See [Limits for scheduled tasks](compliance-sessions.md#limits-for-scheduled-tasks).
 

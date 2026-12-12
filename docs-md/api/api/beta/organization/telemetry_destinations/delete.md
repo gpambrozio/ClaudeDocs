@@ -191,7 +191,13 @@ See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry/api
 
   - `type: "telemetry_destination_deleted"`
 
+  - `telemetry_destination_id: string`
+
+    ID of the deleted destination (`tdst_...`).
+
   - `id: string`
+
+    **Deprecated**: Use `telemetry_destination_id` instead; `id` always has the same value.
 
     ID of the deleted destination (`tdst_...`).
 
@@ -210,6 +216,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 ```json
 {
   "id": "id",
+  "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }
 ```

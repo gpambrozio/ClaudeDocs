@@ -178,11 +178,13 @@ console.log(response);
 ```
 
 ```csharp C#
+using Messages = Anthropic.Models.Messages;
+
 AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Messages::Model.ClaudeOpus5_5,
     MaxTokens = 1000,
     Messages = new List<BetaMessageParam>
     {

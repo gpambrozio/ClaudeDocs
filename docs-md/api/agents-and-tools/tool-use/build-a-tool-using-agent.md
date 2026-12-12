@@ -604,6 +604,8 @@ void main() {
 
 // Ring 1: Single tool, single turn.
 
+require 'vendor/autoload.php';
+
 use Anthropic\Client;
 use Anthropic\Messages\ToolChoiceAuto;
 
@@ -1379,6 +1381,8 @@ void main() {
 <?php
 
 // Ring 2: The agentic loop.
+
+require 'vendor/autoload.php';
 
 use Anthropic\Client;
 use Anthropic\Messages\ToolChoiceAuto;
@@ -2177,6 +2181,8 @@ void main() {
 <?php
 
 // Ring 3: Multiple tools, parallel calls.
+
+require 'vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -3044,6 +3050,8 @@ void main() {
 
 // Ring 4: Error handling.
 
+require 'vendor/autoload.php';
+
 use Anthropic\Client;
 
 $client = new Client();
@@ -3740,6 +3748,8 @@ void main() {
 <?php
 
 // Ring 5: The tool runner SDK abstraction.
+
+require 'vendor/autoload.php';
 
 use Anthropic\Client;
 use Anthropic\Lib\Tools\BetaRunnableTool;

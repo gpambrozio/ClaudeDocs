@@ -1889,7 +1889,11 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_managed_agents_memory = anthropic.beta.memory_stores.memories.create("memory_store_id", content: "content", path: "/P")
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.create(
+  "memory_store_id",
+  content: "content",
+  path: "/P"
+)
 
 puts(beta_managed_agents_memory)
 ```
@@ -2502,7 +2506,10 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_managed_agents_memory = anthropic.beta.memory_stores.memories.retrieve("memory_id", memory_store_id: "memory_store_id")
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.retrieve(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
 
 puts(beta_managed_agents_memory)
 ```
@@ -2813,7 +2820,10 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_managed_agents_memory = anthropic.beta.memory_stores.memories.update("memory_id", memory_store_id: "memory_store_id")
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.update(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
 
 puts(beta_managed_agents_memory)
 ```
@@ -3042,7 +3052,10 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_managed_agents_deleted_memory = anthropic.beta.memory_stores.memories.delete("memory_id", memory_store_id: "memory_store_id")
+beta_managed_agents_deleted_memory = anthropic.beta.memory_stores.memories.delete(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
 
 puts(beta_managed_agents_deleted_memory)
 ```

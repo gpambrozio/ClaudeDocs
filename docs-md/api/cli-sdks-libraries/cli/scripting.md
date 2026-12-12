@@ -18,7 +18,7 @@ Once an agent and environment exist, you can drive a session from the shell:
 
 **Start a session**
 
-Pass the agent and environment IDs to the session create command. After `ant apply`, read them from `claude-lock.json`: each entry under `resources` has an `id`, and for the project in [Manage resources as code with ant apply](apply.md) the entries are `./agents/summarizer.md` and `./environments/cloud.yaml`.
+Pass the agent and environment IDs to the session create command. After `ant apply`, read them from `claude-lock.json`. Each entry under `resources` takes its name from its file, such as `./agents/summarizer.md`, and has an `id`.
 
 ```bash
 ant beta:sessions create \
@@ -47,11 +47,13 @@ ant beta:sessions:events send \
 
 **Read the conversation**
 
-Once the agent has replied, list the events. `--transform` runs against each listed event, so this prints the text of every message in order. `--format auto` overrides the interactive explorer that list commands open by default in a terminal:
+Once the agent has replied, list the session’s messages. Each `--type` names an event type to list. `--transform` picks the text of each message’s first block, and `--raw-output` prints it without quotes. `--format auto` overrides the interactive explorer that list commands open by default in a terminal:
 
 ```bash
 ant beta:sessions:events list \
   --session-id session_01JZCh78XvmxJjiXVy3oSi7K \
+  --type user.message \
+  --type agent.message \
   --transform 'content.0.text' \
   --raw-output \
   --format auto

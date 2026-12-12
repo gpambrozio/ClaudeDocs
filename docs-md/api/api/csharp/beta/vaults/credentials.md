@@ -905,10 +905,7 @@ List Credentials
 using System;
 using Anthropic.Models.Beta.Vaults.Credentials;
 
-CredentialListParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+CredentialListParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var page = await client.Beta.Vaults.Credentials.List(parameters);
 await foreach (var item in page.Paginate())
@@ -2705,7 +2702,9 @@ CredentialMcpOAuthValidateParams parameters = new()
     CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
 };
 
-var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(parameters);
+var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsCredentialValidation);
 ```

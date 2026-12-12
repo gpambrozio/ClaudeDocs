@@ -3493,10 +3493,7 @@ List Events
 using System;
 using Anthropic.Models.Beta.Sessions.Events;
 
-EventListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+EventListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Events.List(parameters);
 await foreach (var item in page.Paginate())

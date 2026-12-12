@@ -237,10 +237,7 @@ Retrieve a Memory Store
 using System;
 using Anthropic.Models.Beta.MemoryStores;
 
-MemoryStoreRetrieveParams parameters = new()
-{
-    MemoryStoreID = "memory_store_id"
-};
+MemoryStoreRetrieveParams parameters = new() { MemoryStoreID = "memory_store_id" };
 
 var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Retrieve(parameters);
 

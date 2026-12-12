@@ -10251,7 +10251,7 @@ ant beta:agents archive \
 
   - `type: "medium"`
 
-### Beta Managed Agents Effort Xhigh
+### Beta Managed Agents Effort XHigh
 
 - `beta_managed_agents_effort_xhigh: object`
 

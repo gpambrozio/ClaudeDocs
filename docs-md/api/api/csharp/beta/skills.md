@@ -277,6 +277,10 @@ Any method can also return the general [HTTP errors](../../errors.md).
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `AnthropicStorageQuotaExceededException` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `AnthropicCmekContextUnavailableException` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
@@ -288,13 +292,7 @@ using System;
 using System.Text;
 using Anthropic.Models.Beta.Skills;
 
-SkillCreateParams parameters = new()
-{
-    Files =
-    [
-        Encoding.UTF8.GetBytes("Example data")
-    ],
-};
+SkillCreateParams parameters = new() { Files = [Encoding.UTF8.GetBytes("Example data")] };
 
 var betaSkill = await client.Beta.Skills.Create(parameters);
 
@@ -1490,6 +1488,10 @@ Any method can also return the general [HTTP errors](../../errors.md).
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `AnthropicStorageQuotaExceededException` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `AnthropicCmekContextUnavailableException` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
@@ -1504,10 +1506,7 @@ using Anthropic.Models.Beta.Skills.Versions;
 VersionCreateParams parameters = new()
 {
     SkillID = "skill_id",
-    Files =
-    [
-        Encoding.UTF8.GetBytes("Example data")
-    ],
+    Files = [Encoding.UTF8.GetBytes("Example data")],
 };
 
 var betaSkillVersion = await client.Beta.Skills.Versions.Create(parameters);
@@ -1989,11 +1988,7 @@ Download a skill version's content as a zip archive.
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionDownloadParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionDownloadParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var response = await client.Beta.Skills.Versions.Download(parameters);
 
@@ -2240,11 +2235,7 @@ Any method can also return the general [HTTP errors](../../errors.md).
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionRetrieveParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionRetrieveParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var betaSkillVersion = await client.Beta.Skills.Versions.Retrieve(parameters);
 
@@ -2479,11 +2470,7 @@ Any method can also return the general [HTTP errors](../../errors.md).
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionDeleteParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionDeleteParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var betaDeletedSkillVersion = await client.Beta.Skills.Versions.Delete(parameters);
 

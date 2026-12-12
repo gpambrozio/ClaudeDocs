@@ -4280,10 +4280,7 @@ using Anthropic.Models.Messages;
 MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
-    Messages =
-    [
-        new UserMessageParam("Hello, world")
-    ],
+    Messages = [new UserMessageParam("Hello, world")],
     Model = Model.ClaudeOpus5_5,
 };
 
@@ -4358,10 +4355,7 @@ var client = new AnthropicBedrockMantleClient();
 MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
-    Messages =
-    [
-        new UserMessageParam("Hello, world")
-    ],
+    Messages = [new UserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
 };
 

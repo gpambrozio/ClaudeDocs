@@ -987,10 +987,7 @@ Archive Agent
 using System;
 using Anthropic.Models.Beta.Agents;
 
-AgentArchiveParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+AgentArchiveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsAgent = await client.Beta.Agents.Archive(parameters);
 

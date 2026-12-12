@@ -2928,10 +2928,7 @@ using Anthropic.Models.Messages;
 
 MessageCountTokensParams parameters = new()
 {
-    Messages =
-    [
-        new UserMessageParam("Hello, world")
-    ],
+    Messages = [new UserMessageParam("Hello, world")],
     Model = Model.ClaudeOpus5_5,
 };
 
@@ -2960,10 +2957,7 @@ var client = new AnthropicBedrockMantleClient();
 
 MessageCountTokensParams parameters = new()
 {
-    Messages =
-    [
-        new UserMessageParam("Hello, world")
-    ],
+    Messages = [new UserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
 };
 

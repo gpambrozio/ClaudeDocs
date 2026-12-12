@@ -102,7 +102,7 @@ ant messages create \
 }
 ```
 
-The response is the full API object, pretty-printed because stdout is a terminal.
+The response is the full API object.
 
 ## Shell completion
 
@@ -130,9 +130,9 @@ ant @completion fish > ~/.config/fish/completions/ant.fish
 **PowerShell**
 
 ```powershell
-ant @completion powershell | Out-String | Invoke-Expression
+ant '@completion' pwsh | Out-String | Invoke-Expression
 # To persist across sessions:
-# ant @completion powershell >> $PROFILE
+# ant '@completion' pwsh >> $PROFILE
 ```
 
 ## Next steps

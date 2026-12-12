@@ -114,6 +114,48 @@ Requests whose requester is no longer a member are excluded.
 
     - `"weekly"`
 
+  - `resolution: BetaSpendLimitIncreaseRequestResolution or null`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `BetaSpendLimitIncreaseRequestDecisionResolution object`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `type: "decision"`
+
+        Always `decision` for this variant.
+
+        default: decision
+
+    - `BetaSpendLimitIncreaseRequestAutoApprovalResolution object`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `type: "auto_approval"`
+
+        Always `auto_approval` for this variant.
+
+        default: auto_approval
+
+      - `amount: string`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `currency: string`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `increase_amount: string`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `resolved_at: string or null`
 
     format: date-time
@@ -151,6 +193,50 @@ Requests whose requester is no longer a member are excluded.
     - `amount: string or null`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `auto_raise: BetaSpendLimitAutoRaise or null`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+      - `expires_at: string`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `reverts_to: BetaSpendLimitAutoRaiseRevertsTo`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `BetaSpendLimitAutoRaiseRevertsToAmount object`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `type: "amount"`
+
+            Always `amount` for this variant.
+
+            default: amount
+
+          - `amount: string`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `BetaSpendLimitAutoRaiseRevertsToInherited object`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `type: "inherited"`
+
+            Always `inherited` for this variant.
+
+            default: inherited
+
+      - `spend_limit_increase_request_id: string`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `currency: string`
 
@@ -300,6 +386,9 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests \
       },
       "created_at": "2019-12-27T18:11:19.117Z",
       "period": "daily",
+      "resolution": {
+        "type": "decision"
+      },
       "resolved_at": "2019-12-27T18:11:19.117Z",
       "resolved_by": {
         "deleted": true,
@@ -317,6 +406,14 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests \
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
         },
         "amount": "50000",
+        "auto_raise": {
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "reverts_to": {
+            "amount": "50000",
+            "type": "amount"
+          },
+          "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+        },
         "currency": "USD",
         "period": "daily",
         "period_to_date_spend": "12050.5",
@@ -427,6 +524,48 @@ requester at the request's period.
 
     - `"weekly"`
 
+  - `resolution: BetaSpendLimitIncreaseRequestResolution or null`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `BetaSpendLimitIncreaseRequestDecisionResolution object`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `type: "decision"`
+
+        Always `decision` for this variant.
+
+        default: decision
+
+    - `BetaSpendLimitIncreaseRequestAutoApprovalResolution object`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `type: "auto_approval"`
+
+        Always `auto_approval` for this variant.
+
+        default: auto_approval
+
+      - `amount: string`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `currency: string`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `increase_amount: string`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `resolved_at: string or null`
 
     format: date-time
@@ -464,6 +603,50 @@ requester at the request's period.
     - `amount: string or null`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `auto_raise: BetaSpendLimitAutoRaise or null`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+      - `expires_at: string`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `reverts_to: BetaSpendLimitAutoRaiseRevertsTo`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `BetaSpendLimitAutoRaiseRevertsToAmount object`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `type: "amount"`
+
+            Always `amount` for this variant.
+
+            default: amount
+
+          - `amount: string`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `BetaSpendLimitAutoRaiseRevertsToInherited object`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `type: "inherited"`
+
+            Always `inherited` for this variant.
+
+            default: inherited
+
+      - `spend_limit_increase_request_id: string`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `currency: string`
 
@@ -609,6 +792,9 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -626,6 +812,14 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -749,6 +943,48 @@ the member was blocked on. Anthropic emails the requester unless
 
   - `"weekly"`
 
+- `resolution: BetaSpendLimitIncreaseRequestResolution or null`
+
+  How the request was resolved, or `null` while it is pending.
+
+  - `BetaSpendLimitIncreaseRequestDecisionResolution object`
+
+    The request was resolved in some way other than automatic approval: an
+    approve or deny call to this API, an admin's action in claude.ai, or an
+    action by Anthropic.
+
+    - `type: "decision"`
+
+      Always `decision` for this variant.
+
+      default: decision
+
+  - `BetaSpendLimitIncreaseRequestAutoApprovalResolution object`
+
+    The request was approved automatically under the organization's
+    auto-approval setting. The member's per-user limit for the request's
+    `period` was raised by a fixed amount for the rest of that period. While
+    the raise is in place, that limit's `auto_raise` field says when it
+    expires.
+
+    - `type: "auto_approval"`
+
+      Always `auto_approval` for this variant.
+
+      default: auto_approval
+
+    - `amount: string`
+
+      The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+    - `currency: string`
+
+      ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+    - `increase_amount: string`
+
+      What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
 - `resolved_at: string or null`
 
   format: date-time
@@ -784,6 +1020,50 @@ the member was blocked on. Anthropic emails the requester unless
   - `amount: string or null`
 
     Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
+
+  - `auto_raise: BetaSpendLimitAutoRaise or null`
+
+    Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+
+    - `expires_at: string`
+
+      RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+      format: date-time
+
+    - `reverts_to: BetaSpendLimitAutoRaiseRevertsTo`
+
+      What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+      - `BetaSpendLimitAutoRaiseRevertsToAmount object`
+
+        The member had a per-user limit before the raise. The revert restores
+        this amount.
+
+        - `type: "amount"`
+
+          Always `amount` for this variant.
+
+          default: amount
+
+        - `amount: string`
+
+          The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+      - `BetaSpendLimitAutoRaiseRevertsToInherited object`
+
+        The member had no per-user limit for this period before the raise. The
+        revert removes this limit, and any inherited limit applies again.
+
+        - `type: "inherited"`
+
+          Always `inherited` for this variant.
+
+          default: inherited
+
+    - `spend_limit_increase_request_id: string`
+
+      Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
   - `created_at: string`
 
@@ -905,6 +1185,10 @@ the member was blocked on. Anthropic emails the requester unless
 
     Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
 
+  - `auto_raise: BetaSpendLimitAutoRaise or null`
+
+    The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
   - `currency: string`
 
     ISO 4217 code of the organization's billing currency; the unit for `amount` and `period_to_date_spend`.
@@ -1016,6 +1300,9 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -1027,6 +1314,14 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
   "spend_limit": {
     "id": "id",
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "created_at": "2019-12-27T18:11:19.117Z",
     "currency": "USD",
     "is_enabled": true,
@@ -1047,6 +1342,14 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -1158,6 +1461,48 @@ Idempotent on `denied`; denying an already-`approved` request returns
 
     - `"weekly"`
 
+  - `resolution: BetaSpendLimitIncreaseRequestResolution or null`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `BetaSpendLimitIncreaseRequestDecisionResolution object`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `type: "decision"`
+
+        Always `decision` for this variant.
+
+        default: decision
+
+    - `BetaSpendLimitIncreaseRequestAutoApprovalResolution object`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `type: "auto_approval"`
+
+        Always `auto_approval` for this variant.
+
+        default: auto_approval
+
+      - `amount: string`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `currency: string`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `increase_amount: string`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `resolved_at: string or null`
 
     format: date-time
@@ -1195,6 +1540,50 @@ Idempotent on `denied`; denying an already-`approved` request returns
     - `amount: string or null`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `auto_raise: BetaSpendLimitAutoRaise or null`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+      - `expires_at: string`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `reverts_to: BetaSpendLimitAutoRaiseRevertsTo`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `BetaSpendLimitAutoRaiseRevertsToAmount object`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `type: "amount"`
+
+            Always `amount` for this variant.
+
+            default: amount
+
+          - `amount: string`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `BetaSpendLimitAutoRaiseRevertsToInherited object`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `type: "inherited"`
+
+            Always `inherited` for this variant.
+
+            default: inherited
+
+      - `spend_limit_increase_request_id: string`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `currency: string`
 
@@ -1352,6 +1741,9 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -1369,6 +1761,14 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -1455,6 +1855,48 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
 
     - `"weekly"`
 
+  - `resolution: BetaSpendLimitIncreaseRequestResolution or null`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `BetaSpendLimitIncreaseRequestDecisionResolution object`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `type: "decision"`
+
+        Always `decision` for this variant.
+
+        default: decision
+
+    - `BetaSpendLimitIncreaseRequestAutoApprovalResolution object`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `type: "auto_approval"`
+
+        Always `auto_approval` for this variant.
+
+        default: auto_approval
+
+      - `amount: string`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `currency: string`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `increase_amount: string`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `resolved_at: string or null`
 
     format: date-time
@@ -1492,6 +1934,50 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
     - `amount: string or null`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `auto_raise: BetaSpendLimitAutoRaise or null`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+      - `expires_at: string`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `reverts_to: BetaSpendLimitAutoRaiseRevertsTo`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `BetaSpendLimitAutoRaiseRevertsToAmount object`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `type: "amount"`
+
+            Always `amount` for this variant.
+
+            default: amount
+
+          - `amount: string`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `BetaSpendLimitAutoRaiseRevertsToInherited object`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `type: "inherited"`
+
+            Always `inherited` for this variant.
+
+            default: inherited
+
+      - `spend_limit_increase_request_id: string`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `currency: string`
 
@@ -1661,6 +2147,92 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
 
     - `scoped_api_key_id: string`
 
+### Beta Spend Limit Increase Request Auto Approval Resolution
+
+- `BetaSpendLimitIncreaseRequestAutoApprovalResolution object`
+
+  The request was approved automatically under the organization's
+  auto-approval setting. The member's per-user limit for the request's
+  `period` was raised by a fixed amount for the rest of that period. While
+  the raise is in place, that limit's `auto_raise` field says when it
+  expires.
+
+  - `type: "auto_approval"`
+
+    Always `auto_approval` for this variant.
+
+    default: auto_approval
+
+  - `amount: string`
+
+    The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+  - `currency: string`
+
+    ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+  - `increase_amount: string`
+
+    What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
+### Beta Spend Limit Increase Request Decision Resolution
+
+- `BetaSpendLimitIncreaseRequestDecisionResolution object`
+
+  The request was resolved in some way other than automatic approval: an
+  approve or deny call to this API, an admin's action in claude.ai, or an
+  action by Anthropic.
+
+  - `type: "decision"`
+
+    Always `decision` for this variant.
+
+    default: decision
+
+### Beta Spend Limit Increase Request Resolution
+
+- `BetaSpendLimitIncreaseRequestResolution = BetaSpendLimitIncreaseRequestDecisionResolution or BetaSpendLimitIncreaseRequestAutoApprovalResolution`
+
+  How the request was resolved: `auto_approval` when it was approved automatically under the organization's auto-approval setting, and `decision` for every other resolution (an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic).
+
+  - `BetaSpendLimitIncreaseRequestDecisionResolution object`
+
+    The request was resolved in some way other than automatic approval: an
+    approve or deny call to this API, an admin's action in claude.ai, or an
+    action by Anthropic.
+
+    - `type: "decision"`
+
+      Always `decision` for this variant.
+
+      default: decision
+
+  - `BetaSpendLimitIncreaseRequestAutoApprovalResolution object`
+
+    The request was approved automatically under the organization's
+    auto-approval setting. The member's per-user limit for the request's
+    `period` was raised by a fixed amount for the rest of that period. While
+    the raise is in place, that limit's `auto_raise` field says when it
+    expires.
+
+    - `type: "auto_approval"`
+
+      Always `auto_approval` for this variant.
+
+      default: auto_approval
+
+    - `amount: string`
+
+      The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+    - `currency: string`
+
+      ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+    - `increase_amount: string`
+
+      What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
 ### Beta Spend Limit Increase Request Resolved By
 
 - `BetaSpendLimitIncreaseRequestResolvedBy = BetaSpendLimitUserActor or BetaSpendLimitScopedAPIKeyActor`
@@ -1783,6 +2355,48 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
 
     - `"weekly"`
 
+  - `resolution: BetaSpendLimitIncreaseRequestResolution or null`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `BetaSpendLimitIncreaseRequestDecisionResolution object`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `type: "decision"`
+
+        Always `decision` for this variant.
+
+        default: decision
+
+    - `BetaSpendLimitIncreaseRequestAutoApprovalResolution object`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `type: "auto_approval"`
+
+        Always `auto_approval` for this variant.
+
+        default: auto_approval
+
+      - `amount: string`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `currency: string`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `increase_amount: string`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `resolved_at: string or null`
 
     format: date-time
@@ -1818,6 +2432,50 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
     - `amount: string or null`
 
       Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
+
+    - `auto_raise: BetaSpendLimitAutoRaise or null`
+
+      Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+
+      - `expires_at: string`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `reverts_to: BetaSpendLimitAutoRaiseRevertsTo`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `BetaSpendLimitAutoRaiseRevertsToAmount object`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `type: "amount"`
+
+            Always `amount` for this variant.
+
+            default: amount
+
+          - `amount: string`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `BetaSpendLimitAutoRaiseRevertsToInherited object`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `type: "inherited"`
+
+            Always `inherited` for this variant.
+
+            default: inherited
+
+      - `spend_limit_increase_request_id: string`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `created_at: string`
 
@@ -1938,6 +2596,10 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/$S
     - `amount: string or null`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `auto_raise: BetaSpendLimitAutoRaise or null`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
 
     - `currency: string`
 

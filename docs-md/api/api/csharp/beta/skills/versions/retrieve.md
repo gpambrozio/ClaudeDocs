@@ -245,11 +245,7 @@ Any method can also return the general [HTTP errors](../../../../errors.md).
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionRetrieveParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionRetrieveParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var betaSkillVersion = await client.Beta.Skills.Versions.Retrieve(parameters);
 
