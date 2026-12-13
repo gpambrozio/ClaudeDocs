@@ -98,11 +98,7 @@ Here are the key tasks associated with the example insurance interaction:
 2. Product information
 
    * Provide information about electric vehicle coverage
-     This will require that Claude have the necessary information in its context, and might imply that a 
-
-     [RAG integration](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide)
-
-      is necessary.
+     This will require that Claude have the necessary information in its context, and might imply that a [RAG integration](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide) is necessary.
    * Answer questions related to unique electric vehicle insurance needs
    * Answer follow-up questions about the quote or insurance details
    * Offer links to sources when appropriate
@@ -192,15 +188,7 @@ Acme's insurance offerings, which include car insurance and electric car
 insurance. You can also help customers get quotes for their insurance needs."""
 ```
 
-Although you might be tempted to put all your information inside a system prompt as a way to separate instructions from the user conversation, Claude actually works best with the bulk of its prompt content written inside the first 
-
-`User`
-
- turn (with the only exception being role prompting). Read more at 
-
-[Giving Claude a role with a system prompt](../../build-with-claude/prompt-engineering/claude-prompting-best-practices.md#give-claude-a-role)
-
-.
+Although you might be tempted to put all your information inside a system prompt as a way to separate instructions from the user conversation, Claude actually works best with the bulk of its prompt content written inside the first `User` turn (with the only exception being role prompting). Read more at [Giving Claude a role with a system prompt](../../build-with-claude/prompt-engineering/claude-prompting-best-practices.md#give-claude-a-role).
 
 It’s best to break down complex prompts into subsections and write one part at a time. For each task, you might find greater success by following a step-by-step process to define the parts of the prompt Claude would need to do the task well. For this car insurance customer support example, you’ll be writing piecemeal all the parts for a prompt starting with the “Greeting and general guidance” task. This also makes debugging your prompt easier as you can more quickly adjust individual parts of the overall prompt.
 

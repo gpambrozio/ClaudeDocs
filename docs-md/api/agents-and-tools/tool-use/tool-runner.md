@@ -1176,11 +1176,7 @@ for message in runner:
     print(message.content)
 ```
 
-Call 
-
-`runner.generate_tool_call_response()`
-
- in the loop to get the tool results and check them for errors before the runner sends them to Claude.
+Call `runner.generate_tool_call_response()` in the loop to get the tool results and check them for errors before the runner sends them to Claude.
 
 **TypeScript**
 
@@ -1215,11 +1211,7 @@ for await (const message of runner) {
 }
 ```
 
-Call 
-
-`runner.generateToolResponse()`
-
- in the loop to get the tool results and check them for errors before the runner sends them to Claude.
+Call `runner.generateToolResponse()` in the loop to get the tool results and check them for errors before the runner sends them to Claude.
 
 **C#**
 
@@ -1324,15 +1316,7 @@ loop do
 end
 ```
 
-The Ruby tool runner has no hook that returns the tool results. Once 
-
-`runner.next_message`
-
- returns, they are the last entry in 
-
-`runner.params[:messages]`
-
-, so check them there before the next request sends them to Claude.
+The Ruby tool runner has no hook that returns the tool results. Once `runner.next_message` returns, they are the last entry in `runner.params[:messages]`, so check them there before the next request sends them to Claude.
 
 ### Modifying tool results
 
@@ -1372,15 +1356,7 @@ for message in runner:
     print(message.content)
 ```
 
-Call 
-
-`runner.generate_tool_call_response()`
-
- to get the tool result, modify it, and pass it to 
-
-`runner.append_messages()`
-
- so the runner does not append the original.
+Call `runner.generate_tool_call_response()` to get the tool result, modify it, and pass it to `runner.append_messages()` so the runner does not append the original.
 
 **TypeScript**
 
@@ -1415,11 +1391,7 @@ for await (const message of runner) {
 }
 ```
 
-Call 
-
-`runner.generateToolResponse()`
-
- to get the tool result, then modify it in place. The runner appends the modified result for you.
+Call `runner.generateToolResponse()` to get the tool result, then modify it in place. The runner appends the modified result for you.
 
 **C#**
 
@@ -1589,15 +1561,7 @@ loop do
 end
 ```
 
-The Ruby tool runner has no hook that returns the tool results. Once 
-
-`runner.next_message`
-
- returns, they are the last entry in 
-
-`runner.params[:messages]`
-
-, so modify them there before the next request sends them to Claude.
+The Ruby tool runner has no hook that returns the tool results. Once `runner.next_message` returns, they are the last entry in `runner.params[:messages]`, so modify them there before the next request sends them to Claude.
 
 Adding `cache_control` to tool results is particularly useful when tools return large amounts of data (such as document search results) that you want to cache for subsequent API calls. See [Prompt caching](../../build-with-claude/prompt-caching.md) for more details on caching strategies.
 

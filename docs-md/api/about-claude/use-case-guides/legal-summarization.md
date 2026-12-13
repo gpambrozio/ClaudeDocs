@@ -20,7 +20,7 @@ Large-scale document review can be time-consuming and expensive when done manual
 
 **You need automated extraction of key metadata**
 
-Claude can efficiently extract and categorize important metadata from legal documents, such as parties involved, dates, contract terms, or specific clauses. This automated extraction can help organize information, making it easier to search, analyze, and manage large document sets. It’s especially useful for contract management, compliance checks, or creating searchable databases of legal information. 
+Claude can efficiently extract and categorize important metadata from legal documents, such as parties involved, dates, contract terms, or specific clauses. This automated extraction can help organize information, making it easier to search, analyze, and manage large document sets. It’s especially useful for contract management, compliance checks, or creating searchable databases of legal information.
 
 **You want to generate clear, concise, and standardized summaries**
 
@@ -181,27 +181,7 @@ To help estimate these costs, the following is a comparison of the cost to summa
   * Output token cost: 3.1 MTok \* $2.50/MTok = $7.75 USD
   * Total cost: $54.00 + $7.75 = $61.75 USD
 
-Actual costs might differ from these estimates. The token counts come from running the example in the 
-
-[Build a strong prompt](legal-summarization.md#build-a-strong-prompt)
-
- section on this guide’s sample agreement, about 105,000 input tokens, and output length varies with the document and from run to run. Each agreement here is one prompt of about 108,000 tokens, over the 100,000-token threshold of Claude Haiku 5.5’s 
-
-[long-prompt prices](../pricing.md#long-context-pricing)
-
-. A document whose prompt stays at or under 100,000 tokens pays $0.10 / $0.50 USD per million input / output tokens instead. To see which prices apply, count your documents with 
-
-[token counting](../../build-with-claude/token-counting.md)
-
- and 
-
-`model`
-
- set to 
-
-`claude-haiku-5-5`
-
-.
+Actual costs might differ from these estimates. The token counts come from running the example in the [Build a strong prompt](legal-summarization.md#build-a-strong-prompt) section on this guide’s sample agreement, about 105,000 input tokens, and output length varies with the document and from run to run. Each agreement here is one prompt of about 108,000 tokens, over the 100,000-token threshold of Claude Haiku 5.5’s [long-prompt prices](../pricing.md#long-context-pricing). A document whose prompt stays at or under 100,000 tokens pays $0.10 / $0.50 USD per million input / output tokens instead. To see which prices apply, count your documents with [token counting](../../build-with-claude/token-counting.md) and `model` set to `claude-haiku-5-5`.
 
 ### Transform documents into a format that Claude can process
 
@@ -825,7 +805,7 @@ This measures the overlap between the generated summary and an expert-created re
 
 **BLEU scores**
 
-Although originally developed for machine translation, this metric can be adapted for summarization tasks. BLEU scores measure the precision of n-gram matches between the generated summary and reference summaries. A higher score indicates that the generated summary contains similar phrases and terminology to the reference summary. 
+Although originally developed for machine translation, this metric can be adapted for summarization tasks. BLEU scores measure the precision of n-gram matches between the generated summary and reference summaries. A higher score indicates that the generated summary contains similar phrases and terminology to the reference summary.
 
 **Contextual embedding similarity**
 
@@ -833,11 +813,7 @@ This metric involves creating vector representations (embeddings) of both the ge
 
 **LLM-based grading**
 
-This method involves using an LLM such as Claude to evaluate the quality of generated summaries against a scoring rubric. The rubric can be tailored to your specific needs, assessing key factors such as accuracy, completeness, and coherence. For implementation guidance, see 
-
-[Tips for LLM-based grading](../../test-and-evaluate/develop-tests.md#tips-for-llm-based-grading)
-
-.
+This method involves using an LLM such as Claude to evaluate the quality of generated summaries against a scoring rubric. The rubric can be tailored to your specific needs, assessing key factors such as accuracy, completeness, and coherence. For implementation guidance, see [Tips for LLM-based grading](../../test-and-evaluate/develop-tests.md#tips-for-llm-based-grading).
 
 **Human evaluation**
 
@@ -1313,11 +1289,7 @@ Another advanced technique to improve Claude’s ability to generate summaries i
 
 4. **Improve iteratively:** Fine-tuning is not a one-time process. As Claude continues to generate summaries, you can iteratively add new examples where it has underperformed, further refining its capabilities. Over time, this continuous feedback loop will result in a model that is highly specialized for your legal summarization tasks.
 
-Fine-tuning is currently only available through Amazon Bedrock. Additional details are available in the 
-
-[AWS launch blog](https://aws.amazon.com/blogs/machine-learning/fine-tune-anthropics-claude-3-haiku-in-amazon-bedrock-to-boost-model-accuracy-and-quality/)
-
-.
+Fine-tuning is currently only available through Amazon Bedrock. Additional details are available in the [AWS launch blog](https://aws.amazon.com/blogs/machine-learning/fine-tune-anthropics-claude-3-haiku-in-amazon-bedrock-to-boost-model-accuracy-and-quality/).
 
 **Summarization recipe**
 

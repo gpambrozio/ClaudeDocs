@@ -1058,9 +1058,7 @@ Setup has three parts:
 
 Make sure that you have the following:
 
-* **[Access to Enterprise Frontier Safeguards](setup-console.md).**
-
-  If your organization has it, the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console shows it with a **Configure** button.
+* **[Access to Enterprise Frontier Safeguards](setup-console.md).** If your organization has it, the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console shows it with a **Configure** button.
 * **A way to connect your bucket.** On Claude Platform, check that you can select **Google Cloud Storage** under **Connect storage**. **Connect storage** is on the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console, with **Organization** selected at the top. If you can’t select **Google Cloud Storage**, contact your Anthropic account team before you start part 1.
 * **An Organization Admin** in the Claude Console, who gets the setup file and connects your bucket. On Claude Models on Google Cloud (Anthropic managed), that’s someone with [`roles/claude.admin`](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#using-the-claude-console) on the Google Cloud project whose organization will use this bucket.
 * **A Google Cloud project** where no automation removes custom roles, grants, or buckets.

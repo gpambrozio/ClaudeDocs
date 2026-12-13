@@ -762,15 +762,7 @@ output "environment_id" {
 
 `terraform apply` prints the environment’s ID as the `environment_id` output.
 
-This quickstart uses a cloud environment. To decide whether to run tools on your own infrastructure with a 
-
-[self-hosted sandbox](self-hosted-sandboxes.md)
-
- instead, see 
-
-[Choosing an agent environment](choosing-an-environment.md)
-
-.
+This quickstart uses a cloud environment. To decide whether to run tools on your own infrastructure with a [self-hosted sandbox](self-hosted-sandboxes.md) instead, see [Choosing an agent environment](choosing-an-environment.md).
 
 **Start a session**
 

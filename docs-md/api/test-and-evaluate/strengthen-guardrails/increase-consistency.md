@@ -57,15 +57,7 @@ You're a Customer Insights AI. Analyze this feedback and output in JSON format w
 
 ## Prefill Claude’s response
 
-Prefilling is not supported on Claude 4.6 and later models and 
-
-[Claude Mythos Preview](https://anthropic.com/glasswing)
-
-. Use 
-
-[structured outputs](../../build-with-claude/structured-outputs.md)
-
- on models that support it, or system prompt instructions, instead.
+Prefilling is not supported on Claude 4.6 and later models and [Claude Mythos Preview](https://anthropic.com/glasswing). Use [structured outputs](../../build-with-claude/structured-outputs.md) on models that support it, or system prompt instructions, instead.
 
 Prefill the `Assistant` turn with the format you want. This trick bypasses Claude’s friendly preamble and enforces your structure.
 

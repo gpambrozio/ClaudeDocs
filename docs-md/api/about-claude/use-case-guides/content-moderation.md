@@ -8,11 +8,7 @@ description: Content moderation is a critical aspect of maintaining a safe, resp
 
 > Visit the [content moderation recipe](https://platform.claude.com/cookbook/misc-building-moderation-filter) in the Claude Cookbook to see an example content moderation implementation using Claude.
 
-This guide is focused on moderating user-generated content within your application. If you’re looking for guidance on moderating interactions with Claude, refer to 
-
-[Mitigate jailbreaks and prompt injections](../../test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md)
-
-.
+This guide is focused on moderating user-generated content within your application. If you’re looking for guidance on moderating interactions with Claude, refer to [Mitigate jailbreaks and prompt injections](../../test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md).
 
 ## Before building with Claude
 
@@ -48,11 +44,7 @@ Traditional ML approaches typically require separate models or extensive transla
 
 Claude’s multimodal capabilities allow it to analyze and interpret content across both text and images. This makes it a versatile tool for comprehensive content moderation in environments where different media types need to be evaluated together.
 
-All Claude models are trained with built-in safety behaviors. This might result in Claude moderating content deemed particularly dangerous (in line with the 
-
-[Usage Policy](https://www.anthropic.com/legal/aup)
-
-), regardless of the prompt used. For example, an adult website that wants to allow users to post explicit sexual content might find that Claude still flags explicit content as requiring moderation, even if they specify in their prompt not to moderate explicit sexual content. Consider reviewing the Usage Policy in advance of building a moderation solution.
+All Claude models are trained with built-in safety behaviors. This might result in Claude moderating content deemed particularly dangerous (in line with the [Usage Policy](https://www.anthropic.com/legal/aup)), regardless of the prompt used. For example, an adult website that wants to allow users to post explicit sexual content might find that Claude still flags explicit content as requiring moderation, even if they specify in their prompt not to moderate explicit sexual content. Consider reviewing the Usage Policy in advance of building a moderation solution.
 
 ### Generate examples of content to moderate
 
@@ -347,15 +339,7 @@ When selecting a model, it’s important to consider the size of your data. If c
   * Output token cost: 1,500 MTok \* $25.00/MTok = $37,500 USD
   * Monthly cost: $143,000 + $37,500 = $180,500 USD
 
-Actual costs might differ from these estimates. These estimates are based on the prompt highlighted in the section on 
-
-[batch processing](content-moderation.md#consider-batch-processing)
-
-. Output tokens can be reduced even further by removing the 
-
-`explanation`
-
- field from the response.
+Actual costs might differ from these estimates. These estimates are based on the prompt highlighted in the section on [batch processing](content-moderation.md#consider-batch-processing). Output tokens can be reduced even further by removing the `explanation` field from the response.
 
 ### Build a strong prompt
 
