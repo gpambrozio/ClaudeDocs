@@ -1081,7 +1081,13 @@ Delete Skill
 
     For Skills, this is always `"skill_deleted"`.
 
+  - `skill_id: string`
+
+    ID of the deleted Skill.
+
   - `id: string`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -1113,6 +1119,7 @@ ant beta:skills delete \
 ```json
 {
   "id": "skill_01JAbcdefghijklmnopqrstuvw",
+  "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
 ```
@@ -1129,7 +1136,13 @@ ant beta:skills delete \
 
     For Skills, this is always `"skill_deleted"`.
 
+  - `skill_id: string`
+
+    ID of the deleted Skill.
+
   - `id: string`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -1956,7 +1969,7 @@ Download a skill version's content as a zip archive.
 
 #### Returns
 
-- `unnamed_schema_2: file path`
+- `unnamed_schema_3: file path`
 
 #### Example
 
@@ -2411,7 +2424,13 @@ Delete Skill Version
 
     For Skill Versions, this is always `"skill_version_deleted"`.
 
+  - `skill_version_id: string`
+
+    ID of the deleted Skill Version.
+
   - `id: string`
+
+    **Deprecated**: Use `skill_version_id` instead; `id` always has the same value.
 
     Unique identifier for this Skill Version. The id addresses the version in
     paths and pins it in references.
@@ -2443,6 +2462,7 @@ ant beta:skills:versions delete \
 ```json
 {
   "id": "id",
+  "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
 ```

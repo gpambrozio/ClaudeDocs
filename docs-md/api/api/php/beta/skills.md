@@ -456,7 +456,13 @@ Delete Skill
 
     For Skills, this is always `"skill_deleted"`.
 
+  - `string skillID`
+
+    ID of the deleted Skill.
+
   - `string id`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -500,6 +506,7 @@ var_dump($betaDeletedSkill);
 ```json
 {
   "id": "skill_01JAbcdefghijklmnopqrstuvw",
+  "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
 ```
@@ -516,7 +523,13 @@ var_dump($betaDeletedSkill);
 
     For Skills, this is always `"skill_deleted"`.
 
+  - `string skillID`
+
+    ID of the deleted Skill.
+
   - `string id`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -1069,7 +1082,13 @@ Delete Skill Version
 
     For Skill Versions, this is always `"skill_version_deleted"`.
 
+  - `string skillVersionID`
+
+    ID of the deleted Skill Version.
+
   - `string id`
+
+    **Deprecated**: Use `skill_version_id` instead; `id` always has the same value.
 
     Unique identifier for this Skill Version. The id addresses the version in
     paths and pins it in references.
@@ -1113,6 +1132,7 @@ var_dump($betaDeletedSkillVersion);
 ```json
 {
   "id": "id",
+  "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
 ```

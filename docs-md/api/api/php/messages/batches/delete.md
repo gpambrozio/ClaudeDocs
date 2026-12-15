@@ -39,7 +39,13 @@ Learn more about the Message Batches API in our [user guide](../../../../build-w
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `string messageBatchID`
+
+    ID of the Message Batch.
+
   - `string id`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -79,6 +85,7 @@ var_dump($deletedMessageBatch);
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```

@@ -1756,7 +1756,7 @@ end
 
 **Strict tool use**
 
-Enforce JSON Schema compliance on Claude’s tool inputs with grammar-constrained sampling.
+Enforce JSON Schema compliance on Claude’s tool inputs.
 
 **Handle tool calls**
 

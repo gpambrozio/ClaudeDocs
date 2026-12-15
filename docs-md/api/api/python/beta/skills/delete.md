@@ -193,7 +193,13 @@ Delete Skill
 
     default: skill_deleted
 
+  - `skill_id: str`
+
+    ID of the deleted Skill.
+
   - `id: str`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -233,6 +239,7 @@ print(beta_deleted_skill.id)
 ```json
 {
   "id": "skill_01JAbcdefghijklmnopqrstuvw",
+  "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
 ```

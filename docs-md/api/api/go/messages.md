@@ -43978,7 +43978,13 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
     default: message_batch_deleted
 
+  - `MessageBatchID string`
+
+    ID of the Message Batch.
+
   - `ID string`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -44028,6 +44034,7 @@ func main() {
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```

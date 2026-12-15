@@ -107,7 +107,7 @@ url: https://platform.claude.com/docs/en/api/$shared
 
 ### Error Details
 
-- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 185 more`
+- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 186 more`
 
   - `AvailableToolsLimitExceededErrorDetails object`
 
@@ -634,6 +634,54 @@ url: https://platform.claude.com/docs/en/api/$shared
     No RBAC Role with this ID was found.
 
     - `error_code: "rbac_role_not_found"`
+
+  - `UnsupportedCharsetErrorDetails object`
+
+    The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
+
+    - `error_code: "unsupported_charset"`
+
+  - `PluginNameTakenErrorDetails object`
+
+    The marketplace already holds this name. `plugin_id` is the Plugin that holds it, and can be absent.
+
+    - `error_code: "plugin_name_taken"`
+
+    - `plugin_id: optional string or null`
+
+  - `SkillNameTakenErrorDetails object`
+
+    One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
+
+    - `error_code: "skill_name_taken"`
+
+    - `skill_name: string`
+
+  - `RegistrationPendingErrorDetails object`
+
+    The Plugin version was stored but is not yet usable in claude.ai. `plugin_id` and `plugin_version_id` identify what was stored.
+
+    - `error_code: "registration_pending"`
+
+    - `plugin_id: string`
+
+    - `plugin_version_id: string`
+
+  - `ScanFailedErrorDetails object`
+
+    The version in `plugin_version_id` did not pass its content scan, so it cannot be served.
+
+    - `error_code: "scan_failed"`
+
+    - `plugin_version_id: string`
+
+  - `ScanPendingErrorDetails object`
+
+    The content scan of the version in `plugin_version_id` is still running. Retry once the scan finishes.
+
+    - `error_code: "scan_pending"`
+
+    - `plugin_version_id: string`
 
   - `BetaMCPServerNameInvalidErrorDetails object`
 
@@ -1171,54 +1219,6 @@ url: https://platform.claude.com/docs/en/api/$shared
 
     - `error_code: "spend_limits_admin_api_writes_not_enabled"`
 
-  - `BetaUnsupportedCharsetErrorDetails object`
-
-    The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
-
-    - `error_code: "unsupported_charset"`
-
-  - `BetaPluginNameTakenErrorDetails object`
-
-    The marketplace already holds this name. `plugin_id` is the Plugin that holds it, and can be absent.
-
-    - `error_code: "plugin_name_taken"`
-
-    - `plugin_id: optional string or null`
-
-  - `BetaSkillNameTakenErrorDetails object`
-
-    One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
-
-    - `error_code: "skill_name_taken"`
-
-    - `skill_name: string`
-
-  - `BetaRegistrationPendingErrorDetails object`
-
-    The Plugin version was stored but is not yet usable in claude.ai. `plugin_id` and `plugin_version_id` identify what was stored.
-
-    - `error_code: "registration_pending"`
-
-    - `plugin_id: string`
-
-    - `plugin_version_id: string`
-
-  - `BetaScanFailedErrorDetails object`
-
-    The version in `plugin_version_id` did not pass its content scan, so it cannot be served.
-
-    - `error_code: "scan_failed"`
-
-    - `plugin_version_id: string`
-
-  - `BetaScanPendingErrorDetails object`
-
-    The content scan of the version in `plugin_version_id` is still running. Retry once the scan finishes.
-
-    - `error_code: "scan_pending"`
-
-    - `plugin_version_id: string`
-
   - `BetaTooManyConnectorsErrorDetails object`
 
     The organization has more connectors than this endpoint can list or, with the `enabled` filter, more connector tool restrictions than it can filter by, and retrying will not help. The message says whether listing without `enabled` will.
@@ -1513,7 +1513,7 @@ url: https://platform.claude.com/docs/en/api/$shared
 
   - `BetaRepositoryReadOnlyErrorDetails object`
 
-    An added entry would raise read-only access that the Bundle grants. Read-only access is changed in claude.ai.
+    An added entry of `repositories` would raise read-only access that the Bundle grants, and the request leaves `read_only_repositories` out.
 
     - `error_code: "repository_read_only"`
 
@@ -1530,6 +1530,16 @@ url: https://platform.claude.com/docs/en/api/$shared
       Each such entry as sent, mapped to the repository's current entry.
 
     - `error_code: "repository_renamed"`
+
+  - `BetaRepositoryWritableErrorDetails object`
+
+    An added entry of `read_only_repositories` names a repository that the Bundle grants write access to, and the request leaves `repositories` out.
+
+    - `error_code: "repository_writable"`
+
+    - `repositories: array of string`
+
+      Each such entry as sent, in the order sent.
 
 ### Error Object
 
@@ -2009,11 +2019,25 @@ url: https://platform.claude.com/docs/en/api/$shared
 
   - `error_code: "sandbox_egress_restricted"`
 
+### Skill Name Taken Error Details
+
+- `SkillNameTakenErrorDetails object`
+
+  - `error_code: "skill_name_taken"`
+
+  - `skill_name: string`
+
 ### Storage Not Ready Error Details
 
 - `StorageNotReadyErrorDetails object`
 
   - `error_code: "storage_not_ready"`
+
+### Unsupported Charset Error Details
+
+- `UnsupportedCharsetErrorDetails object`
+
+  - `error_code: "unsupported_charset"`
 
 ### Workspace Human Review Disabled Error Details
 
@@ -2169,6 +2193,18 @@ HTTP status 400
 
     - `error_code: "request_json_values_limit_exceeded"`
 
+### unsupported_charset
+
+HTTP status 400
+
+- `error_code: "unsupported_charset"`
+
+  The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
+
+  - `details: UnsupportedCharsetErrorDetails`
+
+    - `error_code: "unsupported_charset"`
+
 ### workspace_human_review_disabled
 
 HTTP status 400
@@ -2228,6 +2264,20 @@ HTTP status 403
   - `details: SandboxEgressRestrictedErrorDetails`
 
     - `error_code: "sandbox_egress_restricted"`
+
+### skill_name_taken
+
+HTTP status 409
+
+- `error_code: "skill_name_taken"`
+
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
+
+  - `details: SkillNameTakenErrorDetails`
+
+    - `error_code: "skill_name_taken"`
+
+    - `skill_name: string`
 
 ### request_body_too_large_after_decoding
 

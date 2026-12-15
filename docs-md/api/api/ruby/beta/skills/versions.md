@@ -1201,7 +1201,13 @@ Delete Skill Version
 
     For Skill Versions, this is always `"skill_version_deleted"`.
 
+  - `skill_version_id: String`
+
+    ID of the deleted Skill Version.
+
   - `id: String`
+
+    **Deprecated**: Use `skill_version_id` instead; `id` always has the same value.
 
     Unique identifier for this Skill Version. The id addresses the version in
     paths and pins it in references.
@@ -1235,6 +1241,7 @@ puts(beta_deleted_skill_version)
 ```json
 {
   "id": "id",
+  "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
 ```
@@ -1251,7 +1258,13 @@ puts(beta_deleted_skill_version)
 
     For Skill Versions, this is always `"skill_version_deleted"`.
 
+  - `skill_version_id: String`
+
+    ID of the deleted Skill Version.
+
   - `id: String`
+
+    **Deprecated**: Use `skill_version_id` instead; `id` always has the same value.
 
     Unique identifier for this Skill Version. The id addresses the version in
     paths and pins it in references.

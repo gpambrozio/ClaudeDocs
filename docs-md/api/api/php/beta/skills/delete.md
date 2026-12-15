@@ -41,7 +41,13 @@ Delete Skill
 
     For Skills, this is always `"skill_deleted"`.
 
+  - `string skillID`
+
+    ID of the deleted Skill.
+
   - `string id`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -85,6 +91,7 @@ var_dump($betaDeletedSkill);
 ```json
 {
   "id": "skill_01JAbcdefghijklmnopqrstuvw",
+  "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
 ```

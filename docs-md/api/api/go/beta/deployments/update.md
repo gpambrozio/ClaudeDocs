@@ -335,7 +335,7 @@ Update Deployment
 
           - `Type Commit`
 
-          - `Sha string`
+          - `SHA string`
 
             Full commit SHA to check out.
 
@@ -979,7 +979,7 @@ Update Deployment
 
           - `Type Commit`
 
-          - `Sha string`
+          - `SHA string`
 
             Full commit SHA to check out.
 

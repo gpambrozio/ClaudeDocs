@@ -95,6 +95,8 @@ url: https://platform.claude.com/docs/en/api/python
 
   - [Update API Key](/docs/en/api/python/organization/api_keys/update.md)
 
+  - [Delete Admin API Key](/docs/en/api/python/organization/api_keys/delete.md)
+
 - [External Keys](/docs/en/api/python/organization/external_keys.md)
 
   - [Create External Key](/docs/en/api/python/organization/external_keys/create.md)
@@ -314,6 +316,52 @@ url: https://platform.claude.com/docs/en/api/python
   - [Permissions](/docs/en/api/python/organization/rbac_roles/permissions.md)
 
     - [List RBAC Role Permissions](/docs/en/api/python/organization/rbac_roles/permissions/list.md)
+
+- [Plugins](/docs/en/api/python/organization/plugins.md)
+
+  - [Create Plugin](/docs/en/api/python/organization/plugins/create.md)
+
+  - [Get Plugin](/docs/en/api/python/organization/plugins/retrieve.md)
+
+  - [Update Plugin](/docs/en/api/python/organization/plugins/update.md)
+
+  - [List Plugins](/docs/en/api/python/organization/plugins/list.md)
+
+  - [Delete Plugin](/docs/en/api/python/organization/plugins/delete.md)
+
+  - [Versions](/docs/en/api/python/organization/plugins/versions.md)
+
+    - [Create Plugin Version](/docs/en/api/python/organization/plugins/versions/create.md)
+
+    - [List Plugin Versions](/docs/en/api/python/organization/plugins/versions/list.md)
+
+    - [Get Plugin Version](/docs/en/api/python/organization/plugins/versions/retrieve.md)
+
+    - [Download Plugin Version Archive](/docs/en/api/python/organization/plugins/versions/download.md)
+
+  - [Installation Settings](/docs/en/api/python/organization/plugins/installation_settings.md)
+
+    - [List Plugin Installation Settings](/docs/en/api/python/organization/plugins/installation_settings/list.md)
+
+    - [Set Plugin Installation Setting](/docs/en/api/python/organization/plugins/installation_settings/update.md)
+
+    - [Remove Plugin Installation Setting](/docs/en/api/python/organization/plugins/installation_settings/remove.md)
+
+  - [Shares](/docs/en/api/python/organization/plugins/shares.md)
+
+    - [List Plugin Shares](/docs/en/api/python/organization/plugins/shares/list.md)
+
+- [Plugin Marketplaces](/docs/en/api/python/organization/plugin_marketplaces.md)
+
+  - [List Plugin Marketplaces](/docs/en/api/python/organization/plugin_marketplaces/list.md)
+
+  - [Get Plugin Marketplace](/docs/en/api/python/organization/plugin_marketplaces/retrieve.md)
+
+  - [Update Plugin Marketplace](/docs/en/api/python/organization/plugin_marketplaces/update.md)
+
+  - [Validate Plugin Marketplace Repository](/docs/en/api/python/organization/plugin_marketplaces/validate_repository.md)
+
+  - [Validate Plugin Marketplace Archive](/docs/en/api/python/organization/plugin_marketplaces/validate_archive.md)
 
 ## [Beta](/docs/en/api/python/beta.md)
 
@@ -671,6 +719,8 @@ url: https://platform.claude.com/docs/en/api/python
 
     - [Update API Key](/docs/en/api/python/beta/organization/api_keys/update.md)
 
+    - [Delete Admin API Key](/docs/en/api/python/beta/organization/api_keys/delete.md)
+
   - [External Keys](/docs/en/api/python/beta/organization/external_keys.md)
 
     - [Create External Key](/docs/en/api/python/beta/organization/external_keys/create.md)
@@ -987,7 +1037,7 @@ url: https://platform.claude.com/docs/en/api/python
 
       - [List Plugin Installation Settings](/docs/en/api/python/beta/organization/plugins/installation_settings/list.md)
 
-      - [Set Plugin Installation Setting](/docs/en/api/python/beta/organization/plugins/installation_settings/set.md)
+      - [Set Plugin Installation Setting](/docs/en/api/python/beta/organization/plugins/installation_settings/update.md)
 
       - [Remove Plugin Installation Setting](/docs/en/api/python/beta/organization/plugins/installation_settings/remove.md)
 

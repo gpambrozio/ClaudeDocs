@@ -731,7 +731,13 @@ workspace limits through the API is in an early access preview.
 
   default: spend_limit_deleted
 
+- `spend_limit_id: string`
+
+  ID of the deleted spend limit.
+
 - `id: string`
+
+  **Deprecated**: Use `spend_limit_id` instead; `id` always has the same value.
 
 ### Errors
 
@@ -761,6 +767,7 @@ curl https://api.anthropic.com/v1/organizations/spend_limits/$SPEND_LIMIT_ID \
 ```json
 {
   "id": "id",
+  "spend_limit_id": "spend_limit_id",
   "type": "spend_limit_deleted"
 }
 ```
@@ -1850,7 +1857,13 @@ curl https://api.anthropic.com/v1/organizations/spend_limits \
 
     default: spend_limit_deleted
 
+  - `spend_limit_id: string`
+
+    ID of the deleted spend limit.
+
   - `id: string`
+
+    **Deprecated**: Use `spend_limit_id` instead; `id` always has the same value.
 
 ## Errors
 

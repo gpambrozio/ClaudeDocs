@@ -3846,7 +3846,13 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `message_batch_id: string`
+
+    ID of the Message Batch.
+
   - `id: string`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -3876,6 +3882,7 @@ ant messages:batches delete \
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```
@@ -5117,7 +5124,13 @@ ant messages:batches results \
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `message_batch_id: string`
+
+    ID of the Message Batch.
+
   - `id: string`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 

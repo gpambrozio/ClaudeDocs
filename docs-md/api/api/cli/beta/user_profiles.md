@@ -4544,7 +4544,7 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
 #### Returns
 
-- `unnamed_schema_3: file path`
+- `unnamed_schema_4: file path`
 
 #### Errors
 

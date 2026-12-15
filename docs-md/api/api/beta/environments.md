@@ -1989,7 +1989,13 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
     default: environment_deleted
 
+  - `environment_id: string`
+
+    Environment identifier
+
   - `id: string`
+
+    **Deprecated**: Use `environment_id` instead; `id` always has the same value.
 
     Environment identifier
 
@@ -2022,6 +2028,7 @@ curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID \
 ```json
 {
   "id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
   "type": "environment_deleted"
 }
 ```
@@ -2719,7 +2726,13 @@ curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID/archive \
 
     default: environment_deleted
 
+  - `environment_id: string`
+
+    Environment identifier
+
   - `id: string`
+
+    **Deprecated**: Use `environment_id` instead; `id` always has the same value.
 
     Environment identifier
 

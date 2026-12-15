@@ -223,7 +223,7 @@ Get Session Resource
 
         - `Type Commit`
 
-        - `Sha string`
+        - `SHA string`
 
           Full commit SHA to check out.
 

@@ -12,6 +12,10 @@ For release notes on Claude Apps, see the [Release notes for Claude Apps in the 
 
 For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) in the `claude-code` repository.
 
+### December 14, 2026
+
+* The [Plugins API](../manage-claude/plugins-api.md) is out of beta and no longer requires the `ce-plugins-2026-09-01` beta header. A request without the header must include a valid `anthropic-version` header. Its response has `content_scan.reason` values with underscores in place of hyphens, such as `credential_exposure` for `credential-exposure`. SDK and `ant` CLI releases that send the header get hyphens, so check code that compares these values before you upgrade. Claude Enterprise organizations can use the API to inventory their plugins, publish new versions from their own pipelines, and control who can use each plugin.
+
 ### December 11, 2026
 
 * The [Compliance API](../manage-claude/compliance-api.md) can delete projects in the new projects experience and their files. Deleting such a project also deletes its remote sessions, which can affect chats that continue in them. Export what you must keep first. See [Delete a project or file in the new projects experience](../manage-claude/compliance-content-data.md#delete-a-project-or-file-in-the-new-projects-experience).
@@ -20,6 +24,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 * You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost. List your tag keys, add values to a tag key’s list, and set the tags on claude.ai projects from your own systems. The Admin API for project tags is in beta. See [Classify Claude Enterprise usage and cost with project tags](../manage-claude/project-tags.md).
 * The API emits [`anthropic.messages.create`](../api/opentelemetry/spans.md#anthropic-messages-create-in-a-message-batch) spans for the requests in a [Message Batch](../build-with-claude/batch-processing.md) when it processes them. A large batch can send many spans. With Full content, these spans include the requests’ prompts and replies. To turn off these spans for a batch, send its create request with a `traceparent` header with the sampled flag off.
+* You can now break down usage and cost by claude.ai project and project tag in the Usage and Cost Analytics API. This is in beta for Claude Enterprise organizations with access to project tags. See [Report usage and cost by project and project tag](../manage-claude/usage-cost-analytics-api/projects-and-project-tags.md).
 
 ### December 9, 2026
 

@@ -1111,7 +1111,13 @@ Delete Skill
 
     default: skill_deleted
 
+  - `skill_id: str`
+
+    ID of the deleted Skill.
+
   - `id: str`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -1151,6 +1157,7 @@ print(beta_deleted_skill.id)
 ```json
 {
   "id": "skill_01JAbcdefghijklmnopqrstuvw",
+  "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
 ```
@@ -1169,7 +1176,13 @@ print(beta_deleted_skill.id)
 
     default: skill_deleted
 
+  - `skill_id: str`
+
+    ID of the deleted Skill.
+
   - `id: str`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -2498,7 +2511,13 @@ Delete Skill Version
 
     default: skill_version_deleted
 
+  - `skill_version_id: str`
+
+    ID of the deleted Skill Version.
+
   - `id: str`
+
+    **Deprecated**: Use `skill_version_id` instead; `id` always has the same value.
 
     Unique identifier for this Skill Version. The id addresses the version in
     paths and pins it in references.
@@ -2538,6 +2557,7 @@ print(beta_deleted_skill_version.id)
 ```json
 {
   "id": "id",
+  "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
 ```

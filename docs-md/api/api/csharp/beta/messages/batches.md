@@ -5937,7 +5937,13 @@ Learn more about the Message Batches API in our [user guide](../../../../build-w
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `required string MessageBatchID`
+
+    ID of the Message Batch.
+
   - `required string ID`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -5971,6 +5977,7 @@ Console.WriteLine(betaDeletedMessageBatch);
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```
@@ -10076,7 +10083,13 @@ await foreach (
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `required string MessageBatchID`
+
+    ID of the Message Batch.
+
   - `required string ID`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 

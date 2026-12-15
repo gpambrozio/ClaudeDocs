@@ -1947,7 +1947,13 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
     The type of response
 
+  - `String environmentId`
+
+    Environment identifier
+
   - `String id`
+
+    **Deprecated**: Use `environment_id` instead; `id` always has the same value.
 
     Environment identifier
 
@@ -1989,6 +1995,7 @@ public final class Main {
 ```json
 {
   "id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
   "type": "environment_deleted"
 }
 ```
@@ -2675,7 +2682,13 @@ public final class Main {
 
     The type of response
 
+  - `String environmentId`
+
+    Environment identifier
+
   - `String id`
+
+    **Deprecated**: Use `environment_id` instead; `id` always has the same value.
 
     Environment identifier
 

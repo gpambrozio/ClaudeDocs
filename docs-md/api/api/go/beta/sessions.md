@@ -1079,7 +1079,7 @@ Create Session
 
           - `Type Commit`
 
-          - `Sha string`
+          - `SHA string`
 
             Full commit SHA to check out.
 
@@ -2297,7 +2297,7 @@ Create Session
 
           - `Type Commit`
 
-          - `Sha string`
+          - `SHA string`
 
             Full commit SHA to check out.
 
@@ -3894,7 +3894,7 @@ List Sessions
 
           - `Type Commit`
 
-          - `Sha string`
+          - `SHA string`
 
             Full commit SHA to check out.
 
@@ -5401,7 +5401,7 @@ Get Session
 
           - `Type Commit`
 
-          - `Sha string`
+          - `SHA string`
 
             Full commit SHA to check out.
 
@@ -6928,7 +6928,7 @@ Update Session
 
           - `Type Commit`
 
-          - `Sha string`
+          - `SHA string`
 
             Full commit SHA to check out.
 
@@ -8653,7 +8653,7 @@ Archive Session
 
           - `Type Commit`
 
-          - `Sha string`
+          - `SHA string`
 
             Full commit SHA to check out.
 
@@ -9882,7 +9882,7 @@ func main() {
 
   - `Type Commit`
 
-  - `Sha string`
+  - `SHA string`
 
     Full commit SHA to check out.
 
@@ -10020,7 +10020,7 @@ func main() {
 
       - `Type Commit`
 
-      - `Sha string`
+      - `SHA string`
 
         Full commit SHA to check out.
 
@@ -11454,7 +11454,7 @@ func main() {
 
           - `Type Commit`
 
-          - `Sha string`
+          - `SHA string`
 
             Full commit SHA to check out.
 
@@ -27932,7 +27932,7 @@ List Session Resources
 
         - `Type Commit`
 
-        - `Sha string`
+        - `SHA string`
 
           Full commit SHA to check out.
 
@@ -28275,7 +28275,7 @@ Get Session Resource
 
         - `Type Commit`
 
-        - `Sha string`
+        - `SHA string`
 
           Full commit SHA to check out.
 
@@ -28613,7 +28613,7 @@ Update Session Resource
 
         - `Type Commit`
 
-        - `Sha string`
+        - `SHA string`
 
           Full commit SHA to check out.
 

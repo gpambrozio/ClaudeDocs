@@ -33,6 +33,7 @@ console.log(betaEnvironmentDeleteResponse.id);
 ```json
 {
   "id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
   "type": "environment_deleted"
 }
 ```
@@ -58,6 +59,11 @@ interface BetaEnvironmentDeleteResponse {
   /** The type of response */
   type: "environment_deleted";
   /** Environment identifier */
+  environment_id: string;
+  /**
+   * Environment identifier
+   * @deprecated Use `environment_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
