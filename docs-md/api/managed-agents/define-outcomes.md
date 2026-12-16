@@ -308,6 +308,29 @@ rubric = client.files.upload(file: Pathname.new("/tmp/rubric.md"))
 puts "Uploaded rubric: #{rubric.id}"
 ```
 
+```rust Rust
+use anthropic::Upload;
+use indoc::indoc;
+
+let client = anthropic::Client::from_env()?;
+
+let rubric_text = indoc! {"
+    # DCF Model Rubric
+
+    ## Revenue Projections
+    - Uses historical revenue data from the last 5 fiscal years
+    - Projects revenue for at least 5 years forward
+
+    ## Output Quality
+    - All figures are in a single .xlsx file with clearly labeled sheets
+"};
+std::fs::write("/tmp/rubric.md", rubric_text)?;
+
+let upload = Upload::from_path("/tmp/rubric.md").await?;
+let rubric = client.files().upload(upload).await?;
+println!("Uploaded rubric: {}", rubric.id);
+```
+
 ## Create a session with an outcome
 
 The following examples create a [session](sessions.md) for an existing [agent](agent-setup.md) and [environment](environments.md) (both created separately), then send a `user.define_outcome` event. The agent starts work immediately. No additional user message event is required.
@@ -537,6 +560,29 @@ client.beta.sessions.events.send_(
 )
 ```
 
+```rust Rust
+// Create a session
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .title("Financial analysis on Costco")
+    .build();
+let session = client.beta().sessions().create(params).await?;
+
+// Define the outcome. The agent starts working on receipt.
+let outcome = BetaManagedAgentsUserDefineOutcomeEventParams::builder()
+    .description("Build a DCF model for Costco in .xlsx")
+    .rubric(BetaManagedAgentsRubricParams::text(rubric_text))
+    // or: .rubric(BetaManagedAgentsRubricParams::file(&rubric.id))
+    .max_iterations(5) // optional; default 3, max 20
+    .build();
+let params = EventSendParams::builder()
+    .session_id(&session.id)
+    .add_event(outcome)
+    .build();
+client.beta().sessions().events().send(params).await?;
+```
+
 You can also define the outcome in the create request itself: pass a single `user.define_outcome` event in [`initial_events` (java, php: `initialEvents`; csharp, go: `InitialEvents`)](sessions.md#seed-the-session-with-initial-events) to create the session and start work toward the outcome in one call.
 
 ## Outcome events
@@ -704,6 +750,15 @@ session.outcome_evaluations.each do
 end
 ```
 
+```rust Rust
+let session = client.beta().sessions().retrieve(&session.id).await?;
+
+for outcome in &session.outcome_evaluations {
+    println!("{}: {}", outcome.outcome_id, outcome.result);
+    // outc_01a...: satisfied
+}
+```
+
 ## Retrieve deliverables
 
 The agent writes output files to `/mnt/session/outputs/` inside the sandbox. To retrieve them, list files through the [Files API](../build-with-claude/files.md) with the session ID as the `scope_id` (java: `scopeId`; php: `scopeID`; csharp, go: `ScopeID`), then download them by ID. Filtering by `scope_id` (java: `scopeId`; php: `scopeID`; csharp, go: `ScopeID`) requires the `managed-agents-2026-04-01` beta header on the list request, so the SDK and CLI examples make that call through the `beta` namespace and pass the header explicitly. Files appear in the list shortly after the agent finishes writing them, sometimes a few seconds after the session goes idle. If a file you expect is not listed yet, list again after a short delay; once it appears in the list, its upload is complete.
@@ -865,6 +920,24 @@ if (first = files.data.first)
   content = client.files.download(first.id)
   File.binwrite("/tmp/output.txt", content.read)
 end
+```
+
+```rust Rust
+// List files produced by this session
+// scope_id filtering requires the managed-agents beta on the files request
+let params = FileListParams::new()
+    .scope_id(&session.id)
+    .add_beta(AnthropicBeta::ManagedAgents2026_04_01);
+let files = client.beta().files().list(params).await?;
+for file in &files.data {
+    println!("{} {}", file.id, file.filename);
+}
+
+// Download a file
+if let Some(file) = files.data.first() {
+    let content = client.files().download(&file.id).await?;
+    content.save_to("/tmp/output.txt").await?;
+}
 ```
 
 ## Next steps

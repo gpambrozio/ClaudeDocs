@@ -341,6 +341,18 @@ message = client.messages.create(
 puts message.content.find { it.type == :text }.text
 ```
 
+```rust Rust
+// Reads the JWT-SVID that spiffe-helper writes to
+// ANTHROPIC_IDENTITY_TOKEN_FILE, plus ANTHROPIC_FEDERATION_RULE_ID,
+// ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_SERVICE_ACCOUNT_ID, and ANTHROPIC_WORKSPACE_ID.
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Hello, Claude");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let message = client.messages().create(params).await?;
+println!("{}", message.text());
+```
+
 **Token provider through the SPIFFE Workload API**
 
 Workloads that use a SPIFFE Workload API client library can skip spiffe-helper, in every SDK language except Java. They pass the SDK a token provider that fetches a fresh JWT-SVID from the agent socket. The SDK calls the provider before each token exchange, so the workload always presents an unexpired SVID. Python ([py-spiffe](https://github.com/HewlettPackard/py-spiffe)) and Go ([go-spiffe](https://github.com/spiffe/go-spiffe)) have mature Workload API clients.

@@ -168,6 +168,17 @@ dream = client.beta.dreams.create(
 puts dream.id # drm_01...
 ```
 
+```rust Rust
+let params = DreamCreateParams::builder()
+    .add_input(BetaDreamInput::memory_store(store_id))
+    .add_input(BetaDreamInput::sessions([session_a, session_b]))
+    .model("claude-opus-5-5")
+    .instructions("Focus on coding-style preferences; ignore one-off debugging notes.")
+    .build();
+let mut dream = client.beta().dreams().create(params).await?;
+println!("{}", dream.id); // drm_01...
+```
+
 Dreaming inputs include the pre-existing memory store and an array of sessions. The model you choose runs the dreaming pipeline. Only [select models](dreams.md#feature-availability) are supported. You can optionally pass `instructions` (csharp, go: `Instructions`) to steer the dreaming process. See [Steer with instructions](dreams.md#steer-with-instructions).
 
 The response is the full `dream` resource with `status: "pending"`:
@@ -279,6 +290,17 @@ while %i[pending running].include?(dream.status)
   dream = client.beta.dreams.retrieve(dream.id)
   puts "status=#{dream.status} input_tokens=#{dream.usage.input_tokens}"
 end
+```
+
+```rust Rust
+while let BetaDreamStatus::Pending | BetaDreamStatus::Running = dream.status {
+    tokio::time::sleep(Duration::from_secs(10)).await;
+    dream = client.beta().dreams().retrieve(&dream.id).await?;
+    println!(
+        "status={} input_tokens={}",
+        dream.status, dream.usage.input_tokens
+    );
+}
 ```
 
 ### Lifecycle
@@ -442,6 +464,26 @@ if output
 end
 ```
 
+```rust Rust
+// After the dream ends, the output holds the rebuilt memory store
+let output_store_id = dream
+    .outputs
+    .iter()
+    .find_map(|output| match output {
+        BetaDreamOutput::MemoryStore(store) => Some(&store.memory_store_id),
+        _ => None,
+    })
+    .expect("the dream has a memory store");
+
+let resource = BetaManagedAgentsSessionResourceParams::memory_store(output_store_id);
+let params = SessionCreateParams::builder()
+    .agent(agent_id)
+    .environment_id(environment_id)
+    .add_resource(resource)
+    .build();
+let session = client.beta().sessions().create(params).await?;
+```
+
 The dream itself never deletes or modifies its inputs. On `failed` or `canceled` the output store persists with partial contents so you can inspect what was produced before stopping; clean it up through the Memory Stores API if you don’t need it.
 
 While a dream is `pending` or `running`, the 400 guard applies to archiving the dream itself, not its stores. Archiving or deleting an *input* memory store mid-run (or deleting an input session) will cause the dream to fail with `input_memory_store_unavailable` or `input_session_unavailable`.
@@ -494,6 +536,10 @@ $client->beta->dreams->cancel($dream->id);
 client.beta.dreams.cancel(dream.id)
 ```
 
+```rust Rust
+client.beta().dreams().cancel(&dream.id).await?;
+```
+
 ## Archive a dream
 
 Archive sets `archived_at` (java, php: `archivedAt`; csharp, go: `ArchivedAt`) on a dream that has reached a terminal state (`completed`, `failed`, or `canceled`); `status` (csharp, go: `Status`) is left unchanged. Archived dreams are excluded from default list responses but remain readable by ID. Archiving an already-archived dream is an idempotent no-op. Archiving a `pending` or `running` dream returns 400; cancel it first. There is no unarchive.
@@ -538,6 +584,10 @@ $client->beta->dreams->archive($dream->id);
 
 ```ruby Ruby
 client.beta.dreams.archive(dream.id)
+```
+
+```rust Rust
+client.beta().dreams().archive(&dream.id).await?;
 ```
 
 Archiving a dream does not touch its output memory store; manage that separately through the [Memory Stores API](memory.md#view-and-edit-memories).
@@ -609,6 +659,14 @@ foreach ($client->beta->dreams->list(limit: 20)->pagingEachItem() as $dream) {
 client.beta.dreams.list(limit: 20).auto_paging_each do
   puts "#{it.id} #{it.status}"
 end
+```
+
+```rust Rust
+let params = DreamListParams::new().limit(20);
+let mut dreams = client.beta().dreams().list(params).auto_pager();
+while let Some(dream) = dreams.try_next().await? {
+    println!("{} {}", dream.id, dream.status);
+}
 ```
 
 ## Errors

@@ -22,7 +22,7 @@ Features such as web tools and fast mode also [depend on your inference provider
 | [Session outcomes](../define-outcomes.md) | Defining one returns a `400` error. | Describe the task in a `user.message` event. |
 | [Prebuilt skills](../skills.md) (`docx`, `pdf`, `pptx`, and `xlsx`) | An agent that names one is refused. | Upload the [skill’s source](https://github.com/anthropics/skills) as a [custom skill](../skills.md#create-a-custom-skill). |
 | Skills in a repository’s `.claude/skills` directory | The skills don’t load, and you get no error. | Attach the skills to the agent. |
-| The [Files API](../files.md) | Uploads, `file` resources, and `file` sources are refused. | [Move data through the worker’s working directory](call-the-api.md#move-data-in-and-out-of-a-session) or send images and PDFs as base64. |
+| The [Files API](../files.md) | Uploads, `file` resources, and `file` sources are refused. | [Move data through the worker’s working directory](sandbox-files.md#move-data) or send images and PDFs as base64. |
 | [Scheduled deployments](../scheduled-deployments.md) | Requests return a `404` error. | Create sessions from your own scheduler, such as cron. |
 | [Dynamic workflows](../multiagent-orchestration.md#dynamic-workflows), [session advisors](../multiagent-orchestration.md#give-the-session-an-advisor), and agent-defined subagents | An agent that uses one is refused. | [List the agent’s subagents](differences.md#agent-features) yourself. |
 | [Vault credentials](../vaults.md) of type `mcp_oauth` | Creating one is refused. | Use a `static_bearer` credential and rotate it before it expires. Your server can also [get access tokens for agents](workload-authorization-grants.md). |
@@ -38,7 +38,7 @@ These features are off after you install your server. Set up the ones that your 
 | ----- | ----- |
 | [MCP servers](mcp-servers.md) | You can’t save an agent that names an MCP server. |
 | [Git repositories](git-repositories.md) | You can’t create a session with a `github_repository` resource. |
-| [Web tools](web-tools.md) | Agents with the default toolset run without web tools and report no error. You can’t save an agent that turns one on explicitly. |
+| [Web tools](web-tools.md) | Agents with the default toolset run without web tools, and you get no error. You can’t save an agent that names a web tool and leaves that tool on. |
 | [Environment variable credentials](agent-identity.md#environment-variable-credentials) | You can’t create an `environment_variable` credential. |
 
 ## Features that behave differently

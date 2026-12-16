@@ -175,6 +175,24 @@ puts "id: #{external_key.id}"
 puts "display_name: #{external_key.display_name}"
 ```
 
+```rust Rust
+// cargo add anthropic --features admin
+use anthropic::types::organization::external_keys::{
+    AwsExternalKeyConfig, ExternalKeyCreateParams,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let config = AwsExternalKeyConfig::new("<key-arn-from-create-key-step>");
+let params = ExternalKeyCreateParams::new(config)
+    .display_name("<friendly-name>")
+    .geo("us");
+let external_key = client.organization().external_keys().create(params).await?;
+
+println!("id: {}", external_key.id);
+println!("display_name: {:?}", external_key.display_name);
+```
+
 **Google Cloud**
 
 Replace `<friendly-name>` with a display name. Replace the value that starts with `projects/` with the full key resource name.
@@ -327,6 +345,27 @@ external_key = client.organization.external_keys.create(
 
 puts "id: #{external_key.id}"
 puts "display_name: #{external_key.display_name}"
+```
+
+```rust Rust
+// cargo add anthropic --features admin
+use anthropic::types::organization::external_keys::{
+    ExternalKeyCreateParams, GcpExternalKeyConfig,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let config = GcpExternalKeyConfig::new(
+    "projects/<your-project-id>/locations/<region>\
+     /keyRings/<your-keyring-name>/cryptoKeys/<your-key-name>",
+);
+let params = ExternalKeyCreateParams::new(config)
+    .display_name("<friendly-name>")
+    .geo("us");
+let external_key = client.organization().external_keys().create(params).await?;
+
+println!("id: {}", external_key.id);
+println!("display_name: {:?}", external_key.display_name);
 ```
 
 **Azure**
@@ -508,6 +547,28 @@ puts "id: #{external_key.id}"
 puts "display_name: #{external_key.display_name}"
 ```
 
+```rust Rust
+// cargo add anthropic --features admin
+use anthropic::types::organization::external_keys::{
+    AzureExternalKeyConfigParam, ExternalKeyCreateParams,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let config = AzureExternalKeyConfigParam::builder()
+    .vault_uri("https://<your-vault-name>.vault.azure.net/")
+    .key_name("<your-key-name>")
+    .tenant_id("<your-tenant-id>")
+    .build();
+let params = ExternalKeyCreateParams::new(config)
+    .display_name("<friendly-name>")
+    .geo("us");
+let external_key = client.organization().external_keys().create(params).await?;
+
+println!("id: {}", external_key.id);
+println!("display_name: {:?}", external_key.display_name);
+```
+
 The `id` in the response is the external key ID. Copy it for the next two steps.
 
 ```json
@@ -599,6 +660,16 @@ validation = client.organization.external_keys.validate(external_key_id)
 
 puts "status: #{validation.status}"
 puts "error: #{validation.error}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let external_keys = client.organization().external_keys();
+let validation = external_keys.validate("ekey_<id>").await?;
+
+println!("status: {}", validation.status);
+println!("error: {:?}", validation.error);
 ```
 
 A successful response looks like this:
@@ -722,6 +793,16 @@ workspace = client.organization.workspaces.update(
 
 puts "id: #{workspace.id}"
 puts "external_key_id: #{workspace.external_key_id}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = WorkspaceUpdateParams::new("<workspace-id>").external_key_id("ekey_<id>");
+let workspace = client.organization().workspaces().update(params).await?;
+
+println!("id: {}", workspace.id);
+println!("external_key_id: {:?}", workspace.external_key_id);
 ```
 
 The response shows the attached key’s ID in `external_key_id`. If the request is refused, [look up the error](cmek-troubleshooting.md#refused).

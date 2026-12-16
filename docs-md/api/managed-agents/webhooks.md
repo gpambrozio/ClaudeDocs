@@ -138,7 +138,7 @@ A webhook endpoint consists of:
 
 ## Verify the signature
 
-Every delivery carries the `webhook-id`, `webhook-timestamp`, and `webhook-signature` headers. In every SDK except C#, use the `unwrap()` (go: `Unwrap()`) helper to verify the signature and parse the event in one step. It reports an error if the signature is invalid or the payload is more than 5 minutes old.
+Every delivery carries the `webhook-id`, `webhook-timestamp`, and `webhook-signature` headers. In every SDK except C#, use the `unwrap()` (go: `Unwrap()`; rust: `verify()`) helper to verify the signature and parse the event in one step. It reports an error if the signature is invalid or the payload is more than 5 minutes old.
 
 Set `ANTHROPIC_WEBHOOK_SIGNING_KEY` to the `whsec_`-prefixed secret shown at endpoint creation.
 
@@ -332,6 +332,48 @@ post "/webhook" do
 end
 ```
 
+```rust Rust
+use anthropic::{Client, types::beta::webhooks::BetaWebhookEventData};
+use axum::{
+    Router,
+    body::Bytes,
+    extract::State,
+    http::{HeaderMap, StatusCode},
+    routing::post,
+};
+
+async fn webhook(
+    State(client): State<Client>,
+    headers: HeaderMap,
+    body: Bytes,
+) -> (StatusCode, &'static str) {
+    // verify() fails if the signature is invalid or the payload is stale
+    let Ok(event) = client.beta().webhooks().verify(body, &headers) else {
+        return (StatusCode::BAD_REQUEST, "invalid signature");
+    };
+
+    if let BetaWebhookEventData::SessionStatusIdled(data) = event.data
+        && let Some(session_id) = data.session_id
+    {
+        println!("session idled: {session_id}");
+    }
+    // handle other event types
+
+    (StatusCode::OK, "")
+}
+
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?; // reads ANTHROPIC_WEBHOOK_SIGNING_KEY from env
+    let app = Router::new()
+        .route("/webhook", post(webhook))
+        .with_state(client);
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:8000").await?;
+    axum::serve(listener, app).await?;
+    Ok(())
+}
+```
+
 ## Handle an event
 
 Parse the body, switch on `data.type`, and fetch the resource by ID. Return any `2xx` to acknowledge. Any other response counts against the endpoint. A `3xx` disables it immediately (redirects are never followed), whereas other failures are retried. For the retry and auto-disable rules, see [Delivery behavior](webhooks.md#delivery-behavior).
@@ -409,6 +451,18 @@ if event.data.type == :"session.status_idled"
   notify_user(session)
 end
 status 204
+```
+
+```rust Rust
+if let BetaWebhookEventData::SessionStatusIdled(data) = event.data
+    && let Some(session_id) = data.session_id
+{
+    let Ok(session) = client.beta().sessions().retrieve(session_id).await else {
+        return (StatusCode::INTERNAL_SERVER_ERROR, "session lookup failed");
+    };
+    notify_user(&session);
+}
+(StatusCode::NO_CONTENT, "")
 ```
 
 The top-level `event.id` is unique for each event, not for each delivery. If you receive the same `event.id` twice, it’s a retry and you can discard it.

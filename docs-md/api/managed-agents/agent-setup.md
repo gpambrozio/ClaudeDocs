@@ -175,6 +175,16 @@ agent = client.beta.agents.create(
 )
 ```
 
+```rust Rust
+let params = AgentCreateParams::builder()
+    .name("Coding Assistant")
+    .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+    .system("You are a helpful coding agent.")
+    .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+    .build();
+let agent = client.beta().agents().create(params).await?;
+```
+
 ```hcl Terraform
 resource "anthropic_beta_agent" "coding_assistant" {
   name   = "Coding Assistant"
@@ -353,6 +363,21 @@ agent = client.beta.agents.create(
 puts "Inference geo: #{agent.model.inference_geo}"
 ```
 
+```rust Rust
+let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+    .inference_geo("us");
+let params = AgentCreateParams::builder()
+    .name("Geo-pinned assistant")
+    .model(model)
+    .system("You are a helpful assistant.")
+    .build();
+let agent = client.beta().agents().create(params).await?;
+
+if let Some(geo) = &agent.model.inference_geo {
+    println!("Inference geo: {geo}");
+}
+```
+
 ```hcl Terraform
 resource "anthropic_beta_agent" "geo_pinned_assistant" {
   name = "Geo-pinned assistant"
@@ -484,6 +509,15 @@ updated_agent = client.beta.agents.update(
 puts "New version: #{updated_agent.version}"
 ```
 
+```rust Rust
+let params = AgentUpdateParams::new(&agent.id)
+    .version(agent.version)
+    .system("You are a helpful coding agent. Always write tests.");
+let updated_agent = client.beta().agents().update(params).await?;
+
+println!("New version: {}", updated_agent.version);
+```
+
 ```hcl Terraform
 resource "anthropic_beta_agent" "coding_assistant" {
   name   = "Coding Assistant"
@@ -580,22 +614,29 @@ unconditional_agent = client.beta.agents.update(
 puts "New version: #{unconditional_agent.version}"
 ```
 
+```rust Rust
+let params = AgentUpdateParams::new(&agent.id).description("Writes and reviews code.");
+let unconditional_agent = client.beta().agents().update(params).await?;
+
+println!("New version: {}", unconditional_agent.version);
+```
+
 ### Update semantics
 
 * **`version` (csharp, go: `Version`)** is optional and must be at least 1 when supplied. When supplied, it must match the agent’s current version. If it doesn’t, the request returns a 409, even when the fields you send already match the stored values. Reread the agent and retry. When omitted, the update applies unconditionally. If two concurrent updates set the same field or `metadata` (csharp, go: `Metadata`) key, the later value is kept, with no error to either caller. When too many writes reach the agent at once, a request can fail with a 429 error. Supplying `version` (csharp, go: `Version`) is the recommended default for interactive callers. Omitting it fits declarative apply loops where the loop owns the agent, such as a CI job that syncs checked-in agent definitions.
 
 * **Omitted fields are preserved.** You only need to include the fields you want to change.
 
-* **`model` (csharp, go: `Model`), `system` (csharp, go: `System`; ruby: `system_`), `name` (csharp, go: `Name`), and `description` (csharp, go: `Description`)** are replaced with the new value. To clear `system` (csharp, go: `System`; ruby: `system_`) or `description` (csharp, go: `Description`), pass `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.Null[string]()`; php: `requestOptions: ['extraBodyParams' => ['system' => null, 'description' => null]]`). Every agent needs a `model` (csharp, go: `Model`) and a `name` (csharp, go: `Name`), so those two can’t be cleared. When you supply `model` (csharp, go: `Model`), it replaces the stored object as a whole, so `model` (csharp, go: `Model`) fields that you omit aren’t kept. For example, supplying `model` (csharp, go: `Model`) without `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) clears the agent’s inference geo pin. The one exception to this rule is `effort` (csharp, go: `Effort`). If the model `id` (csharp, go: `ID`) is unchanged, omitting `effort` (csharp, go: `Effort`) leaves the stored effort level unchanged. If you change the model `id` (csharp, go: `ID`), an omitted `effort` (csharp, go: `Effort`) resets to the new model’s default.
+* **`model` (csharp, go: `Model`), `system` (csharp, go: `System`; ruby: `system_`), `name` (csharp, go: `Name`), and `description` (csharp, go: `Description`)** are replaced with the new value. To clear `system` (csharp, go: `System`; ruby: `system_`) or `description` (csharp, go: `Description`), pass `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.Null[string]()`; php: `requestOptions: ['extraBodyParams' => ['system' => null, 'description' => null]]`; rust: `Nullable::Null`). Every agent needs a `model` (csharp, go: `Model`) and a `name` (csharp, go: `Name`), so those two can’t be cleared. When you supply `model` (csharp, go: `Model`), it replaces the stored object as a whole, so `model` (csharp, go: `Model`) fields that you omit aren’t kept. For example, supplying `model` (csharp, go: `Model`) without `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) clears the agent’s inference geo pin. The one exception to this rule is `effort` (csharp, go: `Effort`). If the model `id` (csharp, go: `ID`) is unchanged, omitting `effort` (csharp, go: `Effort`) leaves the stored effort level unchanged. If you change the model `id` (csharp, go: `ID`), an omitted `effort` (csharp, go: `Effort`) resets to the new model’s default.
 
-* **Array fields** (`tools` (csharp, go: `Tools`), `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`), `skills` (csharp, go: `Skills`)) take the new array, which fully replaces the stored one. To clear an array field entirely, pass an empty array or null. For example, to clear `tools` (csharp, go: `Tools`), pass `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.NullSlice[[]anthropic.BetaAgentUpdateParamsToolUnion]()`; php: `requestOptions: ['extraBodyParams' => ['tools' => null]]`). When you update an agent or session, include each custom tool’s `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`), or the policy goes back to `always_allow`. If you send back tools that you read, check that the request still includes that field.
+* **Array fields** (`tools` (csharp, go: `Tools`), `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`), `skills` (csharp, go: `Skills`)) take the new array, which fully replaces the stored one. To clear an array field entirely, pass an empty array or null. For example, to clear `tools` (csharp, go: `Tools`), pass `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.NullSlice[[]anthropic.BetaAgentUpdateParamsToolUnion]()`; php: `requestOptions: ['extraBodyParams' => ['tools' => null]]`; rust: `Nullable::Null`). When you update an agent or session, include each custom tool’s `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`), or the policy goes back to `always_allow`. If you send back tools that you read, check that the request still includes that field.
 
 * **`multiagent` (csharp, go: `Multiagent`)** updates merge or replace, depending on the type:
 
   * When the stored block and the update both use the `multiagent_20261001` type, the update is merged into the stored block. A setting that you omit keeps its stored value, both at the top of the block and inside `subagents` (csharp, go: `Subagents`) or `workflows` (csharp, go: `Workflows`). A `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) list that you send replaces the stored list. A setting that you send with a new `type`, such as `{"type": "disabled"}`, replaces the stored setting. Fields that it omits take their defaults.
   * If the stored block or the update uses the [`coordinator` type](multiagent-orchestration.md#move-from-the-coordinator-type), the update replaces the stored block as a whole. Settings that it omits take their defaults.
 
-  To clear the whole block, pass `"multiagent": null` (python: `multiagent=None`; typescript: `multiagent: null`; ruby: `multiagent: nil`; go: `Multiagent: param.NullStruct[anthropic.BetaManagedAgentsMultiagentParamsUnion]()`; java: `.multiagent(Optional.empty())`; csharp: `Multiagent = null`; php: `requestOptions: ['extraBodyParams' => ['multiagent' => null]]`). To reset one setting to its default, set it to `null` inside the block. For example, setting `workflows` (csharp, go: `Workflows`) to `null` turns dynamic workflows on, because that is its default. See [Turn on dynamic workflows](multiagent-orchestration.md#turn-on-dynamic-workflows).
+  To clear the whole block, pass `"multiagent": null` (python: `multiagent=None`; typescript: `multiagent: null`; ruby: `multiagent: nil`; go: `Multiagent: param.NullStruct[anthropic.BetaManagedAgentsMultiagentParamsUnion]()`; java: `.multiagent(Optional.empty())`; csharp: `Multiagent = null`; php: `requestOptions: ['extraBodyParams' => ['multiagent' => null]]`; rust: `.multiagent(Nullable::Null)`). To reset one setting to its default, set it to `null` inside the block. For example, setting `workflows` (csharp, go: `Workflows`) to `null` turns dynamic workflows on, because that is its default. See [Turn on dynamic workflows](multiagent-orchestration.md#turn-on-dynamic-workflows).
 
 * **Metadata** is merged at the key level. Keys you provide are added or updated. Keys you omit are preserved. To delete a specific key, set its value to `null`.
 
@@ -737,6 +778,16 @@ cleared_agent = client.beta.agents.update(
 puts "Description: #{cleared_agent.description.inspect}"
 ```
 
+```rust Rust
+let params = AgentUpdateParams::new(&agent.id)
+    .description(Nullable::Null)
+    .metadata([("team", None)])
+    .multiagent(BetaManagedAgentsMultiagent20261001Params::new().workflows(Nullable::Null));
+let cleared_agent = client.beta().agents().update(params).await?;
+
+println!("Description: {:?}", cleared_agent.description);
+```
+
 ## Agent lifecycle
 
 | Operation | Behavior |
@@ -808,6 +859,18 @@ client.beta.agents.versions.list(agent.id).auto_paging_each do |agent_version|
 end
 ```
 
+```rust Rust
+let mut versions = client
+    .beta()
+    .agents()
+    .versions()
+    .list(&agent.id)
+    .auto_pager();
+while let Some(version) = versions.try_next().await? {
+    println!("Version {}: {}", version.version, version.updated_at);
+}
+```
+
 ### Archive an agent
 
 Archiving makes the agent read-only and cannot be undone. Existing sessions continue to run, but new sessions cannot reference the agent. The response sets `archived_at` (java, php: `archivedAt`; csharp, go: `ArchivedAt`) to the archive timestamp.
@@ -861,6 +924,14 @@ echo "Archived at: {$archived->archivedAt->format(\DateTimeInterface::ATOM)}\n";
 ```ruby Ruby
 archived = client.beta.agents.archive(agent.id)
 puts "Archived at: #{archived.archived_at.iso8601}"
+```
+
+```rust Rust
+let archived = client.beta().agents().archive(&agent.id).await?;
+
+if let Some(archived_at) = archived.archived_at {
+    println!("Archived at: {archived_at}");
+}
 ```
 
 ## Next steps

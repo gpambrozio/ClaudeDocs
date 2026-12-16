@@ -14,8 +14,13 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### December 16, 2026
 
+* [OpenTelemetry export](../manage-claude/opentelemetry.md) is out of beta, and the telemetry destinations API no longer requires the `telemetry-destinations-2026-08-11` beta header. See [Migrate from the beta](../manage-claude/opentelemetry/api.md#moving-from-the-beta).
+* In the Compliance API [Activity Feed](../manage-claude/compliance-activity-feed.md), `platform_telemetry_destination_created` and `platform_telemetry_destination_updated` activities now record only the scheme, host, and any port of each destination URL, such as `https://collector.example.com`. Activities recorded before this change keep the whole URL.
+* We’ve launched support for [signing in with Claude](../manage-claude/oauth-apps/sign-in-with-claude.md) in beta. Your users can sign up or sign in with their Claude account from your connector, app, or website.
+* You can now create an app for signing in with Claude in the Claude Console without requesting access. Test it with up to 10 test users, and then publish it for review. See [Set up and publish your sign-in app](../manage-claude/oauth-apps/sign-in-with-claude-setup.md).
 * [API tracing](../manage-claude/opentelemetry/api.md) now covers the [advisor tool](../agents-and-tools/tool-use/advisor-tool.md)’s calls to its model. Each call has an [`anthropic.model_request`](../api/opentelemetry/spans.md#anthropic-model-request) span with the advisor’s model and token usage.
 * [API tracing](../manage-claude/opentelemetry/api.md) now covers compactions in Managed Agents sessions. A compaction’s model and token usage are now on the spans for its model requests, so update any queries that read them from the compaction span. See [`anthropic.compaction`](../api/opentelemetry/spans.md#anthropic-compaction).
+* We’ve launched the [Rust SDK](../cli-sdks-libraries/sdks/rust.md) in public beta. You can call the Claude API from Rust with typed requests and responses, streaming, structured outputs, retries, pagination, and OpenTelemetry tracing. To install it from [crates.io](https://crates.io/crates/anthropic), run `cargo add anthropic`. You can authenticate with an API key, [Workload Identity Federation](../manage-claude/workload-identity-federation.md), or an `ant` CLI profile. The SDK also works with Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed and Google managed), and Microsoft Foundry. Until version 1.0, minor releases can include breaking changes.
 
 ### December 15, 2026
 

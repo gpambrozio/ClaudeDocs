@@ -153,6 +153,24 @@ tag_keys.auto_paging_each do |tag_key|
 end
 ```
 
+```rust Rust
+// cargo add anthropic --features admin
+let client = anthropic::Client::from_env()?;
+
+let params = ProjectTagKeyListParams::new();
+let mut tag_keys = client
+    .beta()
+    .organization()
+    .apps()
+    .project_tag_keys()
+    .list(params)
+    .auto_pager();
+
+while let Some(tag_key) = tag_keys.try_next().await? {
+    println!("{}: {}", tag_key.key, tag_key.id);
+}
+```
+
 The response has one object for each tag key:
 
 ```json
@@ -294,6 +312,25 @@ tag_value = client.beta.organization.apps.project_tag_keys.values.create(
 )
 
 puts tag_value.value
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = ValueCreateParams::builder()
+    .project_tag_key_id("tkey_011CApj74oBi3YEPAowfXi4W")
+    .value("CC-4410")
+    .build();
+let tag_value = client
+    .beta()
+    .organization()
+    .apps()
+    .project_tag_keys()
+    .values()
+    .create(params)
+    .await?;
+
+println!("{}", tag_value.value);
 ```
 
 The response is the value as it stands on the list:
@@ -458,6 +495,27 @@ project_tags.tags.each do |key, value|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = TagUpdateParams::builder()
+    .claude_project_id("claude_proj_01KGp4eZNug9ri4kE35RSppq")
+    .tags([("cost_code", "CC-4410"), ("team", "research")])
+    .build();
+let project_tags = client
+    .beta()
+    .organization()
+    .apps()
+    .projects()
+    .tags()
+    .update(params)
+    .await?;
+
+for (key, value) in project_tags.tags {
+    println!("{key}: {value}");
+}
+```
+
 The response has all of the project’s tags after the change:
 
 ```json
@@ -575,6 +633,23 @@ project_tags = client.beta.organization.apps.projects.tags.retrieve(
 project_tags.tags.each do |key, value|
   puts "#{key}: #{value}"
 end
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let project_tags = client
+    .beta()
+    .organization()
+    .apps()
+    .projects()
+    .tags()
+    .retrieve("claude_proj_01KGp4eZNug9ri4kE35RSppq")
+    .await?;
+
+for (key, value) in project_tags.tags {
+    println!("{key}: {value}");
+}
 ```
 
 The response has the same form as when you set tags. For a project with no tags, `tags` is `{}`.
@@ -717,6 +792,27 @@ project_tags = client.beta.organization.apps.projects.tags.update(
 project_tags.tags.each do |key, value|
   puts "#{key}: #{value}"
 end
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = TagUpdateParams::builder()
+    .claude_project_id("claude_proj_01KGp4eZNug9ri4kE35RSppq")
+    .tags([("team", None)])
+    .build();
+let project_tags = client
+    .beta()
+    .organization()
+    .apps()
+    .projects()
+    .tags()
+    .update(params)
+    .await?;
+
+for (key, value) in project_tags.tags {
+    println!("{key}: {value}");
+}
 ```
 
 The response holds the tags that are left.

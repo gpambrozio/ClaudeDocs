@@ -478,6 +478,48 @@ response.content.each do |block|
 end
 ```
 
+```rust Rust
+// cargo add anthropic schemars --features anthropic/schemars
+use anthropic::types::{
+    beta::{
+        AnthropicBeta,
+        messages::{
+            BetaMessageParam, BetaRequestToolRemovalBlock, BetaTool,
+            BetaToolChangeToolReference, MessageCreateParams,
+        },
+    },
+    messages::Model,
+};
+use schemars::JsonSchema;
+
+let client = anthropic::Client::from_env()?;
+
+#[derive(JsonSchema)]
+struct GetWeather {
+    /// City name
+    location: String,
+}
+
+let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
+    .description("Get the current weather for a location.");
+
+let removal = BetaRequestToolRemovalBlock::new(BetaToolChangeToolReference::new("get_weather"));
+let messages = [
+    BetaMessageParam::user("Say OK."),
+    // Withdraw get_weather from this point onward. The block references
+    // the tool by name instead of editing `tools`, so earlier turns stay
+    // byte-identical and the cache still hits.
+    BetaMessageParam::system([removal]),
+];
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+    .add_beta(AnthropicBeta::InlineTools2026_09_15)
+    // The full tool set is declared up front and never changes, so the
+    // cached prefix stays intact.
+    .add_tool(get_weather);
+let response = client.beta().messages().create(params).await?;
+println!("{}", response.text());
+```
+
 ### Define tools in a message (beta)
 
 With the `inline-tools-2026-09-15` beta header, a `tool_addition` block can define a tool by value, carrying its full definition, instead of naming it by reference. This lets you introduce a tool that is unknown at the start of the conversation, or whose schema changes later, by appending a `role: "system"` message. The `tools` array and every earlier message stay exactly as sent, so the prompt cache still hits and only the appended message is processed as new input. The one exception, a `tools` array with no non-deferred tool, is covered in the rules that follow. The header also covers adding and removing tools by reference, so you don’t need to send `mid-conversation-tool-changes-2026-07-01` as well.
@@ -1017,6 +1059,58 @@ response = client.beta.messages.create(
 response.content.each do |block|
   puts "#{block.name} #{block.input}" if block.is_a?(Anthropic::Beta::BetaToolUseBlock)
 end
+```
+
+```rust Rust
+// cargo add anthropic schemars --features anthropic/schemars
+use anthropic::types::{
+    beta::{
+        AnthropicBeta,
+        messages::{
+            BetaMessageParam, BetaRequestToolAdditionBlock, BetaTool,
+            BetaToolChangeToolDefinitionParam, MessageCreateParams,
+        },
+    },
+    messages::Model,
+};
+use schemars::JsonSchema;
+
+let client = anthropic::Client::from_env()?;
+
+#[derive(JsonSchema)]
+struct GetWeather {
+    /// City name
+    location: String,
+}
+
+let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
+    .description("Get the current weather for a location.");
+
+#[derive(JsonSchema)]
+struct DbQuery {
+    sql: String,
+}
+
+let db_query = BetaTool::for_type::<DbQuery>("db_query")
+    .description("Run a read-only SQL query against the analytics database.");
+
+let definition = BetaToolChangeToolDefinitionParam::new(db_query);
+let messages = [
+    BetaMessageParam::user("How many orders shipped yesterday?"),
+    // Define db_query by value from this point onward. `tools` and the
+    // earlier messages stay exactly as sent, so the cache still hits.
+    BetaMessageParam::system([BetaRequestToolAdditionBlock::new(definition)]),
+];
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+    .add_beta(AnthropicBeta::InlineTools2026_09_15)
+    // Keep at least one non-deferred tool in `tools`, so a tool defined
+    // later doesn't change the start of the rendered prompt.
+    .add_tool(get_weather);
+let response = client.beta().messages().create(params).await?;
+
+for call in response.tool_uses() {
+    println!("{} {}", call.name, call.input);
+}
 ```
 
 The response’s `content` includes a `tool_use` block for the new tool, for example:
@@ -1634,6 +1728,66 @@ response.content.each do |block|
 end
 ```
 
+```rust Rust
+// cargo add anthropic schemars --features anthropic/schemars
+use anthropic::types::{
+    beta::{
+        AnthropicBeta,
+        messages::{
+            BetaContentBlock, BetaMcpToolset, BetaMessageParam,
+            BetaRequestMcpServerUrlDefinition, BetaRequestToolAdditionBlock, BetaTool,
+            BetaToolChangeToolDefinitionParam, MessageCreateParams,
+        },
+    },
+    messages::Model,
+};
+use schemars::JsonSchema;
+
+let client = anthropic::Client::from_env()?;
+
+#[derive(JsonSchema)]
+struct GetWeather {
+    /// City name
+    location: String,
+}
+
+let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
+    .description("Get the current weather for a location.");
+
+let calendar = BetaRequestMcpServerUrlDefinition::builder()
+    .url("https://mcp.example.com/calendar")
+    .name("calendar")
+    .authorization_token("YOUR_TOKEN")
+    .build();
+
+let definition = BetaToolChangeToolDefinitionParam::new(BetaMcpToolset::new("calendar"));
+let messages = [
+    BetaMessageParam::user("What is on my calendar tomorrow?"),
+    // Make the calendar server's tools available from this point onward.
+    // The block names the server; it never holds a URL or token.
+    BetaMessageParam::system([BetaRequestToolAdditionBlock::new(definition)]),
+];
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+    .add_beta(AnthropicBeta::InlineTools2026_09_15)
+    .add_beta(AnthropicBeta::McpClient2026_09_15)
+    .add_mcp_server(calendar)
+    .add_tool(get_weather);
+let response = client.beta().messages().create(params).await?;
+
+// The response starts with an mcp_tool_listing block for the calendar server,
+// so check each block's type instead of reading content[0].
+for block in &response.content {
+    match block {
+        BetaContentBlock::McpToolListing(listing) => {
+            let names: Vec<_> = listing.tools.iter().map(|tool| &tool.name).collect();
+            println!("{} {names:?}", listing.mcp_server_name);
+        }
+        BetaContentBlock::Text(block) => println!("{}", block.text),
+        _ => {}
+    }
+}
+```
+
 With `mcp-client-2026-09-15`, a response for which the API fetched a server’s tool list starts with an `mcp_tool_listing` block, one for each server it fetched. If your code reads `content[0]`, skip these blocks. Send the assistant message back unchanged, this block included, and keep sending `mcp-client-2026-09-15` on every request that carries it. Later requests then use the recorded list instead of asking the server again. To pin a toolset yourself, copy that list into the `mcp_toolset`’s `tools` field, as described in [Pin an MCP server’s tool list](../agents-and-tools/mcp-connector.md#pin-mcp-tool-list).
 
 `mcp-client-2026-09-15` also turns on the MCP connector itself, so it’s the only MCP beta header you send. To check whether your platform accepts it, see [Availability of the MCP connector](../agents-and-tools/mcp-connector.md#feature-availability).
@@ -1961,6 +2115,33 @@ response = client.messages.create(
 response.content.each do |block|
   puts block.text if block.type == :text
 end
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let messages = [
+    MessageParam::user("Review process() in utils.py for performance issues."),
+    MessageParam::assistant(
+        "The list comprehension is fine for small inputs. For large inputs, consider a \
+         generator to avoid materializing the full list.",
+    ),
+    MessageParam::user("Now review the calling code that invokes process()."),
+    // The reviewer realizes mid-session that all suggestions must
+    // also pass the team's strict typing policy. Appending the
+    // instruction here keeps earlier turns byte-identical, so the
+    // prefix cached by the previous request is still read from cache.
+    MessageParam::system(
+        "From now on, every suggestion must include explicit type annotations.",
+    ),
+];
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+    // Automatic prompt caching: each request caches the conversation so far,
+    // and the next request reads the unchanged prefix from cache.
+    .cache_control(CacheControl::ephemeral())
+    .system("You are a code review assistant. Be concise.");
+let response = client.messages().create(params).await?;
+println!("{}", response.text());
 ```
 
 This example enables [automatic caching](prompt-caching.md#automatic-caching) with the top-level `cache_control` field. Prompt caching is opt-in: if a request has no `cache_control` field (automatic or an [explicit breakpoint](prompt-caching.md#explicit-cache-breakpoints)), nothing is cached and every request pays the regular input token price for the full conversation. With caching enabled, appending the system message leaves the already-cached turns unchanged, so the request that carries the new instruction still reads them from cache instead of processing them again. Caching also requires the conversation to meet the [minimum cacheable prompt length](prompt-caching.md#cache-limitations); an example as short as this one falls below it, so `cache_creation_input_tokens` and `cache_read_input_tokens` stay at 0 until the conversation grows.
@@ -2371,6 +2552,36 @@ response = client.beta.messages.create(
 response.content.each do |block|
   puts block.text if block.type == :text
 end
+```
+
+```rust Rust
+use anthropic::types::{
+    beta::{
+        AnthropicBeta,
+        messages::{
+            BetaMessageParam, BetaSystemMessageParam, BetaSystemMessageParamClearAt,
+            MessageCreateParams,
+        },
+    },
+    messages::Model,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let question = BetaMessageParam::user(
+    "Draft a short status update on the database migration for the team channel.",
+);
+// Turn-scoped reminder: renders for this turn, then stops rendering once a later
+// user message exists.
+let reminder =
+    BetaSystemMessageParam::new("The reader is on call: keep this reply under 50 words.")
+        .clear_at(BetaSystemMessageParamClearAt::NextUserMessage);
+
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .add_message(reminder)
+    .add_beta(AnthropicBeta::MidConversationSystemClearAt2026_08_21);
+let response = client.beta().messages().create(params).await?;
+println!("{}", response.text());
 ```
 
 ## Combining with prompt caching

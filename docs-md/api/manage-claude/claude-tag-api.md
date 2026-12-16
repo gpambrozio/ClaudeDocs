@@ -42,7 +42,7 @@ The API covers Slack. These tasks stay in claude.ai:
 * Your primary owner creates an Enterprise Admin API key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). The key needs the `read:claude_tag` scope, the `write:claude_tag` scope, or both. See [Create a key for a Claude Enterprise organization](admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization).
 * Every cURL request carries the `x-api-key`, `anthropic-version: 2026-10-21`, and `anthropic-beta: experimental-claude-tag-2026-10-21` headers. A request with a JSON body also carries `content-type: application/json`. For the `anthropic-version` header’s values, see [API versions](../api/versioning.md).
 
-The SDK exposes these endpoints under `client.beta.organization.claude_tag` (typescript: `client.beta.organization.claudeTag`; csharp, go: `client.Beta.Organization.ClaudeTag`; java: `client.beta().organization().claudeTag()`; php: `$client->beta->organization->claudeTag`), and the [`ant` CLI](../cli-sdks-libraries/cli/quickstart.md) under `ant beta:organization:claude-tag`; they send the `anthropic-version` and `anthropic-beta` headers for you. The examples on this page read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where an SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [Pagination](claude-tag-api.md#pagination)).
+The SDK exposes these endpoints under `client.beta.organization.claude_tag` (typescript: `client.beta.organization.claudeTag`; csharp, go: `client.Beta.Organization.ClaudeTag`; java: `client.beta().organization().claudeTag()`; php: `$client->beta->organization->claudeTag`; rust: `client.beta().organization().claude_tag()`), and the [`ant` CLI](../cli-sdks-libraries/cli/quickstart.md) under `ant beta:organization:claude-tag`; they send the `anthropic-version` and `anthropic-beta` headers for you. The examples on this page read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where an SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [Pagination](claude-tag-api.md#pagination)).
 
 API keys belong to the organization and keep working after the person who created them leaves. Do not share them or check them into source control.
 
@@ -138,6 +138,25 @@ page = client.beta.organization.claude_tag.slack_workspaces.list
 page.auto_paging_each do |workspace|
   puts "#{workspace.id}: #{workspace.slack.workspace_id}"
 end
+```
+
+```rust Rust
+// cargo add anthropic --features admin
+let client = anthropic::Client::from_env()?;
+
+let params = SlackWorkspaceListParams::new();
+let mut workspaces = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .slack_workspaces()
+    .list(params)
+    .auto_pager();
+
+// Automatically fetches more pages as needed.
+while let Some(workspace) = workspaces.try_next().await? {
+    println!("{}: {}", workspace.id, workspace.slack.workspace_id);
+}
 ```
 
 ```json Response
@@ -675,6 +694,27 @@ channel = client.beta.organization.claude_tag.slack_channels.create(
 puts channel.id
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let slack = BetaClaudeTagSlackChannelIdentifiers::builder()
+    .workspace_id("T01ABCD2EFG")
+    .channel_id("C05HJKL6MNP")
+    .build();
+let settings =
+    BetaClaudeTagSettingsCreate::new().instructions("Answer in the language of the question.");
+let params = SlackChannelCreateParams::new(slack).settings(settings);
+let channel = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .slack_channels()
+    .create(params)
+    .await?;
+
+println!("{}", channel.id);
+```
+
 ```json Response
 {
   "type": "slack_channel",
@@ -822,6 +862,24 @@ page.auto_paging_each do |channel|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = SlackChannelListParams::new("T01ABCD2EFG");
+let mut channels = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .slack_channels()
+    .list(params)
+    .auto_pager();
+
+// Automatically fetches more pages as needed.
+while let Some(channel) = channels.try_next().await? {
+    println!("{}: {}", channel.id, channel.slack.channel_id);
+}
+```
+
 The response is `{"data": [...], "next_page": ...}`, where each item is a channel object. A `slack_workspace_id` that names a workspace your organization does not own returns `404`, and so does one it owns only through an Enterprise Grid until that workspace is set up (see [Set-up channels and workspaces](claude-tag-api.md#set-up-channels-and-workspaces)).
 
 ### Find a channel by its Slack IDs
@@ -942,6 +1000,23 @@ page.data&.each do |channel|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = SlackChannelListParams::new("T01ABCD2EFG").slack_channel_id("C05HJKL6MNP");
+let page = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .slack_channels()
+    .list(params)
+    .await?;
+
+for channel in page {
+    println!("{}", channel.id);
+}
+```
+
 Passing a `slch_` ID as `slack_channel_id` returns `400`.
 
 ### Get a channel
@@ -1031,6 +1106,20 @@ channel_id = "slch_011CZkZmRt4vNq8sHbYw2KdX"
 channel = client.beta.organization.claude_tag.slack_channels.retrieve(channel_id)
 
 puts channel.settings.enabled
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let channel = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .slack_channels()
+    .retrieve("slch_011CZkZmRt4vNq8sHbYw2KdX")
+    .await?;
+
+println!("{:?}", channel.settings.enabled);
 ```
 
 ### Read what applies in a channel
@@ -1134,6 +1223,22 @@ channel_id = "slch_011CZkZmRt4vNq8sHbYw2KdX"
 channel = client.beta.organization.claude_tag.slack_channels.retrieve(channel_id, include_inherited: true)
 
 puts channel.settings.instructions
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params =
+    SlackChannelRetrieveParams::new("slch_011CZkZmRt4vNq8sHbYw2KdX").include_inherited(true);
+let channel = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .slack_channels()
+    .retrieve(params)
+    .await?;
+
+println!("{:?}", channel.settings.instructions);
 ```
 
 ### Update a channel
@@ -1251,6 +1356,24 @@ channel = client.beta.organization.claude_tag.slack_channels.update(
 puts channel.settings.enabled
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = SlackChannelUpdateParams::builder()
+    .id("slch_011CZkZmRt4vNq8sHbYw2KdX")
+    .settings(BetaClaudeTagSettingsUpdate::new().enabled(false))
+    .build();
+let channel = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .slack_channels()
+    .update(params)
+    .await?;
+
+println!("{:?}", channel.settings.enabled);
+```
+
 Clear the channel’s instructions, so that only the inherited ones apply:
 
 ```bash cURL
@@ -1366,6 +1489,24 @@ channel = client.beta.organization.claude_tag.slack_channels.update(
 puts channel.settings.instructions
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = SlackChannelUpdateParams::builder()
+    .id("slch_011CZkZmRt4vNq8sHbYw2KdX")
+    .settings(BetaClaudeTagSettingsUpdate::new().instructions(Nullable::Null))
+    .build();
+let channel = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .slack_channels()
+    .update(params)
+    .await?;
+
+println!("{:?}", channel.settings.instructions);
+```
+
 ### Remove a channel
 
 `DELETE /v1/organizations/claude_tag/slack_channels/{id}` removes a channel from Claude Tag. It is the removal an organization owner makes in claude.ai, with the same effect. It does not delete, archive, or change the channel in Slack, or any message in it. Requires the `write:claude_tag` scope.
@@ -1469,6 +1610,20 @@ channel_id = "slch_011CZkZmRt4vNq8sHbYw2KdX"
 deleted_channel = client.beta.organization.claude_tag.slack_channels.delete(channel_id)
 
 puts deleted_channel.id
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let deleted_channel = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .slack_channels()
+    .delete("slch_011CZkZmRt4vNq8sHbYw2KdX")
+    .await?;
+
+println!("{}", deleted_channel.id);
 ```
 
 ```json Response
@@ -1577,6 +1732,20 @@ workspace_id = "slws_011CZkZnWa7xPc3uJfZe5LgT"
 workspace = client.beta.organization.claude_tag.slack_workspaces.retrieve(workspace_id)
 
 puts workspace.settings.instructions
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let workspace = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .slack_workspaces()
+    .retrieve("slws_011CZkZnWa7xPc3uJfZe5LgT")
+    .await?;
+
+println!("{:?}", workspace.settings.instructions);
 ```
 
 ### Update a workspace
@@ -1697,6 +1866,31 @@ workspace = client.beta.organization.claude_tag.slack_workspaces.update(
 puts workspace.settings.guest_policy&.type
 ```
 
+```rust Rust
+use anthropic::types::beta::organization::claude_tag::{
+    BetaClaudeTagGuestPolicy, BetaClaudeTagSettingsUpdate,
+    slack_workspaces::SlackWorkspaceUpdateParams,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let settings =
+    BetaClaudeTagSettingsUpdate::new().guest_policy(BetaClaudeTagGuestPolicy::restrict());
+let params = SlackWorkspaceUpdateParams::builder()
+    .id("slws_011CZkZnWa7xPc3uJfZe5LgT")
+    .settings(settings)
+    .build();
+let workspace = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .slack_workspaces()
+    .update(params)
+    .await?;
+
+println!("{:?}", workspace.settings.guest_policy);
+```
+
 ## Bundles
 
 A Bundle is what claude.ai calls an [Access bundle](https://claude.com/docs/claude-tag/admins/add-connections): a named set of access, such as connectors, repositories, and credentials, that Claude can use in a channel or workspace. Organization owners create, edit, and delete Bundles in claude.ai. This API lists them and attaches them. It returns a Bundle’s name and description and never what the Bundle grants.
@@ -1805,6 +1999,24 @@ page.auto_paging_each do |bundle|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = BundleListParams::new();
+let mut bundles = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .bundles()
+    .list(params)
+    .auto_pager();
+
+// Automatically fetches more pages as needed.
+while let Some(bundle) = bundles.try_next().await? {
+    println!("{}: {}", bundle.id, bundle.display_name);
+}
+```
+
 ```json Response
 {
   "data": [
@@ -1908,6 +2120,20 @@ bundle_id = "capp_011CZkZjLP1cWxj5EtMmdgbq"
 bundle = client.beta.organization.claude_tag.bundles.retrieve(bundle_id)
 
 puts bundle.display_name
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let bundle = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .bundles()
+    .retrieve("capp_011CZkZjLP1cWxj5EtMmdgbq")
+    .await?;
+
+println!("{}", bundle.display_name);
 ```
 
 ## Bundle targets
@@ -2032,6 +2258,24 @@ page = client.beta.organization.claude_tag.bundles.targets.list(bundle_id)
 page.auto_paging_each do |target|
   puts "#{target.id}: #{target.type}"
 end
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let mut targets = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .bundles()
+    .targets()
+    .list("capp_011CZkZjLP1cWxj5EtMmdgbq")
+    .auto_pager();
+
+// Automatically fetches more pages as needed.
+while let Some(target) = targets.try_next().await? {
+    println!("{:?}: {}", target.id(), target.kind());
+}
 ```
 
 ```json Response
@@ -2190,6 +2434,30 @@ target = client.beta.organization.claude_tag.bundles.targets.create(
 puts target.id
 ```
 
+```rust Rust
+use anthropic::types::beta::organization::claude_tag::bundles::targets::{
+    BetaClaudeTagBundleTargetCreate, TargetCreateParams,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let channel = BetaClaudeTagBundleTargetCreate::slack_channel("slch_011CZkZmRt4vNq8sHbYw2KdX");
+let params = TargetCreateParams::builder()
+    .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
+    .target(channel)
+    .build();
+let target = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .bundles()
+    .targets()
+    .create(params)
+    .await?;
+
+println!("{:?}", target.id());
+```
+
 ```json Response
 {
   "type": "slack_channel",
@@ -2329,6 +2597,31 @@ target = client.beta.organization.claude_tag.bundles.targets.create(
 puts target.id
 ```
 
+```rust Rust
+use anthropic::types::beta::organization::claude_tag::bundles::targets::{
+    BetaClaudeTagBundleTargetCreate, TargetCreateParams,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let workspace =
+    BetaClaudeTagBundleTargetCreate::slack_workspace("slws_011CZkZnWa7xPc3uJfZe5LgT");
+let params = TargetCreateParams::builder()
+    .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
+    .target(workspace)
+    .build();
+let target = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .bundles()
+    .targets()
+    .create(params)
+    .await?;
+
+println!("{:?}", target.id());
+```
+
 An attachment to a channel has conditions under which it applies, such as only while no Slack guest is in the channel. Conditions are set in claude.ai and are not returned here. Attaching through this API uses the default conditions, and attaching a pair that is already attached leaves its conditions unchanged.
 
 ### Get a Bundle target
@@ -2438,6 +2731,25 @@ target = client.beta.organization.claude_tag.bundles.targets.retrieve(
 puts target.type
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = TargetRetrieveParams::builder()
+    .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
+    .target_id("btgt_011CZkZpBv9yQd6wKhAr8MnU1CZkZwPd5fSj8tMxUr3ZcH")
+    .build();
+let target = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .bundles()
+    .targets()
+    .retrieve(params)
+    .await?;
+
+println!("{}", target.kind());
+```
+
 ### Detach a Bundle
 
 `DELETE /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}` detaches the Bundle. A repeated detach returns `404`, so after a `503`, a resent detach that returns `404` means the Bundle target is already gone. Requires the `write:claude_tag` scope.
@@ -2543,6 +2855,25 @@ deleted_target = client.beta.organization.claude_tag.bundles.targets.delete(
 )
 
 puts deleted_target.id
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = TargetDeleteParams::builder()
+    .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
+    .target_id("btgt_011CZkZpBv9yQd6wKhAr8MnU1CZkZwPd5fSj8tMxUr3ZcH")
+    .build();
+let deleted_target = client
+    .beta()
+    .organization()
+    .claude_tag()
+    .bundles()
+    .targets()
+    .delete(params)
+    .await?;
+
+println!("{}", deleted_target.id);
 ```
 
 ```json Response

@@ -31,7 +31,7 @@ See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry/api
 
 - `"anthropic-beta": optional array of AnthropicBeta`
 
-  This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -195,19 +195,12 @@ See the [OpenTelemetry export guide](../../../../manage-claude/opentelemetry/api
 
     ID of the deleted destination (`tdst_...`).
 
-  - `id: string`
-
-    **Deprecated**: Use `telemetry_destination_id` instead; `id` always has the same value.
-
-    ID of the deleted destination (`tdst_...`).
-
 ## Example
 
 ```bash
 curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINATION_ID \
     -X DELETE \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -215,7 +208,6 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
 ```json
 {
-  "id": "id",
   "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }

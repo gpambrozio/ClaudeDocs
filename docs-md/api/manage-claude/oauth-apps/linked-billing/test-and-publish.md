@@ -108,6 +108,10 @@ Save any unsaved changes on the app’s tabs because the Console doesn’t let y
 
 If the dialog box displays **Prove your domain**, add the TXT record that it gives you where you manage your domain’s DNS. Then, click **Check**. When the domain reads **Proven**, click **Continue**.
 
+**Choose whether to include connectors**
+
+If the dialog box displays **Include your connectors**, see [Submit connectors with the app’s review](../sign-in-from-your-connector-test.md#include-connectors) before you select any.
+
 **Submit the app**
 
 If the dialog box displays a checkbox to accept terms, select it. Then, click **Submit for review**.

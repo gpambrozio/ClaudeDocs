@@ -257,6 +257,18 @@ message = client.messages.create(
 puts message
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user(
+    "Fetch the content at https://example.com/research-paper and extract the key findings.",
+);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .add_tool(WebFetchTool20260318::new());
+let response = client.messages().create(params).await?;
+println!("{response:#?}");
+```
+
 ## How to use web fetch
 
 An organization admin can turn off web fetch for your organization on the [**Capabilities**](https://platform.claude.com/settings/capabilities) page of the Claude Console. With web fetch off, a Messages API request that includes the tool fails with a 400 `invalid_request_error` that says web fetch is not enabled. With web fetch on, the admin can also set allowed or blocked domains for web fetch on the same page. For how those lists apply to a request, see [Domain filtering](server-tools.md#domain-filtering).
@@ -426,6 +438,16 @@ message = client.messages.create(
   }]
 )
 puts message
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Please analyze the content at https://example.com/article");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .add_tool(WebFetchTool20250910::new().max_uses(5));
+let response = client.messages().create(params).await?;
+println!("{response:#?}");
 ```
 
 ## Tool definition
@@ -947,6 +969,24 @@ message = client.messages.create(
   ]
 )
 puts message
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let web_search = WebSearchTool20250305::new().max_uses(3);
+let web_fetch = WebFetchTool20250910::new()
+    .max_uses(5)
+    .citations(CitationsConfigParam::new().enabled(true));
+
+let question = MessageParam::user(
+    "Find recent articles about quantum computing and analyze the most relevant one in detail",
+);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .add_tool(web_search)
+    .add_tool(web_fetch);
+let response = client.messages().create(params).await?;
+println!("{response:#?}");
 ```
 
 In this workflow, Claude:

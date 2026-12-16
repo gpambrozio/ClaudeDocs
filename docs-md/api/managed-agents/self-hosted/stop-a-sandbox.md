@@ -177,6 +177,18 @@ work = client.beta.environments.work.stop(
 puts work.state
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = WorkStopParams::builder()
+    .environment_id("env_local_01595EKxaaTTGwwY3kyXdtbs")
+    .work_id("sesn_local_011CZkZAtmR3yMPDzynEDxu7")
+    .force(true)
+    .build();
+let work = client.beta().environments().work().stop(params).await?;
+println!("{}", work.state);
+```
+
 **Revoke and replace credentials**
 
 Revoke and replace each credential that the sandbox could read, such as the environment key of a worker that polls for work. Code that has the server API key can unpause agents. A restart erases a server that has no database. However, event streams that a leaked key or worker token opened can stay open until you restart the servers. A stream that a single sign-on token opened ends a minute after the token expires.

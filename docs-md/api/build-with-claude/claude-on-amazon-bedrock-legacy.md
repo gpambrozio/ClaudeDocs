@@ -125,6 +125,15 @@ gem "aws-sdk-bedrockruntime"
 
 The example in [List available models](claude-on-amazon-bedrock-legacy.md#list-available-models) also needs AWS’s Bedrock client. Add `gem "aws-sdk-bedrock"` to your `Gemfile`.
 
+**Rust**
+
+```bash
+cargo add anthropic --features bedrock
+cargo add tokio --features macros,rt-multi-thread
+```
+
+The Rust SDK has no version from before API version `2026-10-21`. To call models numbered 4.6 or lower, set the client’s `anthropic-version` header to `bedrock-2023-05-31`.
+
 **Boto3 (Python)**
 
 ```bash
@@ -534,6 +543,29 @@ message = client.messages.create(
 puts message.content.first.text
 ```
 
+**Rust**
+
+```rust
+use anthropic::{
+    platforms::bedrock,
+    types::messages::{MessageCreateParams, MessageParam},
+};
+
+// Uses the default AWS credential providers, such as ~/.aws/credentials or the
+// AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables.
+let client = bedrock::ClientBuilder::from_env()
+    .region("us-west-2")
+    // Required for models numbered 4.6 or lower
+    .default_header("anthropic-version", "bedrock-2023-05-31")
+    .build()?;
+
+let model = "global.anthropic.claude-opus-4-6-v1";
+let question = MessageParam::user("Hello, world");
+let params = MessageCreateParams::new(model, [question], 256);
+let message = client.messages().create(params).await?;
+println!("{}", message.text());
+```
+
 **Boto3 (Python)**
 
 ```python
@@ -743,6 +775,28 @@ message = client.messages.create(
   messages: [{role: "user", content: "Hello!"}]
 )
 puts message.content.first.text
+```
+
+**Rust**
+
+```rust
+use anthropic::{
+    platforms::bedrock,
+    types::messages::{MessageCreateParams, MessageParam},
+};
+
+let client = bedrock::ClientBuilder::from_env()
+    .auth(bedrock::Auth::ApiKey("your-bearer-token".into()))
+    .region("us-west-2")
+    // Required for models numbered 4.6 or lower
+    .default_header("anthropic-version", "bedrock-2023-05-31")
+    .build()?;
+
+let model = "us.anthropic.claude-opus-4-6-v1";
+let question = MessageParam::user("Hello!");
+let params = MessageCreateParams::new(model, [question], 1024);
+let message = client.messages().create(params).await?;
+println!("{}", message.text());
 ```
 
 ## Activity logging
@@ -982,6 +1036,26 @@ message = client.messages.create(
 )
 ```
 
+**Rust**
+
+```rust
+use anthropic::{
+    platforms::bedrock,
+    types::messages::{MessageCreateParams, MessageParam},
+};
+
+let client = bedrock::ClientBuilder::from_env()
+    .region("us-west-2")
+    // Required for models numbered 4.6 or lower
+    .default_header("anthropic-version", "bedrock-2023-05-31")
+    .build()?;
+
+let model = "global.anthropic.claude-opus-4-6-v1";
+let question = MessageParam::user("Hello, world");
+let params = MessageCreateParams::new(model, [question], 256);
+let message = client.messages().create(params).await?;
+```
+
 **Using regional endpoints (CRIS):**
 
 To use regional endpoints, replace the `global.` prefix with a regional prefix such as `us.`. Send the request to an AWS region that the prefix covers, such as `us-west-2` for `us.` or `ap-southeast-2` for `au.`:
@@ -1137,6 +1211,27 @@ message = client.messages.create(
   max_tokens: 256,
   messages: [{role: "user", content: "Hello, world"}]
 )
+```
+
+**Rust**
+
+```rust
+use anthropic::{
+    platforms::bedrock,
+    types::messages::{MessageCreateParams, MessageParam},
+};
+
+let client = bedrock::ClientBuilder::from_env()
+    .region("us-west-2")
+    // Required for models numbered 4.6 or lower
+    .default_header("anthropic-version", "bedrock-2023-05-31")
+    .build()?;
+
+// Using US regional endpoint (CRIS)
+let model = "us.anthropic.claude-opus-4-6-v1"; // Regional prefix
+let question = MessageParam::user("Hello, world");
+let params = MessageCreateParams::new(model, [question], 256);
+let message = client.messages().create(params).await?;
 ```
 
 ## Additional resources

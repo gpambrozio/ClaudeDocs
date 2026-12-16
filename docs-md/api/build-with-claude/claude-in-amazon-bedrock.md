@@ -129,8 +129,8 @@ go get github.com/anthropics/anthropic-sdk-go/v2/bedrock
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.22.0")
-implementation("com.anthropic:anthropic-java-bedrock:3.22.0")
+implementation("com.anthropic:anthropic-java:3.23.0")
+implementation("com.anthropic:anthropic-java-bedrock:3.23.0")
 ```
 
 **Maven**
@@ -139,12 +139,12 @@ implementation("com.anthropic:anthropic-java-bedrock:3.22.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.22.0</version>
+    <version>3.23.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-bedrock</artifactId>
-    <version>3.22.0</version>
+    <version>3.23.0</version>
 </dependency>
 ```
 
@@ -159,6 +159,13 @@ composer require anthropic-ai/sdk aws/aws-sdk-php
 ```bash
 bundle add anthropic
 bundle add aws-sdk-core
+```
+
+**Rust**
+
+```bash
+cargo add anthropic --features bedrock
+cargo add tokio --features macros,rt-multi-thread
 ```
 
 ## Making your first request
@@ -358,7 +365,25 @@ text_block = message.content.grep(Anthropic::Models::TextBlock).first
 puts text_block.text if text_block
 ```
 
-With the SDK, you can also create the standard client with `Anthropic` (go: `anthropic.NewClient()`; java: `AnthropicOkHttpClient.builder()`; csharp: `AnthropicClient`; php: `Anthropic\Client`; ruby: `Anthropic::Client`): set `base_url` (typescript: `baseURL`; go: `option.WithBaseURL()`; java: `.baseUrl()`; csharp: `BaseUrl`; php: `baseUrl`) to `https://bedrock-mantle.{region}.api.aws/anthropic` and pass your bearer token as `api_key` (typescript, php: `apiKey`; go: `option.WithAPIKey()`; java: `.apiKey()`; csharp: `ApiKey`). This path supports bearer-token authentication only. To sign with SigV4, the SDK requires `AnthropicBedrockMantle` (csharp: `AnthropicBedrockMantleClient`; go: `bedrock.NewMantleClient()`; java: `BedrockMantleBackend`; php: `MantleClient`; ruby: `Anthropic::BedrockMantleClient`).
+**Rust**
+
+```rust
+use anthropic::{
+    platforms::bedrock_mantle,
+    types::messages::{MessageCreateParams, MessageParam},
+};
+
+let client = bedrock_mantle::ClientBuilder::from_env()
+    .region("us-east-1")
+    .build()?;
+
+let question = MessageParam::user("Hello, Claude");
+let params = MessageCreateParams::new("anthropic.claude-opus-5-5", [question], 1024);
+let message = client.messages().create(params).await?;
+println!("{}", message.text());
+```
+
+With the SDK, you can also create the standard client with `Anthropic` (go: `anthropic.NewClient()`; java: `AnthropicOkHttpClient.builder()`; csharp: `AnthropicClient`; php: `Anthropic\Client`; ruby: `Anthropic::Client`; rust: `Client::builder()`): set `base_url` (typescript: `baseURL`; go: `option.WithBaseURL()`; java: `.baseUrl()`; csharp: `BaseUrl`; php: `baseUrl`; rust: `.base_url()`) to `https://bedrock-mantle.{region}.api.aws/anthropic` and pass your bearer token as `api_key` (typescript, php: `apiKey`; go: `option.WithAPIKey()`; java: `.apiKey()`; csharp: `ApiKey`; rust: `.api_key()`). This path supports bearer-token authentication only. To sign with SigV4, the SDK requires `AnthropicBedrockMantle` (csharp: `AnthropicBedrockMantleClient`; go: `bedrock.NewMantleClient()`; java: `BedrockMantleBackend`; php: `MantleClient`; ruby: `Anthropic::BedrockMantleClient`; rust: `bedrock_mantle::Client`).
 
 ## Supported models
 
@@ -408,11 +433,15 @@ The table under [Regions](claude-in-amazon-bedrock.md#regions) covers the Messag
 
 ### Features not supported
 
+On `bedrock-mantle`, these features are not available:
+
 * Input sources (URL sources for images and documents, Files API)
 * Server-side tools (code execution, web search, web fetch, advisor)
-* Agent infrastructure (Agent Skills, MCP connector, programmatic tool calling)
+* Agent infrastructure ([Agent Skills](../agents-and-tools/agent-skills/overview.md), [MCP connector](../agents-and-tools/mcp-connector.md), programmatic tool calling)
 * API endpoints (Message Batches, Models, Admin, Compliance, Usage and Cost)
 * Server-side fallback (the [`fallbacks` parameter](refusals-and-fallback.md#server-side-fallback); use the [client-side fallback pattern](refusals-and-fallback.md#client-side-fallback) instead)
+
+This list doesn’t cover Claude Managed Agents, which has its own endpoint. For what is not available there, see [what differs for Claude Managed Agents on Amazon Bedrock](../managed-agents/amazon-bedrock.md#what-differs-from-the-other-guides).
 
 ## Regions
 

@@ -250,6 +250,22 @@ response = stream.accumulated_message
 puts response.usage
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let output_config = BetaOutputConfig::new()
+    .effort(BetaEffortLevel::High)
+    .task_budget(BetaTokenTaskBudget::new(64_000));
+let question = BetaMessageParam::user("Review the codebase and propose a refactor plan.");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 128_000)
+    .output_config(output_config)
+    .add_beta(AnthropicBeta::TaskBudgets2026_03_13);
+
+let call = client.beta().messages().create_stream(params);
+let response = call.accumulate().await?.final_message().await?;
+println!("{:#?}", response.usage);
+```
+
 The `task_budget` object has three fields:
 
 * `type`: always `"tokens"`.
@@ -485,6 +501,16 @@ output_config = {
 }
 ```
 
+```rust Rust
+// Tokens spent before compaction, tracked client-side
+let tokens_spent_so_far = 45_000;
+
+let task_budget = BetaTokenTaskBudget::new(128_000).remaining(128_000 - tokens_spent_so_far);
+let output_config = BetaOutputConfig::new()
+    .effort(BetaEffortLevel::High)
+    .task_budget(task_budget);
+```
+
 In this example, the tokens spent before compaction are the usage of all the messages you have removed from the history so far, measured as in [Measure your current usage](task-budgets.md#measure-your-current-usage). Leave out anything still present in the messages you send, including any summary you added, because the server counts those tokens itself. Update this figure only when you replace the history this way; don’t decrement it on each request. Pass the resulting `remaining` on every request, not only the one that compacts.
 
 For loops that resend the full uncompacted history on every request, omit `remaining` and let the server track the countdown.
@@ -642,6 +668,17 @@ response = client.messages.create(
 
 # Sum output_tokens (text + thinking + tool calls) across every request in your loop.
 puts response.usage.output_tokens
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Review the codebase and propose a refactor plan.");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096);
+let response = client.messages().create(params).await?;
+
+// Sum output_tokens (text + thinking + tool calls) across every request in your loop.
+println!("{}", response.usage.output_tokens);
 ```
 
 Run this across a representative set of tasks and record the distribution. Start with the p99 of your per-task token spend to understand how providing the model with a task budget might modify the model’s behavior, then test up or down as needed.

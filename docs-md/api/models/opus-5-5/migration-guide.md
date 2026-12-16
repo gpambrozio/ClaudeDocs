@@ -222,6 +222,19 @@ message.content.each do |block|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user(
+    "Analyze the trade-offs between microservices and monolithic architectures",
+);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+let response = client.messages().create(params).await?;
+
+println!("{}", response.text());
+```
+
 ## Handle thinking in every response
 
 Thinking runs on every Claude Opus 5.5 request, so every response can start with `thinking` blocks, and `max_tokens` covers thinking plus text. If your code already runs with thinking on, items 1 to 3 are likely in place: check items 4 and 5. If it ran without thinking, on any earlier model, each item is a change.
@@ -275,6 +288,10 @@ Thinking runs on every Claude Opus 5.5 request, so every response can start with
      type: "adaptive",
      display: "summarized"
    }
+   ```
+
+   ```rust Rust
+   let thinking = ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized);
    ```
 
    If your product streams reasoning to users, the default appears as a long pause before output starts; set `display: "summarized"` to restore visible progress during thinking. See [Controlling thinking display](../../build-with-claude/thinking.md#controlling-thinking-display).
@@ -341,7 +358,7 @@ Work down the groups and stop after the one that names your current model: every
 
 * Remove any assistant-message prefills; Claude Opus 4.6 already rejects them.
 * Verify tool call JSON parsing uses a standard JSON parser.
-* Move from `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) to `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): adaptive thinking and effort need no beta namespace.
+* Move from `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java, rust: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) to `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java, rust: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): adaptive thinking and effort need no beta namespace.
 * Remove the `effort-2025-11-24` beta header (the effort parameter does not require it).
 * Replace the `fine-grained-tool-streaming-2025-05-14` beta header with `eager_input_streaming: true` on each user-defined tool that needs fine-grained streaming.
 * Remove the `interleaved-thinking-2025-05-14` beta header (adaptive thinking enables interleaved thinking automatically).
@@ -475,6 +492,16 @@ client.messages.create(
 )
 ```
 
+```rust Rust
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5)
+    .max_tokens(16_000)
+    .thinking(ThinkingConfigParam::disabled())
+    .messages([MessageParam::user("...")])
+    .build();
+client.messages().create(params).await?;
+```
+
 After:
 
 ```bash cURL
@@ -573,6 +600,17 @@ client.messages.create(
   output_config: { effort: Anthropic::OutputConfig::Effort::LOW },
   messages: [{ role: "user", content: "..." }]
 )
+```
+
+```rust Rust
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(16_000)
+    // thinking is always on; effort is the control
+    .output_config(OutputConfig::new().effort(EffortLevel::Low))
+    .messages([MessageParam::user("...")])
+    .build();
+client.messages().create(params).await?;
 ```
 
 #### Forced tool use is not supported
@@ -706,6 +744,17 @@ client.messages.create(
   tool_choice: Anthropic::ToolChoiceTool.new(name: "get_weather"),
   messages: [{ role: "user", content: "What is the weather in Paris?" }]
 )
+```
+
+```rust Rust
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5)
+    .max_tokens(1024)
+    .tools(tools)
+    .tool_choice(ToolChoice::tool("get_weather"))
+    .messages([MessageParam::user("What is the weather in Paris?")])
+    .build();
+client.messages().create(params).await?;
 ```
 
 After:
@@ -885,6 +934,19 @@ client.messages.create(
 )
 ```
 
+```rust Rust
+let question = MessageParam::user("What is the weather in Paris? Use the get_weather tool.");
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    // strict tool use: every call matches the tool's input_schema
+    .tools(tools.map(|tool| tool.strict(true)))
+    .tool_choice(ToolChoice::auto())
+    .messages([question])
+    .build();
+client.messages().create(params).await?;
+```
+
 #### Thinking blocks are tied to the model and the conversation
 
 Keep the conversation append-only (no edits to the `system` prompt, `tools`, or earlier messages mid-conversation) so the thinking blocks pass the [prefix check](../../build-with-claude/preserved-thinking/prefix-checks.md#prefix-check). Claude Code, claude.ai, Claude Managed Agents, and the Claude Agent SDK do this. There is no code change for append-only integrations.
@@ -1052,6 +1114,21 @@ client.beta.messages.create(
 )
 ```
 
+```rust Rust
+let computer = BetaToolComputerUse20251124::builder()
+    .display_width_px(1024)
+    .display_height_px(768)
+    .build();
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5)
+    .max_tokens(4096)
+    .add_beta(AnthropicBeta::ComputerUse2025_11_24)
+    .add_tool(computer)
+    .messages([BetaMessageParam::user("Open the display settings.")])
+    .build();
+client.beta().messages().create(params).await?;
+```
+
 After:
 
 ```bash cURL
@@ -1152,6 +1229,17 @@ client.messages.create(
   tools: [Anthropic::ComputerToolset20260801.new],
   messages: [{ role: "user", content: "Open the display settings." }]
 )
+```
+
+```rust Rust
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(4096)
+    // no beta header; the toolset entry takes no name or display size
+    .add_tool(ComputerToolset20260801::new())
+    .messages([MessageParam::user("Open the display settings.")])
+    .build();
+client.messages().create(params).await?;
 ```
 
 ### Text between tool calls is returned in thinking blocks
@@ -1355,6 +1443,16 @@ Then apply the following changes, which took effect in Claude Opus 4.7. The mode
    )
    ```
 
+   ```rust Rust
+   let params = MessageCreateParams::builder()
+       .model(Model::ClaudeOpus4_6)
+       .max_tokens(16_000)
+       .thinking(ThinkingConfigParam::enabled(10_000))
+       .messages([MessageParam::user("...")])
+       .build();
+   client.messages().create(params).await?;
+   ```
+
    After (Claude Opus 5.5), where the model ID, `thinking`, and `output_config` lines differ:
 
    ```bash cURL
@@ -1494,6 +1592,17 @@ Then apply the following changes, which took effect in Claude Opus 4.7. The mode
    )
    ```
 
+   ```rust Rust
+   let params = MessageCreateParams::builder()
+       .model(Model::ClaudeOpus5_5)
+       .max_tokens(16_000)
+       .thinking(ThinkingConfigParam::adaptive())
+       .output_config(OutputConfig::new().effort(EffortLevel::High)) // or Max, XHigh, Medium, Low
+       .messages([MessageParam::user("...")])
+       .build();
+   client.messages().create(params).await?;
+   ```
+
    Adaptive thinking is steerable through prompting and the [effort parameter](../../build-with-claude/effort.md), which replaces the thinking budget as the way to control how much the model reasons. Run an effort sweep on your own evals rather than translating a `budget_tokens` value. The [effort levels table](../../build-with-claude/effort.md#effort-levels) describes when to use each level, and [Recommended effort levels for Claude Opus 5.5](../../build-with-claude/effort.md#recommended-effort-levels-for-claude-opus-5-5) covers this model.
 
 2. **Sampling parameters removed:** Omit `temperature`, `top_p`, and `top_k`. Prompting is the recommended way to guide model behavior on Claude Opus 5.5. If you were using `temperature = 0` for determinism, note that it never guaranteed identical outputs on prior models.
@@ -1545,7 +1654,7 @@ To migrate from Claude Opus 4.5, Claude Opus 4.1, or an earlier model directly t
 
 The first item is required on Claude Opus 5.5; the rest are recommended.
 
-1. **Migrate to adaptive thinking (required):** `thinking: {"type": "enabled", "budget_tokens": N}` returns a 400 error on Claude Opus 4.7 and later models. The before and after is item 1 of the [breaking changes for migrating from Claude Opus 4.6](migration-guide.md#opus-46-breaking-changes). The migration also moves from `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) to `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): adaptive thinking and effort do not require the beta SDK namespace or any beta headers.
+1. **Migrate to adaptive thinking (required):** `thinking: {"type": "enabled", "budget_tokens": N}` returns a 400 error on Claude Opus 4.7 and later models. The before and after is item 1 of the [breaking changes for migrating from Claude Opus 4.6](migration-guide.md#opus-46-breaking-changes). The migration also moves from `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java, rust: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) to `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java, rust: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): adaptive thinking and effort do not require the beta SDK namespace or any beta headers.
 
 2. **Remove effort beta header:** The effort parameter does not require a beta header. Remove the `effort-2025-11-24` beta from your requests.
 
@@ -1635,6 +1744,14 @@ To migrate from Claude Opus 4.1 or earlier models directly to Claude Opus 5.5:
    tools = [{ type: "text_editor_20250728", name: "str_replace_based_edit_tool" }]
    ```
 
+   ```rust Rust
+   // Before
+   let tools = [ToolTextEditor20250124::new()];
+
+   // After
+   let tools = [ToolTextEditor20250728::new()];
+   ```
+
    * **Text editor:** Use `text_editor_20250728` and `str_replace_based_edit_tool`. See the [Text editor tool](../../agents-and-tools/tool-use/text-editor-tool.md) documentation for details.
    * **Code execution:** Upgrade to `code_execution_20260521`. See the [Code execution tool](../../agents-and-tools/tool-use/code-execution-tool.md#upgrade-to-latest-tool-version) documentation for migration instructions.
    * **Computer use:** Use the `computer_toolset_20260801` toolset in place of `computer_20250124`, which Claude Opus 5.5 doesn’t accept. On Amazon Bedrock, `computer_20251124` also works. See the [computer use breaking change](migration-guide.md#computer-use-toolset).
@@ -1701,6 +1818,14 @@ To migrate from Claude Opus 4.1 or earlier models directly to Claude Opus 5.5:
    end
    ```
 
+   ```rust Rust
+   let response = client.messages().create(params).await?; // your existing request
+
+   if response.stop_reason == Some(StopReason::Refusal) {
+       // Handle refusal appropriately
+   }
+   ```
+
 4. **Handle the `model_context_window_exceeded` stop reason**
 
    Claude 4.5 and later models return a `model_context_window_exceeded` stop reason when generation stops at the context window limit rather than at the requested `max_tokens` limit. Update your application to handle this stop reason:
@@ -1761,6 +1886,14 @@ To migrate from Claude Opus 4.1 or earlier models directly to Claude Opus 5.5:
    if response.stop_reason == :model_context_window_exceeded
      # Handle context window limit appropriately
    end
+   ```
+
+   ```rust Rust
+   let response = client.messages().create(params).await?; // your existing request
+
+   if response.stop_reason == Some(StopReason::ModelContextWindowExceeded) {
+       // Handle context window limit appropriately
+   }
    ```
 
 5. **Verify tool parameter handling (trailing newlines)**

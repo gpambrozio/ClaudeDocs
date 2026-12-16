@@ -440,6 +440,33 @@ end
 puts "Input transformations: #{response.input_transformations&.length || 0}"
 ```
 
+```rust Rust
+use anthropic::types::{
+    beta::{
+        AnthropicBeta,
+        messages::{
+            BetaMessageParam, BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+            BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+        },
+    },
+    messages::Model,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let binding = BetaThinkingBlockBinding::new()
+    .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
+let question = BetaMessageParam::user("What is the greatest common divisor of 1071 and 462?");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+    .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+    .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01);
+let response = client.beta().messages().create(params).await?;
+println!("{}", response.text());
+
+let transformations = response.input_transformations.unwrap_or_default();
+println!("Input transformations: {}", transformations.len());
+```
+
 ### Watch production traffic
 
 With `prefix_mismatch_behavior` unset, a request that fails the prefix check might get no error on [some models](prefix-checks.md#outcomes). The thinking blocks that failed it then reach the model. To find those blocks in production traffic, send the `thinking-binding-controls-2026-08-01` beta header, leave the setting unset, and log each response’s `input_transformations` array. The header adds that array and doesn’t change what the model receives.

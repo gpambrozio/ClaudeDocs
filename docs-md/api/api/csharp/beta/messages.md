@@ -4838,17 +4838,18 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
     - `class BetaCompactionBlock`
 
-      A compaction block returned when autocompact is triggered.
+      A summary that stands in for the messages it summarizes.
 
-      When content is None, it indicates the compaction failed to produce a valid
-      summary (e.g., malformed output from the model). Clients may round-trip
-      compaction blocks with null content; the server treats them as no-ops.
+      A block that carries a `signature` (the compact-2026-09-04 beta) never has
+      null content. A block without a `signature` has null content when no
+      summary was produced. A block with null content can be sent back as
+      returned, and the server ignores it.
 
       - `JsonElement Type = "compaction"`
 
       - `required string? Content`
 
-        Summary of compacted content, or null if compaction failed
+        The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
       - `required string? EncryptedContent`
 
@@ -4860,7 +4861,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
       - `IReadOnlyList<ToolChange>? ToolChanges`
 
-        The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+        Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
         - `class BetaResponseToolAdditionBlock`
 
@@ -7989,11 +7990,12 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
       - `class BetaCompactionBlock`
 
-        A compaction block returned when autocompact is triggered.
+        A summary that stands in for the messages it summarizes.
 
-        When content is None, it indicates the compaction failed to produce a valid
-        summary (e.g., malformed output from the model). Clients may round-trip
-        compaction blocks with null content; the server treats them as no-ops.
+        A block that carries a `signature` (the compact-2026-09-04 beta) never has
+        null content. A block without a `signature` has null content when no
+        summary was produced. A block with null content can be sent back as
+        returned, and the server ignores it.
 
       - `class BetaFallbackBlock`
 
@@ -23408,17 +23410,18 @@ Console.WriteLine(betaMessageTokensCount);
 
 - `class BetaCompactionBlock`
 
-  A compaction block returned when autocompact is triggered.
+  A summary that stands in for the messages it summarizes.
 
-  When content is None, it indicates the compaction failed to produce a valid
-  summary (e.g., malformed output from the model). Clients may round-trip
-  compaction blocks with null content; the server treats them as no-ops.
+  A block that carries a `signature` (the compact-2026-09-04 beta) never has
+  null content. A block without a `signature` has null content when no
+  summary was produced. A block with null content can be sent back as
+  returned, and the server ignores it.
 
   - `JsonElement Type = "compaction"`
 
   - `required string? Content`
 
-    Summary of compacted content, or null if compaction failed
+    The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
   - `required string? EncryptedContent`
 
@@ -23430,7 +23433,7 @@ Console.WriteLine(betaMessageTokensCount);
 
   - `IReadOnlyList<ToolChange>? ToolChanges`
 
-    The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+    Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
     - `class BetaResponseToolAdditionBlock`
 
@@ -31070,17 +31073,18 @@ Console.WriteLine(betaMessageTokensCount);
 
   - `class BetaCompactionBlock`
 
-    A compaction block returned when autocompact is triggered.
+    A summary that stands in for the messages it summarizes.
 
-    When content is None, it indicates the compaction failed to produce a valid
-    summary (e.g., malformed output from the model). Clients may round-trip
-    compaction blocks with null content; the server treats them as no-ops.
+    A block that carries a `signature` (the compact-2026-09-04 beta) never has
+    null content. A block without a `signature` has null content when no
+    summary was produced. A block with null content can be sent back as
+    returned, and the server ignores it.
 
     - `JsonElement Type = "compaction"`
 
     - `required string? Content`
 
-      Summary of compacted content, or null if compaction failed
+      The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
     - `required string? EncryptedContent`
 
@@ -31092,7 +31096,7 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `IReadOnlyList<ToolChange>? ToolChanges`
 
-      The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+      Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
       - `class BetaResponseToolAdditionBlock`
 
@@ -40286,17 +40290,18 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `class BetaCompactionBlock`
 
-      A compaction block returned when autocompact is triggered.
+      A summary that stands in for the messages it summarizes.
 
-      When content is None, it indicates the compaction failed to produce a valid
-      summary (e.g., malformed output from the model). Clients may round-trip
-      compaction blocks with null content; the server treats them as no-ops.
+      A block that carries a `signature` (the compact-2026-09-04 beta) never has
+      null content. A block without a `signature` has null content when no
+      summary was produced. A block with null content can be sent back as
+      returned, and the server ignores it.
 
       - `JsonElement Type = "compaction"`
 
       - `required string? Content`
 
-        Summary of compacted content, or null if compaction failed
+        The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
       - `required string? EncryptedContent`
 
@@ -40308,7 +40313,7 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `IReadOnlyList<ToolChange>? ToolChanges`
 
-        The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+        Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
         - `class BetaResponseToolAdditionBlock`
 
@@ -51707,17 +51712,18 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `class BetaCompactionBlock`
 
-      A compaction block returned when autocompact is triggered.
+      A summary that stands in for the messages it summarizes.
 
-      When content is None, it indicates the compaction failed to produce a valid
-      summary (e.g., malformed output from the model). Clients may round-trip
-      compaction blocks with null content; the server treats them as no-ops.
+      A block that carries a `signature` (the compact-2026-09-04 beta) never has
+      null content. A block without a `signature` has null content when no
+      summary was produced. A block with null content can be sent back as
+      returned, and the server ignores it.
 
       - `JsonElement Type = "compaction"`
 
       - `required string? Content`
 
-        Summary of compacted content, or null if compaction failed
+        The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
       - `required string? EncryptedContent`
 
@@ -51729,7 +51735,7 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `IReadOnlyList<ToolChange>? ToolChanges`
 
-        The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+        Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
         - `class BetaResponseToolAdditionBlock`
 
@@ -55456,17 +55462,18 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `class BetaCompactionBlock`
 
-        A compaction block returned when autocompact is triggered.
+        A summary that stands in for the messages it summarizes.
 
-        When content is None, it indicates the compaction failed to produce a valid
-        summary (e.g., malformed output from the model). Clients may round-trip
-        compaction blocks with null content; the server treats them as no-ops.
+        A block that carries a `signature` (the compact-2026-09-04 beta) never has
+        null content. A block without a `signature` has null content when no
+        summary was produced. A block with null content can be sent back as
+        returned, and the server ignores it.
 
         - `JsonElement Type = "compaction"`
 
         - `required string? Content`
 
-          Summary of compacted content, or null if compaction failed
+          The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
         - `required string? EncryptedContent`
 
@@ -55478,7 +55485,7 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `IReadOnlyList<ToolChange>? ToolChanges`
 
-          The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+          Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
           - `class BetaResponseToolAdditionBlock`
 
@@ -59215,17 +59222,18 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `class BetaCompactionBlock`
 
-          A compaction block returned when autocompact is triggered.
+          A summary that stands in for the messages it summarizes.
 
-          When content is None, it indicates the compaction failed to produce a valid
-          summary (e.g., malformed output from the model). Clients may round-trip
-          compaction blocks with null content; the server treats them as no-ops.
+          A block that carries a `signature` (the compact-2026-09-04 beta) never has
+          null content. A block without a `signature` has null content when no
+          summary was produced. A block with null content can be sent back as
+          returned, and the server ignores it.
 
           - `JsonElement Type = "compaction"`
 
           - `required string? Content`
 
-            Summary of compacted content, or null if compaction failed
+            The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
           - `required string? EncryptedContent`
 
@@ -59237,7 +59245,7 @@ Console.WriteLine(betaMessageTokensCount);
 
           - `IReadOnlyList<ToolChange>? ToolChanges`
 
-            The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+            Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
             - `class BetaResponseToolAdditionBlock`
 
@@ -62358,11 +62366,12 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `class BetaCompactionBlock`
 
-        A compaction block returned when autocompact is triggered.
+        A summary that stands in for the messages it summarizes.
 
-        When content is None, it indicates the compaction failed to produce a valid
-        summary (e.g., malformed output from the model). Clients may round-trip
-        compaction blocks with null content; the server treats them as no-ops.
+        A block that carries a `signature` (the compact-2026-09-04 beta) never has
+        null content. A block without a `signature` has null content when no
+        summary was produced. A block with null content can be sent back as
+        returned, and the server ignores it.
 
       - `class BetaFallbackBlock`
 
@@ -96038,17 +96047,18 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
           - `class BetaCompactionBlock`
 
-            A compaction block returned when autocompact is triggered.
+            A summary that stands in for the messages it summarizes.
 
-            When content is None, it indicates the compaction failed to produce a valid
-            summary (e.g., malformed output from the model). Clients may round-trip
-            compaction blocks with null content; the server treats them as no-ops.
+            A block that carries a `signature` (the compact-2026-09-04 beta) never has
+            null content. A block without a `signature` has null content when no
+            summary was produced. A block with null content can be sent back as
+            returned, and the server ignores it.
 
             - `JsonElement Type = "compaction"`
 
             - `required string? Content`
 
-              Summary of compacted content, or null if compaction failed
+              The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
             - `required string? EncryptedContent`
 
@@ -96060,7 +96070,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
             - `IReadOnlyList<ToolChange>? ToolChanges`
 
-              The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+              Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
               - `class BetaResponseToolAdditionBlock`
 

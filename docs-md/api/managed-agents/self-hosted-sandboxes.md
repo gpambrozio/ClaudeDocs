@@ -190,6 +190,19 @@ environment = client.beta.environments.create(
 puts environment.id
 ```
 
+```rust Rust
+use anthropic::types::beta::environments::{
+    BetaSelfHostedConfigParams, EnvironmentCreateParams,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let config = BetaSelfHostedConfigParams::new();
+let params = EnvironmentCreateParams::new("self-hosted").config(config);
+let environment = client.beta().environments().create(params).await?;
+println!("{}", environment.id);
+```
+
 ```hcl Terraform
 resource "anthropic_beta_environment" "self_hosted" {
   name = "self-hosted"
@@ -225,7 +238,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.20.0
+VERSION=2.21.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -285,7 +298,7 @@ The worker reads the two variables you exported and polls until you stop it.
 
 **Verify the worker is connected**
 
-On your own machine, set `ANTHROPIC_API_KEY` to your Claude API key (not the environment key) and `ANTHROPIC_ENVIRONMENT_ID` (python, ruby: `environment_id`; typescript, java, csharp: `environmentId`; go: `environmentID`; php: `$environmentId`) to the environment ID. Confirm that `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) is at least 1:
+On your own machine, set `ANTHROPIC_API_KEY` to your Claude API key (not the environment key) and `ANTHROPIC_ENVIRONMENT_ID` (python, ruby, rust: `environment_id`; typescript, java, csharp: `environmentId`; go: `environmentID`; php: `$environmentId`) to the environment ID. Confirm that `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) is at least 1:
 
 ```bash cURL
 curl -sS --fail-with-body "https://api.anthropic.com/v1/environments/$ANTHROPIC_ENVIRONMENT_ID/work/stats" \
@@ -360,11 +373,20 @@ stats = client.beta.environments.work.stats(environment_id)
 puts "workers_polling=#{stats.workers_polling}"
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let work = client.beta().environments().work();
+let stats = work.stats(environment_id).await?;
+
+println!("workers_polling={}", stats.workers_polling.unwrap_or(0));
+```
+
 If `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) stays at 0, see [Troubleshooting](self-hosted-sandboxes-operations.md#troubleshooting).
 
 **Start a session**
 
-Set `AGENT_ID` (python, ruby: `agent_id`; typescript, java, csharp: `agentId`; go: `agentID`; php: `$agentId`) to your agent’s ID. Create a session that targets the environment, then send it a task:
+Set `AGENT_ID` (python, ruby, rust: `agent_id`; typescript, java, csharp: `agentId`; go: `agentID`; php: `$agentId`) to your agent’s ID. Create a session that targets the environment, then send it a task:
 
 ```bash cURL
 # Create a session
@@ -555,6 +577,21 @@ client.beta.sessions.events.send_(
     }
   ]
 )
+```
+
+```rust Rust
+let params = SessionCreateParams::builder()
+    .agent(agent_id)
+    .environment_id(environment_id)
+    .build();
+let session = client.beta().sessions().create(params).await?;
+
+let task = r#"Write the output of "uname -a" to hello.txt in your working directory."#;
+let params = EventSendParams::builder()
+    .session_id(&session.id)
+    .add_event(BetaManagedAgentsEventParams::user_message(task))
+    .build();
+client.beta().sessions().events().send(params).await?;
 ```
 
 The session waits in the environment’s queue until a worker claims it. If no worker is connected, the session stays queued rather than failing.

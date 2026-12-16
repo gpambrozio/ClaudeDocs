@@ -194,6 +194,21 @@ message = client.messages.create(
 puts message.content.find { |block| block.type == :text }&.text
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+// For time-sensitive applications, use Claude Haiku 5.5 at low effort
+let prompt = "Summarize this customer feedback in 2 sentences: [feedback text]";
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeHaiku5_5)
+    .max_tokens(1024)
+    .output_config(OutputConfig::new().effort(EffortLevel::Low))
+    .messages([MessageParam::user(prompt)])
+    .build();
+let message = client.messages().create(params).await?;
+println!("{}", message.text());
+```
+
 For more details about model metrics, see [Models overview](../../models/overview.md).
 
 ### 2. Optimize prompt and output length

@@ -19,7 +19,7 @@ To use Claude Models on Google Cloud (Google managed), you need:
 
 ### Install an SDK
 
-The [client SDK](../../cli-sdks-libraries/overview.md) supports Claude Models on Google Cloud (Google managed) through `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`). Install the package that provides it:
+The [client SDK](../../cli-sdks-libraries/overview.md) supports Claude Models on Google Cloud (Google managed) through `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`; rust: `vertex::Client`). Install the package that provides it:
 
 **Python**
 
@@ -51,8 +51,8 @@ go get github.com/anthropics/anthropic-sdk-go/v2/vertex
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.22.0")
-implementation("com.anthropic:anthropic-java-vertex:3.22.0")
+implementation("com.anthropic:anthropic-java:3.23.0")
+implementation("com.anthropic:anthropic-java-vertex:3.23.0")
 ```
 
 **Maven**
@@ -61,12 +61,12 @@ implementation("com.anthropic:anthropic-java-vertex:3.22.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.22.0</version>
+    <version>3.23.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-vertex</artifactId>
-    <version>3.22.0</version>
+    <version>3.23.0</version>
 </dependency>
 ```
 
@@ -81,6 +81,13 @@ composer require anthropic-ai/sdk google/auth
 ```bash
 bundle add anthropic
 bundle add googleauth
+```
+
+**Rust**
+
+```bash
+cargo add anthropic --features vertex
+cargo add tokio --features macros,rt-multi-thread
 ```
 
 The `ant` CLI doesn’t support Claude Models on Google Cloud (Google managed).
@@ -284,6 +291,23 @@ message = client.messages.create(
 message.content.grep(Anthropic::Models::TextBlock).each { |block| puts block.text }
 ```
 
+```rust Rust
+use anthropic::{
+    platforms::vertex,
+    types::messages::{MessageCreateParams, MessageParam, Model},
+};
+
+let client = vertex::ClientBuilder::from_env()
+    .region("global")
+    .project("MY_PROJECT_ID")
+    .build()?;
+
+let question = MessageParam::user("Hey Claude!");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 100);
+let message = client.messages().create(params).await?;
+println!("{message:#?}");
+```
+
 ### API model IDs
 
 | Model | Agent Platform API model ID |
@@ -444,6 +468,15 @@ client = Anthropic::VertexClient.new(
 )
 ```
 
+```rust Rust
+use anthropic::platforms::vertex;
+
+let client = vertex::ClientBuilder::from_env()
+    .region("us") // Multi-region identifier: "us" or "eu"
+    .project("MY_PROJECT_ID")
+    .build()?;
+```
+
 ## Feature support
 
 Features supported on Claude Models on Google Cloud (Google managed) include the following:
@@ -544,7 +577,7 @@ Install the package that provides the client for Claude Models on Google Cloud (
 
 **Replace the import and the client**
 
-Change the code that imports and creates your client. Use `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`) in place of `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`). A cURL request needs a new URL, new headers, and a new body. The following code creates the client for Claude Models on Google Cloud (Anthropic managed) that you use today:
+Change the code that imports and creates your client. Use `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`; rust: `vertex::Client`) in place of `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`; rust: `google_cloud::Client`). A cURL request needs a new URL, new headers, and a new body. The following code creates the client for Claude Models on Google Cloud (Anthropic managed) that you use today:
 
 ```bash cURL
 curl "https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/workspaces/$ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID/invoke/v1/messages" \
@@ -623,6 +656,12 @@ $client = new Client();
 require "anthropic"
 
 client = Anthropic::GoogleCloudClient.new
+```
+
+```rust Rust
+use anthropic::platforms::google_cloud;
+
+let client = google_cloud::Client::from_env()?;
 ```
 
 The following code creates the client for Claude Models on Google Cloud (Google managed). It uses the global endpoint. For the other endpoint types, see [Global, multi-region, and regional endpoints](google-managed.md#global-multi-region-and-regional-endpoints).
@@ -722,6 +761,15 @@ client = Anthropic::VertexClient.new(
   region: "global",
   project_id: "MY_PROJECT_ID"
 )
+```
+
+```rust Rust
+use anthropic::platforms::vertex;
+
+let client = vertex::ClientBuilder::from_env()
+    .region("global")
+    .project("MY_PROJECT_ID")
+    .build()?;
 ```
 
 This code passes your project ID and a region when it creates the client. Replace `MY_PROJECT_ID` with your project ID. The Messages API calls that you make with the client stay as they are. The exceptions are the model IDs and features in the next step.

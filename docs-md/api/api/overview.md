@@ -190,7 +190,7 @@ Agents, Sessions, and Environments endpoints
 
 **Client SDKs**
 
-Python, TypeScript, C#, Go, Java, PHP, and Ruby
+Python, TypeScript, C#, Go, Java, PHP, Ruby, and Rust (in beta)
 
 **Rate limits**
 

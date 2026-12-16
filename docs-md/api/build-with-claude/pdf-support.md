@@ -330,6 +330,19 @@ message = anthropic.messages.create(
 puts(message.content)
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
+let question = MessageParam::user([
+    DocumentBlockParam::from_pdf_url(pdf_url).into(),
+    ContentBlockParam::text("What are the key findings in this document?"),
+]);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let message = client.messages().create(params).await?;
+println!("{:#?}", message.content);
+```
+
 The response returns Claude’s analysis as text blocks in `content`, with token consumption in `usage`:
 
 ```json Output
@@ -699,6 +712,30 @@ message = anthropic.messages.create(
 puts(message.content)
 ```
 
+```rust Rust
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    let client = anthropic::Client::from_env()?;
+
+    // First, load the PDF
+    let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
+    let pdf_data = reqwest::get(pdf_url).await?.bytes().await?;
+
+    // Alternative: Load from a local file
+    // let pdf_data = tokio::fs::read("document.pdf").await?;
+
+    // Send to Claude using base64 encoding
+    let question = MessageParam::user([
+        DocumentBlockParam::from_pdf_bytes(pdf_data).into(),
+        ContentBlockParam::text("What are the key findings in this document?"),
+    ]);
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let message = client.messages().create(params).await?;
+    println!("{:#?}", message.content);
+    Ok(())
+}
+```
+
 #### Option 3: Files API
 
 For PDFs you’ll use repeatedly, or when you want to avoid encoding overhead, use the [Files API](files.md):
@@ -1001,6 +1038,25 @@ message = anthropic.messages.create(
 )
 
 puts(message.content)
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+// Upload the PDF file
+let upload = Upload::from_path("/path/to/document.pdf")
+    .await?
+    .content_type("application/pdf");
+let file = client.files().upload(upload).await?;
+
+// Use the uploaded file in a message
+let question = MessageParam::user([
+    DocumentBlockParam::from_file_id(&file.id).into(),
+    ContentBlockParam::text("What are the key findings in this document?"),
+]);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let message = client.messages().create(params).await?;
+println!("{:#?}", message.content);
 ```
 
 ### How PDF support works
@@ -1379,6 +1435,27 @@ message = anthropic.messages.create(
 )
 
 puts(message.content)
+```
+
+```rust Rust
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    let client = anthropic::Client::from_env()?;
+
+    // First, load the PDF
+    let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
+    let pdf_data = reqwest::get(pdf_url).await?.bytes().await?;
+
+    // Create a message with the cached document
+    let document =
+        DocumentBlockParam::from_pdf_bytes(pdf_data).cache_control(CacheControl::ephemeral());
+    let prompt = "Which model has the highest human preference win rates across each use-case?";
+    let question = MessageParam::user([document.into(), ContentBlockParam::text(prompt)]);
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let message = client.messages().create(params).await?;
+    println!("{:#?}", message.content);
+    Ok(())
+}
 ```
 
 #### Process document batches
@@ -1967,6 +2044,44 @@ message_batch = anthropic.messages.batches.create(
 )
 
 puts(message_batch)
+```
+
+```rust Rust
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    let client = anthropic::Client::from_env()?;
+
+    // First, load the PDF
+    let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
+    let pdf_data = reqwest::get(pdf_url).await?.bytes().await?;
+
+    // Create a batch of requests that use the document
+    let prompts = [
+        (
+            "my-first-request",
+            "Which model has the highest human preference win rates across each use-case?",
+        ),
+        (
+            "my-second-request",
+            "Extract 5 key insights from this document.",
+        ),
+    ];
+    let requests = prompts.map(|(custom_id, prompt)| {
+        let question = MessageParam::user([
+            DocumentBlockParam::from_pdf_bytes(&pdf_data).into(),
+            ContentBlockParam::text(prompt),
+        ]);
+        let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024);
+        BatchCreateRequest::builder()
+            .custom_id(custom_id)
+            .params(params)
+            .build()
+    });
+
+    let message_batch = client.messages().batches().create(requests).await?;
+    println!("{message_batch:#?}");
+    Ok(())
+}
 ```
 
 Batches process asynchronously. To check progress and retrieve results once processing ends, see [Batch processing](batch-processing.md).

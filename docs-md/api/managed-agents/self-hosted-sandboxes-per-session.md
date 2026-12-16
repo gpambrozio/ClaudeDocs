@@ -130,7 +130,7 @@ Install `ant` and set `ant beta:worker run` as the entrypoint. When a sandbox st
 
 ```dockerfile
 FROM your-base-image
-ARG ANT_VERSION=2.20.0
+ARG ANT_VERSION=2.21.0
 ARG TARGETARCH
 RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
     curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \
@@ -378,6 +378,8 @@ The PHP SDK does not have a helper that polls for work. To claim work from your 
 
 The Ruby SDK does not have a helper that polls for work. To claim work from your own code, call the [Environments Work endpoints](../api/beta/environments/work.md) to poll for an item and acknowledge it.
 
+The Rust SDK does not have a helper that polls for work. To claim work from your own code, call the [Environments Work endpoints](../api/beta/environments/work.md) to poll for an item and acknowledge it.
+
 ## Run the SDK worker inside the sandbox
 
 Replace the `ant beta:worker run` entrypoint with an SDK entrypoint when the sandbox must [serve custom tools](self-hosted-sandboxes-custom-tools.md) or use [non-default memory sync settings](self-hosted-sandboxes-memory.md#configure-sync). The entrypoint constructs `EnvironmentWorker` and calls `handle_item()` (typescript: `handleItem()`; go: `HandleItem()`), which reads the same `ANTHROPIC_*` variables that the spawn script forwards. The client needs no credential of its own, because the worker authenticates with the [work item’s secret](self-hosted-sandboxes-per-session.md#forward-the-work-items-secret).
@@ -469,6 +471,8 @@ The Java SDK does not have `EnvironmentWorker`.
 The PHP SDK does not have `EnvironmentWorker`.
 
 The Ruby SDK does not have `EnvironmentWorker`.
+
+The Rust SDK does not have `EnvironmentWorker`.
 
 ## Stage files for a session
 
@@ -562,6 +566,15 @@ session = client.beta.sessions.create(
   environment_id: environment.id,
   metadata: {input_file: "s3://my-bucket/data.csv"}
 )
+```
+
+```rust Rust
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .metadata([("input_file", "s3://my-bucket/data.csv")])
+    .build();
+let session = client.beta().sessions().create(params).await?;
 ```
 
 ## Next steps

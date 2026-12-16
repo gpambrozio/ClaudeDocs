@@ -218,6 +218,22 @@ message.content.each do |block|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user(
+    "Analyze the trade-offs between microservices and monolithic architectures",
+);
+let params = MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 4096)
+    .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+let response = client.messages().create(params).await?;
+
+if let Some(stop_reason) = &response.stop_reason {
+    println!("Stop reason: {stop_reason}");
+}
+println!("{}", response.text());
+```
+
 ## Thinking runs by default
 
 On Claude Sonnet 5.5, a request with no `thinking` field runs with [adaptive thinking](../../build-with-claude/thinking.md), as does `thinking: {"type": "adaptive"}`. On Claude Sonnet 4.6 and earlier models and on Claude Haiku 4.5, that request ran without thinking. To keep running without up-front thinking, see [Turn off up-front thinking](migration-guide.md#turn-off-up-front-thinking).
@@ -357,6 +373,17 @@ client.messages.create(
 )
 ```
 
+```rust Rust
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeSonnet5)
+    .max_tokens(16_000)
+    .thinking(ThinkingConfigParam::disabled())
+    .output_config(OutputConfig::new().effort(EffortLevel::XHigh))
+    .messages([MessageParam::user("...")])
+    .build();
+client.messages().create(params).await?;
+```
+
 After (Claude Sonnet 5.5):
 
 ```bash cURL
@@ -461,6 +488,17 @@ client.messages.create(
   output_config: { effort: Anthropic::OutputConfig::Effort::HIGH },
   messages: [{ role: "user", content: "..." }]
 )
+```
+
+```rust Rust
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeSonnet5_5)
+    .max_tokens(16_000)
+    .thinking(ThinkingConfigParam::between_tools())
+    .output_config(OutputConfig::new().effort(EffortLevel::High))
+    .messages([MessageParam::user("...")])
+    .build();
+client.messages().create(params).await?;
 ```
 
 ## Migration checklist by starting model
@@ -656,6 +694,17 @@ client.messages.create(
 )
 ```
 
+```rust Rust
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeSonnet5)
+    .max_tokens(1024)
+    .tools(tools)
+    .tool_choice(ToolChoice::tool("get_weather"))
+    .messages([MessageParam::user("What's the weather in Paris?")])
+    .build();
+client.messages().create(params).await?;
+```
+
 After (Claude Sonnet 5.5):
 
 ```bash cURL
@@ -834,6 +883,19 @@ client.messages.create(
     { role: "user", content: "What's the weather in Paris? Use the get_weather tool." }
   ]
 )
+```
+
+```rust Rust
+let question = MessageParam::user("What's the weather in Paris? Use the get_weather tool.");
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeSonnet5_5)
+    .max_tokens(1024)
+    // strict tool use: every call matches the tool's input_schema
+    .tools(tools.map(|tool| tool.strict(true)))
+    .tool_choice(ToolChoice::auto())
+    .messages([question])
+    .build();
+client.messages().create(params).await?;
 ```
 
 The example marks every tool in the list strict. A request can have at most 20 strict tools, and the MCP, computer use, and browser use toolset entries don’t accept `strict`. In a longer tools list, mark only the tools that need it.
@@ -1031,6 +1093,16 @@ message = client.messages.create(
 )
 ```
 
+```rust Rust
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeSonnet4_6)
+    .max_tokens(16_000)
+    .thinking(ThinkingConfigParam::enabled(10_000))
+    .messages([MessageParam::user("...")])
+    .build();
+client.messages().create(params).await?;
+```
+
 After (Claude Sonnet 5.5):
 
 ```bash cURL
@@ -1168,6 +1240,17 @@ message = client.messages.create(
     { role: "user", content: "..." }
   ]
 )
+```
+
+```rust Rust
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeSonnet5_5)
+    .max_tokens(16_000)
+    .thinking(ThinkingConfigParam::adaptive())
+    .output_config(OutputConfig::new().effort(EffortLevel::High)) // or Max, XHigh, Medium, Low
+    .messages([MessageParam::user("...")])
+    .build();
+client.messages().create(params).await?;
 ```
 
 **Sampling parameters return an error.** Remove `temperature`, `top_p`, and `top_k`.

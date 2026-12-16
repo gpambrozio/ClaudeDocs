@@ -174,6 +174,15 @@ file_id = file.id
 puts file_id
 ```
 
+```rust Rust
+let upload = Upload::from_path("/path/to/document.pdf")
+    .await?
+    .content_type("application/pdf");
+let uploaded = client.files().upload(upload).await?;
+let file_id = uploaded.id;
+println!("{file_id}");
+```
+
 The response from uploading a file includes:
 
 ```json Response
@@ -404,6 +413,16 @@ response = client.messages.create(
 )
 
 puts response
+```
+
+```rust Rust
+let question = MessageParam::user([
+    ContentBlockParam::text("Please summarize this document for me."),
+    DocumentBlockParam::from_file_id(&file_id).into(),
+]);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let response = client.messages().create(params).await?;
+println!("{response:#?}");
 ```
 
 ### File types and content blocks
@@ -725,6 +744,23 @@ message.content.each do |block|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+// Read the text file
+let text_content = tokio::fs::read_to_string("document.txt").await?;
+
+let question = MessageParam::user(indoc::formatdoc! {"
+    Here's the document content:
+
+    {text_content}
+
+    Please summarize this document."});
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let response = client.messages().create(params).await?;
+println!("{}", response.text());
+```
+
 For .docx files containing images, convert them to PDF format first, then use [PDF support](pdf-support.md) to take advantage of the built-in image parsing. This allows using citations from the PDF document.
 
 ### Managing files
@@ -798,6 +834,13 @@ files = client.files.list
 puts files
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let files = client.files().list(FileListParams::new()).await?;
+println!("{files:#?}");
+```
+
 To check a known set of files in one request instead of paging, pass up to 100 file IDs as `ids[]` query parameters. An `ids[]` request differs from a paged list in three ways:
 
 * You can’t combine `ids[]` with `page` or `limit`.
@@ -858,6 +901,11 @@ file = client.files.retrieve_metadata(file_id)
 puts file
 ```
 
+```rust Rust
+let file = client.files().retrieve_metadata(&file_id).await?;
+println!("{file:#?}");
+```
+
 #### Delete a file
 
 Delete a file from your workspace:
@@ -901,6 +949,10 @@ $client->files->delete($fileId);
 
 ```ruby Ruby
 client.files.delete(file_id)
+```
+
+```rust Rust
+client.files().delete(&file_id).await?;
 ```
 
 ### Downloading a file
@@ -977,6 +1029,12 @@ file_content = client.files.download(file_id)
 IO.copy_stream(file_content, "downloaded_file.txt")
 ```
 
+```rust Rust
+let file_content = client.files().download(&file_id).await?;
+
+file_content.save_to("downloaded_file.txt").await?;
+```
+
 A file is downloadable only when its metadata shows `"downloadable": true`, which is the case for files created by skills or the code execution tool. Downloading a file you uploaded returns a 400 error.
 
 On the Claude API, supported image, video, and audio files that Claude produces with the code execution tool, including files created by skills, carry signed C2PA Content Credentials when you download them. See [Content Credentials on generated files](../agents-and-tools/tool-use/code-execution-tool.md#content-credentials-on-generated-files) for what the credential contains and how to verify it.
@@ -1044,7 +1102,7 @@ The Files API is out of beta and needs no beta header. Migrating off `files-api-
 
 To migrate:
 
-1. **Remove the beta header.** Drop `anthropic-beta: files-api-2025-04-14` from your requests. With the SDK, call `client.files` (csharp, go: `client.Files`; java: `client.files()`; php: `$client->files`) instead of `client.beta.files` (csharp, go: `client.Beta.Files`; java: `client.beta().files()`; php: `$client->beta->files`); keeping `client.beta.files` (csharp, go: `client.Beta.Files`; java: `client.beta().files()`; php: `$client->beta->files`) works only on the [SDK releases that no longer send the header](files.md#sdk-beta-namespace). Earlier releases send it from `client.beta.files` (csharp, go: `client.Beta.Files`; java: `client.beta().files()`; php: `$client->beta->files`) even when you pass no beta names.
+1. **Remove the beta header.** Drop `anthropic-beta: files-api-2025-04-14` from your requests. With the SDK, call `client.files` (csharp, go: `client.Files`; java, rust: `client.files()`; php: `$client->files`) instead of `client.beta.files` (csharp, go: `client.Beta.Files`; java, rust: `client.beta().files()`; php: `$client->beta->files`); keeping `client.beta.files` (csharp, go: `client.Beta.Files`; java, rust: `client.beta().files()`; php: `$client->beta->files`) works only on the [SDK releases that no longer send the header](files.md#sdk-beta-namespace). Earlier releases send it from `client.beta.files` (csharp, go: `client.Beta.Files`; java, rust: `client.beta().files()`; php: `$client->beta->files`) even when you pass no beta names.
 2. **Update pagination.** Replace `after_id`/`before_id` loops with the `page`/`next_page` cursor, or use the SDK auto-pagination helpers shown in [Managing files](files.md#managing-files).
 3. **Read `expires_at`.** The field appears only without the header; `null` means the file has no expiration (see [File expiration](files.md#file-expiration)).
 
@@ -1068,6 +1126,7 @@ The table also gives each SDK’s namespace names and where the beta namespace t
 | Java | `client.files()` | `client.beta().files()` | 2.59.0 | `.addBeta()` |
 | PHP | `$client->files` | `$client->beta->files` (classes in `Anthropic\Beta`) | 0.45.0 | `betas` |
 | Ruby | `client.files` | `client.beta.files` | 1.67.0 | `betas` |
+| Rust | `client.files()` | `client.beta().files()` | 0.1.0, the first release | `.add_beta()` |
 
 For a Files feature that’s in beta, use the beta namespace and pass the feature’s beta as the table shows. For example, under a Managed Agents beta header, `scope_id` limits a file list to the files of one session. To use `scope_id`, see [Listing and downloading session files](../managed-agents/files.md#listing-and-downloading-session-files).
 

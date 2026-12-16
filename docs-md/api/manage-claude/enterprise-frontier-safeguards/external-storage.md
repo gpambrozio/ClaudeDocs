@@ -134,6 +134,20 @@ The SDK sends your credential and the `anthropic-version` header for you. On the
 
 When the API refuses a request, the SDK call fails with an error whose text holds the whole response body. Look there for `error.details.error_code`.
 
+**Rust**
+
+Turn on the SDK’s Admin API methods with `cargo add anthropic --features admin`.
+
+Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../api-keys.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
+
+Set `ANTHROPIC_AUTH_TOKEN` to the token or `ANTHROPIC_API_KEY` to the key. Set only one: with both set, the SDK sends the key. The token is short-lived: if a request returns a 401 error, get a new one.
+
+The SDK sends your credential and the `anthropic-version` header for you. On the External Storage requests, it also sends `anthropic-beta: efs-2026-10-01`. On workspace requests that set `inference_data_privacy`, it doesn’t, so pass `efs-2026-10-01` to the SDK yourself, as the attach and detach examples show.
+
+When the API refuses a request, the SDK call fails with an error whose text holds the whole response body. Look there for `error.details.error_code`.
+
+In Rust, the error’s text doesn’t hold the body, so call `error_code()` on the API error instead. [Catch errors by kind](../../api/handle-errors.md#catch-errors-by-kind) shows how.
+
 ## Register your bucket
 
 You can register your bucket before you create it. The Claude Console uses the details that you register to fill in [your setup file](external-storage.md#get-the-setup-file).
@@ -295,6 +309,26 @@ storage = client.beta.organization.external_storage.create(
 
 puts "id: #{storage.id}"
 puts "status: #{storage.status.type}"
+```
+
+```rust Rust
+use anthropic::types::beta::organization::external_storage::{
+    BetaAwsExternalStorageConfigParam, ExternalStorageCreateParams,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let config = BetaAwsExternalStorageConfigParam::builder()
+    .account_id("111122223333")
+    .bucket_name("acme-claude-retention")
+    .region("us-east-1")
+    .build();
+let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
+let external_storage = client.beta().organization().external_storage();
+let storage = external_storage.create(params).await?;
+
+println!("id: {}", storage.id);
+println!("status: {}", storage.status.kind());
 ```
 
 `provider_config` identifies your bucket. Before you send the request, check each field against its constraint:
@@ -489,7 +523,7 @@ This step covers the seven IAM roles that give Anthropic access to your bucket. 
 | `maintenance` | Reads and writes objects under `slab/`, `media/`, and `slab-manifest/`, and adds delete markers to them. Reads the inventory reports under `inventory/` and the bucket’s configuration. Lists `slab/`, `media/`, `slab-manifest/`, and `inventory/`. Can list unfinished multipart uploads anywhere in the bucket. It never removes an object version. | `kms:GenerateDataKey` and `kms:Decrypt` |
 | `media-erasure` | Lists `media/` and permanently deletes object versions under it, and nothing else. | Nothing |
 | `verify` | Writes, reads, and deletes test objects and their versions under `verify/`, and lists object versions there. Reads the bucket’s configuration. Can read the inventory report manifests under `inventory/`, and list `inventory/`. | `kms:GenerateDataKey`, `kms:Decrypt`, and `kms:DescribeKey` |
-| `transcripts` | Writes Transcripts under `transcripts/`. Lists and permanently deletes their versions. It can’t read a Transcript. | `kms:GenerateDataKey` and `kms:Decrypt` |
+| `transcripts` | Writes Transcripts under `transcripts/`. Can list and permanently delete their versions. It can’t read a Transcript. | `kms:GenerateDataKey` and `kms:Decrypt` |
 | `review` | Writes, reads, and lists Safety Cases under `review-cases/`. Writes summaries and Safety Notices under `review-summaries/` and `review-notices/`. Reads and lists your team’s responses under `review-responses/`. Can permanently delete cases, summaries, and Safety Notices. It can’t read a Transcript, or write, change, or delete a response. | `kms:GenerateDataKey` and `kms:Decrypt` |
 
 Each role trusts only roles in Anthropic’s AWS account, `804820989669`, whose names start with `anthropic-storage-broker-` (for the review role, `anthropic-review-broker-`). The caller must be in Anthropic’s AWS organization. Each role also requires your external ID and a source identity from that role’s permitted set. Your setup file has each role’s full policy.
@@ -631,6 +665,17 @@ client = Anthropic::Client.new
 storage = client.beta.organization.external_storage.activate("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
 puts "status: #{storage.status.type}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let external_storage = client.beta().organization().external_storage();
+let storage = external_storage
+    .activate("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+    .await?;
+
+println!("status: {}", storage.status.kind());
 ```
 
 Anthropic checks your bucket, its KMS key, and the roles for Sealed Safety Data while the request runs. If everything passes, the status becomes `available` and your bucket is ready to attach. If a check fails, see [Troubleshooting on Manage customer-owned storage](external-storage-manage.md#api-troubleshooting).
@@ -847,6 +892,35 @@ workspace = client.beta.organization.workspaces.update(
 )
 
 puts "safeguards_storage: #{workspace.inference_data_privacy&.safeguards_storage&.type}"
+```
+
+```rust Rust
+use anthropic::types::beta::{
+    AnthropicBeta,
+    organization::workspaces::{
+        BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+        BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+    },
+};
+
+let client = anthropic::Client::from_env()?;
+
+let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
+let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
+let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+    .safeguards_storage(storage)
+    .human_review(review);
+let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+    .inference_data_privacy(privacy)
+    .add_beta(AnthropicBeta::Efs2026_10_01);
+let workspaces = client.beta().organization().workspaces();
+let workspace = workspaces.update(params).await?;
+
+if let Some(privacy) = workspace.inference_data_privacy
+    && let Some(storage) = privacy.safeguards_storage
+{
+    println!("safeguards_storage: {}", storage.kind());
+}
 ```
 
 When the request succeeds, your bucket’s status becomes `active`. The example request also sets `inference_data_privacy.human_review` to type `disabled`, because in the Admin API an attach alone doesn’t turn [Anthropic Human Review](human-review-and-access-transparency.md#turn-off-anthropic-human-review) off. With Enterprise Frontier Safeguards (EFS), Anthropic Human Review is always off and your own team reviews the workspace’s [Safety Cases](flagged-cases.md).
@@ -1168,6 +1242,20 @@ The SDK sends your credential and the `anthropic-version` header for you. On the
 
 When the API refuses a request, the SDK call fails with an error whose text holds the whole response body. Look there for `error.details.error_code`.
 
+**Rust**
+
+Turn on the SDK’s Admin API methods with `cargo add anthropic --features admin`.
+
+Use one credential for every request on this page. Use an [OAuth bearer token](../admin-api.md#oauth-bearer-token) with the `org:admin` scope. Or use a personal key or service account key that isn’t scoped to a workspace (see [Key types](../api-keys.md#key-types)). Either way, the account must have the admin role. Don’t use an Admin API key: it can’t attach or detach storage.
+
+Set `ANTHROPIC_AUTH_TOKEN` to the token or `ANTHROPIC_API_KEY` to the key. Set only one: with both set, the SDK sends the key. The token is short-lived: if a request returns a 401 error, get a new one.
+
+The SDK sends your credential and the `anthropic-version` header for you. On the External Storage requests, it also sends `anthropic-beta: efs-2026-10-01`. On workspace requests that set `inference_data_privacy`, it doesn’t, so pass `efs-2026-10-01` to the SDK yourself, as the attach and detach examples show.
+
+When the API refuses a request, the SDK call fails with an error whose text holds the whole response body. Look there for `error.details.error_code`.
+
+In Rust, the error’s text doesn’t hold the body, so call `error_code()` on the API error instead. [Catch errors by kind](../../api/handle-errors.md#catch-errors-by-kind) shows how.
+
 ## 1. Check your Google Cloud organization policies
 
 In this step, you make sure that your Google Cloud organization’s policies let the setup file create its resources and give Anthropic access to your bucket.
@@ -1393,6 +1481,26 @@ puts "id: #{storage.id}"
 puts "status: #{storage.status.type}"
 ```
 
+```rust Rust
+use anthropic::types::beta::organization::external_storage::{
+    BetaGcpExternalStorageConfigParam, ExternalStorageCreateParams,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let config = BetaGcpExternalStorageConfigParam::builder()
+    .project_number("123456789012")
+    .bucket_name("acme-claude-retention")
+    .region("us-east5")
+    .build();
+let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
+let external_storage = client.beta().organization().external_storage();
+let storage = external_storage.create(params).await?;
+
+println!("id: {}", storage.id);
+println!("status: {}", storage.status.kind());
+```
+
 Set these fields in `provider_config`:
 
 * `type`: `gcp`.
@@ -1568,6 +1676,17 @@ storage = client.beta.organization.external_storage.activate("estrg_01SDCCSbTxrX
 puts "status: #{storage.status.type}"
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let external_storage = client.beta().organization().external_storage();
+let storage = external_storage
+    .activate("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+    .await?;
+
+println!("status: {}", storage.status.kind());
+```
+
 If every check passes, the status becomes `available`. **Test setup** in the Claude Console sends the same request.
 
 If a check fails, the request returns a 400 error with `error.details.error_code` set to `storage_verification_failed`. Do what each `message` in `error.details.failed_checks` says. If you apply again, wait 10 minutes. Then, send the request again. If a `message` says to create new External Storage, activate the new one instead. For common failures, see [If an apply or Test setup fails](external-storage.md#if-an-apply-fails) and [Update a bucket from an earlier setup file](external-storage.md#update-a-bucket). [Troubleshooting for the Admin API](external-storage-manage.md#api-troubleshooting) covers `grant_required` and other errors.
@@ -1691,6 +1810,17 @@ client = Anthropic::Client.new
 deleted = client.beta.organization.external_storage.delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
 puts "id: #{deleted.id}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let external_storage = client.beta().organization().external_storage();
+let deleted = external_storage
+    .delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+    .await?;
+
+println!("id: {}", deleted.external_storage_id);
 ```
 
 If the delete fails, check `error.details.error_code`:
@@ -1916,6 +2046,35 @@ workspace = client.beta.organization.workspaces.update(
 puts "safeguards_storage: #{workspace.inference_data_privacy&.safeguards_storage&.type}"
 ```
 
+```rust Rust
+use anthropic::types::beta::{
+    AnthropicBeta,
+    organization::workspaces::{
+        BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+        BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+    },
+};
+
+let client = anthropic::Client::from_env()?;
+
+let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
+let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
+let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+    .safeguards_storage(storage)
+    .human_review(review);
+let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+    .inference_data_privacy(privacy)
+    .add_beta(AnthropicBeta::Efs2026_10_01);
+let workspaces = client.beta().organization().workspaces();
+let workspace = workspaces.update(params).await?;
+
+if let Some(privacy) = workspace.inference_data_privacy
+    && let Some(storage) = privacy.safeguards_storage
+{
+    println!("safeguards_storage: {}", storage.kind());
+}
+```
+
 Your bucket’s status becomes `active`. The example also sets `inference_data_privacy.human_review` to type `disabled`, because an attach alone doesn’t turn [Anthropic Human Review](human-review-and-access-transparency.md#turn-off-anthropic-human-review) off.
 
 To send Transcripts and Safety Cases to your bucket, also set `inference_data_privacy.transcripts_storage` to type `external` with the same `id` in the same request. This field is the Claude Console’s **Safety Case and Transcript storage**.
@@ -2041,6 +2200,17 @@ client = Anthropic::Client.new
 storage = client.beta.organization.external_storage.retrieve("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
 puts "status: #{storage.status.type}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let external_storage = client.beta().organization().external_storage();
+let storage = external_storage
+    .retrieve("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+    .await?;
+
+println!("status: {}", storage.status.kind());
 ```
 
 To list all your buckets, call `GET /v1/organizations/external_storage`. Results come newest first, 20 per page, or up to 1,000 per page if you pass `?limit=`. To get the next page, pass the response’s `next_page` as `?page=`.
@@ -2261,6 +2431,35 @@ Without the file, Terraform plans to destroy everything still in the state, and 
    )
 
    puts "safeguards_storage: #{workspace.inference_data_privacy&.safeguards_storage&.type}"
+   ```
+
+   ```rust Rust
+   use anthropic::types::beta::{
+       AnthropicBeta,
+       organization::workspaces::{
+           BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+           BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+       },
+   };
+
+   let client = anthropic::Client::from_env()?;
+
+   let storage = BetaStorageMemberParam::internal();
+   let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
+   let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+       .safeguards_storage(storage)
+       .human_review(review);
+   let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+       .inference_data_privacy(privacy)
+       .add_beta(AnthropicBeta::Efs2026_10_01);
+   let workspaces = client.beta().organization().workspaces();
+   let workspace = workspaces.update(params).await?;
+
+   if let Some(privacy) = workspace.inference_data_privacy
+       && let Some(storage) = privacy.safeguards_storage
+   {
+       println!("safeguards_storage: {}", storage.kind());
+   }
    ```
 
    After the last detach, your bucket’s status becomes `draining`.

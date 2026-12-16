@@ -160,6 +160,18 @@ message = client.messages.create(
 puts message
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = MessageCreateParams::new(
+    Model::ClaudeOpus5_5,
+    [MessageParam::user("Hello, Claude")],
+    1024, // max_tokens
+);
+let message = client.messages().create(params).await?;
+println!("{message:#?}");
+```
+
 ```json Output
 {
   "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
@@ -323,6 +335,19 @@ message = client.messages.create(
   ]
 )
 puts message
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let messages = [
+    MessageParam::user("Hello, Claude"),
+    MessageParam::assistant("Hello!"),
+    MessageParam::user("Can you describe LLMs to me?"),
+];
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024);
+let message = client.messages().create(params).await?;
+println!("{message:#?}");
 ```
 
 ```json Output
@@ -505,6 +530,18 @@ message = client.messages.create(
   ]
 )
 puts message
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let messages = [
+    MessageParam::user("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"),
+    MessageParam::assistant("The answer is ("),
+];
+let params = MessageCreateParams::new(Model::ClaudeOpus4_5_20251101, messages, 1);
+let message = client.messages().create(params).await?;
+println!("{message:#?}");
 ```
 
 ```json Output
@@ -745,6 +782,25 @@ text_block = message.content.find { |block| block.is_a?(Anthropic::Models::TextB
 answer = text_block&.text&.strip
 raise "Unexpected answer: #{answer.inspect}" unless %w[A B C].include?(answer)
 puts answer
+```
+
+```rust Rust
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    let client = anthropic::Client::from_env()?;
+
+    let question =
+        MessageParam::user("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae");
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+        .system("Answer with only the letter of the correct option.");
+    let message = client.messages().create(params).await?;
+
+    match message.text().trim() {
+        answer @ ("A" | "B" | "C") => println!("{answer}"),
+        answer => anyhow::bail!("Unexpected answer: {answer}"),
+    }
+    Ok(())
+}
 ```
 
 The API returns the following response. With the SDK, the example prints only the answer, `C`.
@@ -1291,6 +1347,39 @@ message_from_url = client.messages.create(
   ]
 )
 puts message_from_url
+```
+
+```rust Rust
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    use anthropic::types::messages::{
+        Base64ImageSourceMediaType, ContentBlockParam, ImageBlockParam, MessageCreateParams,
+        MessageParam, Model,
+    };
+
+    let client = anthropic::Client::from_env()?;
+    let image_url = "https://platform.claude.com/docs/images/vision-example.jpg";
+
+    // Option 1: base64-encoded image
+    let image_data = reqwest::get(image_url).await?.bytes().await?;
+    let question = MessageParam::user([
+        ImageBlockParam::from_bytes(image_data, Base64ImageSourceMediaType::Jpeg).into(),
+        ContentBlockParam::text("What is in the above image?"),
+    ]);
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let message = client.messages().create(params).await?;
+    println!("{message:#?}");
+
+    // Option 2: URL-referenced image
+    let question = MessageParam::user([
+        ImageBlockParam::from_url(image_url).into(),
+        ContentBlockParam::text("What is in the above image?"),
+    ]);
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let message_from_url = client.messages().create(params).await?;
+    println!("{message_from_url:#?}");
+    Ok(())
+}
 ```
 
 ```json Output

@@ -233,6 +233,17 @@ message = client.messages.create(
 puts message.content
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("How do I sort a list of dictionaries by key?");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+    .system("You are a helpful coding assistant specializing in Python.");
+let message = client.messages().create(params).await?;
+
+println!("{:#?}", message.content);
+```
+
 ### Long context prompting
 
 When working with large documents or data-rich inputs (20k+ tokens), structure your prompt carefully to get the best results:
@@ -707,6 +718,16 @@ client.messages.create(
 )
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+// Before: extended thinking with a manual budget
+let question = MessageParam::user("...");
+let params = MessageCreateParams::new(Model::ClaudeOpus4_6, [question], 16_000)
+    .thinking(ThinkingConfigEnabled::new(10_000)); // budget_tokens
+client.messages().create(params).await?;
+```
+
 The following request uses adaptive thinking. It differs from the first request in three fields:
 
 * **`model`:** The steps don’t change the model, but this request moves to the latest Opus model. To stay on Claude Opus 4.6, which also supports adaptive thinking, keep your `model` value.
@@ -848,6 +869,17 @@ client.messages.create(
   output_config: { effort: "high" },
   messages: [{ role: "user", content: "..." }]
 )
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+// After: adaptive thinking with effort
+let question = MessageParam::user("...");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+    .thinking(ThinkingConfigAdaptive::new())
+    .output_config(OutputConfig::new().effort(EffortLevel::High));
+client.messages().create(params).await?;
 ```
 
 If you are not using extended thinking, you don’t need to add a `thinking` parameter. On Claude Opus 4.6 through Claude Opus 4.8 and Claude Sonnet 4.6, thinking is off when you omit the `thinking` parameter. On Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, and Claude Haiku 5.5, thinking is on by default when you omit the `thinking` parameter, so a response can begin with `thinking` blocks. Select content blocks by `type` rather than by position, and leave room in `max_tokens` for thinking. On Claude Opus 5 and Claude Haiku 5.5, you can disable it only at effort `high` or lower. On Claude Sonnet 5.5, the lowest thinking setting is `between_tools`, accepted at effort `high` or lower. On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, and Claude Opus 5.5, thinking is always on, regardless of whether you set the `thinking` parameter.

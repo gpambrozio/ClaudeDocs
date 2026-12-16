@@ -84,6 +84,7 @@ This table shows fixes for reasons the proxy can give:
 | `host is on the deny list` | Remove the host from the [`sandbox.network.deniedDomains` list](settings-reference.md#sandbox-network-denieddomains) or remove the `WebFetch(domain:...)` deny rule for the host |
 | `not in this command's allowed_domains` | In the auto permission mode, ask Claude to [rerun the command with the host in the command's `allowed_domains` parameter](sandbox-reference.md#per-command-allowed-domains-in-auto-mode) |
 | `only managed settings can add it` | An admin needs to add the host to managed settings |
+| `For AWS STS and IAM the sandbox signs only GetCallerIdentity, because other calls can return credentials it cannot mask` | To allow [other STS and IAM calls](https://code.claude.com/docs/en/settings-reference.md#sandbox-credentials-awspairs), add the STS or IAM host named in the message to the `injectHosts` list on the access key ID's [`sandbox.credentials.envVars` entry](settings-reference.md#sandbox-credentials-envvars). The list replaces the default of every allowed host, so include the other hosts the access key needs, such as `*.amazonaws.com`. If managed settings mask the access key ID, an admin needs to add the host |
 
 ### Sandboxed Git commands fail over SSH
 

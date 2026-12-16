@@ -37,7 +37,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.20.0
+VERSION=2.21.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -182,7 +182,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.20.0
+VERSION=2.21.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -497,7 +497,7 @@ java {
 }
 
 dependencies {
-    implementation("com.anthropic:anthropic-java:3.22.0")
+    implementation("com.anthropic:anthropic-java:3.23.0")
 }
 
 application {
@@ -523,7 +523,7 @@ Save this as `pom.xml`:
     <dependency>
       <groupId>com.anthropic</groupId>
       <artifactId>anthropic-java</artifactId>
-      <version>3.22.0</version>
+      <version>3.23.0</version>
     </dependency>
   </dependencies>
 </project>
@@ -673,6 +673,59 @@ end
 
 ```bash
 bundle exec ruby quickstart.rb
+```
+
+```text Output wrap
+Here are some effective search strategies to find the latest developments in renewable energy:
+
+## General Search Terms
+- "Renewable energy news 2025"
+- ...
+```
+
+**Rust**
+
+**Create a project and install the SDK**
+
+```bash
+cargo new claude-quickstart && cd claude-quickstart
+cargo add anthropic
+cargo add tokio --features macros,rt-multi-thread
+```
+
+**Create your code**
+
+Replace the contents of `src/main.rs`:
+
+```rust Rust
+use anthropic::{
+    Client,
+    types::messages::{MessageCreateParams, MessageParam, Model},
+};
+
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
+
+    let question = MessageParam::user(
+        "What should I search for to find the latest developments in renewable energy?",
+    );
+    let params = MessageCreateParams::new(
+        Model::ClaudeOpus5_5,
+        [question],
+        1000, // max_tokens
+    );
+    let message = client.messages().create(params).await?;
+
+    println!("{}", message.text());
+    Ok(())
+}
+```
+
+**Run your code**
+
+```bash
+cargo run
 ```
 
 ```text Output wrap

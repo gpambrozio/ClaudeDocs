@@ -287,6 +287,18 @@ message = client.messages.create(
 puts message.content.find { it.type == :text }.text
 ```
 
+```rust Rust
+// Reads ANTHROPIC_IDENTITY_TOKEN_FILE, ANTHROPIC_FEDERATION_RULE_ID,
+// ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_SERVICE_ACCOUNT_ID, and ANTHROPIC_WORKSPACE_ID
+// from the pod's environment.
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Hello, Claude");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let message = client.messages().create(params).await?;
+println!("{}", message.text());
+```
+
 ## Verify the setup
 
 A successful exchange returns an `access_token` starting with `sk-ant-oat01-` and an `expires_in` value in seconds. If the exchange fails with the opaque `401` `authentication_error` response (message `Authentication failed`), check the [authentication history page](https://platform.claude.com/keys/workload-identity?tab=history) in the Claude Console for the deny reason. Then see [Troubleshoot a failed exchange](../wif-reference.md#troubleshoot-a-failed-exchange). The most common Kubernetes-side cause is a JWKS key mismatch (for `inline` mode, refetch with `kubectl get --raw /openid/v1/jwks` and update the issuer).

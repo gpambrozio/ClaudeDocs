@@ -52,7 +52,7 @@ If your umask is stricter than `022`, the binaries lose their execute permission
 
 **Create the .env file**
 
-Compose reads the stack’s secrets from a `.env` file beside `docker-compose.yml`. Create the file:
+Compose reads the stack’s secrets from a `.env` file beside `docker-compose.yml`. If you have one from an earlier run, keep it and skip this command. Otherwise, create the file:
 
 ```bash
 (umask 077; set -C; cat > .env) <<EOF

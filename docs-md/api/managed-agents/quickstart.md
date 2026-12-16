@@ -90,7 +90,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.20.0
+VERSION=2.21.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -159,7 +159,7 @@ brew install anthropics/tap/ant
 For Linux environments, download the release binary directly.
 
 ```bash
-VERSION=2.20.0
+VERSION=2.21.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -206,7 +206,7 @@ npm install @anthropic-ai/sdk
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.22.0")
+implementation("com.anthropic:anthropic-java:3.23.0")
 ```
 
 **Maven**
@@ -215,7 +215,7 @@ implementation("com.anthropic:anthropic-java:3.22.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.22.0</version>
+    <version>3.23.0</version>
 </dependency>
 ```
 
@@ -241,6 +241,13 @@ bundle add anthropic
 
 ```bash
 composer require "anthropic-ai/sdk" "guzzlehttp/guzzle:^7"
+```
+
+**Rust**
+
+```bash
+cargo add anthropic
+cargo add tokio --features macros,rt-multi-thread
 ```
 
 ## Create your first session
@@ -536,6 +543,42 @@ puts "Agent ID: #{agent.id}, version: #{agent.version}"
 
 Save the returned `agent.id`. You’ll reference it in every session you create.
 
+```rust Rust
+use anthropic::types::beta::{
+    agents::{
+        AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
+        BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
+    },
+    environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
+    sessions::{
+        SessionCreateParams,
+        events::{
+            BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+            BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+        },
+    },
+};
+
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = anthropic::Client::from_env()?;
+
+    let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+        .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))
+        .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+    let params = AgentCreateParams::builder()
+        .name("Coding Assistant")
+        .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+        .system("You are a helpful coding assistant. Write clean, well-documented code.")
+        .add_tool(toolset)
+        .build();
+    let agent = client.beta().agents().create(params).await?;
+
+    println!("Agent ID: {}, version: {}", agent.id, agent.version);
+```
+
+Save the returned `agent.id`. You’ll reference it in every session you create.
+
 ```hcl Terraform
 terraform {
   required_providers {
@@ -741,6 +784,17 @@ puts "Environment ID: #{environment.id}"
 
 Save the returned `environment.id` too.
 
+```rust Rust
+let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
+let params = EnvironmentCreateParams::new("quickstart-env")
+    .config(BetaCloudConfigParams::new().networking(networking));
+let environment = client.beta().environments().create(params).await?;
+
+println!("Environment ID: {}", environment.id);
+```
+
+Save the returned `environment.id` too.
+
 ```hcl Terraform
 resource "anthropic_beta_environment" "quickstart_env" {
   name = "quickstart-env"
@@ -877,6 +931,17 @@ session = client.beta.sessions.create(
 )
 
 puts "Session ID: #{session.id}"
+```
+
+```rust Rust
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .title("Quickstart session")
+    .build();
+let session = client.beta().sessions().create(params).await?;
+
+println!("Session ID: {}", session.id);
 ```
 
 **Send a message and stream the response**
@@ -1128,6 +1193,39 @@ stream.each do |event|
     # ignore other event types
   end
 end
+```
+
+```rust Rust
+let events = client.beta().sessions().events();
+let mut stream = events.stream(&session.id).await?;
+
+// Send the user message after the stream opens
+let task = "Create a Python script that generates the first 20 Fibonacci numbers \
+            and saves them to fibonacci.txt";
+let params = EventSendParams::builder()
+    .session_id(&session.id)
+    .events([BetaManagedAgentsEventParams::user_message(task)])
+    .build();
+events.send(params).await?;
+
+// Process streaming events
+while let Some(event) = stream.try_next().await? {
+    match event {
+        Event::AgentMessage(event) => {
+            for block in event.content {
+                if let Block::Text(block) = block {
+                    print!("{}", block.text);
+                }
+            }
+        }
+        Event::AgentToolUse(event) => println!("\n[Using tool: {}]", event.name),
+        Event::SessionStatusIdle(_) => {
+            println!("\n\nAgent finished.");
+            break;
+        }
+        _ => {}
+    }
+}
 ```
 
 The agent writes a Python script, runs it in the sandbox, and verifies the output file was created. Your output looks similar to this:

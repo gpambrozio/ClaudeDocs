@@ -423,7 +423,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage \
           "provider_config": {
             "account_id": "111122223333",
             "bucket_name": "acme-safety-retention",
-            "region": "us-east-2",
+            "region": "us-east-1",
             "type": "aws"
           },
           "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
@@ -440,7 +440,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage \
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",

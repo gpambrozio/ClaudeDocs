@@ -194,6 +194,11 @@ model = Anthropic::Model::CLAUDE_FABLE_5_1 # Before
 model = Anthropic::Model::CLAUDE_FABLE_5_2 # After
 ```
 
+```rust Rust
+let model = Model::ClaudeFable5_1; // Before
+let model = Model::ClaudeFable5_2; // After
+```
+
 Then review these items:
 
 1. **Check whether your code edits history.** If your code builds the `messages` array itself, run the test in the migration guide’s [prefix check section](migration-guide.md#fable-5-2-preserved-thinking).

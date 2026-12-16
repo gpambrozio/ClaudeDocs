@@ -8,7 +8,7 @@ featureMetadata:
   topic:
     title: OpenTelemetry
     url: https://platform.claude.com/docs/en/manage-claude/opentelemetry
-  status: beta
+  status: stable
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -29,20 +29,18 @@ featureMetadata:
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
   supportedPlatforms:
-    Claude API: beta
-    Amazon Bedrock: beta
-    Amazon Bedrock (bedrock-runtime): beta
-    Claude Platform on AWS: beta
-    Claude Models on Google Cloud (Anthropic managed): beta
-    Claude Models on Google Cloud (Google managed): beta
-    Microsoft Foundry: beta
+    Claude API: stable
+    Amazon Bedrock: stable
+    Amazon Bedrock (bedrock-runtime): stable
+    Claude Platform on AWS: stable
+    Claude Models on Google Cloud (Anthropic managed): stable
+    Claude Models on Google Cloud (Google managed): stable
+    Microsoft Foundry: stable
 ---
 
 With OpenTelemetry, the Anthropic SDK can emit a span for each request that it sends and each tool use that the [tool runner](../../agents-and-tools/tool-use/tool-runner.md) runs. You can view these spans in your observability platform, nested in your own traces.
 
 The SDK emits spans in your application. Your application’s OpenTelemetry exporter sends them to your observability platform.
-
-During the beta, the SDK options and the span schema can change in ways that break your code, your queries, or your dashboards. For example, a new version of the SDK can rename a span, an attribute, an option, or an environment variable. Pin the SDK version in your dependencies to choose when you adopt the changes.
 
 ## 1. Install the SDK
 
@@ -103,7 +101,7 @@ Add the Anthropic SDK to your dependencies, or update it to at least the followi
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.22.0")
+implementation("com.anthropic:anthropic-java:3.23.0")
 ```
 
 **Maven**
@@ -112,7 +110,7 @@ implementation("com.anthropic:anthropic-java:3.22.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.22.0</version>
+    <version>3.23.0</version>
 </dependency>
 ```
 
@@ -148,6 +146,18 @@ If your application doesn’t use the OpenTelemetry SDK yet, install it with a c
 
 ```bash
 bundle add opentelemetry-sdk
+```
+
+**Rust**
+
+```bash
+cargo add anthropic --features opentelemetry-0_33
+```
+
+If your application doesn’t use the OpenTelemetry SDK yet, install it with a console exporter, which you use in the next step to print spans. The version has to match the one in the feature’s name:
+
+```bash
+cargo add opentelemetry@0.33 opentelemetry_sdk@0.33 opentelemetry-stdout@0.33
 ```
 
 ## 2. Register a tracer provider
@@ -382,26 +392,46 @@ message = client.messages.create(
 puts(message.content)
 ```
 
+```rust Rust
+use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+use opentelemetry::global;
+use opentelemetry_sdk::{propagation::TraceContextPropagator, trace::SdkTracerProvider};
+
+// Register a tracer provider that prints each span to the console.
+let provider = SdkTracerProvider::builder()
+    .with_simple_exporter(opentelemetry_stdout::SpanExporter::default())
+    .build();
+global::set_tracer_provider(provider);
+global::set_text_map_propagator(TraceContextPropagator::new());
+
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Hello, Claude");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let message = client.messages().create(params).await?;
+println!("{}", message.text());
+```
+
 The console shows one [`anthropic.messages.create`](../../api/opentelemetry/spans.md#anthropic-messages-create) span.
 
 ## 3. Send spans to your observability platform
 
-Replace the console exporter with an OTLP exporter that points to your observability platform. For the setup in your language, see the OpenTelemetry docs on [Python exporters](https://opentelemetry.io/docs/languages/python/exporters/), [TypeScript exporters](https://opentelemetry.io/docs/languages/js/exporters/), [.NET exporters](https://opentelemetry.io/docs/languages/dotnet/exporters/), [Go exporters](https://opentelemetry.io/docs/languages/go/exporters/), [Java SDK configuration](https://opentelemetry.io/docs/languages/java/configuration/), [PHP exporters](https://opentelemetry.io/docs/languages/php/exporters/), or [Ruby exporters](https://opentelemetry.io/docs/languages/ruby/exporters/).
+Replace the console exporter with an OTLP exporter that points to your observability platform. For the setup in your language, see the OpenTelemetry docs on [Python exporters](https://opentelemetry.io/docs/languages/python/exporters/), [TypeScript exporters](https://opentelemetry.io/docs/languages/js/exporters/), [.NET exporters](https://opentelemetry.io/docs/languages/dotnet/exporters/), [Go exporters](https://opentelemetry.io/docs/languages/go/exporters/), [Java SDK configuration](https://opentelemetry.io/docs/languages/java/configuration/), [PHP exporters](https://opentelemetry.io/docs/languages/php/exporters/), [Ruby exporters](https://opentelemetry.io/docs/languages/ruby/exporters/), or [Rust exporters](https://opentelemetry.io/docs/languages/rust/exporters/).
 
 ## 4. Configure the SDK
 
 Use the following options to decide what goes into your spans and where they are sent. You can set an option in your code or, if it has one, with the environment variable under its name.
 
-If you pass `open_telemetry` (typescript, java, php: `openTelemetry`; csharp: `OpenTelemetry`; go: `option.With…()`) to the client, it overrides that option’s environment variables as a whole, including nested keys. Any nested key that you leave out uses its default from the table, even if its environment variable is set.
+If you pass `open_telemetry` (typescript, java, php: `openTelemetry`; csharp: `OpenTelemetry`; go: `option.With…()`; rust: `.open_telemetry()`) to the client, it overrides that option’s environment variables as a whole, including nested keys. Any nested key that you leave out uses its default from the table, even if its environment variable is set.
 
 | Option | Use it to | Default |
 | ----- | ----- | ----- |
-| `traces.content_mode` (typescript, java, php: `traces.contentMode`; csharp: `Traces.ContentMode`; go: `option.WithOpenTelemetryTracesContentMode()`)<br />`ANTHROPIC_OPEN_TELEMETRY_TRACES_CONTENT_MODE=content` | Include prompts and responses in spans. See [Content modes](../opentelemetry.md#choose-a-content-mode). | `metadata_only` |
-| `traces.max_content_bytes` (typescript, java, php: `traces.maxContentBytes`; csharp: `Traces.MaxContentBytes`; go: `option.WithOpenTelemetryTracesMaxContentBytes()`)<br />`ANTHROPIC_OPEN_TELEMETRY_TRACES_MAX_CONTENT_BYTES` | Change the content limit of each span. See [Content limits](../opentelemetry.md#content-limits). | 0.75 MB |
-| `conversation_id` (typescript, java, php: `conversationId`; csharp: `ConversationId`; go: `option.WithOpenTelemetryConversationID()`) | Link several calls into one conversation. The SDK writes the ID to `gen_ai.conversation.id`. The ID is exported in both content modes, so don’t put personal data or secrets in it. | None |
-| `tracer_provider` (typescript, java, php: `tracerProvider`; csharp: `AddSource("com.anthropic.sdk.csharp*")`; go: `option.WithTracerProvider()`) | Choose the tracer provider that gets the SDK’s spans. | The tracer provider you set up in [Register a tracer provider](sdk.md#register-a-tracer-provider) |
-| `propagation` (go: `option.WithOpenTelemetryPropagation()`)<br />`ANTHROPIC_OPEN_TELEMETRY_PROPAGATION=false` | Stop sending trace context and baggage headers with requests, for example when your HTTP client instrumentation already sends them. The SDK still emits spans. Available in every SDK except C#. | On |
-| `open_telemetry` (typescript, java, php: `openTelemetry`; csharp: `OpenTelemetry`; go: `option.WithoutOpenTelemetry()`)<br />`ANTHROPIC_OPEN_TELEMETRY=false` | Turn spans off for one client, for example when another library already traces the SDK. | On |
+| `traces.content_mode` (typescript, java, php: `traces.contentMode`; csharp: `Traces.ContentMode`; go: `option.WithOpenTelemetryTracesContentMode()`; rust: `Traces::content_mode()`)<br />`ANTHROPIC_OPEN_TELEMETRY_TRACES_CONTENT_MODE=content` | Include prompts and responses in spans. See [Content modes](../opentelemetry.md#choose-a-content-mode). | `metadata_only` |
+| `traces.max_content_bytes` (typescript, java, php: `traces.maxContentBytes`; csharp: `Traces.MaxContentBytes`; go: `option.WithOpenTelemetryTracesMaxContentBytes()`; rust: `Traces::max_content_bytes()`)<br />`ANTHROPIC_OPEN_TELEMETRY_TRACES_MAX_CONTENT_BYTES` | Change the content limit of each span. See [Content limits](../opentelemetry.md#content-limits). | 0.75 MB |
+| `conversation_id` (typescript, java, php: `conversationId`; csharp: `ConversationId`; go: `option.WithOpenTelemetryConversationID()`; rust: `.conversation_id()`) | Link several calls into one conversation. The SDK writes the ID to `gen_ai.conversation.id`. The ID is exported in both content modes, so don’t put personal data or secrets in it. | None |
+| `tracer_provider` (typescript, java, php: `tracerProvider`; csharp: `AddSource("com.anthropic.sdk.csharp*")`; go: `option.WithTracerProvider()`; rust: `OpenTelemetry::tracer_provider()`) | Choose the tracer provider that gets the SDK’s spans. | The tracer provider you set up in [Register a tracer provider](sdk.md#register-a-tracer-provider) |
+| `propagation` (go: `option.WithOpenTelemetryPropagation()`; rust: `OpenTelemetry::propagation()`)<br />`ANTHROPIC_OPEN_TELEMETRY_PROPAGATION=false` | Stop sending trace context and baggage headers with requests, for example when your HTTP client instrumentation already sends them. The SDK still emits spans. Available in every SDK except C#. | On |
+| `open_telemetry` (typescript, java, php: `openTelemetry`; csharp: `OpenTelemetry`; go: `option.WithoutOpenTelemetry()`; rust: `.open_telemetry(false)`)<br />`ANTHROPIC_OPEN_TELEMETRY=false` | Turn spans off for one client, for example when another library already traces the SDK. | On |
 
 The following example shows how to use each option:
 
@@ -576,6 +606,27 @@ message = client.messages.create(
 )
 ```
 
+```rust Rust
+// Use a specific tracer provider and record content.
+// Setting open_telemetry overrides all ANTHROPIC_OPEN_TELEMETRY* environment variables.
+let options = OpenTelemetry::new()
+    .tracer_provider(provider)
+    .traces(Traces::new().content_mode(ContentMode::Content));
+let client = ClientBuilder::from_env().open_telemetry(options).build()?;
+
+// Turn spans off for one client.
+let quiet_client = ClientBuilder::from_env().open_telemetry(false).build()?;
+
+// Set a conversation ID for one request.
+let question = MessageParam::user("Hello, Claude");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let message = client
+    .messages()
+    .create(params)
+    .conversation_id("conv_42")
+    .await?;
+```
+
 ## Next steps
 
 **Set up API tracing**
@@ -588,7 +639,7 @@ Follow a request from your client into the Claude API.
 
 ## Tracing a stream
 
-A stream’s `anthropic.messages.create` span ends when your code has read the whole stream or closed it, so close a stream that you stop reading early. In content mode, the span has the model response only when you read the stream with `messages.stream()` (go: `Messages.NewStreaming()`; java: `messages().createStreaming()`; csharp: `Messages.CreateStreaming()`; php: `messages->createStream()`).
+A stream’s `anthropic.messages.create` span ends when your code has read the whole stream or closed it, so close a stream that you stop reading early. In content mode, the span has the model response only when you read the stream with `messages.stream()` (go: `Messages.NewStreaming()`; java: `messages().createStreaming()`; csharp: `Messages.CreateStreaming()`; php: `messages->createStream()`; rust: `create_stream(params).accumulate()`).
 
 Spans that you start while you read a stream are siblings of the SDK span, not its children. To group them with the request, start your own span around both the call and the read loop.
 
@@ -650,6 +701,13 @@ $client = new Client(openTelemetry: ['propagation' => false]);
 
 ```ruby Ruby
 client = Anthropic::Client.new(open_telemetry: {propagation: false})
+```
+
+```rust Rust
+use anthropic::{ClientBuilder, telemetry::OpenTelemetry};
+
+let options = OpenTelemetry::new().propagation(false);
+let client = ClientBuilder::from_env().open_telemetry(options).build()?;
 ```
 
 While the SDK calls an [MCP tool](../../agents-and-tools/mcp-connector.md#client-side-mcp-helpers), the SDK’s tool span is the current span. Some MCP client libraries send the trace context to the MCP server in `_meta`, so a server that reads it can add its spans to your trace under that tool span. The Python `mcp` package from version 2.0 and the C# `ModelContextProtocol` package do this. The TypeScript, Go, Java, Ruby, and PHP MCP SDKs don’t do it on their own.
@@ -791,6 +849,30 @@ OpenTelemetry::Context.with_current(OpenTelemetry::Baggage.set_value("user.id", 
 end
 ```
 
+```rust Rust
+use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+use opentelemetry::{
+    Context, KeyValue, baggage::BaggageExt, global, propagation::TextMapCompositePropagator,
+    trace::FutureExt,
+};
+use opentelemetry_sdk::propagation::{BaggagePropagator, TraceContextPropagator};
+
+// Register a propagator that also writes baggage.
+global::set_text_map_propagator(TextMapCompositePropagator::new(vec![
+    Box::new(TraceContextPropagator::new()),
+    Box::new(BaggagePropagator::new()),
+]));
+
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Hello, Claude");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+
+let context = Context::current_with_baggage([KeyValue::new("user.id", "4f2a")]);
+let create = async { client.messages().create(params).await };
+let message = create.with_context(context).await?;
+```
+
 ## Troubleshooting
 
 | Problem | What to check |
@@ -806,7 +888,7 @@ end
 
 ## Availability
 
-SDK tracing is in beta on every model.
+SDK tracing is available on every model.
 
 ### API support
 
@@ -816,7 +898,7 @@ SDK tracing is in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Available | All supported platforms |
 
 #### [Managed Agents](../../managed-agents/overview.md)
 
@@ -825,7 +907,7 @@ SDK tracing is in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
+| Available | Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
 
 ---
 

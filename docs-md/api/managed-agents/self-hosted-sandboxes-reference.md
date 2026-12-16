@@ -279,6 +279,8 @@ The PHP SDK does not have `EnvironmentWorker`. To answer custom tool calls from 
 
 The Ruby SDK does not have `EnvironmentWorker`. To answer custom tool calls from your own code, send each result on the session’s event stream, as in [Return a custom tool result](events-and-streaming.md#return-a-custom-tool-result).
 
+The Rust SDK does not have `EnvironmentWorker`. To answer custom tool calls from your own code, send each result on the session’s event stream, as in [Return a custom tool result](events-and-streaming.md#return-a-custom-tool-result).
+
 ### Work poller
 
 | Option | Description |
@@ -343,6 +345,8 @@ The Java SDK does not have `AgentToolContext`.
 The PHP SDK does not have `AgentToolContext`.
 
 The Ruby SDK does not have `AgentToolContext`.
+
+The Rust SDK does not have `AgentToolContext`.
 
 ### AgentToolContext and the agent toolset
 

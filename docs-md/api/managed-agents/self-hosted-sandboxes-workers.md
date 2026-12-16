@@ -178,6 +178,8 @@ The PHP SDK does not have `EnvironmentWorker`. Run the `ant` CLI worker instead:
 
 The Ruby SDK does not have `EnvironmentWorker`. Run the `ant` CLI worker instead: `ant beta:worker poll --workdir /workspace`.
 
+The Rust SDK does not have `EnvironmentWorker`. Run the `ant` CLI worker instead: `ant beta:worker poll --workdir /workspace`.
+
 ## Trigger workers from webhooks
 
 **Subscribe to session webhooks**
@@ -436,6 +438,8 @@ The Java SDK does not have `EnvironmentWorker`. To handle work items from your o
 The PHP SDK does not have `EnvironmentWorker`. To handle work items from your own code, implement your own worker, as [Choose a deployment pattern](self-hosted-sandboxes-workers.md#choose-a-deployment-pattern) describes.
 
 The Ruby SDK does not have `EnvironmentWorker`. To handle work items from your own code, implement your own worker, as [Choose a deployment pattern](self-hosted-sandboxes-workers.md#choose-a-deployment-pattern) describes.
+
+The Rust SDK does not have `EnvironmentWorker`. To handle work items from your own code, implement your own worker, as [Choose a deployment pattern](self-hosted-sandboxes-workers.md#choose-a-deployment-pattern) describes.
 
 In the Python, TypeScript, and Go SDKs, `handle_item()` (typescript: `handleItem()`; go: `HandleItem()`) needs the work item’s secret to mount memory stores. A worker that polls with `run()` (go: `Run()`) already has the secret. This handler claims each item itself, so it passes the secret in the `work_secret` (typescript: `workSecret`; go: `WorkSecret`) argument. See [Forward the work item’s secret](self-hosted-sandboxes-per-session.md#forward-the-work-items-secret).
 

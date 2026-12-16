@@ -363,6 +363,28 @@ url: https://platform.claude.com/docs/en/api/typescript
 
   - [Validate Plugin Marketplace Archive](/docs/en/api/typescript/organization/plugin_marketplaces/validate_archive.md)
 
+- [Telemetry Destinations](/docs/en/api/typescript/organization/telemetry_destinations.md)
+
+  - [Create a Telemetry Destination](/docs/en/api/typescript/organization/telemetry_destinations/create.md)
+
+  - [List Telemetry Destinations](/docs/en/api/typescript/organization/telemetry_destinations/list.md)
+
+  - [Retrieve a Telemetry Destination](/docs/en/api/typescript/organization/telemetry_destinations/retrieve.md)
+
+  - [Update a Telemetry Destination](/docs/en/api/typescript/organization/telemetry_destinations/update.md)
+
+  - [Delete a Telemetry Destination](/docs/en/api/typescript/organization/telemetry_destinations/delete.md)
+
+  - [Test a Telemetry Destination](/docs/en/api/typescript/organization/telemetry_destinations/test.md)
+
+  - [Workspaces](/docs/en/api/typescript/organization/telemetry_destinations/workspaces.md)
+
+    - [List Telemetry Destination Workspaces](/docs/en/api/typescript/organization/telemetry_destinations/workspaces/list.md)
+
+    - [Add a Telemetry Destination Workspace](/docs/en/api/typescript/organization/telemetry_destinations/workspaces/add.md)
+
+    - [Remove a Telemetry Destination Workspace](/docs/en/api/typescript/organization/telemetry_destinations/workspaces/remove.md)
+
 ## [Beta](/docs/en/api/typescript/beta.md)
 
 - [Models](/docs/en/api/typescript/beta/models.md)

@@ -48,7 +48,7 @@ MCP configuration is split across two steps:
 
 This separation keeps secrets out of reusable agent definitions while letting each session authenticate with its own credentials.
 
-On Amazon Bedrock, some of what this page describes works differently: see [Claude Managed Agents for Amazon Bedrock](amazon-bedrock.md).
+On Amazon Bedrock, AgentCore Gateways replace server URLs and the default permission policy differs, so read [Claude Managed Agents for Amazon Bedrock](amazon-bedrock.md#what-differs-from-the-other-guides) first.
 
 ## Declare MCP servers on the agent
 
@@ -233,6 +233,21 @@ agent = client.beta.agents.create(
     {type: "mcp_toolset", mcp_server_name: "github"}
   ]
 )
+```
+
+```rust Rust
+let server = BetaManagedAgentsUrlMcpServerParams::builder()
+    .name("github")
+    .url("https://api.githubcopilot.com/mcp/")
+    .build();
+let params = AgentCreateParams::builder()
+    .name("GitHub Assistant")
+    .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+    .add_mcp_server(server)
+    .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+    .add_tool(BetaManagedAgentsAgentToolParams::mcp_toolset("github"))
+    .build();
+let agent = client.beta().agents().create(params).await?;
 ```
 
 ```hcl Terraform
@@ -426,6 +441,15 @@ session = client.beta.sessions.create(
   environment_id: environment.id,
   vault_ids: [vault.id]
 )
+```
+
+```rust Rust
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .add_vault_id(&vault.id)
+    .build();
+let session = client.beta().sessions().create(params).await?;
 ```
 
 Credentials are matched by URL, so the vault must contain a credential whose `mcp_server_url` (java: `mcpServerUrl`; php: `mcpServerURL`; csharp: `McpServerUrl`; go: `MCPServerURL`) refers to the same server as the `url` (csharp: `Url`; go: `URL`) declared in `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`). Both URLs are normalized before matching (scheme and host lowercased, default ports and trailing slashes stripped), so differences in host casing, a default port, or a trailing slash don’t prevent a match; a different path, subdomain, or non-default port does. If none matches, the connection is attempted unauthenticated. See [Add a credential](vaults.md#add-a-credential) for the `static_bearer` and `mcp_oauth` credential types.

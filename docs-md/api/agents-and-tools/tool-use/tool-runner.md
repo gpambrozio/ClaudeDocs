@@ -602,6 +602,10 @@ end
 
 The `Anthropic::BaseTool` class uses the `doc` method for the tool description and `input_schema` to define the expected parameters. The SDK automatically converts this to the appropriate JSON schema format.
 
+**Rust**
+
+The Rust SDK doesn’t have a tool runner. Use the [manual loop](handle-tool-calls.md) instead.
+
 The tool runner doesn’t support [async tools](async-tools.md), a Messages API feature that lets Claude keep working while a slow tool runs. The feature is unrelated to async functions in your code, such as a tool function that you define as async. With the tool runner, Claude waits for each tool’s result. The runner answers a call to the feature’s [wait tool](make-tool-calls-async.md#declare-the-wait-tool) with its error for an unknown tool, such as `Error: Tool 'wait' not found`. A tool function also can’t return a result that says that the tool is still running. To use async tools, write the loop yourself as in [Build an async tool loop](async-tool-loop.md).
 
 ## Iterating over the tool runner
@@ -796,6 +800,10 @@ runner = client.beta.messages.tool_runner(
 all_messages = runner.run_until_finished
 all_messages.each { |msg| puts msg.content }
 ```
+
+**Rust**
+
+The Rust SDK doesn’t have a tool runner. Use the [manual loop](handle-tool-calls.md) instead.
 
 ## Advanced usage
 
@@ -1117,6 +1125,10 @@ runner.params.update(max_tokens: 2048)
 runner.run_until_finished
 ```
 
+**Rust**
+
+The Rust SDK doesn’t have a tool runner. Use the [manual loop](handle-tool-calls.md) instead.
+
 ### Compacting long conversations
 
 The tool runner supports two kinds of compaction. [Choose how to compact](../../build-with-claude/compaction.md#choose-how-to-compact) compares them.
@@ -1317,6 +1329,10 @@ end
 ```
 
 The Ruby tool runner has no hook that returns the tool results. Once `runner.next_message` returns, they are the last entry in `runner.params[:messages]`, so check them there before the next request sends them to Claude.
+
+**Rust**
+
+The Rust SDK doesn’t have a tool runner. Use the [manual loop](handle-tool-calls.md) instead.
 
 ### Modifying tool results
 
@@ -1563,6 +1579,10 @@ end
 
 The Ruby tool runner has no hook that returns the tool results. Once `runner.next_message` returns, they are the last entry in `runner.params[:messages]`, so modify them there before the next request sends them to Claude.
 
+**Rust**
+
+The Rust SDK doesn’t have a tool runner. Use the [manual loop](handle-tool-calls.md) instead.
+
 Adding `cache_control` to tool results is particularly useful when tools return large amounts of data (such as document search results) that you want to cache for subsequent API calls. See [Prompt caching](../../build-with-claude/prompt-caching.md) for more details on caching strategies.
 
 ## Streaming
@@ -1751,6 +1771,10 @@ runner.each_streaming do |stream|
   puts
 end
 ```
+
+**Rust**
+
+The Rust SDK doesn’t have a tool runner. Use the [manual loop](handle-tool-calls.md) instead.
 
 ## Next steps
 

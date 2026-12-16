@@ -362,6 +362,23 @@ message.content.each do |block|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("What is the greatest common divisor of 1071 and 462?");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+    .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
+let response = client.messages().create(params).await?;
+
+for block in &response.content {
+    match block {
+        ContentBlock::Thinking(block) => println!("\nThinking: {}", block.thinking),
+        ContentBlock::Text(block) => println!("\nResponse: {}", block.text),
+        _ => {}
+    }
+}
+```
+
 The response carries the summarized thinking, then the answer:
 
 ```text Output wrap
@@ -509,6 +526,15 @@ message = client.messages.create(
     }
   ]
 )
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Summarize this article in one sentence.");
+let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 4096)
+    .thinking(ThinkingConfigParam::disabled());
+let response = client.messages().create(params).await?;
 ```
 
 Claude Opus 5 also has thinking on by default and accepts `thinking: {type: "disabled"}` at [effort](effort.md) `high` or below. At `xhigh` or `max` effort, thinking cannot be turned off: requests that combine `thinking: {type: "disabled"}` with those effort levels return a 400 error. This restriction is enforced on each request. With thinking disabled, Claude Opus 5 can occasionally emit tool calls as plain text or include internal XML tags in its visible output. See [Running with thinking disabled](prompt-engineering/prompting-claude-opus-5.md#running-with-thinking-disabled) for prompting mitigations.
@@ -856,7 +882,31 @@ stream.each do |event|
 end
 ```
 
-To reassemble complete thinking blocks with their signatures after streaming, use your SDK’s message-accumulation helper, `stream.get_final_message()` (typescript: `stream.finalMessage()`; ruby: `stream.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`), instead of concatenating deltas yourself.
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("What is the greatest common divisor of 1071 and 462?");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+    .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
+
+let mut stream = client.messages().create_stream(params).await?;
+while let Some(event) = stream.try_next().await? {
+    match event {
+        MessageStreamEvent::ContentBlockStart(event) => {
+            println!("\nStarting {} block...", event.content_block.kind());
+        }
+        MessageStreamEvent::ContentBlockDelta(event) => match event.delta {
+            ContentBlockDelta::Thinking(delta) => print!("{}", delta.thinking),
+            ContentBlockDelta::Text(delta) => print!("{}", delta.text),
+            _ => {}
+        },
+        _ => {}
+    }
+    stdout().flush()?;
+}
+```
+
+To reassemble complete thinking blocks with their signatures after streaming, use your SDK’s message-accumulation helper, `stream.get_final_message()` (typescript: `stream.finalMessage()`; ruby: `stream.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`; rust: `.accumulate()`), instead of concatenating deltas yourself.
 
 **Full streaming event trace**
 
@@ -1363,7 +1413,7 @@ To read a model’s limits programmatically, see [Using the Models API](../model
 
 ### Long requests
 
-The SDK requires streaming when `max_tokens` is greater than 21,333, to avoid HTTP timeouts on long-running requests. This is a client-side validation, not an API restriction. If you don’t need to process events incrementally, use `.stream()` (java: `.createStreaming()`; csharp: `.CreateStreaming()`; go: `.NewStreaming()`; php: `->createStream()`) with `.get_final_message()` (typescript: `.finalMessage()`; ruby: `.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`) to get the complete `Message` object without assembling it from individual events yourself. See [Get the final message without handling events](streaming.md#get-the-final-message-without-handling-events). Expect longer response times when thinking is active, because generating thinking blocks adds processing time. For workloads that push thinking above roughly 32k tokens per request, use [batch processing](batch-processing.md) to avoid networking issues: such requests can run long enough to hit system timeouts and open connection limits.
+The SDK requires streaming when `max_tokens` is greater than 21,333, to avoid HTTP timeouts on long-running requests. This is a client-side validation, not an API restriction. If you don’t need to process events incrementally, use `.stream()` (java: `.createStreaming()`; csharp: `.CreateStreaming()`; go: `.NewStreaming()`; php: `->createStream()`; rust: `.create_stream()`) with `.get_final_message()` (typescript: `.finalMessage()`; ruby: `.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`; rust: `.accumulate()`) to get the complete `Message` object without assembling it from individual events yourself. See [Get the final message without handling events](streaming.md#get-the-final-message-without-handling-events). Expect longer response times when thinking is active, because generating thinking blocks adds processing time. For workloads that push thinking above roughly 32k tokens per request, use [batch processing](batch-processing.md) to avoid networking issues: such requests can run long enough to hit system timeouts and open connection limits.
 
 ## Next steps
 

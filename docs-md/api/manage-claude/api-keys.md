@@ -149,6 +149,13 @@ client = Anthropic::Client.new # reads ANTHROPIC_API_KEY
 # client = Anthropic::Client.new(api_key: key_from_your_secrets_manager)
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?; // reads ANTHROPIC_API_KEY
+
+// Or pass a key that you load from a secrets manager:
+// let client = anthropic::Client::new(key_from_your_secrets_manager)?;
+```
+
 ### Run the docs’ samples with a key
 
 First, set `ANTHROPIC_API_KEY` to your key. If the key is scoped to the organization, every Claude API sample must also name a workspace (see [Select a workspace](api-keys.md#select-a-workspace)). Anything else you change depends on the sample:
@@ -364,6 +371,27 @@ workspace_middleware = lambda do |request, call_next|
 end
 
 workspace_client = Anthropic::Client.new(middleware: [workspace_middleware])
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?; // reads ANTHROPIC_API_KEY
+
+let question = MessageParam::user("Hello, Claude");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+
+// Required on every Claude API request for a key scoped to the organization.
+// Omit the header for a key scoped to one workspace.
+let message = client
+    .messages()
+    .create(params)
+    .header("anthropic-workspace-id", "wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+    .await?;
+println!("{:?}", message.content);
+
+// Or set it once for every request from this client:
+let workspace_client = anthropic::ClientBuilder::from_env()
+    .default_header("anthropic-workspace-id", "wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+    .build()?;
 ```
 
 If a request made with a key scoped to the organization leaves out the header, the API returns a 400 `invalid_request_error`:

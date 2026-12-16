@@ -200,6 +200,16 @@ response.content.each do |block|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Refactor this module to use dependency injection");
+let params =
+    MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096).speed(Speed::Fast);
+let response = client.messages().create(params).await?;
+println!("{}", response.text());
+```
+
 On [Claude in Microsoft Foundry](claude-in-microsoft-foundry.md), fast mode has its own model IDs, and the deployment sets the speed. Send fast mode requests to a deployment of the fast mode model, and leave out `speed`:
 
 | Model | Fast mode model ID |
@@ -356,6 +366,19 @@ response = client.messages.create(
 puts(response.usage.speed)  # "fast" or "standard"
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Hello");
+let params =
+    MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).speed(Speed::Fast);
+let response = client.messages().create(params).await?;
+
+if let Some(speed) = response.usage.speed {
+    println!("{speed}"); // "fast" or "standard"
+}
+```
+
 ```json Output
 {
   "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
@@ -383,17 +406,17 @@ To track fast mode usage and costs across your organization, see the [Usage and 
 
 ### Automatic retries
 
-The SDK automatically retries fast mode `429` errors up to two times by default (configurable with `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`)). Before each retry, it waits for the delay in the `retry-after` header. Because fast mode rate limits use continuous token replenishment, their `retry-after` delay is typically short, and requests succeed once capacity is available.
+The SDK automatically retries fast mode `429` errors up to two times by default (configurable with `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`; rust: `.max_retries()`)). Before each retry, it waits for the delay in the `retry-after` header. Because fast mode rate limits use continuous token replenishment, their `retry-after` delay is typically short, and requests succeed once capacity is available.
 
 ### Falling back to standard speed
 
-If you’d prefer to fall back to standard speed rather than wait for fast mode capacity, catch the rate limit error and retry without `speed: "fast"`. On Claude in Microsoft Foundry, the deployment sets the speed, so retry on a deployment of the standard model instead. Set `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`) to `0` on the initial fast request to skip automatic retries and fail immediately on rate limit errors.
+If you’d prefer to fall back to standard speed rather than wait for fast mode capacity, catch the rate limit error and retry without `speed: "fast"`. On Claude in Microsoft Foundry, the deployment sets the speed, so retry on a deployment of the standard model instead. Set `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`; rust: `.max_retries()`) to `0` on the initial fast request to skip automatic retries and fail immediately on rate limit errors.
 
 Falling back from fast to standard speed results in a [prompt cache](prompt-caching.md) miss. Requests at different speeds do not share cached prefixes.
 
 If Claude refuses a fast mode request, [Fallback for fast mode requests](refusals-and-fallback.md#falling-back-from-fast-mode) shows how to fall back at standard speed.
 
-Because setting `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`) to `0` also disables retries for other transient errors (overloaded, internal server errors), the following examples resend the request after those errors.
+Because setting `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`; rust: `.max_retries()`) to `0` also disables retries for other transient errors (overloaded, internal server errors), the following examples resend the request after those errors.
 
 ```python Python
 client = anthropic.Anthropic()
@@ -675,6 +698,44 @@ message = create_message_with_fast_fallback(
   speed: "fast",
   request_options: { max_retries: 0 }
 )
+```
+
+```rust Rust
+async fn create_message_with_fast_fallback(
+    client: &Client,
+    mut params: MessageCreateParams,
+    mut max_attempts: u32,
+) -> anthropic::Result<Message> {
+    loop {
+        let is_fast = params.speed == Nullable::Some(Speed::Fast);
+        let max_retries = if is_fast { 0 } else { 2 };
+        let call = client.messages().create(&params).max_retries(max_retries);
+        match call.await {
+            Ok(message) => return Ok(message),
+            Err(CallError::Api(error))
+                if error.kind() == ApiErrorKind::RateLimit && is_fast =>
+            {
+                params.speed = Nullable::Unset;
+            }
+            Err(CallError::Api(error))
+                if error.status().is_server_error() && max_attempts > 1 =>
+            {
+                max_attempts -= 1;
+            }
+            Err(CallError::Connection(_) | CallError::Timeout(_)) if max_attempts > 1 => {
+                max_attempts -= 1;
+            }
+            Err(error) => return Err(error.into()),
+        }
+    }
+}
+
+let client = Client::from_env()?;
+
+let question = MessageParam::user("Hello");
+let params =
+    MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).speed(Speed::Fast);
+let message = create_message_with_fast_fallback(&client, params, 3).await?;
 ```
 
 ## Considerations

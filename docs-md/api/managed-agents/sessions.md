@@ -41,6 +41,8 @@ featureMetadata:
 
 A session is an agent instance within an environment. Each session references an [agent](agent-setup.md) and an [environment](environments.md) (both created separately), and maintains conversation history across multiple interactions. Sessions follow a two-step lifecycle: first [create the session](sessions.md#creating-a-session), then [send a user event](sessions.md#starting-the-session) to start work. You can also collapse both steps into one call with [`initial_events` (java, php: `initialEvents`; csharp, go: `InitialEvents`)](sessions.md#seed-the-session-with-initial-events).
 
+On Amazon Bedrock, most of this page’s samples need changes and some sections don’t apply, so read [Claude Managed Agents for Amazon Bedrock](amazon-bedrock.md#what-differs-from-the-other-guides) first.
+
 ## Creating a session
 
 A session requires an `agent` ID and an `environment` ID. Agents are versioned resources; passing in the `agent` (csharp, go: `Agent`) ID as a string creates the session with the latest agent version.
@@ -114,6 +116,14 @@ session = client.beta.sessions.create(
   agent: agent.id,
   environment_id: environment.id
 )
+```
+
+```rust Rust
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .build();
+let session = client.beta().sessions().create(params).await?;
 ```
 
 To pin a session to a specific agent version, pass an object. This lets you control exactly which version runs and stage rollouts of new versions independently.
@@ -203,6 +213,14 @@ pinned_session = client.beta.sessions.create(
   agent: {type: :agent, id: agent.id, version: 1},
   environment_id: environment.id
 )
+```
+
+```rust Rust
+let params = SessionCreateParams::builder()
+    .agent(BetaManagedAgentsAgentParams::new(&agent.id).version(1))
+    .environment_id(&environment.id)
+    .build();
+let pinned_session = client.beta().sessions().create(params).await?;
 ```
 
 ### Seed the session with initial events
@@ -427,6 +445,34 @@ client.beta.sessions.events.list(seeded_session.id).auto_paging_each do |event|
 end
 ```
 
+```rust Rust
+use anthropic::types::beta::sessions::events::{
+    BetaManagedAgentsSessionEvent as Event, BetaManagedAgentsUserContentBlock as Block,
+};
+
+let task = "List the files in the working directory.";
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .add_initial_event(BetaManagedAgentsUserMessageEventParams::new(task))
+    .build();
+let seeded_session = client.beta().sessions().create(params).await?;
+
+// initial_events are not echoed on the create response; read them back
+// from the session's event list.
+let events = client.beta().sessions().events();
+let mut history = events.list(&seeded_session.id).auto_pager();
+while let Some(event) = history.try_next().await? {
+    if let Event::UserMessage(event) = event {
+        for block in event.content {
+            if let Block::Text(block) = block {
+                println!("Seeded event: {}", block.text);
+            }
+        }
+    }
+}
+```
+
 `initial_events` (java, php: `initialEvents`; csharp, go: `InitialEvents`) are not echoed on the create response. To see the seeded message, list the session’s events.
 
 No other event type is accepted. Events that respond to an agent turn (`user.tool_confirmation`, `user.tool_result`, and `user.custom_tool_result`) aren’t accepted because no agent turn exists yet, and `user.interrupt` isn’t accepted because there is no turn to stop. Unlike `initial_events` (java, php: `initialEvents`; csharp, go: `InitialEvents`) on a scheduled deployment, a session’s `initial_events` (java, php: `initialEvents`; csharp, go: `InitialEvents`) don’t accept `system.message`.
@@ -617,6 +663,23 @@ puts "Model: #{override_session.agent.model.id}"
 puts "System: #{override_session.agent.system_.inspect}"
 ```
 
+```rust Rust
+let model =
+    BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeSonnet5_5);
+let overrides = BetaManagedAgentsAgentWithOverridesParams::new(&agent.id)
+    .model(model)
+    .system(Nullable::Null); // clear the agent's system prompt for this session
+let params = SessionCreateParams::builder()
+    .agent(overrides)
+    .environment_id(&environment.id)
+    .build();
+let override_session = client.beta().sessions().create(params).await?;
+
+// The response's agent is the resolved snapshot with the overrides applied.
+println!("Model: {}", override_session.agent.model.id);
+println!("System: {:?}", override_session.agent.system);
+```
+
 #### Pin the inference geo for a session
 
 Because a `model` (csharp, go: `Model`) override replaces the agent’s `model` (csharp, go: `Model`) object in full, it also sets or clears the model’s [inference geo](../manage-claude/data-residency.md) pin for the session. An override that includes `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) pins the geography that serves the session’s model requests. An override that omits it clears the agent’s pin, so the session follows the workspace’s `default_inference_geo`. The overridden value is validated against the workspace’s `allowed_inference_geos` when the session is created.
@@ -760,6 +823,20 @@ session = client.beta.sessions.create(
 puts "Inference geo: #{session.agent.model.inference_geo}"
 ```
 
+```rust Rust
+// Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
+let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+    .inference_geo("us");
+let params = SessionCreateParams::builder()
+    .agent(BetaManagedAgentsAgentWithOverridesParams::new(&agent.id).model(model))
+    .environment_id(&environment.id)
+    .build();
+let session = client.beta().sessions().create(params).await?;
+if let Some(geo) = &session.agent.model.inference_geo {
+    println!("Inference geo: {geo}");
+}
+```
+
 The agent defines how Claude behaves within the session, including the model, system prompt, tools, and MCP servers. See [Define your agent](agent-setup.md) for details.
 
 ### Set a session budget
@@ -886,6 +963,22 @@ session = client.beta.sessions.create(
 puts "#{session.id} #{session.budget.max_list_cost.amount}" # sesn_01... 125
 ```
 
+```rust Rust
+let max_list_cost = BetaMonetaryAmount::builder()
+    .amount("125")
+    .currency(BetaCurrency::Usd)
+    .build();
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .budget(BetaManagedAgentsBudget::limit(max_list_cost))
+    .build();
+let session = client.beta().sessions().create(params).await?;
+if let Some(BetaManagedAgentsBudget::Limit(budget)) = &session.budget {
+    println!("{} {}", session.id, budget.max_list_cost.amount); // sesn_01... 125
+}
+```
+
 See [Session budgets](budgets.md) for how enforcement works, what counts toward list cost, and how budgets behave in multiagent sessions.
 
 ### Turn on async tools
@@ -980,6 +1073,15 @@ vault_session = client.beta.sessions.create(
   environment_id: environment.id,
   vault_ids: [vault.id]
 )
+```
+
+```rust Rust
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .add_vault_id(&vault.id)
+    .build();
+let vault_session = client.beta().sessions().create(params).await?;
 ```
 
 ## Starting the session
@@ -1104,6 +1206,16 @@ client.beta.sessions.events.send_(
     }
   ]
 )
+```
+
+```rust Rust
+let message =
+    BetaManagedAgentsEventParams::user_message("List the files in the working directory.");
+let params = EventSendParams::builder()
+    .session_id(&session.id)
+    .events([message])
+    .build();
+client.beta().sessions().events().send(params).await?;
 ```
 
 See [Session event stream](events-and-streaming.md) for how to stream the agent’s responses and handle tool confirmations.

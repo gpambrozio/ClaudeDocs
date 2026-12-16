@@ -233,6 +233,21 @@ end
 puts "Inference geo: #{response.usage.inference_geo}"
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Summarize the key points of this document.");
+let params =
+    MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).inference_geo("us");
+let response = client.messages().create(params).await?;
+
+println!("{}", response.text());
+// Check where inference actually ran
+if let Some(geo) = response.usage.inference_geo {
+    println!("Inference geo: {geo}");
+}
+```
+
 ### Response
 
 The response `usage` object includes an `inference_geo` field indicating where inference ran:

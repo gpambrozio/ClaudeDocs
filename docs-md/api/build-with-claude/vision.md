@@ -326,6 +326,20 @@ message = client.messages.create(
 puts message
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
+
+let question = MessageParam::user([
+    ImageBlockParam::from_base64(image1_data, Base64ImageSourceMediaType::Png).into(),
+    ContentBlockParam::text("Describe this image."),
+]);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let message = client.messages().create(params).await?;
+println!("{message:#?}");
+```
+
 ### URL-based image example
 
 ```bash cURL
@@ -555,6 +569,19 @@ message = client.messages.create(
 )
 
 puts message
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let image_url = "https://platform.claude.com/docs/images/vision-example.jpg";
+let question = MessageParam::user([
+    ImageBlockParam::from_url(image_url).into(),
+    ContentBlockParam::text("Describe this image."),
+]);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let message = client.messages().create(params).await?;
+println!("{message:#?}");
 ```
 
 ### Files API image example
@@ -888,6 +915,32 @@ message = client.messages.create(
 )
 
 puts message.content
+```
+
+```rust Rust
+use anthropic::{
+    Upload,
+    types::messages::{
+        ContentBlockParam, ImageBlockParam, MessageCreateParams, MessageParam, Model,
+    },
+};
+
+let client = anthropic::Client::from_env()?;
+
+// Upload the image file
+let upload = Upload::from_path("vision-example.jpg")
+    .await?
+    .content_type("image/jpeg");
+let file = client.files().upload(upload).await?;
+
+// Use the uploaded file in a message
+let question = MessageParam::user([
+    ImageBlockParam::from_file_id(&file.id).into(),
+    ContentBlockParam::text("Describe this image."),
+]);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let message = client.messages().create(params).await?;
+println!("{:#?}", message.content);
 ```
 
 See [Messages API examples](../api/messages/create.md) for more example code and parameter details.
@@ -1255,6 +1308,24 @@ message = client.messages.create(
 )
 
 puts message
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
+let image2_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC";
+
+let question = MessageParam::user([
+    ContentBlockParam::text("Image 1:"),
+    ImageBlockParam::from_base64(image1_data, Base64ImageSourceMediaType::Png).into(),
+    ContentBlockParam::text("Image 2:"),
+    ImageBlockParam::from_base64(image2_data, Base64ImageSourceMediaType::Png).into(),
+    ContentBlockParam::text("How are these images different?"),
+]);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let message = client.messages().create(params).await?;
+println!("{message:#?}");
 ```
 
 In a multi-turn conversation, add new images in later `user` turns the same way. Claude has access to every image from earlier turns, so follow-up questions such as “Are these similar to the first two?” work without including the earlier images again in the new turn’s content.

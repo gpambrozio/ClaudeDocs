@@ -276,6 +276,8 @@ The PHP SDK does not have `EnvironmentWorker`.
 
 The Ruby SDK does not have `EnvironmentWorker`.
 
+The Rust SDK does not have `EnvironmentWorker`.
+
 ## Read-only stores and conflicts
 
 ### Read-only stores

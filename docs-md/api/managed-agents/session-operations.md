@@ -223,9 +223,22 @@ client.beta.sessions.update(
 )
 ```
 
+```rust Rust
+let linear = BetaManagedAgentsUrlMcpServerParams::builder()
+    .name("linear")
+    .url("https://mcp.linear.app/sse")
+    .build();
+let update = BetaManagedAgentsSessionAgentUpdate::new()
+    .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+    .add_tool(BetaManagedAgentsAgentToolParams::mcp_toolset("linear"))
+    .add_mcp_server(linear);
+let params = SessionUpdateParams::new(&session.id).agent(update);
+client.beta().sessions().update(params).await?;
+```
+
 ## Updating the session budget
 
-A session [created with a budget](sessions.md#set-a-session-budget) accepts two kinds of budget update: replacing the cap with a new `max_list_cost` (java, php: `maxListCost`; csharp, go: `MaxListCost`), and removing it by passing `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`). Both automatically resume work that paused when the session reached its cap. A replacement cap can be higher or lower than the current one, but it must be strictly greater than the session’s consumed list cost. Removal is one-way: a non-null `budget` (csharp, go: `Budget`) is accepted only on a session that currently has one. You therefore can’t re-add a removed budget or add one to a session created without it. See [Session budgets](budgets.md#resume-a-session-at-its-budget) for request examples, the error behaviors, and what counts toward list cost.
+A session [created with a budget](sessions.md#set-a-session-budget) accepts two kinds of budget update: replacing the cap with a new `max_list_cost` (java, php: `maxListCost`; csharp, go: `MaxListCost`), and removing it by passing `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`; rust: `.budget(Nullable::Null)`). Both automatically resume work that paused when the session reached its cap. A replacement cap can be higher or lower than the current one, but it must be strictly greater than the session’s consumed list cost. Removal is one-way: a non-null `budget` (csharp, go: `Budget`) is accepted only on a session that currently has one. You therefore can’t re-add a removed budget or add one to a session created without it. See [Session budgets](budgets.md#resume-a-session-at-its-budget) for request examples, the error behaviors, and what counts toward list cost.
 
 ## Retrieving a session
 
@@ -276,6 +289,11 @@ echo "Status: {$retrieved->status}\n";
 ```ruby Ruby
 retrieved = client.beta.sessions.retrieve(session.id)
 puts "Status: #{retrieved.status}"
+```
+
+```rust Rust
+let retrieved = client.beta().sessions().retrieve(&session.id).await?;
+println!("Status: {}", retrieved.status);
 ```
 
 ## Listing sessions
@@ -513,6 +531,33 @@ end
 # For forward-only iteration, page.auto_paging_each auto-follows next_page.
 ```
 
+```rust Rust
+let sessions = client.beta().sessions();
+
+// Set `limit` low so the results span more than one page.
+let params = SessionListParams::new().limit(1).agent_id(&agent.id);
+let first_page = sessions.list(&params).await?;
+// `prev_cursor()` is None on the first page; `next_cursor()` is None on the last.
+println!("prev_page: {:?}", first_page.prev_cursor());
+println!("next_page: {:?}", first_page.next_cursor());
+
+// Pass `next_cursor()` back as `page` to fetch the next page.
+if let Some(cursor) = first_page.next_cursor() {
+    let second_page = sessions.list(params.clone().page(cursor)).await?;
+    for listed_session in &second_page.data {
+        println!("{}: {}", listed_session.id, listed_session.status);
+    }
+
+    // Pass `prev_cursor()` back as `page` to return to the previous page.
+    if let Some(cursor) = second_page.prev_cursor() {
+        let previous_page = sessions.list(params.page(cursor)).await?;
+        for listed_session in &previous_page.data {
+            println!("{}: {}", listed_session.id, listed_session.status);
+        }
+    }
+}
+```
+
 ## Archiving a session
 
 Archive a session to prevent new events from being sent while preserving its history. A `running` session cannot be archived; to archive one, send a [`user.interrupt` event](events-and-streaming.md#interrupt-the-agent) by itself and wait for the session to become `idle`. If a [workflow run](workflow-runs.md#while-a-run-is-open) is open, archiving might return a 400 error, even when the session is `idle`, or it might succeed and end the run. Before you archive, send a `user.message` that [asks the agent to stop its runs](workflow-runs.md#interrupt-a-session-with-runs-open), or wait until each run has ended. Then archive the session once it’s `idle`.
@@ -557,6 +602,10 @@ $client->beta->sessions->archive($session->id);
 
 ```ruby Ruby
 client.beta.sessions.archive(session.id)
+```
+
+```rust Rust
+client.beta().sessions().archive(&session.id).await?;
 ```
 
 ## Deleting a session
@@ -605,6 +654,10 @@ $client->beta->sessions->delete($session->id);
 
 ```ruby Ruby
 client.beta.sessions.delete(session.id)
+```
+
+```rust Rust
+client.beta().sessions().delete(&session.id).await?;
 ```
 
 ---

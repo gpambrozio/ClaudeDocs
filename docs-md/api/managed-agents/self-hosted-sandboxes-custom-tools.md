@@ -203,6 +203,8 @@ The PHP SDK does not have `EnvironmentWorker`. To answer custom tool calls from 
 
 The Ruby SDK does not have `EnvironmentWorker`. To answer custom tool calls from your own code, send each result on the session’s event stream, as in [Return a custom tool result](events-and-streaming.md#return-a-custom-tool-result).
 
+The Rust SDK does not have `EnvironmentWorker`. To answer custom tool calls from your own code, send each result on the session’s event stream, as in [Return a custom tool result](events-and-streaming.md#return-a-custom-tool-result).
+
 The worker answers only the tools registered with it. If you declare a tool on the agent but no worker or client serves it, the session pauses with a `requires_action` stop reason. It stays paused until something posts the result. See [Answer tool calls that pause the session](events-and-streaming.md#answer-tool-calls-that-pause-the-session) for the event flow.
 
 On Claude Models on Google Cloud (Anthropic managed), you [write your own worker](self-hosted-sandboxes.md#worker-authentication-on-cloud-platforms), which uses Google Cloud credentials instead of the environment key. Have it send each custom tool’s result as a `user.custom_tool_result` event, as [Return a custom tool result](events-and-streaming.md#return-a-custom-tool-result) describes.
@@ -223,9 +225,9 @@ At runtime the model calls a wrapped tool like any other custom tool:
 
 ### Install an MCP SDK
 
-The SDK’s [Client-side MCP helpers](../agents-and-tools/mcp-connector.md#client-side-mcp-helpers) convert the server’s tools into the runnable tools the worker accepts. Install an MCP SDK alongside the Anthropic SDK: `pip install "anthropic[mcp]" "mcp>=1.24"` (typescript: `npm install @modelcontextprotocol/sdk`; go: `go get github.com/modelcontextprotocol/go-sdk`; csharp: `dotnet add package ModelContextProtocol`; java: `com.anthropic:anthropic-java-mcp`; php: `composer require mcp/sdk`; ruby: `bundle add mcp faraday event_stream_parser`).
+The SDK’s [Client-side MCP helpers](../agents-and-tools/mcp-connector.md#client-side-mcp-helpers) convert the server’s tools into the runnable tools the worker accepts. Install an MCP SDK alongside the Anthropic SDK: `pip install "anthropic[mcp]" "mcp>=1.24"` (typescript: `npm install @modelcontextprotocol/sdk`; go: `go get github.com/modelcontextprotocol/go-sdk`; csharp: `dotnet add package ModelContextProtocol`; java: `com.anthropic:anthropic-java-mcp`; php: `composer require mcp/sdk`; ruby: `bundle add mcp faraday event_stream_parser`; rust: `cargo add rmcp --features client,transport-streamable-http-client-reqwest`).
 
-The examples connect without authentication. To send credentials, configure the `http_client` (typescript: `requestInit`; go: `HTTPClient`; csharp: `AdditionalHeaders`; java: `.customizeRequest()`; php, ruby: `headers`) you hand to the MCP transport.
+The examples connect without authentication. To send credentials, configure the `http_client` (typescript: `requestInit`; go: `HTTPClient`; csharp: `AdditionalHeaders`; java: `.customizeRequest()`; php, ruby: `headers`; rust: `.custom_headers()`) you hand to the MCP transport.
 
 ### Declare and serve the tools
 
@@ -662,6 +664,53 @@ puts agent.id
 transport.close
 ```
 
+```rust Rust
+// cargo add rmcp --features client,transport-streamable-http-client-reqwest
+
+use anthropic::types::beta::agents::{
+    AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+    BetaManagedAgentsCustomToolInputSchema, BetaManagedAgentsCustomToolParams,
+    BetaManagedAgentsModel, BetaManagedAgentsWebFetchToolConfigParams,
+    BetaManagedAgentsWebSearchToolConfigParams,
+};
+use rmcp::{ServiceExt, transport::StreamableHttpClientTransport};
+
+const MCP_SERVER_URL: &str = "http://mcp.internal.example.com:8000/mcp";
+
+// Run this wherever you create agents, not on the worker host.
+let client = anthropic::Client::from_env()?;
+
+let transport = StreamableHttpClientTransport::from_uri(MCP_SERVER_URL);
+let mcp_client = ().serve(transport).await?;
+
+let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+    .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))
+    .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+let mut params = AgentCreateParams::builder()
+    .name("Internal tools agent")
+    .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+    .add_tool(toolset)
+    .build();
+
+for tool in mcp_client.list_all_tools().await? {
+    // The MCP fields map one to one onto a custom tool declaration. The
+    // schema's keywords pass to the SDK unchanged.
+    let schema = BetaManagedAgentsCustomToolInputSchema::try_from(tool.schema_as_json_value())?;
+    let description = tool.description.filter(|text| !text.is_empty());
+    let custom_tool = BetaManagedAgentsCustomToolParams::builder()
+        .name(tool.name.clone())
+        .description(description.unwrap_or(tool.name))
+        .input_schema(schema)
+        .build();
+    params = params.add_tool(custom_tool);
+}
+
+let agent = client.beta().agents().create(params).await?;
+println!("{}", agent.id);
+
+mcp_client.cancel().await?;
+```
+
 **Serve the tools from the worker**
 
 This step uses `EnvironmentWorker`, which only the Python, TypeScript, and Go SDKs have. Connect to the same MCP server at startup. Convert its tools with `async_mcp_tool()` (typescript: `mcpTools()`; go: `mcp.NewBetaTools()`), and register them alongside `beta_agent_toolset_20260401()` (typescript: `betaAgentToolset20260401()`; go: `agenttoolset.BetaAgentToolset20260401()`). Keep one MCP session open for the life of the worker.
@@ -824,6 +873,8 @@ The Java SDK does not have `EnvironmentWorker`.
 The PHP SDK does not have `EnvironmentWorker`.
 
 The Ruby SDK does not have `EnvironmentWorker`.
+
+The Rust SDK does not have `EnvironmentWorker`.
 
 ## Limits and behavior
 

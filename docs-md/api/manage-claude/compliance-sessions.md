@@ -162,6 +162,12 @@ The value comes from the session’s most recent activity, so it can change over
 
 **Build forward-compatible handlers.** Pass through unrecognized `product_surface` values, and ignore fields your handler does not expect, so your integration keeps working as new product surfaces ship.
 
+### Tags on a local session
+
+Users can set tags, such as a cost code, on a local Claude Code or Cowork session that isn’t in a claude.ai project. Tags are in beta for [eligible Claude Enterprise organizations](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
+
+The [Activity Feed](compliance-activity-feed.md) doesn’t record tag changes on local sessions.
+
 ### Retrieve a local session transcript
 
 The messages endpoint returns the session’s transcript, reconstructed from the captured Claude API calls: user prompts, assistant text, tool calls, and the text portions of tool results, all returned as they were sent apart from size truncation. Nothing masks URLs, credentials, or personal data in that content, so treat transcripts as sensitive. The transcript omits or replaces the following:
@@ -391,6 +397,16 @@ Each run of a Cowork scheduled task in the cloud takes place in a session that h
 To retrieve a chat in the unified Claude experience, including the part that ran in the cloud, use the chat endpoints ([Get chat messages](../api/compliance/apps/chats/messages/list.md)). The remote session list also returns the sessions that such a chat continues in, as `cowork_remote`, so an export of both chats and remote sessions contains most of that work twice. Each can hold content that the other does not, so keep both records. For example, user messages in the remote session do not include attached files or long pasted text, and usually do not indicate that they exist. The chat lists them in `files`. For content that the chat does not include, see [What chat messages do not return](compliance-content-data.md#what-chat-messages-do-not-return).
 
 **Build forward-compatible handlers.** Pass through unrecognized `status` and `product_surface` values, and ignore fields your handler does not expect, so your integration keeps working as new statuses and product surfaces ship.
+
+### Tags on a remote session
+
+Users can set tags, such as a cost code, on a session that they own and that isn’t in a project. Tags are in beta for [eligible Claude Enterprise organizations](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
+
+Polling by `updated_at` can miss a tag change. To follow tag changes, read the `ccr_session_tags_updated` activity in the [Activity Feed](compliance-activity-feed.md). This activity has the following limits:
+
+* The activity lists the IDs of the tag keys that changed, never a tag key’s text or a value. To read a tag key’s text, see [Tags on a chat](compliance-content-data.md#tags-on-a-chat).
+* Moving the session into or out of a project doesn’t record the activity.
+* When a chat continues in a session, a tag change on that session records `claude_chat_tags_updated` instead.
 
 ### List a project’s sessions
 

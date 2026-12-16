@@ -127,7 +127,20 @@ client.beta.sessions.threads.list(session.id).auto_paging_each do |thread|
 end
 ```
 
-The full list includes the primary thread. `parent_thread_id` (java: `parentThreadId`; php: `parentThreadID`; csharp, go: `ParentThreadID`) is `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) for the primary thread. Every other thread is a child thread. `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) is `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) except on [a run’s threads](workflow-runs.md#a-runs-threads).
+```rust Rust
+let mut threads = client
+    .beta()
+    .sessions()
+    .threads()
+    .list(&session.id)
+    .auto_pager();
+while let Some(thread) = threads.try_next().await? {
+    let label = thread.agent.name().unwrap_or(thread.agent.kind());
+    println!("[{label}] {}", thread.status);
+}
+```
+
+The full list includes the primary thread. `parent_thread_id` (java: `parentThreadId`; php: `parentThreadID`; csharp, go: `ParentThreadID`) is `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) for the primary thread. Every other thread is a child thread. `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) is `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) except on [a run’s threads](workflow-runs.md#a-runs-threads).
 
 To list only threads that have certain statuses, add `statuses[]` to the request, and repeat it to give more than one status, as in `?statuses[]=running&statuses[]=idle`. Leave it out to return threads of every status.
 
@@ -212,6 +225,16 @@ client.beta.sessions.events.send_(
 )
 ```
 
+```rust Rust
+let interrupt =
+    BetaManagedAgentsUserInterruptEventParams::new().session_thread_id(&thread.id);
+let params = EventSendParams::builder()
+    .session_id(&session.id)
+    .add_event(interrupt)
+    .build();
+client.beta().sessions().events().send(params).await?;
+```
+
 Against a subagent’s thread blocked on `requires_action`, the interrupt closes each pending tool call with an error tool result (“Tool execution was interrupted before completion. Please retry.”) and re-emits `session.thread_status_idle` with `stop_reason: end_turn` directly; the model is not sampled. Against a child thread that’s idle with `end_turn` or `budget_reached`, the interrupt is a no-op. An interrupt that names a terminated thread returns a 400 error. An interrupted child doesn’t send the primary thread’s agent the report it sends when a turn ends. While that agent waits on the child, it doesn’t start another turn until something else reaches it, such as a `user.message` or another thread’s report.
 
 ## Archive a session thread
@@ -275,6 +298,15 @@ echo "{$archived->status} {$archived->archivedAt->format(DATE_ATOM)}\n";
 ```ruby Ruby
 archived = client.beta.sessions.threads.archive(thread.id, session_id: session.id)
 puts "#{archived.status} #{archived.archived_at}"
+```
+
+```rust Rust
+let params = ThreadArchiveParams::builder()
+    .session_id(&session.id)
+    .thread_id(&thread.id)
+    .build();
+let archived = client.beta().sessions().threads().archive(params).await?;
+println!("{} {:?}", archived.status, archived.archived_at);
 ```
 
 Archiving succeeds only if the thread is `idle`. A thread that waits on `requires_action` counts as idle, so you can archive it directly. To archive a running thread, interrupt it first:
@@ -389,6 +421,23 @@ client.beta.sessions.events.send_(
 )
 archived = client.beta.sessions.threads.archive(thread.id, session_id: session.id)
 puts "#{archived.status} #{archived.archived_at}"
+```
+
+```rust Rust
+let interrupt =
+    BetaManagedAgentsUserInterruptEventParams::new().session_thread_id(&thread.id);
+let params = EventSendParams::builder()
+    .session_id(&session.id)
+    .add_event(interrupt)
+    .build();
+client.beta().sessions().events().send(params).await?;
+
+let params = ThreadArchiveParams::builder()
+    .session_id(&session.id)
+    .thread_id(&thread.id)
+    .build();
+let archived = client.beta().sessions().threads().archive(params).await?;
+println!("{} {:?}", archived.status, archived.archived_at);
 ```
 
 ## Primary thread events
@@ -575,6 +624,33 @@ client.beta.sessions.threads.events.stream_events(thread.id, session_id: session
 end
 ```
 
+```rust Rust
+use anthropic::types::beta::sessions::{
+    events::BetaManagedAgentsAgentMessageContentBlock as Block,
+    threads::BetaManagedAgentsStreamSessionThreadEvents as Event,
+};
+
+let events = client.beta().sessions().threads().events();
+let params = EventStreamParams::builder()
+    .session_id(&session.id)
+    .thread_id(&thread.id)
+    .build();
+let mut stream = events.stream(params).await?;
+while let Some(event) = stream.try_next().await? {
+    match event {
+        Event::AgentMessage(event) => {
+            for block in event.content {
+                if let Block::Text(block) = block {
+                    print!("{}", block.text);
+                }
+            }
+        }
+        Event::SessionThreadStatusIdle(_) => break,
+        _ => {}
+    }
+}
+```
+
 **List session thread events**
 
 List all past session thread events to pull a complete history.
@@ -659,6 +735,18 @@ client.beta.sessions.threads.events.list(
 ).auto_paging_each do |event|
   puts "[#{event.type}] #{event.processed_at}"
 end
+```
+
+```rust Rust
+let events = client.beta().sessions().threads().events();
+let params = EventListParams::builder()
+    .session_id(&session.id)
+    .thread_id(&thread.id)
+    .build();
+let mut history = events.list(params).auto_pager();
+while let Some(event) = history.try_next().await? {
+    println!("[{}] {:?}", event.kind(), event.processed_at());
+}
 ```
 
 ## Tool permissions and custom tools
@@ -781,6 +869,19 @@ event_ids.each do |event_id|
     result: "allow"
   }])
 end
+```
+
+```rust Rust
+for event_id in stop.event_ids {
+    let allow = BetaManagedAgentsUserToolConfirmationResult::Allow;
+    let confirmation =
+        BetaManagedAgentsEventParams::user_tool_confirmation(event_id, allow);
+    let params = EventSendParams::builder()
+        .session_id(&session.id)
+        .events([confirmation])
+        .build();
+    client.beta().sessions().events().send(params).await?;
+}
 ```
 
 The previous pattern answers the calls that an idle event lists. On the primary stream, a subagent’s `session.thread_status_idle` event can arrive before the `agent.tool_use`, `agent.mcp_tool_use`, or `agent.custom_tool_use` events that its `stop_reason.event_ids` lists. A `user.tool_confirmation` for a call whose event hasn’t arrived yet can return a 400 error. To avoid that, answer each call whose [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) value](permission-policies.md#see-how-each-call-was-evaluated) is `ask` when its own event arrives on the primary stream.

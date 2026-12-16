@@ -194,6 +194,20 @@ profile = client.user_profiles.create(
 puts profile.id
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let details = UserProfileExternalUserDetailsParams::new()
+    .reference_id("cust-8f2a1c")
+    .country("US");
+let params = UserProfileCreateParams::new()
+    .access_type(UserProfileAccessType::Passthrough)
+    .external_user_details(details);
+let profile = client.user_profiles().create(params).await?;
+
+println!("{}", profile.id);
+```
+
 You get the new user profile back, abridged here:
 
 ```json
@@ -364,6 +378,17 @@ message = client.messages.create(
 )
 
 puts message
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Hello, Claude");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+    .user_profile_id(&profile_id);
+let message = client.messages().create(params).await?;
+
+println!("{message:#?}");
 ```
 
 Send the header the same way on [token counting](../../build-with-claude/token-counting.md), [Message Batches](../../build-with-claude/batch-processing.md), and [OpenAI SDK compatibility](../../cli-sdks-libraries/libraries/openai-sdk.md) requests. On `/v1/chat/completions`, the API ignores `user_profile_id` in the request body, so use the header there too. A batch’s header applies to every request in it, so put only one end customer’s requests in [each batch](attribute-requests.md#if-you-send-a-batch).

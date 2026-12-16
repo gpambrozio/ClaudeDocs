@@ -162,6 +162,18 @@ users.auto_paging_each do |user|
 end
 ```
 
+```rust Rust
+// cargo add anthropic --features admin
+let client = anthropic::Client::from_env()?;
+
+let params = UserListParams::new().limit(20);
+let mut users = client.organization().users().list(params).auto_pager();
+
+while let Some(user) = users.try_next().await? {
+    println!("{}: {} ({})", user.id, user.email, user.role);
+}
+```
+
 ```json
 {
   "data": [
@@ -325,6 +337,17 @@ users.auto_paging_each do |user|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = UserListParams::new().email("jane@example.com");
+let mut users = client.organization().users().list(params).auto_pager();
+
+while let Some(user) = users.try_next().await? {
+    println!("{}: {} ({})", user.id, user.email, user.role);
+}
+```
+
 ### Get a member
 
 `GET /v1/organizations/users/{user_id}` returns one member by ID. Requires the `read:members` scope.
@@ -415,6 +438,20 @@ user = client.organization.users.retrieve("user_01AbCdEfGhIjKlMnOpQrSt")
 puts "id: #{user.id}"
 puts "email: #{user.email}"
 puts "role: #{user.role}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let user = client
+    .organization()
+    .users()
+    .retrieve("user_01AbCdEfGhIjKlMnOpQrSt")
+    .await?;
+
+println!("id: {}", user.id);
+println!("email: {}", user.email);
+println!("role: {}", user.role);
 ```
 
 ### Change a member’s role
@@ -532,6 +569,21 @@ puts "id: #{user.id}"
 puts "role: #{user.role}"
 ```
 
+```rust Rust
+use anthropic::types::organization::users::{UserUpdateParams, UserUpdateRole};
+
+let client = anthropic::Client::from_env()?;
+
+let params = UserUpdateParams::builder()
+    .user_id("user_01AbCdEfGhIjKlMnOpQrSt")
+    .role(UserUpdateRole::Managed)
+    .build();
+let user = client.organization().users().update(params).await?;
+
+println!("id: {}", user.id);
+println!("role: {}", user.role);
+```
+
 ### Remove a member
 
 `DELETE /v1/organizations/users/{user_id}` removes the member from the organization, returning any purchased seat they occupied to the organization’s pool. Members holding an administrative role cannot be removed through this endpoint, and if your identity provider manages membership (SCIM), removals return 400. Requires the `write:members` scope.
@@ -609,6 +661,18 @@ user_id = "user_01AbCdEfGhIjKlMnOpQrSt"
 removed_user = client.organization.users.remove(user_id)
 
 puts "id: #{removed_user.id}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let removed_user = client
+    .organization()
+    .users()
+    .remove("user_01AbCdEfGhIjKlMnOpQrSt")
+    .await?;
+
+println!("id: {}", removed_user.user_id);
 ```
 
 ```json
@@ -705,6 +769,19 @@ client = Anthropic::Client.new
 user = client.beta.organization.users.sign_out("user_01AbCdEfGhIjKlMnOpQrSt")
 
 puts "id: #{user.id}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let user = client
+    .beta()
+    .organization()
+    .users()
+    .sign_out("user_01AbCdEfGhIjKlMnOpQrSt")
+    .await?;
+
+println!("id: {}", user.id);
 ```
 
 A successful request returns 200 with the member, whose role and other fields are unchanged:
@@ -939,6 +1016,24 @@ puts "status: #{invite.status}"
 puts "expires_at: #{invite.expires_at.iso8601}"
 ```
 
+```rust Rust
+use anthropic::types::organization::invites::{InviteCreateParams, InviteCreateRole};
+
+let client = anthropic::Client::from_env()?;
+
+let params = InviteCreateParams::builder()
+    .email("newhire@example.com")
+    .role(InviteCreateRole::Managed)
+    .rbac_group_ids(["rbac_group_01UvWxYzAbCdEfGhIjKlMn"])
+    .build();
+let invite = client.organization().invites().create(params).await?;
+
+println!("id: {}", invite.id);
+println!("email: {}", invite.email);
+println!("status: {}", invite.status);
+println!("expires_at: {}", invite.expires_at);
+```
+
 ```json
 {
   "type": "invite",
@@ -1052,6 +1147,17 @@ invites.auto_paging_each do |invite|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = InviteListParams::new().limit(20);
+let mut invites = client.organization().invites().list(params).auto_pager();
+
+while let Some(invite) = invites.try_next().await? {
+    println!("{}: {} ({})", invite.id, invite.email, invite.status);
+}
+```
+
 ### Get an invite
 
 `GET /v1/organizations/invites/{invite_id}` returns one invite by ID. Requires the `read:members` scope.
@@ -1144,6 +1250,20 @@ puts "email: #{invite.email}"
 puts "status: #{invite.status}"
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let invite = client
+    .organization()
+    .invites()
+    .retrieve("invite_01QrStUvWxYzAbCdEfGhIj")
+    .await?;
+
+println!("id: {}", invite.id);
+println!("email: {}", invite.email);
+println!("status: {}", invite.status);
+```
+
 ### Withdraw an invite
 
 `DELETE /v1/organizations/invites/{invite_id}` withdraws a `pending` invite, deactivating the link in the invitation email. Withdrawing an `accepted` invite returns 400 (remove the member instead); withdrawing an `expired` invite returns 400. Requires the `write:members` scope.
@@ -1223,6 +1343,18 @@ invite_id = "invite_01QrStUvWxYzAbCdEfGhIj"
 deleted_invite = client.organization.invites.delete(invite_id)
 
 puts "id: #{deleted_invite.id}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let deleted_invite = client
+    .organization()
+    .invites()
+    .delete("invite_01QrStUvWxYzAbCdEfGhIj")
+    .await?;
+
+println!("id: {}", deleted_invite.invite_id);
 ```
 
 ## Groups
@@ -1326,6 +1458,22 @@ groups = client.beta.organization.rbac_groups.list(limit: 20)
 groups.auto_paging_each do |group|
   puts "#{group.id}: #{group.name} (#{group.source_type})"
 end
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = RbacGroupListParams::new().limit(20);
+let mut groups = client
+    .beta()
+    .organization()
+    .rbac_groups()
+    .list(params)
+    .auto_pager();
+
+while let Some(group) = groups.try_next().await? {
+    println!("{}: {} ({})", group.id, group.name, group.source_type);
+}
 ```
 
 ```json
@@ -1444,6 +1592,21 @@ puts "name: #{group.name}"
 puts "source_type: #{group.source_type}"
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let group = client
+    .beta()
+    .organization()
+    .rbac_groups()
+    .retrieve("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+    .await?;
+
+println!("id: {}", group.id);
+println!("name: {}", group.name);
+println!("source_type: {}", group.source_type);
+```
+
 ### Create a group
 
 `POST /v1/organizations/rbac_groups` creates a group with the given `name` (1–255 characters) and no roles or members. Requires the `write:rbac_groups` scope.
@@ -1540,6 +1703,21 @@ group = client.beta.organization.rbac_groups.create(name: "Engineering")
 
 puts "id: #{group.id}"
 puts "name: #{group.name}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = RbacGroupCreateParams::new("Engineering");
+let group = client
+    .beta()
+    .organization()
+    .rbac_groups()
+    .create(params)
+    .await?;
+
+println!("id: {}", group.id);
+println!("name: {}", group.name);
 ```
 
 ```json
@@ -1666,6 +1844,22 @@ puts "id: #{group.id}"
 puts "name: #{group.name}"
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = RbacGroupUpdateParams::new("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+    .name("Platform Engineering");
+let group = client
+    .beta()
+    .organization()
+    .rbac_groups()
+    .update(params)
+    .await?;
+
+println!("id: {}", group.id);
+println!("name: {}", group.name);
+```
+
 ### Delete a group
 
 `DELETE /v1/organizations/rbac_groups/{rbac_group_id}` deletes the group. Its members remain members of their organizations, but they lose the permissions of its attached roles, and a group [spend limit](spend-limits-api.md), if one existed, stops applying to them. Requires the `write:rbac_groups` scope.
@@ -1750,6 +1944,19 @@ rbac_group_id = "rbac_group_01UvWxYzAbCdEfGhIjKlMn"
 deleted_group = client.beta.organization.rbac_groups.delete(rbac_group_id)
 
 puts "id: #{deleted_group.id}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let deleted_group = client
+    .beta()
+    .organization()
+    .rbac_groups()
+    .delete("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+    .await?;
+
+println!("id: {}", deleted_group.rbac_group_id);
 ```
 
 ```json
@@ -1875,6 +2082,23 @@ members = client.beta.organization.rbac_groups.members.list(rbac_group_id, limit
 members.auto_paging_each do |member|
   puts "#{member.user_id}: #{member.email}"
 end
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = MemberListParams::new("rbac_group_01UvWxYzAbCdEfGhIjKlMn").limit(100);
+let mut members = client
+    .beta()
+    .organization()
+    .rbac_groups()
+    .members()
+    .list(params)
+    .auto_pager();
+
+while let Some(member) = members.try_next().await? {
+    println!("{}: {}", member.user_id, member.email);
+}
 ```
 
 ```json
@@ -2008,6 +2232,25 @@ puts "user_id: #{member.user_id}"
 puts "email: #{member.email}"
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = MemberAddParams::builder()
+    .rbac_group_id("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+    .user_id("user_01AbCdEfGhIjKlMnOpQrSt")
+    .build();
+let member = client
+    .beta()
+    .organization()
+    .rbac_groups()
+    .members()
+    .add(params)
+    .await?;
+
+println!("user_id: {}", member.user_id);
+println!("email: {}", member.email);
+```
+
 ```json
 {
   "type": "rbac_group_member",
@@ -2124,6 +2367,24 @@ removed_member = client.beta.organization.rbac_groups.members.remove(
 puts "user_id: #{removed_member.user_id}"
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = MemberRemoveParams::builder()
+    .rbac_group_id("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+    .user_id("user_01AbCdEfGhIjKlMnOpQrSt")
+    .build();
+let removed_member = client
+    .beta()
+    .organization()
+    .rbac_groups()
+    .members()
+    .remove(params)
+    .await?;
+
+println!("user_id: {}", removed_member.user_id);
+```
+
 ```json
 {
   "rbac_group_id": "rbac_group_01UvWxYzAbCdEfGhIjKlMn",
@@ -2237,6 +2498,22 @@ roles.auto_paging_each do |role|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = RbacRoleListParams::new().limit(20);
+let mut roles = client
+    .beta()
+    .organization()
+    .rbac_roles()
+    .list(params)
+    .auto_pager();
+
+while let Some(role) = roles.try_next().await? {
+    println!("{}: {}", role.id, role.display_name);
+}
+```
+
 ```json
 {
   "data": [
@@ -2340,6 +2617,20 @@ role = client.beta.organization.rbac_roles.retrieve(rbac_role_id)
 
 puts "id: #{role.id}"
 puts "display_name: #{role.display_name}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let role = client
+    .beta()
+    .organization()
+    .rbac_roles()
+    .retrieve("rbac_role_01CdEfGhIjKlMnOpQrStUv")
+    .await?;
+
+println!("id: {}", role.id);
+println!("display_name: {}", role.display_name);
 ```
 
 ### List a role’s permissions
@@ -2460,6 +2751,23 @@ permissions = client.beta.organization.rbac_roles.permissions.list(rbac_role_id,
 permissions.auto_paging_each do |permission|
   puts permission.action
 end
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = PermissionListParams::new("rbac_role_01CdEfGhIjKlMnOpQrStUv").limit(20);
+let mut permissions = client
+    .beta()
+    .organization()
+    .rbac_roles()
+    .permissions()
+    .list(params)
+    .auto_pager();
+
+while let Some(permission) = permissions.try_next().await? {
+    println!("{}", permission.action);
+}
 ```
 
 ```json
@@ -2585,6 +2893,17 @@ end
    users.auto_paging_each do |user|
      puts "#{user.id}: #{user.email} (#{user.role})"
    end
+   ```
+
+   ```rust Rust
+   let client = anthropic::Client::from_env()?;
+
+   let params = UserListParams::new().email("departing@example.com");
+   let mut users = client.organization().users().list(params).auto_pager();
+
+   while let Some(user) = users.try_next().await? {
+       println!("{}: {} ({})", user.id, user.email, user.role);
+   }
    ```
 
 2. Remove them with `DELETE /v1/organizations/users/{user_id}`, using the `id` from the response. Their seat, if any, returns to the pool.

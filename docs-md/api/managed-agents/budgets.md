@@ -162,6 +162,22 @@ session = client.beta.sessions.create(
 puts "#{session.id} #{session.budget.max_list_cost.amount}" # sesn_01... 125
 ```
 
+```rust Rust
+let max_list_cost = BetaMonetaryAmount::builder()
+    .amount("125")
+    .currency(BetaCurrency::Usd)
+    .build();
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .budget(BetaManagedAgentsBudget::limit(max_list_cost))
+    .build();
+let session = client.beta().sessions().create(params).await?;
+if let Some(BetaManagedAgentsBudget::Limit(budget)) = &session.budget {
+    println!("{} {}", session.id, budget.max_list_cost.amount); // sesn_01... 125
+}
+```
+
 The `budget` (csharp, go: `Budget`) object has two fields:
 
 * `type` (csharp, go: `Type`) is always `"limit"`.
@@ -323,9 +339,22 @@ updated_session = client.beta.sessions.update(
 puts updated_session.budget.max_list_cost.amount # 500
 ```
 
+```rust Rust
+let max_list_cost = BetaMonetaryAmount::builder()
+    .amount("500")
+    .currency(BetaCurrency::Usd)
+    .build();
+let params = SessionUpdateParams::new(&session.id)
+    .budget(BetaManagedAgentsBudget::limit(max_list_cost));
+let updated_session = client.beta().sessions().update(params).await?;
+if let Some(BetaManagedAgentsBudget::Limit(budget)) = &updated_session.budget {
+    println!("{}", budget.max_list_cost.amount); // 500
+}
+```
+
 ### Remove the budget
 
-Pass `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`) to remove the cap entirely. The work that the budget paused resumes, and the resulting `session.updated` event carries `budget` (csharp, go: `Budget`) set to `null`.
+Pass `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`; rust: `.budget(Nullable::Null)`) to remove the cap entirely. The work that the budget paused resumes, and the resulting `session.updated` event carries `budget` (csharp, go: `Budget`) set to `null`.
 
 ```bash cURL
 curl -sS --fail-with-body "https://api.anthropic.com/v1/sessions/$SESSION_ID" \
@@ -390,6 +419,12 @@ unbudgeted_session = client.beta.sessions.update(session.id, budget: nil)
 p unbudgeted_session.budget # nil
 ```
 
+```rust Rust
+let params = SessionUpdateParams::new(&session.id).budget(Nullable::Null);
+let unbudgeted_session = client.beta().sessions().update(params).await?;
+println!("{:?}", unbudgeted_session.budget); // None
+```
+
 Removing a session’s budget is one-way: a session whose budget has been removed cannot be given a new one. To keep a cap on the session, change the budget instead.
 
 ## Monitor spend
@@ -419,7 +454,7 @@ A [deployment](scheduled-deployments.md) accepts the same `budget` object when y
 }
 ```
 
-The cap is copied onto each session the deployment starts, so it bounds each run separately rather than the deployment’s cumulative spend. Changing the deployment’s budget applies to sessions the deployment starts afterward, not to sessions already running. Unlike a session, a deployment’s budget can be cleared with `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`) and set again later. See [Set a budget on each run](scheduled-deployments.md#set-a-budget-on-each-run).
+The cap is copied onto each session the deployment starts, so it bounds each run separately rather than the deployment’s cumulative spend. Changing the deployment’s budget applies to sessions the deployment starts afterward, not to sessions already running. Unlike a session, a deployment’s budget can be cleared with `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`; rust: `.budget(Nullable::Null)`) and set again later. See [Set a budget on each run](scheduled-deployments.md#set-a-budget-on-each-run).
 
 ## Models without a list price
 

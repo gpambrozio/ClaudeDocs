@@ -122,6 +122,17 @@ session = client.beta.sessions.create(
 puts "#{session.id} #{session.async_tools.type}" # sesn_01... enabled
 ```
 
+```rust Rust
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .async_tools(BetaManagedAgentsSessionAsyncToolsParams::enabled())
+    .build();
+let session = client.beta().sessions().create(params).await?;
+let kind = session.async_tools.as_ref().map(|tools| tools.kind());
+println!("{} {}", session.id, kind.unwrap_or_default()); // sesn_01... enabled
+```
+
 The setting covers the [primary thread and subagents](session-threads.md#primary-thread-and-session-threads) and the threads of [workflow runs](workflow-runs.md).
 
 If the request returns a 400 error, see the [errors for creating a session](async-tools-errors.md#while-you-create-a-session).

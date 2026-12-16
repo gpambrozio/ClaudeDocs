@@ -37,7 +37,7 @@ The Admin API accepts any of these three credentials:
 
 An Admin API key covers most endpoints, but the service-account, federation-issuer, and federation-rule endpoints accept only an `org:admin` OAuth token. The following examples call the [organization info endpoint](admin-api.md#accessing-organization-info) with an OAuth token and with an Admin API key.
 
-The SDK exposes the endpoints on this page under `client.organization` (csharp, go: `client.Organization`; java: `client.organization()`; php: `$client->organization`), and the `ant` CLI under `ant organization`. The examples on this page use the default client, which reads an Admin API key from `ANTHROPIC_API_KEY` or an OAuth bearer token from `ANTHROPIC_AUTH_TOKEN`. The comments in each list example say whether it fetches more pages or reads only the first. For each endpoint’s parameters and responses, see the [Admin API reference](../api/organization.md).
+The SDK exposes the endpoints on this page under `client.organization` (csharp, go: `client.Organization`; java, rust: `client.organization()`; php: `$client->organization`), and the `ant` CLI under `ant organization`. The examples on this page use the default client, which reads an Admin API key from `ANTHROPIC_API_KEY` or an OAuth bearer token from `ANTHROPIC_AUTH_TOKEN`. The comments in each list example say whether it fetches more pages or reads only the first. For each endpoint’s parameters and responses, see the [Admin API reference](../api/organization.md).
 
 ### OAuth bearer token
 
@@ -145,6 +145,17 @@ puts "id: #{organization.id}"
 puts "name: #{organization.name}"
 ```
 
+```rust Rust
+// cargo add anthropic --features admin
+let client = anthropic::Client::from_env()?;
+
+let params = OrganizationRetrieveParams::new();
+let organization = client.organization().retrieve(params).await?;
+
+println!("id: {}", organization.id);
+println!("name: {}", organization.name);
+```
+
 The token in `ANTHROPIC_AUTH_TOKEN` is short-lived, and nothing renews it there. When requests start to return 401, follow these steps:
 
 1. Rerun the `export` command, which gets a new token if the old one has expired.
@@ -242,6 +253,16 @@ organization = client.organization.retrieve
 
 puts "id: #{organization.id}"
 puts "name: #{organization.name}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = OrganizationRetrieveParams::new();
+let organization = client.organization().retrieve(params).await?;
+
+println!("id: {}", organization.id);
+println!("name: {}", organization.name);
 ```
 
 ## How the Admin API works
@@ -380,6 +401,18 @@ users.data.each do |user|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = UserListParams::new().limit(10);
+let mut users = client.organization().users().list(params).auto_pager();
+
+// Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
+while let Some(user) = users.try_next().await? {
+    println!("{}: {} ({})", user.id, user.email, user.role);
+}
+```
+
 Update a member’s role:
 
 ```bash cURL
@@ -493,6 +526,21 @@ puts "id: #{user.id}"
 puts "role: #{user.role}"
 ```
 
+```rust Rust
+use anthropic::types::organization::users::{UserUpdateParams, UserUpdateRole};
+
+let client = anthropic::Client::from_env()?;
+
+let params = UserUpdateParams::builder()
+    .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+    .role(UserUpdateRole::Developer)
+    .build();
+let user = client.organization().users().update(params).await?;
+
+println!("id: {}", user.id);
+println!("role: {}", user.role);
+```
+
 Remove a member from the organization:
 
 ```bash cURL
@@ -566,6 +614,18 @@ user_id = "user_01WxYzAbCdEfGhJkMnPqRsTu"
 removed_user = client.organization.users.remove(user_id)
 
 puts "id: #{removed_user.id}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let removed_user = client
+    .organization()
+    .users()
+    .remove("user_01WxYzAbCdEfGhJkMnPqRsTu")
+    .await?;
+
+println!("id: {}", removed_user.user_id);
 ```
 
 ### Organization invites
@@ -696,6 +756,23 @@ puts "status: #{invite.status}"
 puts "expires_at: #{invite.expires_at.iso8601}"
 ```
 
+```rust Rust
+use anthropic::types::organization::invites::{InviteCreateParams, InviteCreateRole};
+
+let client = anthropic::Client::from_env()?;
+
+let params = InviteCreateParams::builder()
+    .email("user@example.com")
+    .role(InviteCreateRole::Developer)
+    .build();
+let invite = client.organization().invites().create(params).await?;
+
+println!("id: {}", invite.id);
+println!("email: {}", invite.email);
+println!("status: {}", invite.status);
+println!("expires_at: {}", invite.expires_at);
+```
+
 List pending, accepted, and expired invites:
 
 ```bash cURL
@@ -800,6 +877,18 @@ invites.data.each do |invite|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = InviteListParams::new().limit(10);
+let mut invites = client.organization().invites().list(params).auto_pager();
+
+// Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
+while let Some(invite) = invites.try_next().await? {
+    println!("{}: {} ({})", invite.id, invite.email, invite.status);
+}
+```
+
 Delete an invite:
 
 ```bash cURL
@@ -877,6 +966,18 @@ invite_id = "invite_015gWxHNr6h6TdRPZTmuCGnn"
 deleted_invite = client.organization.invites.delete(invite_id)
 
 puts "id: #{deleted_invite.id}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let deleted_invite = client
+    .organization()
+    .invites()
+    .delete("invite_015gWxHNr6h6TdRPZTmuCGnn")
+    .await?;
+
+println!("id: {}", deleted_invite.invite_id);
 ```
 
 ### Workspaces
@@ -1021,6 +1122,29 @@ puts "user_id: #{member.user_id}"
 puts "workspace_role: #{member.workspace_role}"
 ```
 
+```rust Rust
+use anthropic::types::organization::workspaces::{
+    NoBillingWorkspaceRole, members::MemberAddParams,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let params = MemberAddParams::builder()
+    .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+    .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+    .workspace_role(NoBillingWorkspaceRole::WorkspaceDeveloper)
+    .build();
+let member = client
+    .organization()
+    .workspaces()
+    .members()
+    .add(params)
+    .await?;
+
+println!("user_id: {}", member.user_id);
+println!("workspace_role: {}", member.workspace_role);
+```
+
 List the members of a workspace:
 
 ```bash cURL
@@ -1142,6 +1266,23 @@ members = client.organization.workspaces.members.list(workspace_id, limit: 10)
 members.data.each do |member|
   puts "#{member.user_id}: #{member.workspace_role}"
 end
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = MemberListParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ").limit(10);
+let mut members = client
+    .organization()
+    .workspaces()
+    .members()
+    .list(params)
+    .auto_pager();
+
+// Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
+while let Some(member) = members.try_next().await? {
+    println!("{}: {}", member.user_id, member.workspace_role);
+}
 ```
 
 Update a workspace member’s role:
@@ -1275,6 +1416,27 @@ puts "user_id: #{member.user_id}"
 puts "workspace_role: #{member.workspace_role}"
 ```
 
+```rust Rust
+use anthropic::types::organization::workspaces::{WorkspaceRole, members::MemberUpdateParams};
+
+let client = anthropic::Client::from_env()?;
+
+let params = MemberUpdateParams::builder()
+    .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+    .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+    .workspace_role(WorkspaceRole::WorkspaceAdmin)
+    .build();
+let member = client
+    .organization()
+    .workspaces()
+    .members()
+    .update(params)
+    .await?;
+
+println!("user_id: {}", member.user_id);
+println!("workspace_role: {}", member.workspace_role);
+```
+
 Remove a member from a workspace:
 
 ```bash cURL
@@ -1375,6 +1537,23 @@ removed_member = client.organization.workspaces.members.remove(
 )
 
 puts "user_id: #{removed_member.user_id}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = MemberRemoveParams::builder()
+    .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+    .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+    .build();
+let removed_member = client
+    .organization()
+    .workspaces()
+    .members()
+    .remove(params)
+    .await?;
+
+println!("user_id: {}", removed_member.user_id);
 ```
 
 ### API keys
@@ -1522,6 +1701,23 @@ api_keys.data.each do |api_key|
 end
 ```
 
+```rust Rust
+use anthropic::types::organization::api_keys::{ApiKeyListParams, ApiKeyListStatus};
+
+let client = anthropic::Client::from_env()?;
+
+let params = ApiKeyListParams::new()
+    .limit(10)
+    .status(ApiKeyListStatus::Active)
+    .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ");
+let mut api_keys = client.organization().api_keys().list(params).auto_pager();
+
+// Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
+while let Some(api_key) = api_keys.try_next().await? {
+    println!("{}: {} ({})", api_key.id, api_key.name, api_key.status);
+}
+```
+
 Rename or deactivate an API key:
 
 ```bash cURL
@@ -1657,6 +1853,21 @@ puts "name: #{api_key.name}"
 puts "status: #{api_key.status}"
 ```
 
+```rust Rust
+use anthropic::types::organization::api_keys::{ApiKeyUpdateParams, ApiKeyUpdateStatus};
+
+let client = anthropic::Client::from_env()?;
+
+let params = ApiKeyUpdateParams::new("apikey_01Rj2N8SVvo6BePZj99NhmiT")
+    .status(ApiKeyUpdateStatus::Inactive)
+    .name("New Key Name");
+let api_key = client.organization().api_keys().update(params).await?;
+
+println!("id: {}", api_key.id);
+println!("name: {}", api_key.name);
+println!("status: {}", api_key.status);
+```
+
 ### Service accounts
 
 Create and manage service accounts (`svac_...`), the non-human identities that [service account keys](api-keys.md#key-types) and [Workload Identity Federation](workload-identity-federation.md) tokens act as. These endpoints, like the federation-issuer and federation-rule endpoints, require an `org:admin` OAuth token. See [Service accounts in Manage WIF with the Admin API](wif-admin-api.md#service-accounts).
@@ -1747,6 +1958,16 @@ organization = client.organization.retrieve
 
 puts "id: #{organization.id}"
 puts "name: #{organization.name}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = OrganizationRetrieveParams::new();
+let organization = client.organization().retrieve(params).await?;
+
+println!("id: {}", organization.id);
+println!("name: {}", organization.name);
 ```
 
 ```json

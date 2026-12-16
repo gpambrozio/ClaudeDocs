@@ -236,6 +236,28 @@ session = client.beta.sessions.create(
 puts session.id
 ```
 
+```rust Rust
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    use anthropic::types::beta::sessions::{
+        BetaManagedAgentsSessionInitialEventParams, SessionCreateParams,
+    };
+
+    let client = anthropic::Client::from_env()?;
+
+    let task = "List the files in the working directory.";
+    let event = BetaManagedAgentsSessionInitialEventParams::user_message(task);
+    let params = SessionCreateParams::builder()
+        .agent(std::env::var("AGENT_ID")?)
+        .environment_id(std::env::var("ENVIRONMENT_ID")?)
+        .add_initial_event(event)
+        .build();
+    let session = client.beta().sessions().create(params).await?;
+    println!("{}", session.id);
+    Ok(())
+}
+```
+
 The response holds the session’s ID, which starts with `sesn_`. The agent starts work at once. Its built-in tools, such as `bash`, run on a worker that serves the environment.
 
 To watch the session, open the [console on your server](console.md) in a browser, select **Sessions**, and then select the session. A session that you started with the server API key, as on this page, appears only to administrators.
@@ -581,6 +603,55 @@ stream.each do |event|
 end
 ```
 
+```rust Rust
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    use anthropic::types::beta::sessions::events::{
+        BetaManagedAgentsAgentMessageContentBlock, BetaManagedAgentsEventParams,
+        BetaManagedAgentsSessionStatusIdleEventStopReason, BetaManagedAgentsStreamSessionEvents,
+        EventSendParams,
+    };
+
+    let client = anthropic::Client::from_env()?;
+    let session_id = std::env::var("SESSION_ID")?;
+
+    let events = client.beta().sessions().events();
+    let mut stream = events.stream(&session_id).await?;
+
+    let task = "Summarize what you did in one sentence.";
+    let params = EventSendParams::builder()
+        .session_id(&session_id)
+        .add_event(BetaManagedAgentsEventParams::user_message(task))
+        .build();
+    events.send(params).await?;
+
+    while let Some(event) = stream.try_next().await? {
+        match event {
+            BetaManagedAgentsStreamSessionEvents::AgentMessage(event) => {
+                for block in event.content {
+                    if let BetaManagedAgentsAgentMessageContentBlock::Text(block) = block {
+                        print!("{}", block.text);
+                    }
+                }
+            }
+            BetaManagedAgentsStreamSessionEvents::SessionError(event) => {
+                let message = event.error.message().unwrap_or("unknown");
+                println!("\n[Error: {message}]");
+            }
+            BetaManagedAgentsStreamSessionEvents::SessionStatusIdle(event) => {
+                match event.stop_reason {
+                    BetaManagedAgentsSessionStatusIdleEventStopReason::RequiresAction(_) => {}
+                    _ => break,
+                }
+            }
+            BetaManagedAgentsStreamSessionEvents::SessionStatusTerminated(_) => break,
+            _ => {}
+        }
+    }
+    Ok(())
+}
+```
+
 Besides printing `agent.message` text, the loop handles three events:
 
 * **`session.status_idle`:** The loop ends, unless the event’s `stop_reason.type` is `requires_action`.
@@ -596,22 +667,7 @@ For the other events that a session sends, and how to reconnect without missing 
 
 ## Move data in and out of a session
 
-Data reaches a session and leaves it through the worker’s working directory.
-
-On the quickstart stack, each session’s container starts with an empty `/workspace` directory, apart from clones of the session’s repositories. By default, about a minute after a turn ends, the container exits, and Docker deletes it together with that directory. Anything a session must keep has to leave through a tool call, such as an upload or a `git push`, before then.
-
-A container also exits about an hour after it starts, even in the middle of a turn. No setting changes that. The turn continues in a new container, usually after a minute or two, and your client gets no event for the switch. The switch has two costs:
-
-* **Commands:** Everything that runs in the old container stops, and nothing restarts a command that the agent left running in the background. The new container runs the interrupted tool call again from the start.
-* **Files:** The new container’s `/workspace` is empty again, apart from fresh clones of the session’s repositories.
-
-In a long turn, have the agent upload or push its work as it goes, and avoid commands that cause harm if they run twice.
-
-On Kubernetes, a session keeps one pod for about an hour at most, and the turn continues in the same way. Two things differ: the new pod finds the session’s files in `/workspace`, and it starts about 6 minutes after the old pod stops.
-
-For workers that you start yourself, put input files in the working directory before you send the message that needs them. Read output files from it afterward.
-
-When you start a container for each session yourself, mount a directory that holds the session’s input files as the container’s working directory. Collect the output files from it after the container exits. See [Stage files for a session](../self-hosted-sandboxes-per-session.md#stage-files-for-a-session).
+Data reaches a session and leaves it through the sandbox’s working directory. [Sandbox files and time limit](sandbox-files.md) explains how to move files and how long they last.
 
 ## Find more examples in the hosted guides
 

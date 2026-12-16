@@ -6841,11 +6841,12 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
     - `type BetaCompactionBlock`
 
-      A compaction block returned when autocompact is triggered.
+      A summary that stands in for the messages it summarizes.
 
-      When content is None, it indicates the compaction failed to produce a valid
-      summary (e.g., malformed output from the model). Clients may round-trip
-      compaction blocks with null content; the server treats them as no-ops.
+      A block that carries a `signature` (the compact-2026-09-04 beta) never has
+      null content. A block without a `signature` has null content when no
+      summary was produced. A block with null content can be sent back as
+      returned, and the server ignores it.
 
       - `Type Compaction`
 
@@ -6853,7 +6854,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
       - `Content string`
 
-        Summary of compacted content, or null if compaction failed
+        The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
       - `EncryptedContent string`
 
@@ -6865,7 +6866,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
       - `ToolChanges []BetaCompactionBlockToolChangeUnion Optional`
 
-        The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+        Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
         - `type BetaResponseToolAdditionBlock`
 
@@ -10033,11 +10034,12 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
       - `type BetaCompactionBlock`
 
-        A compaction block returned when autocompact is triggered.
+        A summary that stands in for the messages it summarizes.
 
-        When content is None, it indicates the compaction failed to produce a valid
-        summary (e.g., malformed output from the model). Clients may round-trip
-        compaction blocks with null content; the server treats them as no-ops.
+        A block that carries a `signature` (the compact-2026-09-04 beta) never has
+        null content. A block without a `signature` has null content when no
+        summary was produced. A block with null content can be sent back as
+        returned, and the server ignores it.
 
       - `type BetaFallbackBlock`
 
@@ -21594,11 +21596,12 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
           - `type BetaCompactionBlock`
 
-            A compaction block returned when autocompact is triggered.
+            A summary that stands in for the messages it summarizes.
 
-            When content is None, it indicates the compaction failed to produce a valid
-            summary (e.g., malformed output from the model). Clients may round-trip
-            compaction blocks with null content; the server treats them as no-ops.
+            A block that carries a `signature` (the compact-2026-09-04 beta) never has
+            null content. A block without a `signature` has null content when no
+            summary was produced. A block with null content can be sent back as
+            returned, and the server ignores it.
 
             - `Type Compaction`
 
@@ -21606,7 +21609,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
             - `Content string`
 
-              Summary of compacted content, or null if compaction failed
+              The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
             - `EncryptedContent string`
 
@@ -21618,7 +21621,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
             - `ToolChanges []BetaCompactionBlockToolChangeUnion Optional`
 
-              The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+              Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
               - `type BetaResponseToolAdditionBlock`
 
@@ -101733,11 +101736,12 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
               - `type BetaCompactionBlock`
 
-                A compaction block returned when autocompact is triggered.
+                A summary that stands in for the messages it summarizes.
 
-                When content is None, it indicates the compaction failed to produce a valid
-                summary (e.g., malformed output from the model). Clients may round-trip
-                compaction blocks with null content; the server treats them as no-ops.
+                A block that carries a `signature` (the compact-2026-09-04 beta) never has
+                null content. A block without a `signature` has null content when no
+                summary was produced. A block with null content can be sent back as
+                returned, and the server ignores it.
 
                 - `Type Compaction`
 
@@ -101745,7 +101749,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                 - `Content string`
 
-                  Summary of compacted content, or null if compaction failed
+                  The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
                 - `EncryptedContent string`
 
@@ -101757,7 +101761,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                 - `ToolChanges []BetaCompactionBlockToolChangeUnion Optional`
 
-                  The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+                  Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
                   - `type BetaResponseToolAdditionBlock`
 
@@ -114985,7 +114989,7 @@ func main() {
 			OfAWS: &anthropic.BetaAWSExternalStorageConfigParam{
 				AccountID:  "111122223333",
 				BucketName: "acme-safety-retention",
-				Region:     "us-east-2",
+				Region:     "us-east-1",
 			},
 		},
 	})
@@ -115006,7 +115010,7 @@ func main() {
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",
@@ -115385,7 +115389,7 @@ func main() {
       "provider_config": {
         "account_id": "111122223333",
         "bucket_name": "acme-safety-retention",
-        "region": "us-east-2",
+        "region": "us-east-1",
         "type": "aws"
       },
       "setup_template_version": "2",
@@ -115765,7 +115769,7 @@ func main() {
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",
@@ -116154,7 +116158,7 @@ func main() {
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",
@@ -116810,7 +116814,7 @@ func main() {
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",
@@ -126755,13 +126759,21 @@ range-rollup mode like `/skills`.
 
     Number of plugin invocations on the requested day
 
+  - `OrganizationPluginID string`
+
+    ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn't known. A future API version will return it as `plugin_id` instead.
+
   - `PluginID string`
 
-    Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id.
+    Same as `qualified_plugin_name`. A future API version will return the plugin's ID here instead.
 
   - `PluginName string`
 
     Name of the plugin
+
+  - `QualifiedPluginName string`
+
+    Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn't known.
 
   - `ChatCoworkUnifiedMetrics BetaAnalyticsPluginChatCoworkUnifiedMetrics Optional`
 
@@ -126827,8 +126839,10 @@ func main() {
       "distinct_user_count": 0,
       "install_count": 0,
       "invocation_count": 0,
+      "organization_plugin_id": "organization_plugin_id",
       "plugin_id": "plugin_id",
       "plugin_name": "plugin_name",
+      "qualified_plugin_name": "qualified_plugin_name",
       "chat_cowork_unified_metrics": {
         "distinct_session_plugin_used_count": 0
       },
@@ -126997,7 +127011,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
   - `PluginID string`
 
-    ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.
+    ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known, and for Anthropic's plugins.
 
   - `ShareStatus BetaAnalyticsSkillActivityShareStatus`
 
@@ -135836,7 +135850,7 @@ func main() {
 
 Retrieve a Plugin by ID.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
@@ -136902,7 +136916,7 @@ organization's own, and their files can be downloaded through the version archiv
 endpoint. Those downloads can be recorded on the Compliance API activity feed; the
 version archive endpoint says when.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
@@ -138201,7 +138215,7 @@ List a Plugin's versions, newest first.
 The first item of the first page is the version the Plugin's `latest_version_id`
 refers to.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
@@ -138651,7 +138665,7 @@ func main() {
 
 Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
@@ -139094,7 +139108,7 @@ The response body is the archive (`Content-Type: application/zip`), sent as an
 attachment whose filename is derived from the Plugin's name; name saved files from
 the IDs in the request path, since that filename is not unique.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every read scope above (`read:plugins`, `read:org_audit`, and
 `read:compliance_org_data`) can download the files of plugins in members' personal
@@ -139346,7 +139360,7 @@ The list holds the Plugin's own organization-wide setting (absent while the Plug
 inherits its marketplace's default) and each RBAC Group's own setting. A
 member-owned Plugin has shares instead, so this path returns 404 for one.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
@@ -140269,7 +140283,7 @@ Shares are read-only in this API: members give and withdraw them in claude.ai. T
 Plugin's `owner` gave each share listed. An organization-owned Plugin has installation
 settings instead of shares, so this path returns 404 for one.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
@@ -140586,7 +140600,7 @@ claude.ai, not through this API. The organization's library marketplace, the
 organization-owned `manual` marketplace that uploads go to when no marketplace is
 named, is created the first time something is put in it and is listed from then on.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
@@ -140931,7 +140945,7 @@ func main() {
 
 Retrieve a plugin marketplace by ID.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
@@ -142281,7 +142295,7 @@ listed. `enabled` is the owner's on/off switch, and `tool_policies` are the most
 owner lets members allow for each tool, with `*` as the connector-wide default. What
 each RBAC Role grants for a connector is on the List Connector RBAC Roles endpoint.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -142755,7 +142769,7 @@ Retrieve one of the organization's Connectors by ID.
 
 A connector the organization has removed returns `404`.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -143189,7 +143203,7 @@ the page again, and if the value persists, list that role's permissions with the
 RBAC Role Permissions endpoint, which needs one of its own scopes, such as
 `read:org_audit`.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -143483,7 +143497,7 @@ you page through `status[]=pending` drops out of later pages, and one asked for 
 while you page can appear twice or be skipped. A recent decision or block change,
 made through this API or in claude.ai, may not show in reads right away.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -143877,7 +143891,7 @@ Retrieve the organization's Connector Request for one directory connector.
 
 Returns `404` when no current member of the organization has asked for the connector.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -145075,7 +145089,7 @@ members' requests are listed. The entries that one decision answered share its
 answered. Returns `404` when no current member of the organization has asked for the
 connector.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -145454,7 +145468,7 @@ Block endpoint, by approving the connector's Connector Request, or when an owner
 the connector in claude.ai. A block can exist for a connector that nobody asked for,
 and is independent of a Connector Request's `status`.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -145734,7 +145748,7 @@ Retrieve the organization's Connector Request Block for one directory connector.
 
 Returns `404` when the connector is not blocked.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -146582,7 +146596,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#ad
 
   - `Betas []AnthropicBeta Optional` (header parameter)
 
-    This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+    Optional header to specify the beta version(s) you want to use.
 
     - `const AnthropicBetaComputerUse2024_10_22 AnthropicBeta = "computer-use-2024-10-22"`
 
@@ -146779,34 +146793,6 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#ad
         Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
         format: date-time
-
-    - `LastError string`
-
-      **Deprecated**: Read `delivery_health.traces.last_error` instead.
-
-      A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
-
-      Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
-
-      `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
-
-      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#delivery-errors) to learn the likely cause of each error.
-
-    - `LastErrorAt Time`
-
-      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
-
-      Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
-
-      format: date-time
-
-    - `LastSuccessAt Time`
-
-      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
-
-      Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-
-      format: date-time
 
   - `DisplayName string`
 
@@ -146971,9 +146957,6 @@ func main() {
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "delivery_health": {
-    "last_error": "last_error",
-    "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z",
     "traces": {
       "last_error": "last_error",
       "last_error_at": "2019-12-27T18:11:19.117Z",
@@ -147034,7 +147017,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md) t
 
   - `Betas []AnthropicBeta Optional` (header parameter)
 
-    This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+    Optional header to specify the beta version(s) you want to use.
 
     - `const AnthropicBetaComputerUse2024_10_22 AnthropicBeta = "computer-use-2024-10-22"`
 
@@ -147231,34 +147214,6 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md) t
         Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
         format: date-time
-
-    - `LastError string`
-
-      **Deprecated**: Read `delivery_health.traces.last_error` instead.
-
-      A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
-
-      Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
-
-      `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
-
-      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#delivery-errors) to learn the likely cause of each error.
-
-    - `LastErrorAt Time`
-
-      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
-
-      Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
-
-      format: date-time
-
-    - `LastSuccessAt Time`
-
-      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
-
-      Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-
-      format: date-time
 
   - `DisplayName string`
 
@@ -147420,9 +147375,6 @@ func main() {
       "id": "id",
       "created_at": "2019-12-27T18:11:19.117Z",
       "delivery_health": {
-        "last_error": "last_error",
-        "last_error_at": "2019-12-27T18:11:19.117Z",
-        "last_success_at": "2019-12-27T18:11:19.117Z",
         "traces": {
           "last_error": "last_error",
           "last_error_at": "2019-12-27T18:11:19.117Z",
@@ -147474,7 +147426,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#de
 
   - `Betas []AnthropicBeta Optional` (header parameter)
 
-    This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+    Optional header to specify the beta version(s) you want to use.
 
     - `const AnthropicBetaComputerUse2024_10_22 AnthropicBeta = "computer-use-2024-10-22"`
 
@@ -147671,34 +147623,6 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#de
         Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
         format: date-time
-
-    - `LastError string`
-
-      **Deprecated**: Read `delivery_health.traces.last_error` instead.
-
-      A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
-
-      Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
-
-      `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
-
-      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#delivery-errors) to learn the likely cause of each error.
-
-    - `LastErrorAt Time`
-
-      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
-
-      Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
-
-      format: date-time
-
-    - `LastSuccessAt Time`
-
-      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
-
-      Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-
-      format: date-time
 
   - `DisplayName string`
 
@@ -147862,9 +147786,6 @@ func main() {
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "delivery_health": {
-    "last_error": "last_error",
-    "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z",
     "traces": {
       "last_error": "last_error",
       "last_error_at": "2019-12-27T18:11:19.117Z",
@@ -147955,7 +147876,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#de
 
   - `Betas []AnthropicBeta Optional` (header parameter)
 
-    This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+    Optional header to specify the beta version(s) you want to use.
 
     - `const AnthropicBetaComputerUse2024_10_22 AnthropicBeta = "computer-use-2024-10-22"`
 
@@ -148153,34 +148074,6 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#de
 
         format: date-time
 
-    - `LastError string`
-
-      **Deprecated**: Read `delivery_health.traces.last_error` instead.
-
-      A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
-
-      Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
-
-      `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
-
-      See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#delivery-errors) to learn the likely cause of each error.
-
-    - `LastErrorAt Time`
-
-      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
-
-      Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
-
-      format: date-time
-
-    - `LastSuccessAt Time`
-
-      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
-
-      Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-
-      format: date-time
-
   - `DisplayName string`
 
     Human-readable name for the destination. Null when none was set.
@@ -148343,9 +148236,6 @@ func main() {
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "delivery_health": {
-    "last_error": "last_error",
-    "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z",
     "traces": {
       "last_error": "last_error",
       "last_error_at": "2019-12-27T18:11:19.117Z",
@@ -148396,7 +148286,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#de
 
   - `Betas []AnthropicBeta Optional` (header parameter)
 
-    This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+    Optional header to specify the beta version(s) you want to use.
 
     - `const AnthropicBetaComputerUse2024_10_22 AnthropicBeta = "computer-use-2024-10-22"`
 
@@ -148558,12 +148448,6 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#de
 
     ID of the deleted destination (`tdst_...`).
 
-  - `ID string`
-
-    **Deprecated**: Use `telemetry_destination_id` instead; `id` always has the same value.
-
-    ID of the deleted destination (`tdst_...`).
-
 #### Example
 
 ```go
@@ -148589,7 +148473,7 @@ func main() {
 	if err != nil {
 		panic(err.Error())
 	}
-	fmt.Printf("%+v\n", betaDeletedTelemetryDestination.ID)
+	fmt.Printf("%+v\n", betaDeletedTelemetryDestination.TelemetryDestinationID)
 }
 ```
 
@@ -148597,7 +148481,6 @@ func main() {
 
 ```json
 {
-  "id": "id",
   "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }
@@ -148621,7 +148504,7 @@ Send one test span, named `anthropic.test`, to the destination with its register
 
   - `Betas []AnthropicBeta Optional` (header parameter)
 
-    This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+    Optional header to specify the beta version(s) you want to use.
 
     - `const AnthropicBetaComputerUse2024_10_22 AnthropicBeta = "computer-use-2024-10-22"`
 
@@ -148873,7 +148756,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#ch
 
   - `Betas []AnthropicBeta Optional` (header parameter)
 
-    This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+    Optional header to specify the beta version(s) you want to use.
 
     - `const AnthropicBetaComputerUse2024_10_22 AnthropicBeta = "computer-use-2024-10-22"`
 
@@ -149120,7 +149003,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#ch
 
   - `Betas []AnthropicBeta Optional` (header parameter)
 
-    This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+    Optional header to specify the beta version(s) you want to use.
 
     - `const AnthropicBetaComputerUse2024_10_22 AnthropicBeta = "computer-use-2024-10-22"`
 
@@ -149364,7 +149247,7 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#ch
 
   - `Betas []AnthropicBeta Optional` (header parameter)
 
-    This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+    Optional header to specify the beta version(s) you want to use.
 
     - `const AnthropicBetaComputerUse2024_10_22 AnthropicBeta = "computer-use-2024-10-22"`
 

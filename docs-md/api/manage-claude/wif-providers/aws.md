@@ -95,7 +95,7 @@ Be as specific as the workload allows. Match the exact role ARN. Broaden `subjec
 
 ### Acquire and use the token
 
-Call `GetWebIdentityToken` with `https://api.anthropic.com` as the audience, then pass the result to the SDK’s federation credentials through `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`). Where that option takes a token provider, the SDK calls STS again on each refresh.
+Call `GetWebIdentityToken` with `https://api.anthropic.com` as the audience, then pass the result to the SDK’s federation credentials through `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`). Where that option takes a token provider, the SDK calls STS again on each refresh.
 
 `GetWebIdentityToken` is available only on regional STS endpoints. If your STS client reports that the operation does not exist, pin the client to a region (for example, `us-east-1`). Also make sure that your version of the AWS SDK includes the API.
 
@@ -450,6 +450,51 @@ message = client.messages.create(
 puts message.content.find { it.type == :text }.text
 ```
 
+```rust Rust
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    use std::env;
+
+    use anthropic::{
+        ClientBuilder,
+        credentials::{IdentityToken, WorkloadIdentity},
+        types::messages::{MessageCreateParams, MessageParam, Model},
+    };
+    use anyhow::Context;
+    use aws_config::BehaviorVersion;
+
+    async fn get_sts_web_identity_token() -> anyhow::Result<String> {
+        let config = aws_config::defaults(BehaviorVersion::latest())
+            .region("us-east-1")
+            .load()
+            .await;
+        let response = aws_sdk_sts::Client::new(&config)
+            .get_web_identity_token()
+            .audience("https://api.anthropic.com")
+            .signing_algorithm("RS256")
+            .duration_seconds(900)
+            .send()
+            .await?;
+        response.web_identity_token.context("STS returned no token")
+    }
+
+    let workload = WorkloadIdentity::builder()
+        .identity_token(IdentityToken::from_fn(get_sts_web_identity_token))
+        .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+        .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+        .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+        .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+        .build();
+    let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+    let question = MessageParam::user("Hello from AWS");
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let message = client.messages().create(params).await?;
+    println!("{}", message.text());
+    Ok(())
+}
+```
+
 ### Verify the setup
 
 From inside the workload, exchange an STS-issued token directly and inspect the response:
@@ -802,6 +847,27 @@ message = client.messages.create(
   messages: [{role: "user", content: "Hello from EKS"}]
 )
 puts message.content.find { it.type == :text }.text
+```
+
+```rust Rust
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    let token_file = env::var("ANTHROPIC_IDENTITY_TOKEN_FILE")?;
+    let workload = WorkloadIdentity::builder()
+        .identity_token(IdentityToken::file(token_file))
+        .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+        .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+        .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+        .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+        .build();
+    let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+    let question = MessageParam::user("Hello from EKS");
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let message = client.messages().create(params).await?;
+    println!("{}", message.text());
+    Ok(())
+}
 ```
 
 The Pod spec already sets `ANTHROPIC_IDENTITY_TOKEN_FILE`, `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID`, and `ANTHROPIC_WORKSPACE_ID`. With these set, you can construct the client with no arguments, and the SDK reads the federation environment variables automatically.

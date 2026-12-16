@@ -1,12 +1,12 @@
 # Reference
 
 ---
-title: MCP tunnels reference
+title: MCP tunnels reference for Claude Platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/reference
 description: Proxy configuration fields, the Tunnels REST API, certificate requirements, and the setup component.
 ---
 
-MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](claude-enterprise/overview.md).
 
 ## Proxy configuration
 
@@ -41,6 +41,8 @@ The Tunnels REST API lives at `/v1/tunnels` and supports creating, listing, and 
 The previous Admin API surface at `/v1/organizations/tunnels` (beta header `mcp-tunnels-2026-05-19`, scope `org:manage_tunnels`) continues to work during a migration window and remains documented in the [Admin API reference](../../api/beta/organization/mcp_tunnels.md) with a deprecation notice. To migrate, update the path to `/v1/tunnels`, the beta header to `mcp-tunnels-2026-06-22`, and your WIF token scope to `workspace:manage_tunnels`.
 
 All MCP tunnels endpoints require a bearer token with the `workspace:manage_tunnels` scope obtained through [Workload Identity Federation](../../manage-claude/workload-identity-federation.md). Admin API keys are not accepted.
+
+The token and headers in this section are for Claude Platform. A tunnel in Claude Enterprise has its own [tunnel credentials](claude-enterprise/limits.md#tunnel-credentials).
 
 Required headers on every request:
 

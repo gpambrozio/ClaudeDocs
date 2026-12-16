@@ -48,6 +48,8 @@ Skills reach your agent in two ways: attach them through the agent’s `skills` 
 
 To learn how to author custom skills, see [Agent Skills](../agents-and-tools/agent-skills/overview.md) and [Skill authoring best practices](../agents-and-tools/agent-skills/best-practices.md). To upload a custom skill to your workspace, see [Create a custom skill](skills.md#create-a-custom-skill).
 
+On Amazon Bedrock, agents get skills from folders, without the Skills API or a GitHub repository, as [Claude Managed Agents for Amazon Bedrock](amazon-bedrock.md#what-differs-from-the-other-guides) explains.
+
 ## Create a custom skill
 
 A custom skill is a directory containing a `SKILL.md` file plus any supporting files, uploaded to your workspace as a zip archive or as individual files. Creating the skill returns the `skill_*` ID you reference when attaching it to an agent. Anthropic pre-built skills are already available in every workspace and don’t require this step. To use only pre-built skills, skip to [Attach skills to an agent](skills.md#attach-skills-to-an-agent).
@@ -219,6 +221,18 @@ skill = client.skills.create(
 
 puts "Created skill: #{skill.id}"
 puts "Latest version: #{skill.latest_version_id}"
+```
+
+```rust Rust
+use anthropic::Upload;
+
+let client = anthropic::Client::from_env()?;
+
+let files = Upload::from_dir("example_skill").await?;
+let skill = client.skills().create(files).await?;
+
+println!("Created skill: {}", skill.id);
+println!("Latest version: {}", skill.latest_version_id);
 ```
 
 ```hcl Terraform
@@ -411,6 +425,24 @@ agent = client.beta.agents.create(
     {type: "custom", skill_id: "skill_01AbCdEfGhIjKlMnOpQrStUv", version: "latest"}
   ]
 )
+```
+
+```rust Rust
+use anthropic::types::beta::agents::{
+    AgentCreateParams, BetaManagedAgentsAnthropicSkillParams,
+    BetaManagedAgentsCustomSkillParams, BetaManagedAgentsModel,
+};
+
+let custom_skill =
+    BetaManagedAgentsCustomSkillParams::new("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+let params = AgentCreateParams::builder()
+    .name("Financial Analyst")
+    .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+    .system("You are a financial analysis agent.")
+    .add_skill(BetaManagedAgentsAnthropicSkillParams::new("xlsx"))
+    .add_skill(custom_skill)
+    .build();
+let agent = client.beta().agents().create(params).await?;
 ```
 
 ```hcl Terraform
@@ -613,6 +645,18 @@ session = client.beta.sessions.create(
     }
   ]
 )
+```
+
+```rust Rust
+let repo = BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/repo")
+    .mount_path("/workspace/repo")
+    .authorization_token("ghp_your_github_token");
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .add_resource(repo)
+    .build();
+let session = client.beta().sessions().create(params).await?;
 ```
 
 For private repositories, the resource’s `authorization_token` (java, php: `authorizationToken`; csharp, go: `AuthorizationToken`) must have access to the repository. This is the same personal access token flow used for any repository mount; see [Token permissions](github.md#token-permissions).

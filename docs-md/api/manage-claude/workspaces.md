@@ -164,7 +164,7 @@ Authenticate with an [Admin API key](admin-api-keys.md) or an OAuth token with t
 
 On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use the platform’s base URL and credentials instead. See the Admin API page’s [Cloud platforms](admin-api.md#cloud-platforms) section.
 
-The following examples read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. The SDK exposes these endpoints under `client.organization.workspaces` (csharp, go: `client.Organization.Workspaces`; java: `client.organization().workspaces()`; php: `$client->organization->workspaces`).
+The following examples read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. The SDK exposes these endpoints under `client.organization.workspaces` (csharp, go: `client.Organization.Workspaces`; java, rust: `client.organization().workspaces()`; php: `$client->organization->workspaces`).
 
 Create a workspace:
 
@@ -258,6 +258,17 @@ workspace = client.organization.workspaces.create(name: "Production")
 
 puts "id: #{workspace.id}"
 puts "name: #{workspace.name}"
+```
+
+```rust Rust
+// cargo add anthropic --features admin
+let client = anthropic::Client::from_env()?;
+
+let params = WorkspaceCreateParams::new("Production");
+let workspace = client.organization().workspaces().create(params).await?;
+
+println!("id: {}", workspace.id);
+println!("name: {}", workspace.name);
 ```
 
 List workspaces:
@@ -375,6 +386,18 @@ workspaces.auto_paging_each do |workspace|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = WorkspaceListParams::new().limit(10).include_archived(false);
+let mut workspaces = client.organization().workspaces().list(params).auto_pager();
+
+// Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
+while let Some(workspace) = workspaces.try_next().await? {
+    println!("{}: {}", workspace.id, workspace.name);
+}
+```
+
 Archive a workspace:
 
 ```bash cURL
@@ -460,6 +483,19 @@ workspace = client.organization.workspaces.archive(workspace_id)
 
 puts "id: #{workspace.id}"
 puts "archived_at: #{workspace.archived_at}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let workspace = client
+    .organization()
+    .workspaces()
+    .archive("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+    .await?;
+
+println!("id: {}", workspace.id);
+println!("archived_at: {:?}", workspace.archived_at);
 ```
 
 For complete parameter details and response schemas, see the [Workspaces API reference](../api/organization/workspaces/retrieve.md).
@@ -600,6 +636,29 @@ puts "user_id: #{member.user_id}"
 puts "workspace_role: #{member.workspace_role}"
 ```
 
+```rust Rust
+use anthropic::types::organization::workspaces::{
+    NoBillingWorkspaceRole, members::MemberAddParams,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let params = MemberAddParams::builder()
+    .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+    .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+    .workspace_role(NoBillingWorkspaceRole::WorkspaceDeveloper)
+    .build();
+let member = client
+    .organization()
+    .workspaces()
+    .members()
+    .add(params)
+    .await?;
+
+println!("user_id: {}", member.user_id);
+println!("workspace_role: {}", member.workspace_role);
+```
+
 Update a member’s role:
 
 ```bash cURL
@@ -731,6 +790,27 @@ puts "user_id: #{member.user_id}"
 puts "workspace_role: #{member.workspace_role}"
 ```
 
+```rust Rust
+use anthropic::types::organization::workspaces::{WorkspaceRole, members::MemberUpdateParams};
+
+let client = anthropic::Client::from_env()?;
+
+let params = MemberUpdateParams::builder()
+    .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+    .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+    .workspace_role(WorkspaceRole::WorkspaceAdmin)
+    .build();
+let member = client
+    .organization()
+    .workspaces()
+    .members()
+    .update(params)
+    .await?;
+
+println!("user_id: {}", member.user_id);
+println!("workspace_role: {}", member.workspace_role);
+```
+
 Remove a member from a workspace:
 
 ```bash cURL
@@ -832,6 +912,23 @@ removed_member = client.organization.workspaces.members.remove(
 )
 
 puts "user_id: #{removed_member.user_id}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = MemberRemoveParams::builder()
+    .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+    .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+    .build();
+let removed_member = client
+    .organization()
+    .workspaces()
+    .members()
+    .remove(params)
+    .await?;
+
+println!("user_id: {}", removed_member.user_id);
 ```
 
 For complete parameter details, see the [Workspace Members API reference](../api/organization/workspaces/members/retrieve.md).
@@ -1017,6 +1114,17 @@ client.messages.create(
   request_options: { middleware: [read_workspace_id] }
 )
 puts "Workspace ID: #{workspace_id}"
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("Hello, Claude");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let message = client.messages().create(params).await?;
+if let Some(workspace_id) = message.request_workspace_id() {
+    println!("Workspace ID: {workspace_id}");
+}
 ```
 
 ```text Output wrap
@@ -1206,6 +1314,40 @@ page = client.beta.organization.analytics.usage.list(
 page.auto_paging_each do |row|
   puts "#{row.starting_at} #{row.group.workspace_id}: #{row.usage.total_tokens}"
 end
+```
+
+```rust Rust
+use anthropic::{
+    Timestamp,
+    types::beta::organization::analytics::{
+        BetaAnalyticsTimeBucketWidth,
+        usage::{BetaAnalyticsUsageGroupBy, UsageListParams},
+    },
+};
+
+let client = anthropic::Client::from_env()?;
+
+let params = UsageListParams::builder()
+    .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+    .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
+    .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
+    .workspace_ids(["wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"])
+    .group_by([BetaAnalyticsUsageGroupBy::WorkspaceId])
+    .build();
+let mut rows = client
+    .beta()
+    .organization()
+    .analytics()
+    .usage()
+    .list(params)
+    .auto_pager();
+
+while let Some(row) = rows.try_next().await? {
+    println!(
+        "{} {:?}: {}",
+        row.starting_at, row.group.workspace_id, row.usage.total_tokens
+    );
+}
 ```
 
 Usage and costs in the default workspace are reported under the default workspace’s own ID.

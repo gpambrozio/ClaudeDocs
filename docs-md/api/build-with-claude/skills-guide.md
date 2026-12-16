@@ -322,6 +322,17 @@ message = client.messages.create(
 puts message
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let skill = SkillParams::anthropic("pptx").version("latest");
+let question = MessageParam::user("Create a presentation about renewable energy");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .container(ContainerParams::new().add_skill(skill))
+    .add_tool(CodeExecutionTool20250825::new());
+let response = client.messages().create(params).await?;
+```
+
 ### Downloading generated files
 
 When Skills create documents (Excel, PowerPoint, PDF, Word), they return `file_id` attributes in the response. You must use the Files API to download these files.
@@ -704,6 +715,38 @@ extract_file_ids(response).each do |file_id|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+// Step 1: Use a Skill to create a file
+let skill = SkillParams::anthropic("xlsx").version("latest");
+let question = MessageParam::user("Create an Excel file with a simple budget spreadsheet");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .container(ContainerParams::new().add_skill(skill))
+    .add_tool(CodeExecutionTool20250825::new());
+let response = client.messages().create(params).await?;
+
+// Step 2: Extract file IDs from the response
+let mut file_ids = Vec::new();
+for block in &response.content {
+    if let ContentBlock::BashCodeExecutionToolResult(block) = block
+        && let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content
+    {
+        file_ids.extend(result.content.iter().map(|output| &output.file_id));
+    }
+}
+
+// Step 3: Download the file using Files API
+for file_id in file_ids {
+    let file_metadata = client.files().retrieve_metadata(file_id).await?;
+    let file_content = client.files().download(file_id).await?;
+
+    // Step 4: Save to disk
+    file_content.save_to(&file_metadata.filename).await?;
+    println!("Downloaded: {}", file_metadata.filename);
+}
+```
+
 **Additional Files API operations:**
 
 ```bash cURL
@@ -868,6 +911,27 @@ end
 
 # Delete a file
 client.files.delete(file_id)
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+let file_id = "file_011CNha8iCJcU1wXNR6q4V8w";
+
+// Get file metadata
+let file = client.files().retrieve_metadata(file_id).await?;
+println!(
+    "Filename: {}, Size: {} bytes",
+    file.filename, file.size_bytes
+);
+
+// List all files
+let mut files = client.files().list(FileListParams::new()).auto_pager();
+while let Some(file) = files.try_next().await? {
+    println!("{} - {}", file.filename, file.created_at);
+}
+
+// Delete a file
+client.files().delete(file_id).await?;
 ```
 
 For complete details, see [Files API](files.md).
@@ -1233,6 +1297,33 @@ response2 = client.messages.create(
 )
 
 puts response2
+```
+
+```rust Rust
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    let client = anthropic::Client::from_env()?;
+
+    // First request creates container
+    let skill = SkillParams::anthropic("xlsx").version("latest");
+    let container = ContainerParams::new().add_skill(skill);
+    let question = MessageParam::user("Create a sample sales dataset and analyze it");
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+        .container(container.clone())
+        .add_tool(CodeExecutionTool20250825::new());
+    let response1 = client.messages().create(&params).await?;
+
+    // Continue conversation with same container
+    // Carry the assistant's text forward; container.id carries the execution state
+    let reply = MessageParam::assistant(response1.text());
+    let container_id = response1.container.context("No container")?.id;
+    let params = params
+        .container(container.id(container_id)) // Reuse container
+        .add_message(reply)
+        .add_message(MessageParam::user("What was the total revenue?"));
+    let response2 = client.messages().create(params).await?;
+    Ok(())
+}
 ```
 
 ### Long-running operations
@@ -1616,6 +1707,37 @@ max_retries.times do
 end
 ```
 
+```rust Rust
+use anthropic::types::messages::{
+    CodeExecutionTool20250825, ContainerParams, MessageCreateParams, MessageParam, Model,
+    SkillParams, StopReason,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let max_retries = 10;
+let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+let container = ContainerParams::new().add_skill(skill);
+let question = MessageParam::user("Generate and process a large sample dataset");
+let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .container(container.clone())
+    .add_tool(CodeExecutionTool20250825::new());
+let mut response = client.messages().create(&params).await?;
+
+// Handle pause_turn for long operations
+for _ in 0..max_retries {
+    if response.stop_reason != Some(StopReason::PauseTurn) {
+        break;
+    }
+
+    if let Some(running) = &response.container {
+        params = params.container(container.clone().id(&running.id));
+    }
+    params = params.add_message(response);
+    response = client.messages().create(&params).await?;
+}
+```
+
 The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running Skill operation. You can provide the response back as-is in a subsequent request to let Claude continue its turn, or modify the content if you want to interrupt the conversation and provide additional guidance. Send the response’s container ID back with that request, in the same `container` object as your Skills, as the example does. Without it, the request runs in a new container, and files from earlier in the turn are lost.
 
 ### Using multiple Skills
@@ -1937,6 +2059,21 @@ message = client.messages.create(
 puts message
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let container = ContainerParams::new().skills([
+    SkillParams::anthropic("xlsx").version("latest"),
+    SkillParams::anthropic("pptx").version("latest"),
+    SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest"),
+]);
+let question = MessageParam::user("Analyze sales data and create a presentation");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .container(container)
+    .add_tool(CodeExecutionTool20250825::new());
+let response = client.messages().create(params).await?;
+```
+
 ***
 
 ## Managing custom Skills
@@ -1956,7 +2093,7 @@ Before you rely on workspaces to separate tenants on these platforms, read [Acce
 
 A Skill bundle is a directory containing a `SKILL.md` file at the top level with `name` and `description` YAML frontmatter, plus any supporting scripts or resources. See [Skill authoring best practices](../agents-and-tools/agent-skills/best-practices.md) to author one, and the **Requirements** list following the examples for the full constraints.
 
-Upload your custom Skill to make it available in your workspace. You can upload a zip archive or individual file objects. To upload a directory, use the Python SDK’s `files_from_dir()` or the CLI’s `ant apply`.
+Upload your custom Skill to make it available in your workspace. You can upload a zip archive or individual file objects. To upload a directory, use the Python SDK’s `files_from_dir()`, the Rust SDK’s `Upload::from_dir()`, or the CLI’s `ant apply`.
 
 Files are identified by the file name you attach (the `;filename=` suffix in the cURL example and the file name arguments in the SDK examples). For the walkthrough’s skill, create a zip with `zip -r financial_skill.zip financial_skill/` and substitute it for the `example_skill.zip` placeholder in the zip-upload options.
 
@@ -2237,6 +2374,23 @@ puts "Created skill: #{skill.id}"
 puts "Latest version: #{skill.latest_version_id}"
 ```
 
+```rust Rust
+use anthropic::Upload;
+
+let client = anthropic::Client::from_env()?;
+
+// Option 1: Using a zip file
+let zip = Upload::from_path("example_skill.zip").await?;
+let skill = client.skills().create(zip).await?;
+
+// Option 2: Using a directory
+let files = Upload::from_dir("financial_skill").await?;
+let skill = client.skills().create(files).await?;
+
+println!("Created skill: {}", skill.id);
+println!("Latest version: {}", skill.latest_version_id);
+```
+
 **Requirements:**
 
 * Must include a `SKILL.md` file at the upload root (or at the top of a single enclosing folder)
@@ -2394,6 +2548,21 @@ custom_skills = client.skills.list(
 )
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+// List all Skills
+let mut skills = client.skills().list(SkillListParams::new()).auto_pager();
+while let Some(skill) = skills.try_next().await? {
+    let source = skill.source.source_type;
+    println!("{}: {} (source: {source})", skill.id, skill.display_name);
+}
+
+// List only custom Skills
+let params = SkillListParams::new().source("custom");
+let custom_skills = client.skills().list(params).await?;
+```
+
 See the [List Skills API reference](../api/skills/list.md) for pagination and filtering options.
 
 ### Retrieving a Skill
@@ -2491,6 +2660,17 @@ puts "Latest version: #{skill.latest_version_id}"
 puts "Created: #{skill.created_at}"
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv";
+let skill = client.skills().retrieve(skill_id).await?;
+
+println!("Skill: {}", skill.display_name);
+println!("Latest version: {}", skill.latest_version_id);
+println!("Created: {}", skill.created_at);
+```
+
 ### Deleting a Skill
 
 Deleting a Skill also deletes all of its versions.
@@ -2554,6 +2734,13 @@ $client->skills->delete('skill_01AbCdEfGhIjKlMnOpQrStUv');
 client = Anthropic::Client.new
 
 client.skills.delete("skill_01AbCdEfGhIjKlMnOpQrStUv")
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv";
+client.skills().delete(skill_id).await?;
 ```
 
 ### Versioning
@@ -3087,6 +3274,45 @@ latest_response = client.messages.create(
 puts latest_response
 ```
 
+```rust Rust
+use anthropic::{
+    Upload,
+    types::{
+        messages::{
+            CodeExecutionTool20250825, ContainerParams, MessageCreateParams, MessageParam,
+            Model, SkillParams,
+        },
+        skills::versions::VersionCreateParams,
+    },
+};
+
+let client = anthropic::Client::from_env()?;
+let skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv";
+
+// Create a new version
+let params = VersionCreateParams::builder()
+    .skill_id(skill_id)
+    .files(Upload::from_dir("financial_skill").await?)
+    .build();
+let new_version = client.skills().versions().create(params).await?;
+
+// Use specific version
+let skill = SkillParams::custom(skill_id).version(new_version.id);
+let question = MessageParam::user("Use updated Skill");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .container(ContainerParams::new().add_skill(skill))
+    .add_tool(CodeExecutionTool20250825::new());
+let response = client.messages().create(params).await?;
+
+// Use latest version
+let skill = SkillParams::custom(skill_id).version("latest");
+let question = MessageParam::user("Use latest Skill version");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .container(ContainerParams::new().add_skill(skill))
+    .add_tool(CodeExecutionTool20250825::new());
+let response = client.messages().create(params).await?;
+```
+
 See the [Create Skill Version API reference](../api/skills/versions/create.md) for complete details.
 
 ***
@@ -3236,6 +3462,16 @@ dcf_skill = client.skills.create(
   ]
 )
 puts dcf_skill.id
+```
+
+```rust Rust
+use anthropic::Upload;
+
+let client = anthropic::Client::from_env()?;
+
+let files = Upload::from_dir("/path/to/dcf_skill").await?;
+let dcf_skill = client.skills().create(files).await?;
+println!("{}", dcf_skill.id);
 ```
 
 Then use it with the Excel Skill to create a financial model. Pass the ID of the Skill you created as the custom Skill’s `skill_id`:
@@ -3512,6 +3748,25 @@ response = client.messages.create(
 puts response
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+// Custom DCF analysis Skill (ID obtained from Skills API create response)
+let dcf_skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv";
+
+// Use with Excel to create financial model
+let container = ContainerParams::new().skills([
+    SkillParams::anthropic("xlsx").version("latest"),
+    SkillParams::custom(dcf_skill_id).version("latest"),
+]);
+let question = MessageParam::user("Build a DCF valuation model for a SaaS company");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .container(container)
+    .add_tool(CodeExecutionTool20250825::new());
+let response = client.messages().create(params).await?;
+println!("{response:#?}");
+```
+
 ***
 
 ## Limits and constraints
@@ -3698,6 +3953,15 @@ container = {
 }
 ```
 
+```rust Rust
+use anthropic::types::messages::{ContainerParams, SkillParams};
+
+// Pin to specific versions for stability
+let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv")
+    .version("skver_01AbCdEfGhIjKlMnOpQrStUv");
+let container = ContainerParams::new().add_skill(skill);
+```
+
 **For development:** use `latest` to pick up the newest version automatically as you iterate.
 
 ```bash cURL
@@ -3835,6 +4099,14 @@ container = {
     version: "latest"
   }]
 }
+```
+
+```rust Rust
+use anthropic::types::messages::{ContainerParams, SkillParams};
+
+// Use latest for active development
+let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+let container = ContainerParams::new().add_skill(skill);
 ```
 
 ### Prompt caching considerations
@@ -4227,6 +4499,27 @@ response2 = client.messages.create(
 puts response2
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+// Skills render into the system prompt in a fixed, cache-friendly order
+let xlsx = SkillParams::anthropic("xlsx").version("latest");
+let question = MessageParam::user("Analyze sales data");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .container(ContainerParams::new().skills([xlsx.clone()]))
+    .add_tool(CodeExecutionTool20250825::new());
+let response1 = client.messages().create(params).await?;
+
+// Changing the Skills list ([xlsx] versus [xlsx, pptx]) changes the prefix: a cache miss,
+// whereas an identical list is a cache hit
+let pptx = SkillParams::anthropic("pptx").version("latest");
+let question = MessageParam::user("Create a presentation");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .container(ContainerParams::new().skills([xlsx, pptx]))
+    .add_tool(CodeExecutionTool20250825::new());
+let response2 = client.messages().create(params).await?;
+```
+
 For best caching performance, keep your Skills list, including its order, consistent across requests. Pinning custom Skill versions also helps: with `"latest"`, publishing a new version can invalidate the cached prefix if it changes the Skill’s description.
 
 ### Error handling
@@ -4463,6 +4756,35 @@ rescue Anthropic::Errors::BadRequestError => e
 end
 ```
 
+```rust Rust
+use anthropic::{
+    CallError,
+    types::messages::{
+        CodeExecutionTool20250825, ContainerParams, MessageCreateParams, MessageParam, Model,
+        SkillParams,
+    },
+};
+
+let client = anthropic::Client::from_env()?;
+
+let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+let question = MessageParam::user("Process data");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .container(ContainerParams::new().add_skill(skill))
+    .add_tool(CodeExecutionTool20250825::new());
+
+match client.messages().create(params).await {
+    Ok(response) => println!("{response:#?}"),
+    Err(CallError::Api(error))
+        if error.status() == 400 && error.to_string().contains("skill") =>
+    {
+        println!("Skill error: {error}");
+        // Handle skill-specific errors
+    }
+    Err(error) => return Err(error.into()),
+}
+```
+
 ***
 
 ## Migrate from `skills-2025-10-02`
@@ -4485,18 +4807,18 @@ The Skills API is out of beta and needs no beta header. Migrating off `skills-20
 
 To migrate:
 
-1. **Remove the beta header.** Drop `anthropic-beta: skills-2025-10-02` from your requests. With the SDK, call `client.skills` (csharp, go: `client.Skills`; java: `client.skills()`; php: `$client->skills`) instead of `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`); keeping `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`) works only on the [SDK releases that no longer send the header](skills-guide.md#sdk-beta-namespace). Earlier releases send it from `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`) even when you pass no beta names.
+1. **Remove the beta header.** Drop `anthropic-beta: skills-2025-10-02` from your requests. With the SDK, call `client.skills` (csharp, go: `client.Skills`; java, rust: `client.skills()`; php: `$client->skills`) instead of `client.beta.skills` (csharp, go: `client.Beta.Skills`; java, rust: `client.beta().skills()`; php: `$client->beta->skills`); keeping `client.beta.skills` (csharp, go: `client.Beta.Skills`; java, rust: `client.beta().skills()`; php: `$client->beta->skills`) works only on the [SDK releases that no longer send the header](skills-guide.md#sdk-beta-namespace). Earlier releases send it from `client.beta.skills` (csharp, go: `client.Beta.Skills`; java, rust: `client.beta().skills()`; php: `$client->beta->skills`) even when you pass no beta names.
 2. **Rename fields** in your code: `display_title` to `display_name` and `latest_version` to `latest_version_id`. Read `source.type` instead of comparing `source` to a string.
 3. **Use version IDs.** Wherever you stored an epoch-microsecond version, store the version’s `id` instead, or use `latest`. Skill references in Messages requests accept a version ID, `latest`, or (for Anthropic Skills) the catalog version.
 4. **Review delete calls.** `DELETE /v1/skills/{skill_id}` now deletes every version with the Skill. If you relied on the beta’s refusal as a safeguard, add your own check.
 
-After migrating, deleting a Skill through `client.skills` (csharp, go: `client.Skills`; java: `client.skills()`; php: `$client->skills`) or `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`) also deletes all of its versions in one call.
+After migrating, deleting a Skill through `client.skills` (csharp, go: `client.Skills`; java, rust: `client.skills()`; php: `$client->skills`) or `client.beta.skills` (csharp, go: `client.Beta.Skills`; java, rust: `client.beta().skills()`; php: `$client->beta->skills`) also deletes all of its versions in one call.
 
 A Skill whose versions were all deleted under the beta has no current version to return: `GET /v1/skills/{skill_id}` returns a 400 error and the Skill is omitted from list responses until you upload a version to it. You can still delete it.
 
 ### SDK beta namespace
 
-Starting with Python SDK 1.2.0, TypeScript SDK 0.122.0, Go SDK 1.68.0, Java SDK 2.59.0, PHP SDK 0.45.0, Ruby SDK 1.67.0, and C# SDK 12.44.0, `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`) no longer sends `skills-2025-10-02` and returns the same shapes as `client.skills` (csharp, go: `client.Skills`; java: `client.skills()`; php: `$client->skills`), with beta type names (`BetaSkill`, `BetaSkillVersion` (php: `SkillVersion`), `BetaDeletedSkill`, `BetaDeletedSkillVersion` (php: `DeletedSkillVersion`)). It takes beta names through `betas` (csharp, go: `Betas`; java: `.addBeta()`) for Skills features that are in beta. In the beta Messages types, the container Skill reference type is renamed from `BetaSkill` to `BetaContainerSkill` (same fields: `type`, `skill_id`, `version`); `BetaSkill` now names the Skill resource, matching `Skill` and `ContainerSkill` in the non-beta types. Earlier SDK releases are typed to the beta shapes; if you depend on those types, stay on an earlier release until you migrate.
+Starting with Python SDK 1.2.0, TypeScript SDK 0.122.0, Go SDK 1.68.0, Java SDK 2.59.0, PHP SDK 0.45.0, Ruby SDK 1.67.0, and C# SDK 12.44.0, `client.beta.skills` (csharp, go: `client.Beta.Skills`; java, rust: `client.beta().skills()`; php: `$client->beta->skills`) no longer sends `skills-2025-10-02` and returns the same shapes as `client.skills` (csharp, go: `client.Skills`; java, rust: `client.skills()`; php: `$client->skills`), with beta type names (`BetaSkill`, `BetaSkillVersion` (php: `SkillVersion`), `BetaDeletedSkill`, `BetaDeletedSkillVersion` (php: `DeletedSkillVersion`)). It takes beta names through `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) for Skills features that are in beta. In the beta Messages types, the container Skill reference type is renamed from `BetaSkill` to `BetaContainerSkill` (same fields: `type`, `skill_id`, `version`); `BetaSkill` now names the Skill resource, matching `Skill` and `ContainerSkill` in the non-beta types. Earlier SDK releases are typed to the beta shapes; if you depend on those types, stay on an earlier release until you migrate.
 
 ## Data retention
 

@@ -269,6 +269,25 @@ response.content.each do |block|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question =
+    MessageParam::user("Are there an infinite number of prime numbers such that n mod 4 == 3?");
+let params = MessageCreateParams::new(Model::ClaudeSonnet4_6, [question], 16_000)
+    .thinking(ThinkingConfigParam::enabled(10_000)); // budget_tokens
+let response = client.messages().create(params).await?;
+
+// The response contains summarized thinking blocks and text blocks
+for block in &response.content {
+    match block {
+        ContentBlock::Thinking(block) => println!("\nThinking summary: {}", block.thinking),
+        ContentBlock::Text(block) => println!("\nResponse: {}", block.text),
+        _ => {}
+    }
+}
+```
+
 To turn on manual extended thinking, add a `thinking` object with `type` set to `enabled` and a `budget_tokens` value.
 
 The `budget_tokens` parameter sets a target for how many tokens Claude can use for its internal reasoning process. Larger budgets can improve response quality by allowing more thorough analysis for complex problems.

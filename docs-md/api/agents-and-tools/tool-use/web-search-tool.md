@@ -264,6 +264,18 @@ message = client.messages.create(
 puts message
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let prompt = "Search for the current prices of AAPL and GOOGL, then calculate which has a \
+    better P/E ratio.";
+let question = MessageParam::user(prompt);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .add_tool(WebSearchTool20260318::new());
+let response = client.messages().create(params).await?;
+println!("{response:#?}");
+```
+
 ## How to use web search
 
 Web search is enabled for your organization unless an administrator has disabled it in the [Claude Console](https://platform.claude.com/settings/capabilities), where they can also restrict which domains it searches. If it’s disabled, a Messages API request that includes the tool fails with a 400 `invalid_request_error` that says web search is not enabled, rather than an [error code](web-search-tool.md#errors) inside a search result.
@@ -431,6 +443,16 @@ message = client.messages.create(
   }]
 )
 puts message
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user("What's the weather in NYC?");
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .add_tool(WebSearchTool20250305::new().max_uses(5));
+let response = client.messages().create(params).await?;
+println!("{response:#?}");
 ```
 
 ## Tool definition

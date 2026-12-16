@@ -23,7 +23,7 @@ Use this API to:
 
 Authenticate with an [Admin API key](admin-api-keys.md) or an OAuth token with the `org:admin` scope. You can also use a personal or service account key scoped to the organization. A personal or service account key has the permissions of its user or service account. Keys scoped to a single workspace, including workspace keys, don’t work. See the Admin API page’s [Authentication](admin-api.md#authentication) section.
 
-The SDK’s default client and the CLI read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. The SDK exposes these endpoints as `client.organization.rate_limits` (typescript: `client.organization.rateLimits`; csharp, go: `client.Organization.RateLimits`; java: `client.organization().rateLimits()`; php: `$client->organization->rateLimits`) and `client.organization.workspaces.rate_limits` (typescript: `client.organization.workspaces.rateLimits`; csharp, go: `client.Organization.Workspaces.RateLimits`; java: `client.organization().workspaces().rateLimits()`; php: `$client->organization->workspaces->rateLimits`). The comments in each list example say whether it fetches more pages or reads only the first.
+The SDK’s default client and the CLI read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. The SDK exposes these endpoints as `client.organization.rate_limits` (typescript: `client.organization.rateLimits`; csharp, go: `client.Organization.RateLimits`; java: `client.organization().rateLimits()`; php: `$client->organization->rateLimits`; rust: `client.organization().rate_limits()`) and `client.organization.workspaces.rate_limits` (typescript: `client.organization.workspaces.rateLimits`; csharp, go: `client.Organization.Workspaces.RateLimits`; java: `client.organization().workspaces().rateLimits()`; php: `$client->organization->workspaces->rateLimits`; rust: `client.organization().workspaces().rate_limits()`). The comments in each list example say whether it fetches more pages or reads only the first.
 
 ## Quick start
 
@@ -153,6 +153,30 @@ rate_limits.data.each do |entry|
     puts "  #{limit.type}: #{limit.value}"
   end
 end
+```
+
+```rust Rust
+// cargo add anthropic --features admin
+let client = anthropic::Client::from_env()?;
+
+let params = RateLimitListParams::new();
+let mut rate_limits = client
+    .organization()
+    .rate_limits()
+    .list(params)
+    .auto_pager();
+
+// Automatically fetches more pages as needed.
+while let Some(entry) = rate_limits.try_next().await? {
+    let group = entry.group.kind();
+    match entry.models {
+        Some(models) => println!("{group} ({})", models.join(", ")),
+        None => println!("{group}"),
+    }
+    for limit in entry.limits {
+        println!("  {}: {}", limit.limit_type, limit.value);
+    }
+}
 ```
 
 On [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md), you can call the endpoints that read limits. Use the platform’s base URL and credentials instead of `https://api.anthropic.com` and an Admin API key. See the Admin API page’s [Cloud platforms](admin-api.md#cloud-platforms) section.
@@ -299,6 +323,29 @@ rate_limits.data.each do |entry|
     puts "  #{limit.type}: #{limit.value}"
   end
 end
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = RateLimitListParams::new();
+let mut rate_limits = client
+    .organization()
+    .rate_limits()
+    .list(params)
+    .auto_pager();
+
+// Automatically fetches more pages as needed.
+while let Some(entry) = rate_limits.try_next().await? {
+    let group = entry.group.kind();
+    match entry.models {
+        Some(models) => println!("{group} ({})", models.join(", ")),
+        None => println!("{group}"),
+    }
+    for limit in entry.limits {
+        println!("  {}: {}", limit.limit_type, limit.value);
+    }
+}
 ```
 
 ```json
@@ -501,6 +548,29 @@ rate_limits.data.each do |entry|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params = RateLimitListParams::new().model(Model::ClaudeOpus5_5.as_str());
+let mut rate_limits = client
+    .organization()
+    .rate_limits()
+    .list(params)
+    .auto_pager();
+
+// Automatically fetches more pages as needed.
+while let Some(entry) = rate_limits.try_next().await? {
+    let group = entry.group.kind();
+    match entry.models {
+        Some(models) => println!("{group} ({})", models.join(", ")),
+        None => println!("{group}"),
+    }
+    for limit in entry.limits {
+        println!("  {}: {}", limit.limit_type, limit.value);
+    }
+}
+```
+
 If the model string doesn’t match any group, the endpoint returns a 404 error. Any model your organization has access to matches its group. The `model` parameter is supported on the organization endpoint only; the workspace endpoint doesn’t accept it.
 
 ## Workspace rate limits
@@ -656,6 +726,29 @@ rate_limits.data.each do |entry|
     puts "  #{limit.type}: #{limit.value}"
   end
 end
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let mut rate_limits = client
+    .organization()
+    .workspaces()
+    .rate_limits()
+    .list("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+    .auto_pager();
+
+// Automatically fetches more pages as needed.
+while let Some(entry) = rate_limits.try_next().await? {
+    let group = entry.group.kind();
+    match entry.models {
+        Some(models) => println!("{group} ({})", models.join(", ")),
+        None => println!("{group}"),
+    }
+    for limit in entry.limits {
+        println!("  {}: {}", limit.limit_type, limit.value);
+    }
+}
 ```
 
 ```json
@@ -884,6 +977,32 @@ rate_limits.data.each do |entry|
     puts "  #{limit.type}: #{limit.value} (#{limit.source.type})"
   end
 end
+```
+
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let params =
+    RateLimitListParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ").include_inherited(true);
+let mut rate_limits = client
+    .organization()
+    .workspaces()
+    .rate_limits()
+    .list(params)
+    .auto_pager();
+
+// Automatically fetches more pages as needed.
+while let Some(entry) = rate_limits.try_next().await? {
+    let group = entry.group.kind();
+    match entry.models {
+        Some(models) => println!("{group} ({})", models.join(", ")),
+        None => println!("{group}"),
+    }
+    for limit in entry.limits {
+        let source = limit.source.kind();
+        println!("  {}: {} ({source})", limit.limit_type, limit.value);
+    }
+}
 ```
 
 ```json
@@ -1187,6 +1306,34 @@ entry.limits.each do |limit|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let requests = WorkspaceRateLimitUpdateValue::builder()
+    .limit_type(WorkspaceRateLimitType::RequestsPerMinute)
+    .value(2000)
+    .build();
+let input_tokens = WorkspaceRateLimitUpdateValue::builder()
+    .limit_type(WorkspaceRateLimitType::InputTokensPerMinute)
+    .value(None)
+    .build();
+let params = RateLimitUpdateParams::builder()
+    .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+    .rate_limit_id("rlt_01NwFawrTvAijwqn8AjKVBPS")
+    .limits([requests, input_tokens])
+    .build();
+let entry = client
+    .organization()
+    .workspaces()
+    .rate_limits()
+    .update(params)
+    .await?;
+
+for limit in entry.limits {
+    println!("{}: {}", limit.limit_type, limit.value);
+}
+```
+
 The response is the group’s entry, in the shape of one entry in the workspace list endpoint’s `data` list. Its `limits` lists the workspace’s overrides on that group after the change: a cleared limiter type isn’t listed, and `limits` is empty when no override remains. The response includes the request’s changes even when a list request made right afterward doesn’t show them yet.
 
 ```json
@@ -1360,6 +1507,33 @@ rate_limits.data.each do |entry|
     puts "  #{limit.type}: #{limit.value}"
   end
 end
+```
+
+```rust Rust
+use anthropic::types::organization::rate_limits::{
+    RateLimitListGroupType, RateLimitListParams,
+};
+
+let client = anthropic::Client::from_env()?;
+
+let params = RateLimitListParams::new().group_type(RateLimitListGroupType::Batch);
+let mut rate_limits = client
+    .organization()
+    .rate_limits()
+    .list(params)
+    .auto_pager();
+
+// Automatically fetches more pages as needed.
+while let Some(entry) = rate_limits.try_next().await? {
+    let group = entry.group.kind();
+    match entry.models {
+        Some(models) => println!("{group} ({})", models.join(", ")),
+        None => println!("{group}"),
+    }
+    for limit in entry.limits {
+        println!("  {}: {}", limit.limit_type, limit.value);
+    }
+}
 ```
 
 Valid values are `model_group`, `batch`, `token_count`, `files`, `skills`, and `web_search`. The `token_count`, `files`, and `skills` values return an empty `data` list, because neither list endpoint returns the limits for the Token Counting API, the Files API, or the Skills API.

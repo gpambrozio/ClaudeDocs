@@ -236,6 +236,18 @@ message.content.each do |block|
 end
 ```
 
+```rust Rust
+let client = anthropic::Client::from_env()?;
+
+let question = MessageParam::user(
+    "Analyze the trade-offs between microservices and monolithic architectures",
+);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+let response = client.messages().create(params).await?;
+println!("{}", response.text());
+```
+
 ## How effort works
 
 Most Claude models default to high effort, spending as many tokens as needed for excellent results; Claude Opus 5.5 and Claude Haiku 5.5 default to medium. You can raise the effort level to `max` for the absolute highest capability, or lower it to be more conservative with token usage, optimizing for speed and cost while accepting some reduction in capability.
