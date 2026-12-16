@@ -755,7 +755,7 @@ Turning on this service does not give AWS or Anthropic any access to your conten
 
 ## Feature support
 
-For the full feature list with Amazon Bedrock availability, see [Features overview](overview.md).
+To check a feature that isn’t listed here, find it in [Features overview](overview.md) and read the Availability section on its page. That section calls this endpoint Amazon Bedrock (`bedrock-runtime`).
 
 ### Supported feature highlights
 

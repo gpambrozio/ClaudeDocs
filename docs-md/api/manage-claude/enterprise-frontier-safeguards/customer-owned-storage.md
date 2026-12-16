@@ -6,7 +6,7 @@ url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeg
 description: Keep data in a bucket in your own cloud account.
 ---
 
-Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
 With Enterprise Frontier Safeguards (EFS), you bring your own storage and store your own data, under your own access policies and audit logging. Anthropic deletes prompts and responses promptly after the relevant response has been generated and they are written to your bucket. You provide storage for:
 

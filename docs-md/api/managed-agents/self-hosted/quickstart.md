@@ -55,14 +55,13 @@ If your umask is stricter than `022`, the binaries lose their execute permission
 Compose reads the stack’s secrets from a `.env` file beside `docker-compose.yml`. Create the file:
 
 ```bash
-cat > .env <<EOF
+(umask 077; set -C; cat > .env) <<EOF
 CMA_PG_USER=cma_server
 CMA_PG_PASSWORD=$(openssl rand -hex 32)
 ANTHROPIC_API_KEY=sk-ant-...
 CMA_SERVER__API_KEY=$(openssl rand -hex 32)
 CMA_STORE__CREDENTIALS_ENCRYPTION_KEY=$(openssl rand -base64 32)
 EOF
-chmod 600 .env
 ```
 
 Open `.env` in an editor and replace `sk-ant-...` with your Developer API key. `CMA_PG_USER` names the database’s role, and the stack doesn’t start without it. The block generates the rest: the database password, the server API key that your applications send, and the key that encrypts the server’s stored secrets.
@@ -200,7 +199,7 @@ The command deletes the containers and keeps the database. To also delete the da
 
 ## Troubleshooting
 
-* **`docker compose up` stops with `required variable CMA_PG_USER is missing a value`:** On a new install, add the line `CMA_PG_USER=cma_server` to `.env`, and run `docker compose up --build -d` again. To upgrade a stack, don’t add the line. See [If the upgrade fails](upgrade.md#if-the-upgrade-fails).
+* **`docker compose up` stops with `required variable CMA_PG_USER is missing a value`:** On a new install, add the line `CMA_PG_USER=cma_server` to `.env`, and run `docker compose up --build -d` again. To upgrade a stack, don’t add the line. Instead, follow the [upgrade fix for a missing `CMA_PG_USER`](troubleshooting.md#missing-pg-user).
 
 * **Your archive has no `compose` directory:** The archive holds an earlier release, and this page’s commands don’t match it. Ask your Anthropic account team for the current release. To move a running deployment to the current release, see [Upgrade self-hosted Claude Managed Agents](upgrade.md).
 

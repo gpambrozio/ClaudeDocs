@@ -33,6 +33,7 @@ featureMetadata:
     Amazon Bedrock: beta
     Amazon Bedrock (bedrock-runtime): beta
     Claude Platform on AWS: beta
+    Claude Models on Google Cloud (Anthropic managed): beta
     Claude Models on Google Cloud (Google managed): beta
     Microsoft Foundry: beta
 ---
@@ -74,24 +75,30 @@ Look up spans and their attributes.
 | What you get | SDK tracing | API tracing | Both together |
 | ----- | ----- | ----- | ----- |
 | [Messages API](../api/messages/create.md) requests | ✅ | ✅ | ✅ |
+| [Message Batches API](../build-with-claude/batch-processing.md#message-batches-api) requests | ✅ | ✅ | ✅ |
 | [Sessions API](../managed-agents/sessions.md) requests | ✅ | ✅ | ✅ |
 | Token usage (see [Counting tokens](opentelemetry.md#count-tokens)) | ✅ | ✅ | ✅ |
 | Each model run within a request | — | ✅ | ✅ |
 | [Managed Agents](../managed-agents/overview.md) turns | — | ✅ | ✅ |
 | [Server tools](../agents-and-tools/tool-use/server-tools.md), run by the API | — | ✅ | ✅ |
+| [MCP connector](../agents-and-tools/mcp-connector.md) tools, run by the API | — | ✅ | ✅ |
 | Client tools, run by the [tool runner](../agents-and-tools/tool-use/tool-runner.md) | ✅ | — | ✅ |
 | Tools in a [self-hosted sandbox](opentelemetry/sdk.md#trace-a-self-hosted-sandbox) | ✅ | — | ✅ |
-| Other API requests, such as uploading files | ✅ | — | ✅ |
+| Other requests from the SDK, such as uploading files | ✅ | — | ✅ |
 | Setup | [SDK setup in code](opentelemetry/sdk.md) | [Console or Admin API](opentelemetry/api.md) | Both |
 | Required permission | None | [Admin](opentelemetry/api.md#what-you-need) | [Admin](opentelemetry/api.md#what-you-need) |
-| Coverage | Clients using the SDK | Any client | Any client |
-| Cloud platform support | See [Availability of SDK tracing](opentelemetry/sdk.md#feature-availability) | Claude API<br />Claude Platform on AWS | Claude API<br />Claude Platform on AWS |
+| Coverage | Clients using the SDK | Any client, including the [OpenAI SDK](../cli-sdks-libraries/libraries/openai-sdk.md) | Any client, including the [OpenAI SDK](../cli-sdks-libraries/libraries/openai-sdk.md) |
+| Cloud platform support | See [Availability of SDK tracing](opentelemetry/sdk.md#feature-availability) | Claude API<br />Claude Platform on AWS<br />Claude Models on Google Cloud (Anthropic managed) | Claude API<br />Claude Platform on AWS<br />Claude Models on Google Cloud (Anthropic managed) |
 
 For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../claude-code/monitoring-usage.md), [Agent SDK observability](../../claude-code/agent-sdk/observability.md), or [Cowork activity monitoring](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry).
 
 ## Send traces to a partner platform
 
-Send traces to any observability platform that accepts OTLP, including these partners:
+Send traces to any platform that accepts the OpenTelemetry Protocol (OTLP), including these partners:
+
+**Amazon CloudWatch**
+
+Monitoring and observability service.
 
 **Arize AI**
 
@@ -133,6 +140,10 @@ Open-source agent observability and evaluation platform.
 
 LangSmith agent engineering platform.
 
+**Mixpanel**
+
+Send Claude OTel traces to Mixpanel, tied to your users.
+
 **New Relic**
 
 Intelligent observability platform.
@@ -144,6 +155,10 @@ All-in-one platform for building successful products.
 **Pydantic Logfire**
 
 Production-grade AI & general observability.
+
+**Raindrop**
+
+Agent monitoring and simulations.
 
 **Sentry**
 
@@ -168,7 +183,7 @@ With Full content, you can also see why a run failed or was slow, read full conv
 
 Your observability platform stores this content under its own access and retention settings, so check that they meet your organization’s requirements.
 
-If your organization has a HIPAA, FERPA, or K-12 data-handling restriction with Anthropic, destinations export only metadata regardless of their content mode. SDK spans aren’t affected.
+If your organization has a HIPAA or FERPA data-handling restriction with Anthropic, destinations export only metadata regardless of their content mode. They also leave out `user.id`, batch requests’ `custom_id`, and refusal categories. SDK spans aren’t affected.
 
 With [zero data retention](api-and-data-retention.md), you can still use Full content. For Messages API requests, the API holds the exported content only in memory until it delivers it to the destination. [Claude Managed Agents](../managed-agents/overview.md) isn’t eligible for zero data retention, and its data retention stays the same when you use OpenTelemetry.
 
@@ -246,19 +261,16 @@ For each span and its attributes, see the [OpenTelemetry span reference](../api/
 
 ## Counting tokens
 
-To count each token once, sum the spans of only one source for each request. When a Messages API request has both an SDK span and an API span, sum its API spans. Both are named `anthropic.messages.create`, so tell them apart by kind: the SDK span is `CLIENT` and its child, the API span, is `SERVER`.
+A request’s tokens can be on several of its spans. To count each token once, sum `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens` on only the following spans:
 
-For each source, sum only the following spans, because some usage attributes repeat on more than one level of the API spans:
+* **API spans:** [`anthropic.model_request`](../api/opentelemetry/spans.md#anthropic-model-request), [`anthropic.compaction`](../api/opentelemetry/spans.md#anthropic-compaction), and [`anthropic.session.outcome_evaluation`](../api/opentelemetry/spans.md#anthropic-session-outcome-evaluation).
+* **SDK spans:** [`anthropic.messages.create`](../api/opentelemetry/spans.md#anthropic-messages-create) with the kind `CLIENT`, but only for requests that have no API spans. If the API [compacts a request’s context](../build-with-claude/compaction.md), also add the span’s `anthropic.usage.compaction.input_tokens` and `anthropic.usage.compaction.output_tokens`.
 
-* **SDK spans:** Sum the [`anthropic.messages.create`](../api/opentelemetry/spans.md#anthropic-messages-create) spans. If a request has [compactions](../build-with-claude/compaction.md), also add the span’s `anthropic.usage.compaction.input_tokens` and `anthropic.usage.compaction.output_tokens`, because the `gen_ai.usage.*` attributes don’t include compaction tokens. If a [fallback model](../build-with-claude/refusals-and-fallback.md) served a request, its span has the usage of only the model that served the response.
-* **API spans for a Messages API request:** Sum either the [`anthropic.messages.create`](../api/opentelemetry/spans.md#anthropic-messages-create) spans or their [`anthropic.model_request`](../api/opentelemetry/spans.md#anthropic-model-request) spans, not both. If a request has compactions, also add its [`anthropic.compaction`](../api/opentelemetry/spans.md#anthropic-compaction) spans. Don’t add the `anthropic.usage.compaction.*` attributes of the `anthropic.messages.create` span as well, because they hold the same tokens.
-* **API spans for a Managed Agents session:** Sum the `anthropic.model_request` and [`anthropic.session.outcome_evaluation`](../api/opentelemetry/spans.md#anthropic-session-outcome-evaluation) spans.
+The input tokens already include the tokens read from and written to the prompt cache, so don’t add the cache attributes. For all usage attributes, see [Token usage](../api/opentelemetry/spans.md#token-usage).
 
 Spans can arrive more than once, for example when a delivery is retried. If your observability platform doesn’t remove duplicates, count each span once by its trace ID and span ID.
 
-`gen_ai.usage.input_tokens` already includes the tokens read from and written to the prompt cache, so don’t add the cache attributes to it. For all usage attributes, see [Token usage](../api/opentelemetry/spans.md#token-usage).
-
-Exported spans aren’t guaranteed to be a complete record of your API usage. Their delivery is [best effort](opentelemetry/api.md#delivery-and-health), so a span can be lost. A caller can also leave out a request’s spans by turning off the sampled flag in the request’s [`traceparent` header](opentelemetry/api.md#connect-api-spans-to-your-own-traces). To track each API key’s usage, for example to spot a leaked key, use the [Usage and Cost Analytics API](usage-cost-analytics-api.md) and group by `api_key_id`. It also counts the usage of requests without spans. Usage typically appears there within 4 hours (see [Data freshness](usage-cost-analytics-api.md#data-freshness)).
+Don’t rely on spans for a complete record of your API usage. Their delivery is [best effort](opentelemetry/api.md#delivery-and-health), and a caller can leave out a request’s spans by turning off the sampled flag in its [`traceparent` header](opentelemetry/api.md#connect-api-spans-to-your-own-traces). The [Usage and Cost Analytics API](usage-cost-analytics-api.md) also counts requests without spans, typically [within 4 hours](usage-cost-analytics-api.md#data-freshness). To track each Developer API key’s usage there, for example to spot a leaked key, group by `api_key_id`.
 
 ## Availability
 
@@ -272,7 +284,7 @@ OpenTelemetry is in beta on every model.
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Amazon Bedrock](../build-with-claude/claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](../build-with-claude/claude-on-amazon-bedrock-legacy.md), [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Google managed)](../build-with-claude/claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](../build-with-claude/claude-in-microsoft-foundry.md) | [All models](../models/overview.md) |
+| Beta | All supported platforms | [All models](../models/overview.md) |
 
 #### [Managed Agents](../managed-agents/overview.md)
 
@@ -280,7 +292,7 @@ OpenTelemetry is in beta on every model.
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md) | [All models](../models/overview.md) |
+| Beta | Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) | [All models](../models/overview.md) |
 
 ---
 

@@ -1981,7 +1981,7 @@ The `str_replace` command requires an exact match for the text to be replaced. Y
 ```python Python
 def safe_replace(file_path, old_text, new_text):
     """Replace text only if there's exactly one match."""
-    with open(file_path, "r") as f:
+    with open(file_path, "r", encoding="utf-8") as f:
         content = f.read()
 
     count = content.count(old_text)
@@ -1991,7 +1991,8 @@ def safe_replace(file_path, old_text, new_text):
         return f"Error: Found {count} matches"
     else:
         new_content = content.replace(old_text, new_text)
-        with open(file_path, "w") as f:
+        # Write ? for invalid Unicode, since an error here would leave the file empty
+        with open(file_path, "w", encoding="utf-8", errors="replace") as f:
             f.write(new_content)
         return "Successfully replaced text"
 ```
@@ -2010,7 +2011,8 @@ async function safeReplace(
   } else if (count > 1) {
     return `Error: Found ${count} matches`;
   } else {
-    const newContent = content.replace(oldText, newText);
+    // Passing a function keeps $ patterns, such as $&, in newText as written
+    const newContent = content.replace(oldText, () => newText);
     await writeFile(filePath, newContent, "utf8");
     return "Successfully replaced text";
   }
@@ -2092,7 +2094,9 @@ function safe_replace(string $filePath, string $oldText, string $newText): strin
         return "Error: Found {$count} matches";
     } else {
         $newContent = str_replace($oldText, $newText, $content);
-        file_put_contents($filePath, $newContent);
+        if (file_put_contents($filePath, $newContent) === false) {
+            return "Error: Can't write {$filePath}";
+        }
         return 'Successfully replaced text';
     }
 }

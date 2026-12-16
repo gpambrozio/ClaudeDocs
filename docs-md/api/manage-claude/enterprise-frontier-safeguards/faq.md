@@ -6,7 +6,7 @@ url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeg
 description: Short answers to common questions about Enterprise Frontier Safeguards, with links to the details.
 ---
 
-Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
 To set up [Enterprise Frontier Safeguards](overview.md) (EFS), follow the [EFS setup guide for your platform](setup-console.md).
 
@@ -34,7 +34,9 @@ No. On Claude Platform, EFS applies to every request to every model in a workspa
 
 **Do I have to turn on EFS for my whole organization?**
 
-No. On Claude Platform, getting access to EFS doesn’t turn EFS on for any workspace. Selecting EFS for one workspace doesn’t change your other workspaces. Access Transparency is an exception on Claude Platform and Claude Models on Google Cloud (Anthropic managed): it turns on for your whole organization. You can’t turn it off. See [Check Access Transparency](human-review-and-access-transparency.md#check-access-transparency). If your organization has a Legacy ZDR arrangement, workspaces on **Legacy ZDR** stay there until you move them, as [Turn on EFS for a workspace](setup-console.md#turn-on-efs-for-a-workspace) describes. On Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, create a new workspace instead, and select **Enterprise Frontier Safeguards** as you create it.
+No. On Claude Platform, you [turn on EFS](setup-console.md#turn-on-efs-for-a-workspace) one workspace at a time. Your other workspaces, including any on **Legacy ZDR**, don’t change. Access Transparency is an exception. It can turn on for your whole organization, and you can’t turn it off. See [Check Access Transparency](human-review-and-access-transparency.md#check-access-transparency).
+
+With Legacy ZDR on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, create a new workspace. Select **Enterprise Frontier Safeguards** as you create it.
 
 A request from a workspace on **Legacy ZDR** to a model that [requires 30-day data retention](../api-and-data-retention.md#model-specific-data-retention-requirements) fails with a 400 error unless Anthropic has authorized your organization to use it under Legacy ZDR. Send those requests from a workspace that uses EFS or Anthropic-managed storage instead.
 
@@ -55,6 +57,10 @@ For where to run workloads with PHI, see [Plan your setup](setup-console.md#plan
 **Does EFS support the Batch API?**
 
 No, because the [Batch API](../../build-with-claude/batch-processing.md) keeps no Transcript for your team to review. Send each request on its own through the Messages API instead, or send batches from a workspace that isn’t on EFS and has Anthropic Human Review on.
+
+**Can I use the Cyber Verification Program with EFS or Legacy ZDR?**
+
+With EFS, yes, on [some platforms](cyber-verification-program.md#platforms). With Legacy ZDR, you need a [data retention exemption that covers the program](cyber-verification-program.md#legacy-zdr).
 
 **Does EFS support Anthropic’s Claude Managed Agents service?**
 

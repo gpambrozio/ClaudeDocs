@@ -152,7 +152,7 @@ Claude Code checks the sources in this order, highest priority first:
 1. Remote settings, delivered from claude.ai as [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md) or by a [Claude apps gateway](claude-apps-gateway.md). Claude Code can fetch this source when the session meets one of these conditions:
 
    * It has an [eligible credential](https://code.claude.com/docs/en/server-managed-settings.md#platform-availability)
-   * It signs in to a gateway with `/login`
+   * It signs in to a Claude apps gateway with `/login`
    * It runs in Claude Desktop's Code tab behind a gateway that [serves that session settings](https://code.claude.com/docs/en/claude-apps-gateway-config.md#apply-code-settings-in-the-code-tab)
 
    If you set a provider or `ANTHROPIC_BASE_URL`, [check the fetch outcome on a machine](https://code.claude.com/docs/en/server-managed-settings.md#verify-settings-delivery) to see whether Claude Code skips this source
@@ -402,7 +402,7 @@ These keys have their own fallback:
 | [`availableModelsMatch`](settings-reference.md#availablemodelsmatch) | Treated as `exact` until the value is fixed. |
 | [`allowedAdminConsoleOrgUUIDs`](settings-reference.md#allowedadminconsoleorguuids) | Treated as an empty list until the value is fixed. |
 | `forceLoginOrgUUID` | No organization is permitted to log in until the value is fixed. |
-| `gatewayInternalNetworks` | When the invalid value comes from the highest managed source on the machine, `/login` refuses every new [cloud gateway](claude-apps-gateway.md#allow-a-gateway-on-public-address-space-you-own) sign-in on that machine until the value is fixed. |
+| `gatewayInternalNetworks` | When the invalid value comes from the highest managed source on the machine, `/login` refuses new [cloud gateway](claude-apps-gateway.md#allow-a-gateway-on-public-address-space-you-own) sign-ins on that machine until the value is fixed. |
 | `crossSessionInbound` | Treated as `refuse`, the most restrictive value, so inbound [cross-session messages](https://code.claude.com/docs/en/cross-session-messaging.md#control-inbound-messages) are refused until the value is fixed. The developer sees [a warning](https://code.claude.com/docs/en/errors.md#crosssessioninbound-must-be-one-of-accept-hold-refuse). |
 | `deniedMcpServers` | An individual invalid entry is stripped and the valid subset is enforced. A wholly invalid value is dropped with a warning, since denying every server would block servers the policy never named. |
 | [`deniedModels`](settings-reference.md#deniedmodels) | A non-string entry is stripped and the rest of the list is enforced. A wholly invalid value is dropped with a warning and blocks no models until it is fixed. |

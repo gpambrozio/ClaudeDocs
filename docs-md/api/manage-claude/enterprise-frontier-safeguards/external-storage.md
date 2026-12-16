@@ -6,7 +6,7 @@ url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeg
 description: Create a bucket in your own cloud account, connect it in the Claude Console, and confirm that your Sealed Safety Data arrives in it.
 ---
 
-Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
 With Enterprise Frontier Safeguards (EFS), [customer-owned storage](customer-owned-storage.md) keeps a workspace’s Sealed Safety Data in a bucket in your own cloud account.
 
@@ -152,7 +152,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage \
       "type": "aws",
       "account_id": "111122223333",
       "bucket_name": "acme-claude-retention",
-      "region": "us-east-2"
+      "region": "us-east-1"
     }
   }'
 ```
@@ -160,7 +160,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage \
 ```bash CLI
 ant beta:organization:external-storage create \
   --display-name "Claude retention" \
-  --provider-config '{type: aws, account_id: "111122223333", bucket_name: acme-claude-retention, region: us-east-2}'
+  --provider-config '{type: aws, account_id: "111122223333", bucket_name: acme-claude-retention, region: us-east-1}'
 ```
 
 ```python Python
@@ -172,7 +172,7 @@ storage = client.beta.organization.external_storage.create(
         "type": "aws",
         "account_id": "111122223333",
         "bucket_name": "acme-claude-retention",
-        "region": "us-east-2",
+        "region": "us-east-1",
     },
 )
 
@@ -189,7 +189,7 @@ const storage = await client.beta.organization.externalStorage.create({
     type: "aws",
     account_id: "111122223333",
     bucket_name: "acme-claude-retention",
-    region: "us-east-2"
+    region: "us-east-1"
   }
 });
 
@@ -209,7 +209,7 @@ var storage = await client.Beta.Organization.ExternalStorage.Create(new()
     {
         AccountID = "111122223333",
         BucketName = "acme-claude-retention",
-        Region = "us-east-2",
+        Region = "us-east-1",
     },
 });
 
@@ -228,7 +228,7 @@ storage, err := client.Beta.Organization.ExternalStorage.New(
 			OfAWS: &anthropic.BetaAWSExternalStorageConfigParam{
 				AccountID:  "111122223333",
 				BucketName: "acme-claude-retention",
-				Region:     "us-east-2",
+				Region:     "us-east-1",
 			},
 		},
 	},
@@ -253,7 +253,7 @@ void main() {
         .providerConfig(BetaAwsExternalStorageConfigParam.builder()
             .accountId("111122223333")
             .bucketName("acme-claude-retention")
-            .region("us-east-2")
+            .region("us-east-1")
             .build())
         .build();
     var storage = client.beta().organization().externalStorage().create(params);
@@ -272,7 +272,7 @@ $storage = $client->beta->organization->externalStorage->create(
         'type' => 'aws',
         'accountID' => '111122223333',
         'bucketName' => 'acme-claude-retention',
-        'region' => 'us-east-2',
+        'region' => 'us-east-1',
     ],
 );
 
@@ -289,7 +289,7 @@ storage = client.beta.organization.external_storage.create(
     type: :aws,
     account_id: "111122223333",
     bucket_name: "acme-claude-retention",
-    region: "us-east-2"
+    region: "us-east-1"
   }
 )
 
@@ -315,7 +315,7 @@ The response looks like this:
     "type": "aws",
     "account_id": "111122223333",
     "bucket_name": "acme-claude-retention",
-    "region": "us-east-2"
+    "region": "us-east-1"
   },
   "status": {
     "type": "pending_configuration"
@@ -388,9 +388,19 @@ To check the change, run **Test setup** in step 4. If a policy blocks Anthropic,
 
 ### 2. Create your bucket and its KMS key
 
-In this step, you create the bucket that holds your data, along with its KMS key. The KMS key is the bucket’s default encryption key, so it encrypts what Anthropic writes there. This key is separate from the [customer-managed key](customer-managed-keys.md#attach-a-customer-managed-key) you attach to a workspace.
+In this step, you create the bucket that holds your data, along with its KMS key. Don’t use the same bucket for [Enterprise Frontier Safeguards on Amazon Bedrock](setup-amazon-bedrock.md). The KMS key is the bucket’s default encryption key, so it encrypts what Anthropic writes there. This key is separate from the [customer-managed key](customer-managed-keys.md#attach-a-customer-managed-key) you attach to a workspace.
 
-Create your bucket and its KMS key in one of these AWS regions: `us-east-2`, `us-east-1`, `us-west-2`, `eu-central-1`, `eu-west-1`, `ap-northeast-1`, or `ap-southeast-2`. You can’t change a bucket’s region later. Your bucket’s region determines where your cloud provider stores the bucket’s objects. It doesn’t change [where model inference runs](../data-residency.md#inference-geo) or where Anthropic processes your data. Anthropic recommends `us-east-2` because Anthropic reads and writes your bucket from `us-east-2`.
+Create your bucket and its KMS key in one of these AWS regions:
+
+* `us-east-1` (recommended)
+* `us-east-2`
+* `us-west-2`
+* `eu-central-1`
+* `eu-west-1`
+* `ap-northeast-1`
+* `ap-southeast-2`
+
+You can’t change a bucket’s region later. Your bucket’s region determines where your cloud provider stores the bucket’s objects. It doesn’t change [where model inference runs](../data-residency.md#inference-geo) or where Anthropic processes your data.
 
 The setup file creates the key and the bucket with these settings:
 
@@ -421,7 +431,7 @@ Get the setup file and its commands from the **Create in AWS** step of the **Con
 
 Get the setup file and its commands from the Claude Console, which fills in your values. As an Organization Admin, open the [Data retention](https://platform.claude.com/data-controls/retention) page and select **Organization** at the top. Click **Finish setup** beside the bucket you registered, and stop at **Create in AWS**. Run the file as [Create your bucket and its KMS key](external-storage.md#create-the-bucket) describes. You can also create the same resources another way, as long as they match the file.
 
-Create everything in the region that you entered in the dialog, even if the file’s header names `us-east-2`. For a new bucket, run only the file that the dialog gives you, which creates seven roles. If you already ran an earlier file that creates roles with fixed names, see “Test setup says that Anthropic could not assume the verify role” in [Troubleshooting](external-storage.md#troubleshooting).
+Create everything in the region that you entered in the dialog, even if the file’s header names another region. For a new bucket, run only the file that the dialog gives you, which creates seven roles. If you already ran an earlier file that creates roles with fixed names, see “Test setup says that Anthropic could not assume the verify role” in [Troubleshooting for customer-owned storage](external-storage.md#troubleshooting).
 
 If you have a setup that passed **Test setup** and its roles have fixed names, such as `anthropic-efs-ingest`, leave that setup and its storage destination as they are. In that setup’s Terraform folder, don’t apply a file that creates seven roles, because the apply deletes the fixed-name roles and cuts off Anthropic’s access.
 

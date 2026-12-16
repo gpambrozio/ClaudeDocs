@@ -127,7 +127,7 @@ Without the variable, `ant` can send a request to `api.anthropic.com` instead of
 
 Don’t run Claude Code or `docker compose` in that terminal, because they read the same variable.
 
-With the variable set, `ant beta:worker` commands reach your server. To use the profile with other `ant` commands, pass `--profile cma-server` or run `ant profile activate cma-server` to make it the default.
+With the variable set, `ant beta:worker` commands reach your server. To use the profile with other `ant` commands, pass `--profile cma-server`. If you also use Claude Code, make sure that a different profile is the default. Otherwise, Claude Code can send your token to the Claude API.
 
 If a developer’s worker sent its environment key to `api.anthropic.com`, [replace the key](kubernetes.md#replace-an-environment-key-for-your-own-workers).
 

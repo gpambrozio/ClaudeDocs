@@ -602,7 +602,7 @@ On the quickstart stack, each session’s container starts with an empty `/works
 
 A container also exits about an hour after it starts, even in the middle of a turn. No setting changes that. The turn continues in a new container, usually after a minute or two, and your client gets no event for the switch. The switch has two costs:
 
-* **Commands:** Everything that runs in the old container stops. The new container runs the interrupted tool call again from the start, but nothing restarts a command that the agent left running in the background.
+* **Commands:** Everything that runs in the old container stops, and nothing restarts a command that the agent left running in the background. The new container runs the interrupted tool call again from the start.
 * **Files:** The new container’s `/workspace` is empty again, apart from fresh clones of the session’s repositories.
 
 In a long turn, have the agent upload or push its work as it goes, and avoid commands that cause harm if they run twice.
@@ -621,17 +621,17 @@ For some features, your server needs a setting first, or an example needs a chan
 
 | Task | Hosted guide | On your server |
 | ----- | ----- | ----- |
-| Set an agent’s model, system prompt, and versions | [Define your agent](../agent-setup.md) | Some fields [depend on your inference provider](differences.md#differences-that-depend-on-your-inference-provider). |
-| Choose built-in tools, or add custom tools | [Tools](../tools.md) | To use the web tools, turn them on first, as [Web tools need a server setting](differences.md#web-tools-need-a-server-setting) describes. Which ones exist depends on your inference provider. |
-| Connect an MCP server and store its token | [MCP connector](../mcp-connector.md) and [Authenticate with vaults](../vaults.md) | Add the MCP server’s host to the [allowlist for MCP servers](differences.md#mcp-servers-need-an-allowlist-entry). Store the token as a `static_bearer` credential. |
-| Give an agent skills | [Skills](../skills.md) | Upload each skill as individual files, because your server refuses a zip archive. The [prebuilt skills](differences.md#features-that-arent-available) in that guide’s examples aren’t available. |
+| Set an agent’s model, system prompt, and versions | [Define your agent](../agent-setup.md) | Some fields [depend on your inference provider](inference-provider/feature-support.md). |
+| Choose built-in tools or add custom tools | [Tools](../tools.md) | To let agents search or fetch, first [turn on web tools](web-tools.md#turn-on-web-tools). Which ones exist depends on your inference provider. |
+| Connect an MCP server and store its token | [MCP connector](../mcp-connector.md) and [Authenticate with vaults](../vaults.md) | Add the MCP server’s host to the [allowlist for MCP servers](mcp-servers.md#allow-an-mcp-server). Store the token as a `static_bearer` credential. |
+| Give an agent skills | [Skills](../skills.md) | Keep each skill’s files in one top-level folder, as in `my-skill/SKILL.md`. The [prebuilt skills](differences.md#features-that-arent-available) in that guide’s examples aren’t available, so upload custom skills instead. |
 | Keep memory across sessions | [Using agent memory](../memory.md) | If you run your own workers, give them a writable `/mnt/memory` directory, as in [Memory stores in self-hosted sandboxes](../self-hosted-sandboxes-memory.md). |
-| Hand work to other agents | [Multiagent orchestration](../multiagent-orchestration.md) | Replace the `multiagent_20261001` block in that guide’s examples with a [`coordinator` block](differences.md#features-that-behave-differently). |
-| Work in a Git repository | [Accessing GitHub](../github.md) | List the Git host in your server’s settings, as [Git repositories need an allowlist entry](differences.md#git-repositories-need-an-allowlist-entry) describes. That guide’s example agent also needs `api.githubcopilot.com` on the allowlist for MCP servers. |
-| Have a grader check the work against a rubric | [Define outcomes](../define-outcomes.md) | Send the rubric as text. The Files API isn’t available, so [collect output files](call-the-api.md#move-data-in-and-out-of-a-session) from the working directory. |
+| Hand work to other agents | [Multiagent orchestration](../multiagent-orchestration.md) | Replace the `multiagent_20261001` block in that guide’s examples with a [`coordinator` block](differences.md#agent-features). |
+| Work in a Git repository | [Accessing GitHub](../github.md) | [Allow the Git host](git-repositories.md#allow-a-git-host) in your server’s settings. That guide’s example agent also needs `api.githubcopilot.com` on the allowlist for MCP servers. |
+| Have a grader check the work against a rubric | [Define outcomes](../define-outcomes.md) | Outcomes aren’t available, and a `user.define_outcome` event gets a `400` error. Describe the task in a `user.message` event instead. |
 | Follow a session and answer its tool calls | [Session event stream](../events-and-streaming.md) | That guide’s first example closes the stream at any pause, so start from the loop in [Send a message and read the reply](call-the-api.md#send-a-message-and-read-the-reply) instead. |
 
-[Differences from the hosted service](differences.md) has the full list. Check it before you move an existing application.
+[Differences from the hosted service](differences.md) covers more features. Check it before you move an existing application.
 
 ## Run your own workers
 

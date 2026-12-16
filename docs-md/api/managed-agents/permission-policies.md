@@ -235,7 +235,7 @@ resource "anthropic_beta_agent" "coding_assistant" {
     {
       agent_toolset_20260401 = {
         default_config = {
-          permission_policy = "always_ask"
+          permission_policy = { always_ask = {} }
         }
       }
     },
@@ -488,7 +488,7 @@ resource "anthropic_beta_agent" "dev_assistant" {
       mcp_toolset = {
         mcp_server_name = "github"
         default_config = {
-          permission_policy = "always_allow"
+          permission_policy = { always_allow = {} }
         }
       }
     },
@@ -690,10 +690,10 @@ resource "anthropic_beta_agent" "bash_review_assistant" {
     {
       agent_toolset_20260401 = {
         default_config = {
-          permission_policy = "always_allow"
+          permission_policy = { always_allow = {} }
         }
         configs = [
-          { bash = { permission_policy = "always_ask" } },
+          { bash = { permission_policy = { always_ask = {} } } },
         ]
       }
     },
@@ -1036,10 +1036,10 @@ resource "anthropic_beta_agent" "ops_agent" {
     {
       agent_toolset_20260401 = {
         default_config = {
-          permission_policy = "auto"
+          permission_policy = { auto = {} }
         }
         configs = [
-          { bash = { permission_policy = "always_ask" } },
+          { bash = { permission_policy = { always_ask = {} } } },
         ]
       }
     },
@@ -1047,7 +1047,7 @@ resource "anthropic_beta_agent" "ops_agent" {
       mcp_toolset = {
         mcp_server_name = "github"
         default_config = {
-          permission_policy = "auto"
+          permission_policy = { auto = {} }
         }
       }
     },
@@ -1107,7 +1107,7 @@ When `evaluation.type` is `"auto"`, its nested `evaluated_permission.type` repea
 
 `evaluation` is absent in two cases. When the agent names a tool that is not enabled in the session, the server denies the call without evaluating a policy: the event carries `evaluated_permission: "deny"` and no `evaluation`. Events recorded before `evaluation` was introduced also omit it: read those as `always_allow` when `evaluated_permission` is `"allow"` and as `always_ask` when it is `"ask"`. In a session with async tools, see [How scripts run](async-tools-rules.md#how-scripts-run) for which calls to a tool that is not enabled have an event.
 
-On [Amazon Bedrock](amazon-bedrock.md#permission-policy-defaults) and [self-hosted Claude Managed Agents](self-hosted/differences.md#features-that-behave-differently), an `agent.custom_tool_use` event has `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) only if one of the agent’s custom tools sets a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
+On [Amazon Bedrock](amazon-bedrock.md#permission-policy-defaults) and [self-hosted Claude Managed Agents](self-hosted/differences.md#sessions-and-events), an `agent.custom_tool_use` event has `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) only if one of the agent’s custom tools sets a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
 
 Write your client to tolerate a `type` (csharp, go: `Type`) in `evaluation` (csharp, go: `Evaluation`) or a `reason_code` (java, php: `reasonCode`; csharp, go: `ReasonCode`) it does not recognize.
 
