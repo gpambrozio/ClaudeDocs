@@ -667,7 +667,7 @@ For the other events that a session sends, and how to reconnect without missing 
 
 ## Move data in and out of a session
 
-Data reaches a session and leaves it through the sandbox’s working directory. [Sandbox files and time limit](sandbox-files.md) explains how to move files and how long they last.
+Data reaches a session and leaves it through the sandbox’s working directory or the Files API. [Sandbox files and time limit](sandbox-files.md) explains how to move files and how long they last.
 
 ## Find more examples in the hosted guides
 
@@ -679,10 +679,10 @@ For some features, your server needs a setting first, or an example needs a chan
 | ----- | ----- | ----- |
 | Set an agent’s model, system prompt, and versions | [Define your agent](../agent-setup.md) | Some fields [depend on your inference provider](inference-provider/feature-support.md). |
 | Choose built-in tools or add custom tools | [Tools](../tools.md) | To let agents search or fetch, first [turn on web tools](web-tools.md#turn-on-web-tools). Which ones exist depends on your inference provider. |
-| Connect an MCP server and store its token | [MCP connector](../mcp-connector.md) and [Authenticate with vaults](../vaults.md) | Add the MCP server’s host to the [allowlist for MCP servers](mcp-servers.md#allow-an-mcp-server). Store the token as a `static_bearer` credential. |
+| Connect an MCP server and store its token | [MCP connector](../mcp-connector.md) and [Authenticate with vaults](../vaults.md) | Add the MCP server’s host to the [allowlist for MCP servers](mcp-servers.md#allow-an-mcp-server). To [use OAuth credentials](mcp-servers.md#oauth), add the token endpoint’s host too. |
 | Give an agent skills | [Skills](../skills.md) | Keep each skill’s files in one top-level folder, as in `my-skill/SKILL.md`. The [prebuilt skills](differences.md#features-that-arent-available) in that guide’s examples aren’t available, so upload custom skills instead. |
 | Keep memory across sessions | [Using agent memory](../memory.md) | If you run your own workers, give them a writable `/mnt/memory` directory, as in [Memory stores in self-hosted sandboxes](../self-hosted-sandboxes-memory.md). |
-| Hand work to other agents | [Multiagent orchestration](../multiagent-orchestration.md) | Replace the `multiagent_20261001` block in that guide’s examples with a [`coordinator` block](differences.md#agent-features). |
+| Hand work to other agents | [Multiagent orchestration](../multiagent-orchestration.md) | Your server’s settings can limit or turn off [dynamic workflows](dynamic-workflows.md). |
 | Work in a Git repository | [Accessing GitHub](../github.md) | [Allow the Git host](git-repositories.md#allow-a-git-host) in your server’s settings. That guide’s example agent also needs `api.githubcopilot.com` on the allowlist for MCP servers. |
 | Have a grader check the work against a rubric | [Define outcomes](../define-outcomes.md) | Outcomes aren’t available, and a `user.define_outcome` event gets a `400` error. Describe the task in a `user.message` event instead. |
 | Follow a session and answer its tool calls | [Session event stream](../events-and-streaming.md) | That guide’s first example closes the stream at any pause, so start from the loop in [Send a message and read the reply](call-the-api.md#send-a-message-and-read-the-reply) instead. |

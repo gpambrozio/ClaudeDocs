@@ -10,6 +10,8 @@ Before you offer zero data retention (ZDR) to your customers (“end customers�
 
 First, check your end customers against Anthropic’s criteria. One way to check is Anthropic’s eligibility list, which you match against on your own systems. Then, [separate eligible traffic](check-eligibility.md#separate-eligible-traffic) from other traffic. After you create user profiles, you also mark the eligible end customers.
 
+Complete the steps on this page before you offer an end customer ZDR on these models. If Anthropic has given you a later date for a specific model, complete them for that model by that date instead. You might need to accept the terms before that date.
+
 ## Before you begin
 
 You need the following:
@@ -52,7 +54,7 @@ Both requests need the `platform-efs-attestation-2026-11-05` beta, which you als
 
 First, [find the newest version](../../api/beta/user_profiles/eligibility_lists/list.md). In `policy`, send `efs_edc_20261119`, the name of the Anthropic policy that the list belongs to. You use the same name when you mark an end customer:
 
-The cURL samples on this page get an access token from [CLI sign-in](../../cli-sdks-libraries/cli/authentication.md). A workload sends its [federation token](../workload-identity-federation.md#authenticate-from-your-workload) instead, and a key holder sends a Developer API key in the `x-api-key` header.
+The cURL samples on this page get an access token from [CLI sign-in](../../cli-sdks-libraries/cli/authentication.md). A workload, such as a server, sends its [federation token](../workload-identity-federation.md#authenticate-from-your-workload) in the `Authorization` header instead.
 
 ```bash cURL
 curl "https://api.anthropic.com/v1/user_profiles/eligibility_lists?policy=efs_edc_20261119&limit=1" \

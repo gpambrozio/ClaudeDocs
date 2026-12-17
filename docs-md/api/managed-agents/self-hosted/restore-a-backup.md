@@ -19,6 +19,7 @@ A restore discards everything that clients have written since the backup started
 A restore affects your agents’ work in these ways:
 
 * **Workspace files:** Sessions created since the backup lose their `/workspace` files unless you [copy the files](restore-a-backup.md#copy-files).
+* **Files API outputs:** Those written after the backup are lost, so [download the outputs that you need](files.md#download-outputs) while the new release is still running.
 * **Unfinished turns:** They run again, so their tool calls can repeat.
 
 A restore also lifts later agent pauses, including those from risk detection. Unless you’re sure that no agent was paused and no sandbox was force-stopped since the backup, follow [Keep a pause through a database restore](keep-a-pause-through-a-database-restore.md). That page sends you back here for the restore steps.
@@ -171,6 +172,38 @@ Run this command in the old Compose directory:
 echo "DELETE FROM store_config WHERE key = 'worker_token_key';" \
   | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
+
+## Stop schedules and workflows
+
+A backup taken on 0.20.0 or later can hold work that restarts as soon as a server does. If your backup is from an earlier release, skip this step.
+
+### Pause scheduled deployments
+
+[Scheduled deployments](scheduled-deployments.md) run on the schedules in the backup, even if someone archived, paused, or edited them later. To prevent that, pause them all:
+
+**Kubernetes**
+
+Connect to `<database>` as `<role>` and run this statement:
+
+```sql
+UPDATE deployments SET paused = TRUE, next_run_at = NULL
+  WHERE archived_at IS NULL AND NOT paused RETURNING id;
+```
+
+**Docker Compose**
+
+Run this command in the old Compose directory:
+
+```bash
+docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
+    -c "UPDATE deployments SET paused = TRUE, next_run_at = NULL WHERE archived_at IS NULL AND NOT paused RETURNING id"'
+```
+
+Save the output, which lists the IDs that you paused.
+
+### End workflow runs
+
+Your server resumes every [dynamic workflow](dynamic-workflows.md) run that was open when you took the backup, so a run can repeat its actions. End any run that must not continue. The [documentation in the new archive](../self-hosted.md#where-to-start) shows how to list and end runs with `cma-server sched` while no server is running.
 
 ## Start the old server
 
@@ -336,6 +369,8 @@ Test the deployment and return it to service:
 1. [Start a session](call-the-api.md#start-a-session) and ask the agent to run a command.
 2. If the command runs, start your clients again. Otherwise, keep them stopped and [troubleshoot your deployment](troubleshooting.md).
 3. Check when it’s safe to [turn idle cleanup back on](roll-back.md#turn-idle-cleanup-back-on).
+4. If you paused scheduled deployments, ask their creators to unpause the ones that they still want.
+5. If the restored deployment uses the Files API, list the files whose contents are gone. Run `cma-server files audit` as the [documentation in the new archive](../self-hosted.md#where-to-start) shows.
 
 The `_upgraded` database still holds what clients wrote between the backup and the restore. Deleting it is permanent, so wait until you’re sure that you don’t need those records.
 
@@ -359,7 +394,7 @@ docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres -c "
 
 To check a backup before you depend on it, load it into a second database and then delete that database. Your deployment keeps running, and the backup passes if it loads with no error.
 
-Don’t start a server on the second database. It would run the backup’s unfinished turns again and call your inference provider and MCP servers.
+Don’t start a server on the second database. It would run the backup’s unfinished turns again and call your inference provider and MCP servers. If you use the [Files API](files.md), it could also delete your stored files.
 
 In the commands, replace `cma_server-<old-version>.dump.age` and `cma-backup.agekey` with the paths of your backup and its backup key.
 

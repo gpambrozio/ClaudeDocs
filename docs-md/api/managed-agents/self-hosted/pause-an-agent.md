@@ -244,6 +244,8 @@ Check these points first:
 * **Tools:** Existing sessions keep the tools that they started with. If you changed the agent’s tools, [update each session’s tools](../session-operations.md#updating-the-agent-configuration) while the agent is `paused`, or [archive the session](../session-operations.md#archiving-a-session).
 * **Archiving:** Archiving a session prevents a repeated call, but you can’t undo it, and the session can lose `/workspace` at the stack’s next check, which can come at once. To do it, follow [all the stop steps](stop-a-sandbox.md), copy the files, and [archive the session](../session-operations.md#archiving-a-session). With the built-in roles, only an administrator can archive it during an administrator’s pause.
 * **Unfinished turns:** If a session’s last model call failed or came back empty, the next message can make the server repeat it. The agent can then call tools before it reads that message. A late or repeated tool result can also restart a failed model call. Archiving the session prevents both. Otherwise, hold back your applications and your own workers until you [end those turns](pause-an-agent.md#end-unfinished-turns).
+* **Scheduled deployments:** The agent’s [scheduled deployments](scheduled-deployments.md) start sessions again after you unpause. Pause or archive any that you don’t want to run.
+* **Workflow runs:** If a run ends after you unpause, such as at its time limit, the agent can start a turn with no message. To prevent that, [end each session’s runs](dynamic-workflows.md#end-a-run) and wait until they leave the list of open runs.
 * **Files:** A session that is past its idle limit can lose `/workspace` soon after you unpause. [Reset its idle time](pause-an-agent.md#files-in-workspace) first.
 * **Risk detection:** Only an administrator can lift an [automatic pause](risk-detection.md#pause-agents-automatically), and the next check can pause the agent again. The console calls unpausing **Resume**.
 
@@ -259,7 +261,9 @@ curl "$ANTHROPIC_BASE_URL/v1/agents/agent_local_011CYm1BLqPXpQRk5khsSXrs/unpause
   -H "anthropic-beta: managed-agents-2026-04-01"
 ```
 
-The response is the agent without `status`. Each of its own sessions waits for a message or for the answer to an open call. A coordinator’s session can run the agent’s work at once.
+The response is the agent with a `status.type` of `active`. Each of its own sessions waits for a message or for the answer to an open call unless one of the session’s workflow runs ends. A coordinator’s session can run the agent’s work at once.
+
+Workflow runs that paused with the agent stay paused, and that time counts toward their time limits. To continue a run, send its session a message that asks the agent to resume it.
 
 ### End unfinished turns
 

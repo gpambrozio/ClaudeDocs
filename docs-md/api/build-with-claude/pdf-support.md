@@ -365,6 +365,8 @@ The response returns Claude’s analysis as text blocks in `content`, with token
 }
 ```
 
+An organization admin can [turn off PDFs by URL](vision.md#turn-off-images-and-pdfs-by-url) in the Claude Console. A request that references a PDF by URL then fails with the error code `organization_media_urls_disabled`. Send the PDF [as base64 data](pdf-support.md#option-2-base64-encoded-pdf-document) or [by `file_id`](pdf-support.md#option-3-files-api) instead.
+
 #### Option 2: Base64-encoded PDF document
 
 Send the PDF as base64-encoded data in the request itself. Most of the following examples download a sample PDF and encode it, so they need no local file. To send a local file in those examples, replace the lines that download and encode the PDF with the commented-out lines:

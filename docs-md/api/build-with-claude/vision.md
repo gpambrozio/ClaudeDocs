@@ -1423,6 +1423,22 @@ Always carefully review and verify Claude’s image interpretations, especially 
 
 ***
 
+## Turn off images and PDFs by URL
+
+An organization admin can turn off **Allow images and PDFs by URL** on the [**Capabilities**](https://platform.claude.com/settings/capabilities) page of the Claude Console. The setting is on by default, and a change can take up to an hour to apply. With the setting off:
+
+* A Messages API request that includes an image or PDF with a `url` source fails with the error code `organization_media_urls_disabled`.
+* In a [message batch](batch-processing.md), each such request gets an `errored` result.
+* In a [Claude Managed Agents](../managed-agents/overview.md) session, the agent continues without any image or PDF that has a `url` source, including one sent before the setting was turned off. The agent doesn’t get a dropped file back when the setting is turned on again, so send it again in a new message.
+
+Base64-encoded and `file_id` sources keep working.
+
+The setting is available only on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed).
+
+The **Capabilities** page has separate settings for [web search](../agents-and-tools/tool-use/web-search-tool.md), [web fetch](../agents-and-tools/tool-use/web-fetch-tool.md), and the [MCP connector](../agents-and-tools/mcp-connector.md#turn-off-the-mcp-connector-for-your-organization).
+
+***
+
 ## FAQ
 
 **What image file types does Claude support?**
@@ -1431,7 +1447,7 @@ JPEG, PNG, GIF, and WebP. See [Supported formats](vision.md#supported-formats).
 
 **Can Claude read image URLs?**
 
-Yes. Use the `url` source type instead of `base64` in the `image` content block. See the [URL-based image example](vision.md#url-based-image-example).
+Yes. Use the `url` source type instead of `base64` in the `image` content block. See the [URL-based image example](vision.md#url-based-image-example). An organization admin can [turn off images by URL](vision.md#turn-off-images-and-pdfs-by-url).
 
 **Is there a limit to the image file size I can upload?**
 

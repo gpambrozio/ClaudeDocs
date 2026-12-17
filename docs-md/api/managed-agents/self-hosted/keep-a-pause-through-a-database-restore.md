@@ -84,7 +84,7 @@ Start your workers again. Then, start sandboxes in a way that applies that value
 
 **Finish the restore**
 
-Start a session with an agent that isn’t paused. If it can run a command, start your applications again.
+Start a session with an agent that isn’t paused. If it can run a command, start your applications again. Ask the creators of any scheduled deployments that you paused to unpause those that they still want. If you use the Files API, list the files whose contents are gone. Run `cma-server files audit` as the [documentation in the new archive](../self-hosted.md#where-to-start) shows.
 
 The database whose name ends in `_upgraded` still holds what clients wrote after the backup. Drop it once you no longer need that.
 

@@ -150,7 +150,7 @@ func main() {
 * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.23.0")
+implementation("com.anthropic:anthropic-java:3.24.0")
 ```
 
 ```java Java

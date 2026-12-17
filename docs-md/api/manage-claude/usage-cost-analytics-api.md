@@ -303,6 +303,7 @@ Dimensions such as `model` and `actor` apply to every organization. Some, such a
 * **`rbac_group_id`:** It returns an error when teams aren’t available to your organization.
 * **`organization_id`:** The dimension and its `organization_ids` (curl: `organization_ids[]`; java: `organizationIds`; php: `organizationIDs`; csharp: `OrganizationIds`; go: `OrganizationIDs`) filter return an error for any caller except a parent organization’s key. See [Report across a parent organization](usage-cost-analytics-api.md#report-across-a-parent-organization).
 * **`claude_project_id` and project tags:** Grouping or filtering by either returns a `400` error except for Claude Enterprise organizations with [access to project tags](usage-cost-analytics-api/projects-and-project-tags.md#before-you-begin). Separate [rules for parent organization keys](usage-cost-analytics-api/projects-and-project-tags/rules-and-limits.md#if-you-use-a-parent-organizations-key) apply.
+* **Chat and session tags:** The rules for project tags also apply when you [include chat and session tags](usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags.md).
 
 The API reference for the [usage endpoint](../api/beta/organization/analytics/usage/list.md) and the [cost endpoint](../api/beta/organization/analytics/cost/list.md) lists every dimension, filter, and value.
 

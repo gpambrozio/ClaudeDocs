@@ -58,15 +58,6 @@ If the migration log repeats `a migration still waits for {lock}` or `the databa
 
 To end it, run `SELECT pg_terminate_backend(<pid>);` with the `pid` from the log line. If the line has none, get it from `pg_blocking_pids(pid)` on the waiting migration’s row in `pg_stat_activity`. After the Job finishes or fails, run `helm upgrade` again.
 
-### Client requests hang during an upgrade
-
-Stop the migration, which can block requests when you [upgrade without an outage](upgrade/special-cases.md#no-outage):
-
-1. Stop `helm upgrade`. Otherwise, Helm can treat a deleted Job as finished and replace your servers.
-2. Set `$server` as in [Read the logs](troubleshooting.md#read-the-logs) and run `kubectl -n cma-server delete job $server-migrate`.
-3. If requests still hang, find the query that changes the schema in `pg_stat_activity`. End it with `SELECT pg_terminate_backend(<pid>);`.
-4. When no long query or transaction remains, run `helm upgrade` again.
-
 ### The log says `servers of another release are still running`
 
 Repeat the upgrade from [Stop running work](upgrade.md#run-the-upgrade) and make sure that every server stops. If a server didn’t shut down cleanly, wait 20 seconds, because it counts as running until then. The refused migration left your database unchanged.
@@ -168,6 +159,25 @@ Change the agent to fit your server’s `web_tools` settings or change those set
 
 * **Web tools are off:** The message ends with a phrase such as `web_search is turned off`. Either [turn on web tools](web-tools.md#turn-on-web-tools) or set `"enabled": false` in the agent’s entry for that tool.
 * **The agent exceeds your limits:** The message names a domain that isn’t allowed or a maximum content size. Update the agent to stay within your [limits on what agents can read](web-tools.md#limit-web-tools).
+
+### `web_fetch` refuses a URL
+
+If the tool’s error is `url_not_in_prior_context`, have your client send the URL in a user message. The tool fetches only [URLs from certain sources](web-tools.md#considerations).
+
+If the fetch still fails, check whether the page redirects to another site. If it does, send the final URL instead.
+
+### A scheduled deployment stops starting sessions
+
+[Check the scheduled deployment’s runs](scheduled-deployments.md#check-runs) for an error. The fix depends on the scheduled deployment’s state:
+
+* **Paused:** Have its creator fix the error and unpause it. Your server pauses it when something that it uses, such as an environment or a vault, is archived or missing. A blocked MCP server host has the same effect.
+* **Archived:** Create another scheduled deployment with an active agent. Your server archives a scheduled deployment whose agent is archived.
+* **Active:** Fix the error that the runs report. The schedule continues, but every run fails until you do.
+
+If there’s no error, check these causes:
+
+* **Your servers were busy or down:** This causes [late and skipped runs](scheduled-deployments.md#late-and-skipped-runs).
+* **You use your own authorization service:** Schedules don’t run on such a server.
 
 ## Next steps
 
