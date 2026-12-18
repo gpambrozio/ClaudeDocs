@@ -217,7 +217,7 @@ puts profile
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let details = UserProfileExternalUserDetailsParams::new()
     .account_status(UserProfileExternalUserAccountStatus::Suspended);
@@ -324,7 +324,7 @@ puts deleted.id
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let deleted = client.user_profiles().delete(profile_id).await?;
 

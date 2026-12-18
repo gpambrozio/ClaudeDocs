@@ -925,7 +925,7 @@ fn verify(secret: &str, headers: &HeaderMap, body: &[u8]) -> bool {
         return false; // replayed, or the clocks disagree
     }
 
-    let key = match BASE64_STANDARD.decode(secret.trim_start_matches("whsec_")) {
+    let key = match BASE64_STANDARD.decode(secret.trim_prefix("whsec_")) {
         Ok(key) if !key.is_empty() => key,
         _ => return false, // misconfigured secret: reject rather than crash
     };

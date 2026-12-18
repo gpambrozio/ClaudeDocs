@@ -146,7 +146,7 @@ end
 
 ```rust Rust
 // cargo add anthropic --features admin
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = SlackWorkspaceListParams::new();
 let mut workspaces = client
@@ -774,7 +774,7 @@ puts channel.id
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let slack = BetaClaudeTagSlackChannelIdentifiers::builder()
     .workspace_id("T01ABCD2EFG")
@@ -953,7 +953,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = SlackChannelListParams::new("T01ABCD2EFG");
 let mut channels = client
@@ -1091,7 +1091,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = SlackChannelListParams::new("T01ABCD2EFG").slack_channel_id("C05HJKL6MNP");
 let page = client
@@ -1199,7 +1199,7 @@ puts channel.settings.enabled
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let channel = client
     .beta()
@@ -1316,7 +1316,7 @@ puts channel.settings.instructions
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params =
     SlackChannelRetrieveParams::new("slch_011CZkZmRt4vNq8sHbYw2KdX").include_inherited(true);
@@ -1328,7 +1328,10 @@ let channel = client
     .retrieve(params)
     .await?;
 
-println!("{:?}", channel.settings.instructions);
+println!(
+    "{}",
+    channel.settings.instructions.as_deref().unwrap_or("none")
+);
 ```
 
 ### Update a channel
@@ -1447,7 +1450,7 @@ puts channel.settings.enabled
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = SlackChannelUpdateParams::builder()
     .id("slch_011CZkZmRt4vNq8sHbYw2KdX")
@@ -1461,7 +1464,9 @@ let channel = client
     .update(params)
     .await?;
 
-println!("{:?}", channel.settings.enabled);
+if let Some(enabled) = channel.settings.enabled {
+    println!("{enabled}");
+}
 ```
 
 Clear the channel’s instructions, so that only the inherited ones apply:
@@ -1580,7 +1585,7 @@ puts channel.settings.instructions
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = SlackChannelUpdateParams::builder()
     .id("slch_011CZkZmRt4vNq8sHbYw2KdX")
@@ -1703,7 +1708,7 @@ puts deleted_channel.id
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let deleted_channel = client
     .beta()
@@ -1825,7 +1830,7 @@ puts workspace.settings.instructions
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let workspace = client
     .beta()
@@ -1835,7 +1840,10 @@ let workspace = client
     .retrieve("slws_011CZkZnWa7xPc3uJfZe5LgT")
     .await?;
 
-println!("{:?}", workspace.settings.instructions);
+println!(
+    "{}",
+    workspace.settings.instructions.as_deref().unwrap_or("none")
+);
 ```
 
 ### Update a workspace
@@ -1957,28 +1965,37 @@ puts workspace.settings.guest_policy&.type
 ```
 
 ```rust Rust
-use anthropic::types::beta::organization::claude_tag::{
-    BetaClaudeTagGuestPolicy, BetaClaudeTagSettingsUpdate,
-    slack_workspaces::SlackWorkspaceUpdateParams,
+use anthropic::{
+    Client,
+    types::beta::organization::claude_tag::{
+        BetaClaudeTagGuestPolicy, BetaClaudeTagSettingsUpdate,
+        slack_workspaces::SlackWorkspaceUpdateParams,
+    },
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let settings =
-    BetaClaudeTagSettingsUpdate::new().guest_policy(BetaClaudeTagGuestPolicy::restrict());
-let params = SlackWorkspaceUpdateParams::builder()
-    .id("slws_011CZkZnWa7xPc3uJfZe5LgT")
-    .settings(settings)
-    .build();
-let workspace = client
-    .beta()
-    .organization()
-    .claude_tag()
-    .slack_workspaces()
-    .update(params)
-    .await?;
+    let settings =
+        BetaClaudeTagSettingsUpdate::new().guest_policy(BetaClaudeTagGuestPolicy::restrict());
+    let params = SlackWorkspaceUpdateParams::builder()
+        .id("slws_011CZkZnWa7xPc3uJfZe5LgT")
+        .settings(settings)
+        .build();
+    let workspace = client
+        .beta()
+        .organization()
+        .claude_tag()
+        .slack_workspaces()
+        .update(params)
+        .await?;
 
-println!("{:?}", workspace.settings.guest_policy);
+    if let Some(guest_policy) = &workspace.settings.guest_policy {
+        println!("{guest_policy:?}");
+    }
+    Ok(())
+}
 ```
 
 ## Bundles
@@ -2097,7 +2114,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = BundleListParams::new();
 let mut bundles = client
@@ -2221,7 +2238,7 @@ puts bundle.display_name
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let bundle = client
     .beta()
@@ -2346,7 +2363,7 @@ puts bundle.instructions
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = BundleUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq")
     .instructions("Look for an open issue before you file one.");
@@ -2358,7 +2375,7 @@ let bundle = client
     .update(params)
     .await?;
 
-println!("{:?}", bundle.instructions);
+println!("{}", bundle.instructions.as_deref().unwrap_or("none"));
 ```
 
 What you send in `instructions` (csharp, go: `Instructions`) determines the result:
@@ -2510,7 +2527,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let mut targets = client
     .beta()
@@ -2523,7 +2540,7 @@ let mut targets = client
 
 // Automatically fetches more pages as needed.
 while let Some(target) = targets.try_next().await? {
-    println!("{:?}: {}", target.id(), target.kind());
+    println!("{}: {}", target.id().unwrap_or("none"), target.kind());
 }
 ```
 
@@ -2684,27 +2701,36 @@ puts target.id
 ```
 
 ```rust Rust
-use anthropic::types::beta::organization::claude_tag::bundles::targets::{
-    BetaClaudeTagBundleTargetCreate, TargetCreateParams,
+use anthropic::{
+    Client,
+    types::beta::organization::claude_tag::bundles::targets::{
+        BetaClaudeTagBundleTargetCreate, TargetCreateParams,
+    },
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let channel = BetaClaudeTagBundleTargetCreate::slack_channel("slch_011CZkZmRt4vNq8sHbYw2KdX");
-let params = TargetCreateParams::builder()
-    .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
-    .target(channel)
-    .build();
-let target = client
-    .beta()
-    .organization()
-    .claude_tag()
-    .bundles()
-    .targets()
-    .create(params)
-    .await?;
+    let channel = BetaClaudeTagBundleTargetCreate::slack_channel("slch_011CZkZmRt4vNq8sHbYw2KdX");
+    let params = TargetCreateParams::builder()
+        .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
+        .target(channel)
+        .build();
+    let target = client
+        .beta()
+        .organization()
+        .claude_tag()
+        .bundles()
+        .targets()
+        .create(params)
+        .await?;
 
-println!("{:?}", target.id());
+    if let Some(id) = target.id() {
+        println!("{id}");
+    }
+    Ok(())
+}
 ```
 
 ```json Response
@@ -2847,28 +2873,37 @@ puts target.id
 ```
 
 ```rust Rust
-use anthropic::types::beta::organization::claude_tag::bundles::targets::{
-    BetaClaudeTagBundleTargetCreate, TargetCreateParams,
+use anthropic::{
+    Client,
+    types::beta::organization::claude_tag::bundles::targets::{
+        BetaClaudeTagBundleTargetCreate, TargetCreateParams,
+    },
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let workspace =
-    BetaClaudeTagBundleTargetCreate::slack_workspace("slws_011CZkZnWa7xPc3uJfZe5LgT");
-let params = TargetCreateParams::builder()
-    .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
-    .target(workspace)
-    .build();
-let target = client
-    .beta()
-    .organization()
-    .claude_tag()
-    .bundles()
-    .targets()
-    .create(params)
-    .await?;
+    let workspace =
+        BetaClaudeTagBundleTargetCreate::slack_workspace("slws_011CZkZnWa7xPc3uJfZe5LgT");
+    let params = TargetCreateParams::builder()
+        .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
+        .target(workspace)
+        .build();
+    let target = client
+        .beta()
+        .organization()
+        .claude_tag()
+        .bundles()
+        .targets()
+        .create(params)
+        .await?;
 
-println!("{:?}", target.id());
+    if let Some(id) = target.id() {
+        println!("{id}");
+    }
+    Ok(())
+}
 ```
 
 ### Get a Bundle target
@@ -2979,7 +3014,7 @@ puts target.type
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = TargetRetrieveParams::builder()
     .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
@@ -3105,7 +3140,7 @@ puts deleted_target.id
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = TargetDeleteParams::builder()
     .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")

@@ -167,12 +167,16 @@ puts response.model
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let question = BetaMessageParam::user("Hello, Claude");
-let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeFable5)
+    .max_tokens(1024)
+    .messages([question])
     .fallbacks(BetaFallbacksParam::Default)
-    .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+    .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+    .build();
 let response = client.beta().messages().create(params).await?;
 println!("{}", response.model);
 ```
@@ -507,12 +511,16 @@ puts JSON.generate({stop_reason:, model:, served_by_fallback:})
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let question = BetaMessageParam::user("Hello, Claude");
-let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeFable5)
+    .max_tokens(1024)
+    .messages([question])
     .fallbacks(BetaFallbacksParam::Default)
-    .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+    .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+    .build();
 let response = client.beta().messages().create(params).await?;
 
 // A fallback_message entry in usage.iterations means a fallback model ran;
@@ -523,7 +531,9 @@ let fallback_ran = iterations
     .any(|iteration| matches!(iteration, BetaIterationsUsageItem::FallbackMessage(_)));
 let served_by_fallback = fallback_ran && response.stop_reason != Some(BetaStopReason::Refusal);
 
-println!("stop_reason: {:?}", response.stop_reason);
+if let Some(stop_reason) = &response.stop_reason {
+    println!("stop_reason: {stop_reason}");
+}
 println!("model: {}", response.model);
 println!("served_by_fallback: {served_by_fallback}");
 ```
@@ -676,12 +686,16 @@ puts response.model
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let question = BetaMessageParam::user("Hello, Claude");
-let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeFable5)
+    .max_tokens(1024)
+    .messages([question])
     .fallbacks([BetaFallbackParam::new(Model::ClaudeOpus4_8)])
-    .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+    .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+    .build();
 let response = client.beta().messages().create(params).await?;
 println!("{}", response.model);
 ```

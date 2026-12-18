@@ -15,8 +15,6 @@ url: https://platform.claude.com/docs/en/api/ruby
 
 - [Count tokens in a Message](/docs/en/api/ruby/messages/count_tokens.md)
 
-- [Stream](/docs/en/api/ruby/messages/stream.md)
-
 - [Batches](/docs/en/api/ruby/messages/batches.md)
 
   - [Create a Message Batch](/docs/en/api/ruby/messages/batches/create.md)
@@ -400,8 +398,6 @@ url: https://platform.claude.com/docs/en/api/ruby
   - [Create a Message](/docs/en/api/ruby/beta/messages/create.md)
 
   - [Count tokens in a Message](/docs/en/api/ruby/beta/messages/count_tokens.md)
-
-  - [Stream](/docs/en/api/ruby/beta/messages/stream.md)
 
   - [Batches](/docs/en/api/ruby/beta/messages/batches.md)
 

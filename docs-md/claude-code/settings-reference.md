@@ -474,11 +474,11 @@ Unlike most array settings, this key doesn't merge across settings files: the hi
 
 Turn [fast mode](https://code.claude.com/docs/en/fast-mode.md) on for sessions where it's available, for interactive work such as rapid iteration or live debugging where you want speed at a higher cost per token. You don't usually edit this key yourself. Running `/fast` writes `fastMode: true` to `~/.claude/settings.json`, and running it again to turn fast mode off removes the key.
 
-On the Anthropic API, Fable 5.2, Opus 5.5, and Opus 5 support fast mode. Running `/fast` from an unsupported model other than Opus 4.8 switches you to Opus. See [Switch models while fast mode is on](https://code.claude.com/docs/en/fast-mode.md#switch-models-while-fast-mode-is-on). On Google Cloud's Agent Platform, [`/fast` switches you to Fable 5.2](fast-mode.md#use-fast-mode-on-agent-platform) instead and doesn't write this key, and Claude Code ignores a saved `true`.
+On the Anthropic API, Fable 5.2, Opus 5.5, and Opus 5 support fast mode. Running `/fast` there from an unsupported model other than Opus 4.8 switches you to Opus. See [Switch models while fast mode is on](https://code.claude.com/docs/en/fast-mode.md#switch-models-while-fast-mode-is-on). On [Google Cloud's Agent Platform](https://code.claude.com/docs/en/fast-mode.md#use-fast-mode-on-agent-platform) and [Claude Models on Google Cloud (Anthropic managed)](https://code.claude.com/docs/en/fast-mode.md#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed), `/fast` doesn't write this key, and Claude Code ignores a saved `true`.
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: Boolean
-  * `true`: Claude Code turns fast mode on for sessions where it's available. On Fable 5.2, you must also [run `/fast` while using Fable 5.2](fast-mode.md#switch-models-while-fast-mode-is-on)
+  * `true`: Claude Code turns fast mode on for sessions where it's available. For a saved `true` on Fable 5.2, you must also [run `/fast` while using Fable 5.2](fast-mode.md#switch-models-while-fast-mode-is-on)
   * `false`: fast mode stays off
 * **Default**: unset, so fast mode is off
 * **Per-session overrides**: [`CLAUDE_CODE_DISABLE_FAST_MODE`](env-vars.md) turns fast mode off for one session, and this key can't turn it back on
@@ -666,10 +666,16 @@ For the steps, including how to confirm the setting loaded, see [Report spend at
 
 #### Fields for `modelPricing`
 
+The `modelPricing` key takes two fields:
+
 | Field | Type | What it does |
 | :- | :- | :- |
 | `multiplier` | number greater than 0 and at most 10 | Scales every cost Claude Code computes, whether or not an `overrides` row covers it. Below 1 is a discount, above 1 a markup |
-| `overrides` | map of model ID to a rate object with `input`, `output`, `cacheRead`, and `cacheWrite`, each 0 to 10000 | The USD-per-million-token rates for that model, all four required. `cacheWrite` covers both five-minute and one-hour cache writes. See [Which models a row applies to](#which-models-a-modelpricing-row-applies-to) |
+| `overrides` | map of model ID to a rate object with `input`, `output`, `cacheRead`, `cacheWrite5m`, and `cacheWrite1h`, each 0 to 10000 | The USD-per-million-token rates for that model. See [Which models a row applies to](#which-models-a-modelpricing-row-applies-to) |
+
+Each `overrides` row needs all five rates, except that the legacy `cacheWrite` fills in whichever cache write rate isn't set. Versions before v2.1.334 require `cacheWrite`.
+
+To set Haiku 5.5's [long-prompt rates](https://code.claude.com/docs/en/model-config.md#haiku-5-5-context-window-and-pricing), add a `longPrompt` object to its row, containing `abovePromptTokens: 100000`, `input`, `output`, `cacheRead`, `cacheWrite5m`, and `cacheWrite1h`. Requires v2.1.334 or later.
 
 Claude Code uses a row's rates exactly as you wrote them, without adding the fast-mode surcharge or the [US-only-inference rate](../api/about-claude/pricing.md). If you also set `multiplier`, Claude Code applies it on top of the row's rates. Claude Code drops a row with a rate it can't parse, or a `multiplier` it can't parse, and keeps the rest; see [Fix a broken settings file](https://code.claude.com/docs/en/settings.md#fix-a-broken-settings-file).
 
@@ -4715,7 +4721,9 @@ This example also checks `claude_desktop_config.json` servers in Chat and Cowork
 
 ### `disableDirectMcpSkills`
 
-Turn [skills from MCP servers](https://code.claude.com/docs/en/mcp.md#turn-on-skills-for-an-organization) on or off for your organization. This key covers every server except claude.ai connectors. For connectors, an Owner uses the **Skills over MCP** switch in [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors) instead. Skills from MCP servers require Claude Code v2.1.331 or later.
+Turn [skills from MCP servers](https://code.claude.com/docs/en/mcp.md#turn-on-skills-for-an-organization) on or off for your organization. This key covers every server except claude.ai connectors. For connectors, an Owner uses the **Skills over MCP** switch in [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors) instead. Skills from MCP servers require Claude Code v2.1.331 or later, or v2.1.347 or later for connectors.
+
+On January 21, 2027, MCP skills [turn on by default for Team and Enterprise plans](https://code.claude.com/docs/en/mcp.md#mcp-skills-default-change). To keep MCP skills off for servers other than connectors, set this key to `true` before that date.
 
 * **Scope**: [`Managed`](#scopes). If you use several [managed sources](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources), set `false` in the highest-ranked one. Claude Code ignores a `false` in the Windows HKCU registry
 * **Type**: Boolean
@@ -5437,7 +5445,7 @@ A pin is an endpoint variable's value set in a managed [`env`](#env) block. When
 
 * **`"customEndpoint"` sessions**: the variable that names the host, such as `ANTHROPIC_BASE_URL`
 * **Amazon Bedrock**: the AWS SDK's `AWS_ENDPOINT_URL`, `AWS_ENDPOINT_URL_BEDROCK`, and `AWS_ENDPOINT_URL_BEDROCK_RUNTIME` variables when they point outside Bedrock's own service. The session stays under `"bedrock"` rather than `"customEndpoint"`
-* **A gateway sign-in's URL**: the session stays under `"gateway"`, and [`forceLoginGatewayUrl`](#forcelogingatewayurl) also counts as the pin
+* **A gateway sign-in's URL**: the [`forceLoginGatewayUrl`](#forcelogingatewayurl) value in the machine's own managed settings also counts as the pin
 
 Which `env` blocks count as pins depends on where the list is set:
 
@@ -5891,18 +5899,18 @@ Control how long Claude Code keeps session data and what it sends. The switches 
 
 ### `attributionProject`
 
-Set this key so that your organization's usage reports group your Claude Code usage under a claude.ai Project. Requires Claude Code v2.1.305 or later. Reporting usage by Project is available only for organizations with Project tags enabled; Project tags are the tags an organization sets on its claude.ai Projects.
+Set this key so that your organization's usage reports group your Claude Code usage under a claude.ai Project. Requires Claude Code v2.1.305 or later. To report usage by Project, your organization needs a Claude Enterprise plan and must be [eligible for Project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
 
 Claude Code sends this key's Project to Anthropic only in a session that meets all of these:
 
 * You signed in with your claude.ai account
 * Claude Code uses the Anthropic API provider itself, not an LLM gateway, a [Claude apps gateway](claude-apps-gateway.md), or a custom `ANTHROPIC_BASE_URL`. It also isn't set to use Amazon Bedrock, Claude Platform on AWS, Google Cloud's Agent Platform, or Microsoft Foundry
-* The session isn't a [cloud session](https://code.claude.com/docs/en/claude-code-on-the-web.md)
+* The session isn't a [cloud session](https://code.claude.com/docs/en/claude-code-on-the-web.md), which has [its own rule](#which-source-sets-the-project)
 * [`CLAUDE_CODE_ATTRIBUTION_HEADER`](env-vars.md#variables) isn't set to `0`
 
 For a Project whose address has a UUID after `/project/`, such as `https://claude.ai/project/<uuid>`, set the key to that UUID.
 
-For a project on the new version, use the ID that starts with `chan_` after `/project/`, stopping at any question mark. Requires Claude Code v2.1.318 or later.
+For a Project whose address has an ID that starts with `chan_` after `/project/`, use that ID, stopping at any question mark. Requires Claude Code v2.1.318 or later.
 
 For a Project at `https://claude.ai/project/4b1d7e2a-9c3f-4e8a-b6d1-2f5a7c9e0b13`, add this to `~/.claude/settings.json` to use it for your own sessions by default:
 
@@ -5922,7 +5930,7 @@ If the line shows a UUID, check that it matches the address of a Project you can
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: string, a Project UUID or a Project ID, or a billing group on a Claude apps gateway
-* **Default**: unset, so your usage is reported under your organization's default Project, if an administrator set one with [`attributionProjectPolicy`](#attributionprojectpolicy)
+* **Default**: unset, so your usage is reported under a Project only if another [source](#which-source-sets-the-project) names one, such as your organization's default from [`attributionProjectPolicy`](#attributionprojectpolicy)
 
 To use the key from a repository's own settings files, [trust the repository's folder](https://code.claude.com/docs/en/permissions.md#project-allow-rules-and-workspace-trust), or a folder above it whose trust covers it. `claude -p` and SDK runs read this key from a repository's files only if that trust is already in place, directly or through a folder above it.
 
@@ -5947,12 +5955,19 @@ The gateway gets the value even when `CLAUDE_CODE_ATTRIBUTION_HEADER` is `0`, an
 
 #### Which source sets the Project
 
-When more than one place names a Project, Claude Code sends the first of these with a valid value:
+In a [cloud session](https://code.claude.com/docs/en/claude-code-on-the-web.md), Claude Code sends only the Project that Anthropic's servers assign. Sending it requires Claude Code v2.1.332 or later in the session's environment. If the session doesn't meet the [sign-in, Anthropic API, or `CLAUDE_CODE_ATTRIBUTION_HEADER` requirement](#attributionproject), Claude Code might not send a Project.
 
-1. The [`CLAUDE_CODE_ATTRIBUTION_PROJECT`](env-vars.md#variables) environment variable
-2. A Project you set with [`/project`](#set-the-claude-ai-project-for-a-session), unless your administrator set `attributionProject` in managed settings
-3. The highest-precedence [settings file](https://code.claude.com/docs/en/settings.md#settings-precedence) that sets `attributionProject`. If that value isn't a valid Project ID, Claude Code skips the lower files and goes to the organization default.
-4. Your organization's default from `attributionProjectPolicy`
+In other sessions, when more than one place names a Project, Claude Code sends the first of these with a valid value:
+
+1. For a [Remote Control](https://code.claude.com/docs/en/remote-control.md) session running a claude.ai [Project's thread](https://code.claude.com/docs/en/claude-projects.md#run-a-thread-on-your-own-computer), the Project that Anthropic's servers assign
+2. The [`CLAUDE_CODE_ATTRIBUTION_PROJECT`](env-vars.md#variables) environment variable
+3. A Project you set with [`/project`](#set-the-claude-ai-project-for-a-session), unless your administrator set `attributionProject` in managed settings
+4. The highest-precedence [settings file](https://code.claude.com/docs/en/settings.md#settings-precedence) that sets `attributionProject`. If that value isn't a valid Project ID, Claude Code skips the lower files and goes to the organization default.
+5. Your organization's default from `attributionProjectPolicy`
+
+If you start Claude Code in a subfolder of your Git checkout, a Project set in that subfolder's `.claude/settings.json` takes precedence over any set in the checkout's root folder. If the subfolder sets none, Claude Code can use one from `.claude/settings.json` in the folders above, up to that root folder, unlike with other keys. Requires Claude Code v2.1.339 or later.
+
+On Linux and macOS, Claude Code skips the repository's settings files above the subfolder you started in if another operating system account owns the repository.
 
 #### Fix startup line problems in an interactive session
 
@@ -5966,7 +5981,7 @@ Use the following fixes when the startup line shows a warning or doesn't appear:
 
 Set your organization's default Project for usage reports. Claude Code sends the default under the same conditions as [`attributionProject`](#attributionproject), unless an [earlier source](#which-source-sets-the-project) has a valid value. Requires Claude Code v2.1.305 or later.
 
-* **Scope**: [`Managed`](#scopes). Claude Code ignores the key in user, project, and local settings and in `--settings`, with a warning. On Windows it also ignores the key, with a warning, in the user-writable HKCU registry.
+* **Scope**: [`Managed`](#scopes). Claude Code ignores the key in user, project, and local settings and in `--settings`. On Windows, Claude Code also ignores the key in the user-writable HKCU registry.
 * **Type**: object with one field:
   * `default`: string, the Project's UUID or ID
 * **Default**: none
@@ -5978,6 +5993,10 @@ Set your organization's default Project for usage reports. Claude Code sends the
   }
 }
 ```
+
+Usage by Project is [self-reported](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags#h_b16fc7dd98): people can choose the Project, and Anthropic doesn't check that their work belongs to it. If Claude Code sends a Project that someone can't open in claude.ai, their usage might be reported with no Project.
+
+To stop people from choosing a different Project with their settings files or `--settings`, set `attributionProject` in managed settings. They can still choose one by setting [`CLAUDE_CODE_ATTRIBUTION_PROJECT`](env-vars.md#variables) before they start Claude Code.
 
 ### `cleanupPeriodDays`
 

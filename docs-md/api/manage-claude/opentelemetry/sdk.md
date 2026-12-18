@@ -393,23 +393,34 @@ puts(message.content)
 ```
 
 ```rust Rust
-use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+use anthropic::{
+    Client,
+    types::messages::{MessageCreateParams, MessageParam, Model},
+};
 use opentelemetry::global;
 use opentelemetry_sdk::{propagation::TraceContextPropagator, trace::SdkTracerProvider};
 
-// Register a tracer provider that prints each span to the console.
-let provider = SdkTracerProvider::builder()
-    .with_simple_exporter(opentelemetry_stdout::SpanExporter::default())
-    .build();
-global::set_tracer_provider(provider);
-global::set_text_map_propagator(TraceContextPropagator::new());
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    // Register a tracer provider that prints each span to the console.
+    let provider = SdkTracerProvider::builder()
+        .with_simple_exporter(opentelemetry_stdout::SpanExporter::default())
+        .build();
+    global::set_tracer_provider(provider);
+    global::set_text_map_propagator(TraceContextPropagator::new());
 
-let client = anthropic::Client::from_env()?;
+    let client = Client::from_env()?;
 
-let question = MessageParam::user("Hello, Claude");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-let message = client.messages().create(params).await?;
-println!("{}", message.text());
+    let question = MessageParam::user("Hello, Claude");
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(1024)
+        .messages([question])
+        .build();
+    let message = client.messages().create(params).await?;
+    println!("{}", message.text());
+    Ok(())
+}
 ```
 
 The console shows one [`anthropic.messages.create`](../../api/opentelemetry/spans.md#anthropic-messages-create) span.
@@ -619,7 +630,11 @@ let quiet_client = ClientBuilder::from_env().open_telemetry(false).build()?;
 
 // Set a conversation ID for one request.
 let question = MessageParam::user("Hello, Claude");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    .messages([question])
+    .build();
 let message = client
     .messages()
     .create(params)
@@ -706,8 +721,12 @@ client = Anthropic::Client.new(open_telemetry: {propagation: false})
 ```rust Rust
 use anthropic::{ClientBuilder, telemetry::OpenTelemetry};
 
-let options = OpenTelemetry::new().propagation(false);
-let client = ClientBuilder::from_env().open_telemetry(options).build()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let options = OpenTelemetry::new().propagation(false);
+    let client = ClientBuilder::from_env().open_telemetry(options).build()?;
+    Ok(())
+}
 ```
 
 While the SDK calls an [MCP tool](../../agents-and-tools/mcp-connector.md#client-side-mcp-helpers), the SDK’s tool span is the current span. Some MCP client libraries send the trace context to the MCP server in `_meta`, so a server that reads it can add its spans to your trace under that tool span. The Python `mcp` package from version 2.0 and the C# `ModelContextProtocol` package do this. The TypeScript, Go, Java, Ruby, and PHP MCP SDKs don’t do it on their own.
@@ -850,27 +869,38 @@ end
 ```
 
 ```rust Rust
-use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+use anthropic::{
+    Client,
+    types::messages::{MessageCreateParams, MessageParam, Model},
+};
 use opentelemetry::{
     Context, KeyValue, baggage::BaggageExt, global, propagation::TextMapCompositePropagator,
     trace::FutureExt,
 };
 use opentelemetry_sdk::propagation::{BaggagePropagator, TraceContextPropagator};
 
-// Register a propagator that also writes baggage.
-global::set_text_map_propagator(TextMapCompositePropagator::new(vec![
-    Box::new(TraceContextPropagator::new()),
-    Box::new(BaggagePropagator::new()),
-]));
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    // Register a propagator that also writes baggage.
+    global::set_text_map_propagator(TextMapCompositePropagator::new(vec![
+        Box::new(TraceContextPropagator::new()),
+        Box::new(BaggagePropagator::new()),
+    ]));
 
-let client = anthropic::Client::from_env()?;
+    let client = Client::from_env()?;
 
-let question = MessageParam::user("Hello, Claude");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let question = MessageParam::user("Hello, Claude");
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(1024)
+        .messages([question])
+        .build();
 
-let context = Context::current_with_baggage([KeyValue::new("user.id", "4f2a")]);
-let create = async { client.messages().create(params).await };
-let message = create.with_context(context).await?;
+    let context = Context::current_with_baggage([KeyValue::new("user.id", "4f2a")]);
+    let create = async { client.messages().create(params).await };
+    let message = create.with_context(context).await?;
+    Ok(())
+}
 ```
 
 ## Troubleshooting
@@ -903,7 +933,7 @@ SDK tracing is available on every model.
 #### [Managed Agents](../../managed-agents/overview.md)
 
 * Availability: Available
-* Usage: The SDK traces the requests that your code sends, such as the events you send to a session; spans for the agent’s model requests and tool calls come from API tracing. In a self-hosted sandbox, the SDK’s environment worker also traces each tool it runs.
+* Usage: The SDK traces the requests your code sends, such as the events you send to a session. The Python, TypeScript, and Go SDKs also trace each tool that their session tool runner runs. API tracing covers the session and the agent’s work in it, such as model requests and the tools that the API runs. In a self-hosted sandbox, the environment worker in those SDKs traces the tools that it runs.
 
 | Status | Cloud platforms |
 | ----- | ----- |

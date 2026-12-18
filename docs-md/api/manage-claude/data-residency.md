@@ -234,11 +234,15 @@ puts "Inference geo: #{response.usage.inference_geo}"
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let question = MessageParam::user("Summarize the key points of this document.");
-let params =
-    MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).inference_geo("us");
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    .messages([question])
+    .inference_geo("us")
+    .build();
 let response = client.messages().create(params).await?;
 
 println!("{}", response.text());

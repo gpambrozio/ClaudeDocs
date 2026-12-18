@@ -122,7 +122,7 @@ puts result.repositories
 
 ```rust Rust
 // cargo add anthropic --features admin
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let result = client
     .beta()
@@ -295,7 +295,7 @@ puts result.repositories
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = RepositoryUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq").repositories([
     "acme-labs/*",
@@ -494,7 +494,7 @@ puts result.read_only_repositories
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = RepositoryUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq")
     .repositories(["acme-labs/*", "acme/web"])

@@ -420,7 +420,11 @@ let question = MessageParam::user([
     ContentBlockParam::text("Please summarize this document for me."),
     DocumentBlockParam::from_file_id(&file_id).into(),
 ]);
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    .messages([question])
+    .build();
 let response = client.messages().create(params).await?;
 println!("{response:#?}");
 ```
@@ -745,20 +749,31 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    // ...
+    let client = Client::from_env()?;
 
-// Read the text file
-let text_content = tokio::fs::read_to_string("document.txt").await?;
+    // Read the text file
+    let text_content = tokio::fs::read_to_string("document.txt").await?;
 
-let question = MessageParam::user(indoc::formatdoc! {"
-    Here's the document content:
+    let question = MessageParam::user(format!(
+        "\
+Here's the document content:
 
-    {text_content}
+{text_content}
 
-    Please summarize this document."});
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-let response = client.messages().create(params).await?;
-println!("{}", response.text());
+Please summarize this document."
+    ));
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(1024)
+        .messages([question])
+        .build();
+    let response = client.messages().create(params).await?;
+    println!("{}", response.text());
+    Ok(())
+}
 ```
 
 For .docx files containing images, convert them to PDF format first, then use [PDF support](pdf-support.md) to take advantage of the built-in image parsing. This allows using citations from the PDF document.
@@ -835,7 +850,7 @@ puts files
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let files = client.files().list(FileListParams::new()).await?;
 println!("{files:#?}");

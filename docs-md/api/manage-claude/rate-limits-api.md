@@ -157,7 +157,7 @@ end
 
 ```rust Rust
 // cargo add anthropic --features admin
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = RateLimitListParams::new();
 let mut rate_limits = client
@@ -326,7 +326,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = RateLimitListParams::new();
 let mut rate_limits = client
@@ -549,7 +549,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = RateLimitListParams::new().model(Model::ClaudeOpus5_5.as_str());
 let mut rate_limits = client
@@ -729,7 +729,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let mut rate_limits = client
     .organization()
@@ -980,7 +980,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params =
     RateLimitListParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ").include_inherited(true);
@@ -1307,7 +1307,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let requests = WorkspaceRateLimitUpdateValue::builder()
     .limit_type(WorkspaceRateLimitType::RequestsPerMinute)
@@ -1510,29 +1510,34 @@ end
 ```
 
 ```rust Rust
-use anthropic::types::organization::rate_limits::{
-    RateLimitListGroupType, RateLimitListParams,
+use anthropic::{
+    Client,
+    types::organization::rate_limits::{RateLimitListGroupType, RateLimitListParams},
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let params = RateLimitListParams::new().group_type(RateLimitListGroupType::Batch);
-let mut rate_limits = client
-    .organization()
-    .rate_limits()
-    .list(params)
-    .auto_pager();
+    let params = RateLimitListParams::new().group_type(RateLimitListGroupType::Batch);
+    let mut rate_limits = client
+        .organization()
+        .rate_limits()
+        .list(params)
+        .auto_pager();
 
-// Automatically fetches more pages as needed.
-while let Some(entry) = rate_limits.try_next().await? {
-    let group = entry.group.kind();
-    match entry.models {
-        Some(models) => println!("{group} ({})", models.join(", ")),
-        None => println!("{group}"),
+    // Automatically fetches more pages as needed.
+    while let Some(entry) = rate_limits.try_next().await? {
+        let group = entry.group.kind();
+        match entry.models {
+            Some(models) => println!("{group} ({})", models.join(", ")),
+            None => println!("{group}"),
+        }
+        for limit in entry.limits {
+            println!("  {}: {}", limit.limit_type, limit.value);
+        }
     }
-    for limit in entry.limits {
-        println!("  {}: {}", limit.limit_type, limit.value);
-    }
+    Ok(())
 }
 ```
 

@@ -191,16 +191,21 @@ puts environment.id
 ```
 
 ```rust Rust
-use anthropic::types::beta::environments::{
-    BetaSelfHostedConfigParams, EnvironmentCreateParams,
+use anthropic::{
+    Client,
+    types::beta::environments::{BetaSelfHostedConfigParams, EnvironmentCreateParams},
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let config = BetaSelfHostedConfigParams::new();
-let params = EnvironmentCreateParams::new("self-hosted").config(config);
-let environment = client.beta().environments().create(params).await?;
-println!("{}", environment.id);
+    let config = BetaSelfHostedConfigParams::new();
+    let params = EnvironmentCreateParams::new("self-hosted").config(config);
+    let environment = client.beta().environments().create(params).await?;
+    println!("{}", environment.id);
+    Ok(())
+}
 ```
 
 ```hcl Terraform

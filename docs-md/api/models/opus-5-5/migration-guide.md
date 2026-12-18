@@ -223,13 +223,17 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let question = MessageParam::user(
     "Analyze the trade-offs between microservices and monolithic architectures",
 );
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-    .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(4096)
+    .messages([question])
+    .output_config(OutputConfig::new().effort(EffortLevel::Medium))
+    .build();
 let response = client.messages().create(params).await?;
 
 println!("{}", response.text());
@@ -1444,6 +1448,8 @@ Then apply the following changes, which took effect in Claude Opus 4.7. The mode
    ```
 
    ```rust Rust
+   let client = Client::from_env()?;
+
    let params = MessageCreateParams::builder()
        .model(Model::ClaudeOpus4_6)
        .max_tokens(16_000)
@@ -1593,6 +1599,8 @@ Then apply the following changes, which took effect in Claude Opus 4.7. The mode
    ```
 
    ```rust Rust
+   let client = Client::from_env()?;
+
    let params = MessageCreateParams::builder()
        .model(Model::ClaudeOpus5_5)
        .max_tokens(16_000)

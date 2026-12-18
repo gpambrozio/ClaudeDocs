@@ -107,7 +107,7 @@ url: https://platform.claude.com/docs/en/api/$shared
 
 ### Error Details
 
-- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 186 more`
+- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 188 more`
 
   - `AvailableToolsLimitExceededErrorDetails object`
 
@@ -334,6 +334,12 @@ url: https://platform.claude.com/docs/en/api/$shared
     The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
     - `error_code: "linked_billing_required"`
+
+  - `OrganizationMediaURLsDisabledErrorDetails object`
+
+    An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
+    - `error_code: "organization_media_urls_disabled"`
 
   - `UserProfileBillingNotAuthorizedErrorDetails object`
 
@@ -688,6 +694,12 @@ url: https://platform.claude.com/docs/en/api/$shared
     The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
     - `error_code: "mcp_server_name_invalid"`
+
+  - `BetaOrganizationMCPServersDisabledErrorDetails object`
+
+    An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+    - `error_code: "organization_mcp_servers_disabled"`
 
   - `BetaEnvironmentCreateDisabledErrorDetails object`
 
@@ -1073,7 +1085,7 @@ url: https://platform.claude.com/docs/en/api/$shared
 
   - `BetaTranscriptsStorageRequiredErrorDetails object`
 
-    In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
+    The request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and for this Workspace it can receive them only in that storage.
 
     - `error_code: "transcripts_storage_required"`
 
@@ -1909,6 +1921,12 @@ url: https://platform.claude.com/docs/en/api/$shared
 
     default: Not found
 
+### Organization Media URLs Disabled Error Details
+
+- `OrganizationMediaURLsDisabledErrorDetails object`
+
+  - `error_code: "organization_media_urls_disabled"`
+
 ### Organization On Hold Error Details
 
 - `OrganizationOnHoldErrorDetails object`
@@ -2252,6 +2270,18 @@ HTTP status 403
   - `details: LinkedBillingRequiredErrorDetails`
 
     - `error_code: "linked_billing_required"`
+
+### organization_media_urls_disabled
+
+HTTP status 403
+
+- `error_code: "organization_media_urls_disabled"`
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
+  - `details: OrganizationMediaURLsDisabledErrorDetails`
+
+    - `error_code: "organization_media_urls_disabled"`
 
 ### sandbox_egress_restricted
 

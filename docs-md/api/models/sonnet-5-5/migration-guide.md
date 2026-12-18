@@ -219,13 +219,17 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let question = MessageParam::user(
     "Analyze the trade-offs between microservices and monolithic architectures",
 );
-let params = MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 4096)
-    .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeSonnet5_5)
+    .max_tokens(4096)
+    .messages([question])
+    .output_config(OutputConfig::new().effort(EffortLevel::Medium))
+    .build();
 let response = client.messages().create(params).await?;
 
 if let Some(stop_reason) = &response.stop_reason {
@@ -1094,6 +1098,8 @@ message = client.messages.create(
 ```
 
 ```rust Rust
+let client = Client::from_env()?;
+
 let params = MessageCreateParams::builder()
     .model(Model::ClaudeSonnet4_6)
     .max_tokens(16_000)
@@ -1243,6 +1249,8 @@ message = client.messages.create(
 ```
 
 ```rust Rust
+let client = Client::from_env()?;
+
 let params = MessageCreateParams::builder()
     .model(Model::ClaudeSonnet5_5)
     .max_tokens(16_000)

@@ -225,13 +225,17 @@ puts message.to_json
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let prompt = "Use the code execution tool to calculate the mean and standard deviation of \
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]";
 let question = MessageParam::user(prompt);
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-    .add_tool(CodeExecutionTool20250825::new());
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(4096)
+    .messages([question])
+    .add_tool(CodeExecutionTool20250825::new())
+    .build();
 let response = client.messages().create(params).await?;
 println!("{}", serde_json::to_string_pretty(&response)?);
 ```
@@ -564,7 +568,7 @@ puts response.to_json
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 // Upload a file
 let upload = Upload::from_path("data.csv").await?;
@@ -575,8 +579,12 @@ let question = MessageParam::user([
     ContentBlockParam::text("Analyze this CSV data"),
     ContentBlockParam::container_upload(file.id),
 ]);
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-    .add_tool(CodeExecutionTool20250825::new());
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(4096)
+    .messages([question])
+    .add_tool(CodeExecutionTool20250825::new())
+    .build();
 let response = client.messages().create(params).await?;
 println!("{}", serde_json::to_string_pretty(&response)?);
 ```
@@ -912,24 +920,34 @@ end
 
 ```rust Rust
 // Initialize the client
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 // Request code execution that creates files
 let question =
     MessageParam::user("Create a matplotlib visualization and save it as output.png");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-    .add_tool(CodeExecutionTool20250825::new());
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(4096)
+    .messages([question])
+    .add_tool(CodeExecutionTool20250825::new())
+    .build();
 let response = client.messages().create(params).await?;
 
 // Extract file IDs from the response
-let mut file_ids = Vec::new();
-for block in &response.content {
-    if let ContentBlock::BashCodeExecutionToolResult(block) = block
-        && let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content
-    {
-        file_ids.extend(result.content.iter().map(|output| &output.file_id));
-    }
-}
+let file_ids: Vec<_> = response
+    .content
+    .iter()
+    .filter_map(|block| match block {
+        ContentBlock::BashCodeExecutionToolResult(block)
+            if let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content =>
+        {
+            Some(&result.content)
+        }
+        _ => None,
+    })
+    .flatten()
+    .map(|output| &output.file_id)
+    .collect();
 
 // Download the created files
 for file_id in file_ids {
@@ -1472,13 +1490,17 @@ puts response2.to_json
 ```rust Rust
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let client = anthropic::Client::from_env()?;
+    let client = Client::from_env()?;
 
     // First request: create a file with a random number in a new container
     let question =
         MessageParam::user("Write a file with a random number and save it to '/tmp/number.txt'");
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-        .add_tool(CodeExecutionTool20250825::new());
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(4096)
+        .messages([question])
+        .add_tool(CodeExecutionTool20250825::new())
+        .build();
     let response = client.messages().create(params).await?;
     let container = response
         .container
@@ -1487,9 +1509,13 @@ async fn main() -> anyhow::Result<()> {
     // Second request: pass the container ID back so Claude reuses the same container
     let question =
         MessageParam::user("Read the number from '/tmp/number.txt' and calculate its square");
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(4096)
+        .messages([question])
         .container(container.id)
-        .add_tool(CodeExecutionTool20250825::new());
+        .add_tool(CodeExecutionTool20250825::new())
+        .build();
     let response = client.messages().create(params).await?;
     println!("{}", serde_json::to_string_pretty(&response)?);
     Ok(())

@@ -331,14 +331,18 @@ puts(message.content)
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
 let question = MessageParam::user([
     DocumentBlockParam::from_pdf_url(pdf_url).into(),
     ContentBlockParam::text("What are the key findings in this document?"),
 ]);
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    .messages([question])
+    .build();
 let message = client.messages().create(params).await?;
 println!("{:#?}", message.content);
 ```
@@ -717,7 +721,7 @@ puts(message.content)
 ```rust Rust
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let client = anthropic::Client::from_env()?;
+    let client = Client::from_env()?;
 
     // First, load the PDF
     let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
@@ -731,7 +735,11 @@ async fn main() -> anyhow::Result<()> {
         DocumentBlockParam::from_pdf_bytes(pdf_data).into(),
         ContentBlockParam::text("What are the key findings in this document?"),
     ]);
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(1024)
+        .messages([question])
+        .build();
     let message = client.messages().create(params).await?;
     println!("{:#?}", message.content);
     Ok(())
@@ -1043,7 +1051,7 @@ puts(message.content)
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 // Upload the PDF file
 let upload = Upload::from_path("/path/to/document.pdf")
@@ -1056,7 +1064,11 @@ let question = MessageParam::user([
     DocumentBlockParam::from_file_id(&file.id).into(),
     ContentBlockParam::text("What are the key findings in this document?"),
 ]);
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    .messages([question])
+    .build();
 let message = client.messages().create(params).await?;
 println!("{:#?}", message.content);
 ```
@@ -1442,7 +1454,7 @@ puts(message.content)
 ```rust Rust
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let client = anthropic::Client::from_env()?;
+    let client = Client::from_env()?;
 
     // First, load the PDF
     let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
@@ -1453,7 +1465,11 @@ async fn main() -> anyhow::Result<()> {
         DocumentBlockParam::from_pdf_bytes(pdf_data).cache_control(CacheControl::ephemeral());
     let prompt = "Which model has the highest human preference win rates across each use-case?";
     let question = MessageParam::user([document.into(), ContentBlockParam::text(prompt)]);
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(1024)
+        .messages([question])
+        .build();
     let message = client.messages().create(params).await?;
     println!("{:#?}", message.content);
     Ok(())
@@ -2051,7 +2067,7 @@ puts(message_batch)
 ```rust Rust
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let client = anthropic::Client::from_env()?;
+    let client = Client::from_env()?;
 
     // First, load the PDF
     let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
@@ -2073,7 +2089,11 @@ async fn main() -> anyhow::Result<()> {
             DocumentBlockParam::from_pdf_bytes(&pdf_data).into(),
             ContentBlockParam::text(prompt),
         ]);
-        let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024);
+        let params = BatchCreateRequestParams::builder()
+            .model(Model::ClaudeOpus5_5)
+            .max_tokens(1024)
+            .messages([question])
+            .build();
         BatchCreateRequest::builder()
             .custom_id(custom_id)
             .params(params)

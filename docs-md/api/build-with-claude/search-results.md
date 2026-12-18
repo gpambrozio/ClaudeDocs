@@ -809,18 +809,13 @@ end
 ```
 
 ```rust Rust
-// cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
-let client = anthropic::Client::from_env()?;
-
 // Define a knowledge base search tool
+// cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
 #[derive(Deserialize, JsonSchema)]
 struct SearchKnowledgeBase {
     /// The search query
     query: String,
 }
-
-let knowledge_base_tool = Tool::for_type::<SearchKnowledgeBase>("search_knowledge_base")
-    .description("Search the company knowledge base for information");
 
 // Function to handle the tool call
 fn search_knowledge_base(query: &str) -> Vec<SearchResultBlockParam> {
@@ -848,24 +843,41 @@ fn search_knowledge_base(query: &str) -> Vec<SearchResultBlockParam> {
     vec![product_guide, troubleshooting]
 }
 
-// Create a message with the tool
-let question = MessageParam::user("How do I configure the timeout settings?");
-let params = MessageCreateParams::new(Model::ClaudeOpus5, [question.clone()], 1024)
-    .add_tool(knowledge_base_tool)
-    .tool_choice(ToolChoiceTool::new("search_knowledge_base").disable_parallel_tool_use(true));
-let response = client.messages().create(params).await?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-// When Claude calls the tool, provide the search results.
-let tool_use = response.tool_uses().next();
-if let Some(call) = tool_use {
-    let input = call.parse_input::<SearchKnowledgeBase>()?;
-    let tool_result = call.result(search_knowledge_base(&input.query));
+    let knowledge_base_tool = Tool::for_type::<SearchKnowledgeBase>("search_knowledge_base")
+        .description("Search the company knowledge base for information");
 
-    // Send Claude's turn back, then the tool result
-    let messages = [question, response.into(), MessageParam::user([tool_result])];
-    let params = MessageCreateParams::new(Model::ClaudeOpus5, messages, 1024);
-    let final_response = client.messages().create(params).await?;
-    println!("{final_response:#?}");
+    // Create a message with the tool
+    let question = MessageParam::user("How do I configure the timeout settings?");
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5)
+        .max_tokens(1024)
+        .messages([question.clone()])
+        .add_tool(knowledge_base_tool)
+        .tool_choice(ToolChoiceTool::new("search_knowledge_base").disable_parallel_tool_use(true))
+        .build();
+    let response = client.messages().create(params).await?;
+
+    // When Claude calls the tool, provide the search results.
+    let tool_use = response.tool_uses().next();
+    if let Some(call) = tool_use {
+        let SearchKnowledgeBase { query } = call.parse_input()?;
+        let tool_result = call.result(search_knowledge_base(&query));
+
+        // Send Claude's turn back, then the tool result
+        let messages = [question, response.into(), MessageParam::user([tool_result])];
+        let params = MessageCreateParams::builder()
+            .model(Model::ClaudeOpus5)
+            .max_tokens(1024)
+            .messages(messages)
+            .build();
+        let final_response = client.messages().create(params).await?;
+        println!("{final_response:#?}");
+    }
+    Ok(())
 }
 ```
 
@@ -1282,7 +1294,7 @@ puts message
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let text = "All API requests must include an API key in the Authorization header. Keys can \
     be generated from the dashboard. Rate limits: 1000 requests per hour for standard tier, \
@@ -1311,7 +1323,11 @@ let question = MessageParam::user([
     quickstart.into(),
     ContentBlockParam::text(prompt),
 ]);
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    .messages([question])
+    .build();
 let response = client.messages().create(params).await?;
 println!("{response:#?}");
 ```
@@ -2144,60 +2160,68 @@ puts response
 
 ```rust Rust
 // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
-let client = anthropic::Client::from_env()?;
-
 #[derive(Serialize, JsonSchema)]
 struct SearchKnowledgeBase {
     /// The search query
     query: String,
 }
 
-let knowledge_base_tool = Tool::for_type::<SearchKnowledgeBase>("search_knowledge_base")
-    .description("Search the company knowledge base for information");
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let text = "Acme Dashboard is a monitoring tool for distributed systems. It supports \
-    real-time alerting and custom metric dashboards.";
-let overview = SearchResultBlockParam::builder()
-    .source("https://docs.company.com/overview")
-    .title("Product Overview")
-    .content([text])
-    .citations(CitationsConfigParam::new().enabled(true))
-    .build();
+    let knowledge_base_tool = Tool::for_type::<SearchKnowledgeBase>("search_knowledge_base")
+        .description("Search the company knowledge base for information");
 
-let text = "Acme Dashboard is available on the Starter plan at $10 per user per month and \
-    the Enterprise plan with custom pricing.";
-let pricing = SearchResultBlockParam::builder()
-    .source("https://docs.company.com/pricing")
-    .title("Pricing Plans")
-    .content([text])
-    .citations(CitationsConfigParam::new().enabled(true))
-    .build();
+    let text = "Acme Dashboard is a monitoring tool for distributed systems. It supports \
+        real-time alerting and custom metric dashboards.";
+    let overview = SearchResultBlockParam::builder()
+        .source("https://docs.company.com/overview")
+        .title("Product Overview")
+        .content([text])
+        .citations(CitationsConfigParam::new().enabled(true))
+        .build();
 
-let input = SearchKnowledgeBase {
-    query: "Acme Dashboard pricing plans".into(),
-};
-let tool_use_id = "toolu_01A09q90qw90lq917835lq9";
-let tool_use = ToolUseBlockParam::builder()
-    .id(tool_use_id)
-    .name("search_knowledge_base")
-    .input(serde_json::to_value(input)?)
-    .build();
+    let text = "Acme Dashboard is available on the Starter plan at $10 per user per month and \
+        the Enterprise plan with custom pricing.";
+    let pricing = SearchResultBlockParam::builder()
+        .source("https://docs.company.com/pricing")
+        .title("Pricing Plans")
+        .content([text])
+        .citations(CitationsConfigParam::new().enabled(true))
+        .build();
 
-// Replay a conversation that provides search results both ways: the first
-// user message carries a pre-fetched result, and the tool result returns another
-let question = "What does Acme Dashboard do, and what plans is it available on?";
-let messages = [
-    MessageParam::user([overview.into(), ContentBlockParam::text(question)]),
-    MessageParam::assistant([
-        ContentBlockParam::text("Let me check the pricing information."),
-        tool_use.into(),
-    ]),
-    MessageParam::user([ContentBlockParam::tool_result(tool_use_id, [pricing])]),
-];
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
-    .add_tool(knowledge_base_tool);
-let response = client.messages().create(params).await?;
-println!("{response:#?}");
+    let input = SearchKnowledgeBase {
+        query: "Acme Dashboard pricing plans".into(),
+    };
+    let tool_use_id = "toolu_01A09q90qw90lq917835lq9";
+    let tool_use = ToolUseBlockParam::builder()
+        .id(tool_use_id)
+        .name("search_knowledge_base")
+        .input(serde_json::to_value(input)?)
+        .build();
+
+    // Replay a conversation that provides search results both ways: the first
+    // user message carries a pre-fetched result, and the tool result returns another
+    let question = "What does Acme Dashboard do, and what plans is it available on?";
+    let messages = [
+        MessageParam::user([overview.into(), ContentBlockParam::text(question)]),
+        MessageParam::assistant([
+            ContentBlockParam::text("Let me check the pricing information."),
+            tool_use.into(),
+        ]),
+        MessageParam::user([ContentBlockParam::tool_result(tool_use_id, [pricing])]),
+    ];
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(1024)
+        .messages(messages)
+        .add_tool(knowledge_base_tool)
+        .build();
+    let response = client.messages().create(params).await?;
+    println!("{response:#?}");
+    Ok(())
+}
 ```
 
 The response cites both sources. The pre-fetched result is `search_result_index: 0` and the tool-returned result is `search_result_index: 1`, matching the order the `search_result` blocks appear in the conversation:

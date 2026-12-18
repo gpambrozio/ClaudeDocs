@@ -317,26 +317,37 @@ puts response
 ```
 
 ```rust Rust
-use anthropic::types::{
-    beta::{
-        AnthropicBeta,
-        messages::{
-            BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaMessageParam,
-            BetaWebSearchTool20250305, MessageCreateParams,
+use anthropic::{
+    Client,
+    types::{
+        beta::{
+            AnthropicBeta,
+            messages::{
+                BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaMessageParam,
+                BetaWebSearchTool20250305, MessageCreateParams,
+            },
         },
+        messages::Model,
     },
-    messages::Model,
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let edit = BetaClearToolUses20250919Edit::new();
-let question = BetaMessageParam::user("Search for recent developments in AI");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-    .add_tool(BetaWebSearchTool20250305::new())
-    .add_beta(AnthropicBeta::ContextManagement2025_06_27)
-    .context_management(BetaContextManagementConfig::new().add_edit(edit));
-let response = client.beta().messages().create(params).await?;
+    let edit = BetaClearToolUses20250919Edit::new();
+    let question = BetaMessageParam::user("Search for recent developments in AI");
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(4096)
+        .messages([question])
+        .add_tool(BetaWebSearchTool20250305::new())
+        .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+        .context_management(BetaContextManagementConfig::new().add_edit(edit))
+        .build();
+    let response = client.beta().messages().create(params).await?;
+    Ok(())
+}
 ```
 
 ### Advanced configuration
@@ -741,39 +752,50 @@ puts response
 ```
 
 ```rust Rust
-use anthropic::types::{
-    beta::{
-        AnthropicBeta,
-        messages::{
-            BetaClearToolUses20250919Edit, BetaContextManagementConfig,
-            BetaInputTokensClearAtLeast, BetaInputTokensTrigger, BetaMessageParam,
-            BetaToolTextEditor20250728, BetaToolUsesKeep, BetaWebSearchTool20250305,
-            MessageCreateParams,
+use anthropic::{
+    Client,
+    types::{
+        beta::{
+            AnthropicBeta,
+            messages::{
+                BetaClearToolUses20250919Edit, BetaContextManagementConfig,
+                BetaInputTokensClearAtLeast, BetaInputTokensTrigger, BetaMessageParam,
+                BetaToolTextEditor20250728, BetaToolUsesKeep, BetaWebSearchTool20250305,
+                MessageCreateParams,
+            },
         },
+        messages::Model,
     },
-    messages::Model,
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let edit = BetaClearToolUses20250919Edit::new()
-    // Trigger clearing when threshold is exceeded
-    .trigger(BetaInputTokensTrigger::new(30_000))
-    // Number of tool uses to keep after clearing
-    .keep(BetaToolUsesKeep::new(3))
-    // Optional: Clear at least this many tokens
-    .clear_at_least(BetaInputTokensClearAtLeast::new(5000))
-    // Exclude these tools from being cleared
-    .exclude_tools(["web_search"]);
+    let edit = BetaClearToolUses20250919Edit::new()
+        // Trigger clearing when threshold is exceeded
+        .trigger(BetaInputTokensTrigger::new(30_000))
+        // Number of tool uses to keep after clearing
+        .keep(BetaToolUsesKeep::new(3))
+        // Optional: Clear at least this many tokens
+        .clear_at_least(BetaInputTokensClearAtLeast::new(5000))
+        // Exclude these tools from being cleared
+        .exclude_tools(["web_search"]);
 
-let question =
-    BetaMessageParam::user("Create a simple command line calculator app using Python");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-    .add_tool(BetaToolTextEditor20250728::new().max_characters(10_000))
-    .add_tool(BetaWebSearchTool20250305::new().max_uses(3))
-    .add_beta(AnthropicBeta::ContextManagement2025_06_27)
-    .context_management(BetaContextManagementConfig::new().add_edit(edit));
-let response = client.beta().messages().create(params).await?;
+    let question =
+        BetaMessageParam::user("Create a simple command line calculator app using Python");
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(4096)
+        .messages([question])
+        .add_tool(BetaToolTextEditor20250728::new().max_characters(10_000))
+        .add_tool(BetaWebSearchTool20250305::new().max_uses(3))
+        .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+        .context_management(BetaContextManagementConfig::new().add_edit(edit))
+        .build();
+    let response = client.beta().messages().create(params).await?;
+    Ok(())
+}
 ```
 
 ## Thinking block clearing usage
@@ -996,25 +1018,36 @@ puts response
 ```
 
 ```rust Rust
-use anthropic::types::{
-    beta::{
-        AnthropicBeta,
-        messages::{
-            BetaClearThinking20251015Edit, BetaContextManagementConfig, BetaMessageParam,
-            BetaThinkingTurns, MessageCreateParams,
+use anthropic::{
+    Client,
+    types::{
+        beta::{
+            AnthropicBeta,
+            messages::{
+                BetaClearThinking20251015Edit, BetaContextManagementConfig, BetaMessageParam,
+                BetaThinkingTurns, MessageCreateParams,
+            },
         },
+        messages::Model,
     },
-    messages::Model,
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(2));
-let question = BetaMessageParam::user("Hello");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-    .add_beta(AnthropicBeta::ContextManagement2025_06_27)
-    .context_management(BetaContextManagementConfig::new().add_edit(edit));
-let response = client.beta().messages().create(params).await?;
+    let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(2));
+    let question = BetaMessageParam::user("Hello");
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(16_000)
+        .messages([question])
+        .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+        .context_management(BetaContextManagementConfig::new().add_edit(edit))
+        .build();
+    let response = client.beta().messages().create(params).await?;
+    Ok(())
+}
 ```
 
 ### Configuration options for thinking block clearing
@@ -1242,25 +1275,36 @@ puts response
 ```
 
 ```rust Rust
-use anthropic::types::{
-    beta::{
-        AnthropicBeta,
-        messages::{
-            BetaClearThinking20251015Edit, BetaContextManagementConfig, BetaMessageParam,
-            BetaThinkingTurns, MessageCreateParams,
+use anthropic::{
+    Client,
+    types::{
+        beta::{
+            AnthropicBeta,
+            messages::{
+                BetaClearThinking20251015Edit, BetaContextManagementConfig, BetaMessageParam,
+                BetaThinkingTurns, MessageCreateParams,
+            },
         },
+        messages::Model,
     },
-    messages::Model,
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(3));
-let question = BetaMessageParam::user("Hello");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-    .add_beta(AnthropicBeta::ContextManagement2025_06_27)
-    .context_management(BetaContextManagementConfig::new().add_edit(edit));
-let response = client.beta().messages().create(params).await?;
+    let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(3));
+    let question = BetaMessageParam::user("Hello");
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(16_000)
+        .messages([question])
+        .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+        .context_management(BetaContextManagementConfig::new().add_edit(edit))
+        .build();
+    let response = client.beta().messages().create(params).await?;
+    Ok(())
+}
 ```
 
 Keep all thinking blocks (maximizes cache hits):
@@ -1456,25 +1500,36 @@ puts response
 ```
 
 ```rust Rust
-use anthropic::types::{
-    beta::{
-        AnthropicBeta,
-        messages::{
-            BetaClearThinking20251015Edit, BetaClearThinking20251015EditKeep,
-            BetaContextManagementConfig, BetaMessageParam, MessageCreateParams,
+use anthropic::{
+    Client,
+    types::{
+        beta::{
+            AnthropicBeta,
+            messages::{
+                BetaClearThinking20251015Edit, BetaClearThinking20251015EditKeep,
+                BetaContextManagementConfig, BetaMessageParam, MessageCreateParams,
+            },
         },
+        messages::Model,
     },
-    messages::Model,
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let edit = BetaClearThinking20251015Edit::new().keep(BetaClearThinking20251015EditKeep::All);
-let question = BetaMessageParam::user("Hello");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-    .add_beta(AnthropicBeta::ContextManagement2025_06_27)
-    .context_management(BetaContextManagementConfig::new().add_edit(edit));
-let response = client.beta().messages().create(params).await?;
+    let edit = BetaClearThinking20251015Edit::new().keep(BetaClearThinking20251015EditKeep::All);
+    let question = BetaMessageParam::user("Hello");
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(16_000)
+        .messages([question])
+        .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+        .context_management(BetaContextManagementConfig::new().add_edit(edit))
+        .build();
+    let response = client.beta().messages().create(params).await?;
+    Ok(())
+}
 ```
 
 ### Combining strategies
@@ -1866,39 +1921,50 @@ puts response
 ```
 
 ```rust Rust
-use anthropic::types::{
-    beta::{
-        AnthropicBeta,
-        messages::{
-            BetaClearThinking20251015Edit, BetaClearToolUses20250919Edit,
-            BetaContextManagementConfig, BetaInputTokensTrigger, BetaMessageParam,
-            BetaThinkingTurns, BetaToolUsesKeep, BetaWebSearchTool20250305,
-            MessageCreateParams,
+use anthropic::{
+    Client,
+    types::{
+        beta::{
+            AnthropicBeta,
+            messages::{
+                BetaClearThinking20251015Edit, BetaClearToolUses20250919Edit,
+                BetaContextManagementConfig, BetaInputTokensTrigger, BetaMessageParam,
+                BetaThinkingTurns, BetaToolUsesKeep, BetaWebSearchTool20250305,
+                MessageCreateParams,
+            },
         },
+        messages::Model,
     },
-    messages::Model,
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let clear_thinking = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(2));
-let clear_tool_uses = BetaClearToolUses20250919Edit::new()
-    .trigger(BetaInputTokensTrigger::new(50_000))
-    .keep(BetaToolUsesKeep::new(5));
-let context_management = BetaContextManagementConfig::new()
-    .add_edit(clear_thinking)
-    .add_edit(clear_tool_uses);
+    let clear_thinking = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(2));
+    let clear_tool_uses = BetaClearToolUses20250919Edit::new()
+        .trigger(BetaInputTokensTrigger::new(50_000))
+        .keep(BetaToolUsesKeep::new(5));
+    let context_management = BetaContextManagementConfig::new()
+        .add_edit(clear_thinking)
+        .add_edit(clear_tool_uses);
 
-let question = BetaMessageParam::user(
-    "Search for the latest developments in quantum error correction and summarize the key \
-     breakthroughs.",
-);
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-    .add_tool(BetaWebSearchTool20250305::new().max_uses(5))
-    .add_beta(AnthropicBeta::ContextManagement2025_06_27)
-    .context_management(context_management);
-let response = client.beta().messages().create(params).await?;
-println!("{response:#?}");
+    let question = BetaMessageParam::user(
+        "Search for the latest developments in quantum error correction and summarize the key \
+         breakthroughs.",
+    );
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(16_000)
+        .messages([question])
+        .add_tool(BetaWebSearchTool20250305::new().max_uses(5))
+        .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+        .context_management(context_management)
+        .build();
+    let response = client.beta().messages().create(params).await?;
+    println!("{response:#?}");
+    Ok(())
+}
 ```
 
 ## Configuration options for tool result clearing
@@ -2250,38 +2316,43 @@ puts "Savings: #{response.context_management.original_input_tokens - response.in
 ```
 
 ```rust Rust
-use anthropic::types::{
-    beta::{
-        AnthropicBeta,
-        messages::{
-            BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaInputTokensTrigger,
-            BetaMessageParam, BetaToolUsesKeep, MessageCountTokensParams,
+use anthropic::{
+    Client,
+    types::{
+        beta::{
+            AnthropicBeta,
+            messages::{
+                BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaInputTokensTrigger,
+                BetaMessageParam, BetaToolUsesKeep, MessageCountTokensParams,
+            },
         },
+        messages::Model,
     },
-    messages::Model,
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let edit = BetaClearToolUses20250919Edit::new()
-    .trigger(BetaInputTokensTrigger::new(30_000))
-    .keep(BetaToolUsesKeep::new(5));
-let params = MessageCountTokensParams::builder()
-    .model(Model::ClaudeOpus5_5)
-    .messages([BetaMessageParam::user("Continue our conversation...")])
-    .add_beta(AnthropicBeta::ContextManagement2025_06_27)
-    .context_management(BetaContextManagementConfig::new().add_edit(edit))
-    .build();
-let response = client.beta().messages().count_tokens(params).await?;
+    let edit = BetaClearToolUses20250919Edit::new()
+        .trigger(BetaInputTokensTrigger::new(30_000))
+        .keep(BetaToolUsesKeep::new(5));
+    let params = MessageCountTokensParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .messages([BetaMessageParam::user("Continue our conversation...")])
+        .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+        .context_management(BetaContextManagementConfig::new().add_edit(edit))
+        .build();
+    let response = client.beta().messages().count_tokens(params).await?;
 
-if let Some(context) = response.context_management {
-    let original_tokens = context.original_input_tokens;
-    println!("Original tokens: {original_tokens}");
-    println!("After clearing: {}", response.input_tokens);
-    println!(
-        "Savings: {} tokens",
-        original_tokens - response.input_tokens
-    );
+    if let Some(context) = response.context_management {
+        let original_tokens = context.original_input_tokens;
+        println!("Original tokens: {original_tokens}");
+        println!("After clearing: {}", response.input_tokens);
+        let savings = original_tokens - response.input_tokens;
+        println!("Savings: {savings} tokens");
+    }
+    Ok(())
 }
 ```
 
@@ -2515,26 +2586,37 @@ puts response
 ```
 
 ```rust Rust
-use anthropic::types::{
-    beta::{
-        AnthropicBeta,
-        messages::{
-            BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaMemoryTool20250818,
-            BetaMessageParam, MessageCreateParams,
+use anthropic::{
+    Client,
+    types::{
+        beta::{
+            AnthropicBeta,
+            messages::{
+                BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaMemoryTool20250818,
+                BetaMessageParam, MessageCreateParams,
+            },
         },
+        messages::Model,
     },
-    messages::Model,
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let edit = BetaClearToolUses20250919Edit::new();
-let question = BetaMessageParam::user("Hello");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-    .add_tool(BetaMemoryTool20250818::new())
-    .add_beta(AnthropicBeta::ContextManagement2025_06_27)
-    .context_management(BetaContextManagementConfig::new().add_edit(edit));
-let response = client.beta().messages().create(params).await?;
+    let edit = BetaClearToolUses20250919Edit::new();
+    let question = BetaMessageParam::user("Hello");
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(4096)
+        .messages([question])
+        .add_tool(BetaMemoryTool20250818::new())
+        .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+        .context_management(BetaContextManagementConfig::new().add_edit(edit))
+        .build();
+    let response = client.beta().messages().create(params).await?;
+    Ok(())
+}
 ```
 
 For the full memory tool reference including commands and examples, see [Memory tool](../agents-and-tools/tool-use/memory-tool.md).

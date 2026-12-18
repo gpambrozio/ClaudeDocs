@@ -544,24 +544,27 @@ puts "Agent ID: #{agent.id}, version: #{agent.version}"
 Save the returned `agent.id`. You’ll reference it in every session you create.
 
 ```rust Rust
-use anthropic::types::beta::{
-    agents::{
-        AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
-        BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
-    },
-    environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
-    sessions::{
-        SessionCreateParams,
-        events::{
-            BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
-            BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+use anthropic::{
+    Client,
+    types::beta::{
+        agents::{
+            AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
+            BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
+        },
+        environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
+        sessions::{
+            SessionCreateParams,
+            events::{
+                BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+                BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+            },
         },
     },
 };
 
 #[tokio::main]
 async fn main() -> anthropic::Result<()> {
-    let client = anthropic::Client::from_env()?;
+    let client = Client::from_env()?;
 
     let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
         .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))

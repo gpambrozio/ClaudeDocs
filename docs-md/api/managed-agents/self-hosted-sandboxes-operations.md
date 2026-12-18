@@ -169,9 +169,11 @@ puts "depth=#{stats.depth} pending=#{stats.pending}"
 ```
 
 ```rust Rust
+use anthropic::Client;
+
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let client = anthropic::Client::from_env()?;
+    let client = Client::from_env()?;
 
     let environment_id = std::env::var("ANTHROPIC_ENVIRONMENT_ID")?;
     let work = client.beta().environments().work();
@@ -338,11 +340,11 @@ puts work.state
 ```
 
 ```rust Rust
+use anthropic::{Client, types::beta::environments::work::WorkStopParams};
+
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    use anthropic::types::beta::environments::work::WorkStopParams;
-
-    let client = anthropic::Client::from_env()?;
+    let client = Client::from_env()?;
 
     let params = WorkStopParams::builder()
         .environment_id(std::env::var("ANTHROPIC_ENVIRONMENT_ID")?)

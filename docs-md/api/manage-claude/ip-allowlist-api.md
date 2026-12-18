@@ -128,7 +128,7 @@ puts "version: #{allowlist.ip_ranges_version}"
 
 ```rust Rust
 // cargo add anthropic --features admin
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = IpAllowlistRetrieveParams::new();
 let allowlist = client
@@ -282,7 +282,7 @@ puts "version: #{allowlist.ip_ranges_version}"
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = IpAllowlistUpdateParams::builder()
     .ip_ranges(["198.51.100.0/24", "203.0.113.0/24", "2001:db8::/48"])

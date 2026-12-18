@@ -275,13 +275,17 @@ puts response
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let question = MessageParam::user("Save a picture of a cat to my desktop.");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    .messages([question])
     .add_tool(ComputerToolset20260801::new())
     .add_tool(ToolTextEditor20250728::new())
-    .add_tool(ToolBash20250124::new());
+    .add_tool(ToolBash20250124::new())
+    .build();
 let response = client.messages().create(params).await?;
 println!("{response:#?}");
 ```
@@ -710,13 +714,17 @@ end
 /// Runs the computer-use agent loop until Claude stops requesting tools
 /// or the iteration limit is reached.
 async fn sampling_loop(
-    client: &anthropic::Client,
+    client: &Client,
     model: Model,
     messages: Vec<MessageParam>,
     max_iterations: usize,
 ) -> anthropic::Result<Vec<MessageParam>> {
-    let mut params =
-        MessageCreateParams::new(model, messages, 4096).add_tool(ComputerToolset20260801::new());
+    let mut params = MessageCreateParams::builder()
+        .model(model)
+        .max_tokens(4096)
+        .messages(messages)
+        .add_tool(ComputerToolset20260801::new())
+        .build();
 
     for _ in 0..max_iterations {
         let response = client.messages().create(&params).await?;
@@ -1886,8 +1894,6 @@ execute_click = ->(x, y) { perform_click(x / scale, y / scale) }
 ```
 
 ```rust Rust
-let (screen_width, screen_height) = (1512.0, 982.0);
-
 /// Calculates the scale factor to meet API constraints.
 fn scale_factor(width: f64, height: f64) -> f64 {
     let long_edge_scale = 1568.0 / width.max(height);
@@ -1896,16 +1902,22 @@ fn scale_factor(width: f64, height: f64) -> f64 {
     long_edge_scale.min(total_pixels_scale).min(1.0)
 }
 
-// When capturing screenshot
-let scale = scale_factor(screen_width, screen_height);
-let scaled_width = (screen_width * scale) as u32;
-let scaled_height = (screen_height * scale) as u32;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let (screen_width, screen_height) = (1512.0, 982.0);
 
-// Resize image to scaled dimensions before sending to Claude
-let screenshot = capture_and_resize(scaled_width, scaled_height);
+    // When capturing screenshot
+    let scale = scale_factor(screen_width, screen_height);
+    let scaled_width = (screen_width * scale) as u32;
+    let scaled_height = (screen_height * scale) as u32;
 
-// When handling Claude's coordinates, scale them back up
-let execute_click = |x: f64, y: f64| perform_click(x / scale, y / scale);
+    // Resize image to scaled dimensions before sending to Claude
+    let screenshot = capture_and_resize(scaled_width, scaled_height);
+
+    // When handling Claude's coordinates, scale them back up
+    let execute_click = |x: f64, y: f64| perform_click(x / scale, y / scale);
+    Ok(())
+}
 ```
 
 **macOS Retina displays** capture screenshots at a device pixel ratio of 2, so the image is twice the resolution of the logical screen coordinates. Either downscale the screenshot by 2x before sending, or halve the coordinates Claude returns before issuing the click.
@@ -2151,12 +2163,12 @@ const DISPLAY_WIDTH: i64 = 1024;
 const DISPLAY_HEIGHT: i64 = 768;
 
 fn validate_action(call: &ToolUseBlock) -> anyhow::Result<()> {
-    if call.name == "left_click" {
-        let input: ComputerLeftClickInput = call.parse_input()?;
-        if let Some([x, y]) = input.coordinate.as_deref() {
-            let in_bounds = (0..DISPLAY_WIDTH).contains(x) && (0..DISPLAY_HEIGHT).contains(y);
-            anyhow::ensure!(in_bounds, "Coordinates out of bounds");
-        }
+    if call.name == "left_click"
+        && let ComputerLeftClickInput { coordinate, .. } = call.parse_input()?
+        && let Some([x, y]) = coordinate.as_deref()
+    {
+        let in_bounds = (0..DISPLAY_WIDTH).contains(x) && (0..DISPLAY_HEIGHT).contains(y);
+        anyhow::ensure!(in_bounds, "Coordinates out of bounds");
     }
     Ok(())
 }

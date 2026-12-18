@@ -1047,7 +1047,8 @@ end
 use anthropic::{
     Client,
     types::messages::{
-        Message, MessageCreateParams, MessageParam, StopReason, ToolResultBlockParam, ToolUseBlock,
+        Message, MessageCreateParams, MessageParam, Model, StopReason, Tool, ToolResultBlockParam,
+        ToolUseBlock,
     },
 };
 
@@ -1068,9 +1069,13 @@ impl ChatBot {
     }
 
     async fn generate_message(&self, max_tokens: i64) -> anyhow::Result<Message> {
-        let params = MessageCreateParams::new(MODEL, self.messages.clone(), max_tokens)
+        let params = MessageCreateParams::builder()
+            .model(MODEL)
+            .max_tokens(max_tokens)
+            .messages(self.messages.clone())
             .system(IDENTITY)
-            .tools(tools());
+            .tools(tools())
+            .build();
         Ok(self.client.messages().create(params).await?)
     }
 
@@ -1089,17 +1094,16 @@ impl ChatBot {
         }
 
         let response_text = response.text();
-        if response_text.is_empty() {
-            anyhow::bail!("An error occurred: Unexpected response type");
-        }
+        anyhow::ensure!(
+            !response_text.is_empty(),
+            "An error occurred: Unexpected response type"
+        );
         self.messages.push(MessageParam::assistant(&response_text));
         Ok(response_text)
     }
 
     fn handle_tool_use(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParam> {
-        if call.name != "get_quote" {
-            anyhow::bail!("An unexpected tool was used");
-        }
+        anyhow::ensure!(call.name == "get_quote", "An unexpected tool was used");
 
         let premium = get_quote(call.parse_input()?);
         Ok(call.result(format!("Quote generated: ${premium:.2} per month")))

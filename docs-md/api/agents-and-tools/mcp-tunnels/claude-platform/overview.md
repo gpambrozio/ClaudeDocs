@@ -408,17 +408,21 @@ puts response
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let server = BetaRequestMcpServerUrlDefinition::builder()
     .name("echo")
     .url("https://echo.YOUR_TUNNEL_DOMAIN_HERE/mcp")
     .build();
 let question = BetaMessageParam::user("Use the hello tool to greet tunnel.");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1000)
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1000)
+    .messages([question])
     .add_mcp_server(server)
     .add_tool(BetaMcpToolset::new("echo"))
-    .add_beta(AnthropicBeta::McpClient2025_11_20);
+    .add_beta(AnthropicBeta::McpClient2025_11_20)
+    .build();
 let response = client.beta().messages().create(params).await?;
 println!("{response:#?}");
 ```

@@ -28,7 +28,7 @@ In the Claude Console, open the [API keys](https://platform.claude.com/keys/api-
 
 **Create a key**
 
-Click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, name the key and choose its settings:
+Click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else**. Then, name the key and choose its settings:
 
 * **Expires:** how long the key lasts. You can’t change it later (see [Key expiration](manage-claude/api-keys.md#key-expiration) on the Developer API keys page).
 

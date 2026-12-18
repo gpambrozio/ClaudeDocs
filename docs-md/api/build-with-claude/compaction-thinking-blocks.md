@@ -709,9 +709,9 @@ puts "Dropped thinking blocks: #{(third.input_transformations || []).length}"
 ```
 
 ```rust Rust
-#[tokio::main]
-async fn main() -> anyhow::Result<()> {
-    use anthropic::types::{
+use anthropic::{
+    Client,
+    types::{
         beta::{
             AnthropicBeta,
             messages::{
@@ -721,19 +721,27 @@ async fn main() -> anyhow::Result<()> {
             },
         },
         messages::Model,
-    };
+    },
+};
+use anyhow::{Context, ensure};
 
-    let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    let client = Client::from_env()?;
 
     // With Error, a thinking block that fails the prefix check makes the request fail with a 400.
     let binding = BetaThinkingBlockBinding::new()
         .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::Error);
     // Claude Fable 5.1 is the first model that checks sent-back thinking against the conversation.
-    let mut params = MessageCreateParams::new(Model::ClaudeFable5_1, [], 8192)
+    let mut params = MessageCreateParams::builder()
+        .model(Model::ClaudeFable5_1)
+        .max_tokens(8192)
+        .messages([])
         .system("You help plan a recipe app's release. Keep answers short.")
         .add_beta(AnthropicBeta::Compact2026_09_04)
         .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01)
-        .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding));
+        .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+        .build();
 
     // 1. Have a short conversation with thinking on.
     let question = BetaMessageParam::user("What are the main entities in the app's data model?");
@@ -760,9 +768,11 @@ async fn main() -> anyhow::Result<()> {
         .messages(params.messages[..2].to_vec())
         .compaction(BetaCompactionConfig::summarize());
     let summary = client.beta().messages().create(summary_params).await?;
-    if summary.stop_reason != Some(BetaStopReason::Compaction) {
-        anyhow::bail!("No summary: {:?}", summary.stop_reason);
-    }
+    let reason = summary.stop_reason.as_ref().context("No stop reason")?;
+    ensure!(
+        *reason == BetaStopReason::Compaction,
+        "No summary: {reason}"
+    );
 
     // 3. Put the block in front of the kept turn and ask the next question.
     params.messages.splice(..2, [summary.into()]);

@@ -224,19 +224,28 @@ agent = client.beta.agents.create(
 ```
 
 ```rust Rust
-use anthropic::types::beta::agents::{
-    AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
-    BetaManagedAgentsWebFetchToolConfigParams,
+use anthropic::{
+    Client,
+    types::beta::agents::{
+        AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
+        BetaManagedAgentsWebFetchToolConfigParams,
+    },
 };
 
-let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
-    .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
-let params = AgentCreateParams::builder()
-    .name("Coding Assistant")
-    .model(BetaManagedAgentsModel::ClaudeOpus5_5)
-    .add_tool(toolset)
-    .build();
-let agent = client.beta().agents().create(params).await?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
+
+    let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+        .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+    let params = AgentCreateParams::builder()
+        .name("Coding Assistant")
+        .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+        .add_tool(toolset)
+        .build();
+    let agent = client.beta().agents().create(params).await?;
+    Ok(())
+}
 ```
 
 ```hcl Terraform
@@ -546,29 +555,38 @@ agent = client.beta.agents.create(
 ```
 
 ```rust Rust
-use anthropic::types::beta::agents::{
-    AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
-    BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+use anthropic::{
+    Client,
+    types::beta::agents::{
+        AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+        BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+    },
 };
 use serde_json::json;
 
-let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
-    "type": "object",
-    "properties": { "location": { "type": "string", "description": "City name" } },
-    "required": ["location"],
-}))?;
-let tool = BetaManagedAgentsCustomToolParams::builder()
-    .name("get_weather")
-    .description("Get current weather for a location")
-    .input_schema(schema)
-    .build();
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let params = AgentCreateParams::builder()
-    .name("Weather Agent")
-    .model(BetaManagedAgentsModel::ClaudeOpus5_5)
-    .add_tool(tool)
-    .build();
-let agent = client.beta().agents().create(params).await?;
+    let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+        "type": "object",
+        "properties": { "location": { "type": "string", "description": "City name" } },
+        "required": ["location"],
+    }))?;
+    let tool = BetaManagedAgentsCustomToolParams::builder()
+        .name("get_weather")
+        .description("Get current weather for a location")
+        .input_schema(schema)
+        .build();
+
+    let params = AgentCreateParams::builder()
+        .name("Weather Agent")
+        .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+        .add_tool(tool)
+        .build();
+    let agent = client.beta().agents().create(params).await?;
+    Ok(())
+}
 ```
 
 ```hcl Terraform

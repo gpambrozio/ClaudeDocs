@@ -327,7 +327,7 @@ puts message
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
 
@@ -335,7 +335,11 @@ let question = MessageParam::user([
     ImageBlockParam::from_base64(image1_data, Base64ImageSourceMediaType::Png).into(),
     ContentBlockParam::text("Describe this image."),
 ]);
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    .messages([question])
+    .build();
 let message = client.messages().create(params).await?;
 println!("{message:#?}");
 ```
@@ -572,14 +576,18 @@ puts message
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let image_url = "https://platform.claude.com/docs/images/vision-example.jpg";
 let question = MessageParam::user([
     ImageBlockParam::from_url(image_url).into(),
     ContentBlockParam::text("Describe this image."),
 ]);
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    .messages([question])
+    .build();
 let message = client.messages().create(params).await?;
 println!("{message:#?}");
 ```
@@ -919,28 +927,36 @@ puts message.content
 
 ```rust Rust
 use anthropic::{
-    Upload,
+    Client, Upload,
     types::messages::{
         ContentBlockParam, ImageBlockParam, MessageCreateParams, MessageParam, Model,
     },
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-// Upload the image file
-let upload = Upload::from_path("vision-example.jpg")
-    .await?
-    .content_type("image/jpeg");
-let file = client.files().upload(upload).await?;
+    // Upload the image file
+    let upload = Upload::from_path("vision-example.jpg")
+        .await?
+        .content_type("image/jpeg");
+    let file = client.files().upload(upload).await?;
 
-// Use the uploaded file in a message
-let question = MessageParam::user([
-    ImageBlockParam::from_file_id(&file.id).into(),
-    ContentBlockParam::text("Describe this image."),
-]);
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-let message = client.messages().create(params).await?;
-println!("{:#?}", message.content);
+    // Use the uploaded file in a message
+    let question = MessageParam::user([
+        ImageBlockParam::from_file_id(&file.id).into(),
+        ContentBlockParam::text("Describe this image."),
+    ]);
+    let params = MessageCreateParams::builder()
+        .model(Model::ClaudeOpus5_5)
+        .max_tokens(1024)
+        .messages([question])
+        .build();
+    let message = client.messages().create(params).await?;
+    println!("{:#?}", message.content);
+    Ok(())
+}
 ```
 
 See [Messages API examples](../api/messages/create.md) for more example code and parameter details.
@@ -1311,7 +1327,7 @@ puts message
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
 let image2_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC";
@@ -1323,7 +1339,11 @@ let question = MessageParam::user([
     ImageBlockParam::from_base64(image2_data, Base64ImageSourceMediaType::Png).into(),
     ContentBlockParam::text("How are these images different?"),
 ]);
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    .messages([question])
+    .build();
 let message = client.messages().create(params).await?;
 println!("{message:#?}");
 ```

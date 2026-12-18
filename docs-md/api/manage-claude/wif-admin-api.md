@@ -159,7 +159,7 @@ end
 
 ```rust Rust
 // cargo add anthropic --features admin
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = ServiceAccountListParams::new();
 let mut service_accounts = client
@@ -296,22 +296,29 @@ puts "name: #{service_account.name}"
 ```
 
 ```rust Rust
-use anthropic::types::organization::service_accounts::{
-    ServiceAccountCreateOrganizationRole, ServiceAccountCreateParams,
+use anthropic::{
+    Client,
+    types::organization::service_accounts::{
+        ServiceAccountCreateOrganizationRole, ServiceAccountCreateParams,
+    },
 };
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let params = ServiceAccountCreateParams::new("inference-worker")
-    .organization_role(ServiceAccountCreateOrganizationRole::Developer);
-let service_account = client
-    .organization()
-    .service_accounts()
-    .create(params)
-    .await?;
+    let params = ServiceAccountCreateParams::new("inference-worker")
+        .organization_role(ServiceAccountCreateOrganizationRole::Developer);
+    let service_account = client
+        .organization()
+        .service_accounts()
+        .create(params)
+        .await?;
 
-println!("id: {}", service_account.id);
-println!("name: {}", service_account.name);
+    println!("id: {}", service_account.id);
+    println!("name: {}", service_account.name);
+    Ok(())
+}
 ```
 
 List service accounts:
@@ -410,7 +417,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = ServiceAccountListParams::new().limit(20);
 let mut service_accounts = client
@@ -516,7 +523,7 @@ puts "archived_at: #{service_account.archived_at}"
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let service_account = client
     .organization()
@@ -525,7 +532,9 @@ let service_account = client
     .await?;
 
 println!("id: {}", service_account.id);
-println!("archived_at: {:?}", service_account.archived_at);
+if let Some(archived_at) = &service_account.archived_at {
+    println!("archived_at: {archived_at}");
+}
 ```
 
 The create endpoint returns the new service account:
@@ -689,25 +698,32 @@ puts "issuer_url: #{issuer.issuer_url}"
 ```
 
 ```rust Rust
-use anthropic::types::organization::federation::issuers::{IssuerCreateParams, Jwks};
+use anthropic::{
+    Client,
+    types::organization::federation::issuers::{IssuerCreateParams, Jwks},
+};
 
-let client = anthropic::Client::from_env()?;
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
 
-let params = IssuerCreateParams::builder()
-    .name("github-actions")
-    .issuer_url("https://token.actions.githubusercontent.com")
-    .jwks(Jwks::discovery())
-    .build();
-let issuer = client
-    .organization()
-    .federation()
-    .issuers()
-    .create(params)
-    .await?;
+    let params = IssuerCreateParams::builder()
+        .name("github-actions")
+        .issuer_url("https://token.actions.githubusercontent.com")
+        .jwks(Jwks::discovery())
+        .build();
+    let issuer = client
+        .organization()
+        .federation()
+        .issuers()
+        .create(params)
+        .await?;
 
-println!("id: {}", issuer.id);
-println!("name: {}", issuer.name);
-println!("issuer_url: {}", issuer.issuer_url);
+    println!("id: {}", issuer.id);
+    println!("name: {}", issuer.name);
+    println!("issuer_url: {}", issuer.issuer_url);
+    Ok(())
+}
 ```
 
 List issuers:
@@ -804,7 +820,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = IssuerListParams::new().limit(20);
 let mut issuers = client
@@ -912,7 +928,7 @@ puts "archived_at: #{issuer.archived_at}"
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let issuer = client
     .organization()
@@ -922,7 +938,9 @@ let issuer = client
     .await?;
 
 println!("id: {}", issuer.id);
-println!("archived_at: {:?}", issuer.archived_at);
+if let Some(archived_at) = &issuer.archived_at {
+    println!("archived_at: {archived_at}");
+}
 ```
 
 To read or update a single issuer, use `GET` and `POST` on `/v1/organizations/federation_issuers/{issuer_id}`. An OAuth caller cannot update an issuer that backs a rule whose `oauth_scope` is anything other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](wif-admin-api.md#permissions-and-constraints).
@@ -1145,7 +1163,7 @@ puts "name: #{rule.name}"
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let rule_match = FederationRuleMatch::new()
     .subject_prefix("repo:my-org/my-repo:ref:refs/heads/main")
@@ -1277,7 +1295,7 @@ end
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let params = RuleListParams::new().issuer_id("fdis_01ABCDEFabcdef0123456789XY");
 let mut rules = client
@@ -1383,7 +1401,7 @@ puts "archived_at: #{rule.archived_at}"
 ```
 
 ```rust Rust
-let client = anthropic::Client::from_env()?;
+let client = Client::from_env()?;
 
 let rule = client
     .organization()
@@ -1393,7 +1411,9 @@ let rule = client
     .await?;
 
 println!("id: {}", rule.id);
-println!("archived_at: {:?}", rule.archived_at);
+if let Some(archived_at) = &rule.archived_at {
+    println!("archived_at: {archived_at}");
+}
 ```
 
 The list endpoint returns a page of rules and the cursor for the next page:
