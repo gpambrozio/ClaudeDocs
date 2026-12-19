@@ -1328,7 +1328,11 @@ async fn main() -> anyhow::Result<()> {
 
 ### Long-running operations
 
-Skills might perform operations that require multiple turns. Handle `pause_turn` stop reasons:
+Skills might perform operations that require multiple requests. The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running Skill operation. Pass the response back as-is in a subsequent request to [let Claude continue its turn](../agents-and-tools/tool-use/server-tools.md#the-server-side-loop-and-pause-turn).
+
+Send the response’s container ID back with that request, in the same `container` object as your Skills. Without it, the request runs in a new container, and files from earlier in the turn are lost.
+
+Handle `pause_turn` stop reasons:
 
 This workflow needs more logic than a single shell command. Use the [Anthropic SDK](../cli-sdks-libraries/overview.md) to run it.
 
@@ -1737,8 +1741,6 @@ for _ in 0..max_retries {
     response = client.messages().create(&params).await?;
 }
 ```
-
-The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running Skill operation. You can provide the response back as-is in a subsequent request to let Claude continue its turn, or modify the content if you want to interrupt the conversation and provide additional guidance. Send the response’s container ID back with that request, in the same `container` object as your Skills, as the example does. Without it, the request runs in a new container, and files from earlier in the turn are lost.
 
 ### Using multiple Skills
 

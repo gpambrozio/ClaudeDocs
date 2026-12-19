@@ -9,7 +9,7 @@ featureMetadata:
   betaHeader: compact-2026-01-12
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements). Server-side compaction results are returned and round-tripped statelessly through the API response.
+    note: Restrictions apply to [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements). Server-side compaction results are returned and round-tripped statelessly through the API response.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -92,7 +92,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
   -d '{
     "model": "claude-opus-5-5",
-    "max_tokens": 4096,
+    "max_tokens": 16000,
     "messages": [
       {
         "role": "user",
@@ -112,7 +112,7 @@ curl https://api.anthropic.com/v1/messages \
 ```bash CLI
 ant beta:messages create --beta compact-2026-01-12 <<'YAML'
 model: claude-opus-5-5
-max_tokens: 4096
+max_tokens: 16000
 messages:
   - role: user
     content: Help me build a website
@@ -130,7 +130,7 @@ messages = [{"role": "user", "content": "Help me build a website"}]
 response = client.beta.messages.create(
     betas=["compact-2026-01-12"],
     model="claude-opus-5-5",
-    max_tokens=4096,
+    max_tokens=16000,
     messages=messages,
     context_management={"edits": [{"type": "compact_20260112"}]},
 )
@@ -149,7 +149,7 @@ const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
 const response = await client.beta.messages.create({
   betas: ["compact-2026-01-12"],
   model: "claude-opus-5-5",
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages,
   context_management: {
     edits: [
@@ -179,7 +179,7 @@ var parameters = new MessageCreateParams
 {
     Betas = ["compact-2026-01-12"],
     Model = Model.ClaudeOpus5_5,
-    MaxTokens = 4096,
+    MaxTokens = 16000,
     Messages = messages,
     ContextManagement = new BetaContextManagementConfig
     {
@@ -207,7 +207,7 @@ messages := []anthropic.BetaMessageParam{
 
 response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
 	Model:     anthropic.ModelClaudeOpus5_5,
-	MaxTokens: 4096,
+	MaxTokens: 16000,
 	Messages:  messages,
 	ContextManagement: anthropic.BetaContextManagementConfigParam{
 		Edits: []anthropic.BetaContextManagementConfigEditUnionParam{
@@ -237,7 +237,7 @@ void main() {
     MessageCreateParams params = MessageCreateParams.builder()
         .addBeta("compact-2026-01-12")
         .model(Model.CLAUDE_OPUS_5_5)
-        .maxTokens(4096L)
+        .maxTokens(16000L)
         .addUserMessage("Help me build a website")
         .contextManagement(BetaContextManagementConfig.builder()
             .addEdit(BetaCompact20260112Edit.builder().build())
@@ -260,7 +260,7 @@ $messages = [
 ];
 
 $response = $client->beta->messages->create(
-    maxTokens: 4096,
+    maxTokens: 16000,
     messages: $messages,
     model: Model::CLAUDE_OPUS_5_5,
     betas: ['compact-2026-01-12'],
@@ -287,7 +287,7 @@ messages = [
 response = client.beta.messages.create(
   betas: ["compact-2026-01-12"],
   model: Anthropic::Model::CLAUDE_OPUS_5_5,
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages: messages,
   context_management: {
     edits: [{ type: "compact_20260112" }]
@@ -305,7 +305,7 @@ let client = anthropic::Client::from_env()?;
 
 let edit = BetaCompact20260112Edit::new();
 let question = BetaMessageParam::user("Help me build a website");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
     .add_beta(AnthropicBeta::Compact2026_01_12)
     .context_management(BetaContextManagementConfig::new().add_edit(edit));
 let response = client.beta().messages().create(&params).await?;
@@ -313,6 +313,8 @@ let response = client.beta().messages().create(&params).await?;
 // Append the response (including any compaction block) to continue the conversation
 let params = params.add_message(response);
 ```
+
+The request’s `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) also caps the summary. If the limit is too low, the summary can be cut off or missing, and the API returns no error.
 
 ## Parameters
 
@@ -335,7 +337,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
   -d '{
     "model": "claude-opus-5-5",
-    "max_tokens": 4096,
+    "max_tokens": 16000,
     "messages": [
       {
         "role": "user",
@@ -359,7 +361,7 @@ curl https://api.anthropic.com/v1/messages \
 ```bash CLI
 ant beta:messages create --beta compact-2026-01-12 <<'YAML'
 model: claude-opus-5-5
-max_tokens: 4096
+max_tokens: 16000
 messages:
   - role: user
     content: Help me build a website
@@ -378,7 +380,7 @@ messages = [{"role": "user", "content": "Help me build a website"}]
 response = client.beta.messages.create(
     betas=["compact-2026-01-12"],
     model="claude-opus-5-5",
-    max_tokens=4096,
+    max_tokens=16000,
     messages=messages,
     context_management={
         "edits": [
@@ -400,7 +402,7 @@ const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
 const response = await client.beta.messages.create({
   betas: ["compact-2026-01-12"],
   model: "claude-opus-5-5",
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages,
   context_management: {
     edits: [
@@ -423,7 +425,7 @@ List<BetaMessageParam> messages = [new BetaUserMessageParam { Content = "Help me
 var parameters = new MessageCreateParams
 {
     Model = Model.ClaudeOpus5_5,
-    MaxTokens = 4096,
+    MaxTokens = 16000,
     Betas = ["compact-2026-01-12"],
     Messages = messages,
     ContextManagement = new BetaContextManagementConfig
@@ -445,7 +447,7 @@ messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.
 
 response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
 	Model:     anthropic.ModelClaudeOpus5_5,
-	MaxTokens: 4096,
+	MaxTokens: 16000,
 	Messages:  messages,
 	ContextManagement: anthropic.BetaContextManagementConfigParam{
 		Edits: []anthropic.BetaContextManagementConfigEditUnionParam{
@@ -473,7 +475,7 @@ void main() {
 
     MessageCreateParams params = MessageCreateParams.builder()
         .model(Model.CLAUDE_OPUS_5_5)
-        .maxTokens(4096L)
+        .maxTokens(16000L)
         .addBeta("compact-2026-01-12")
         .addUserMessage("Help me build a website")
         .contextManagement(BetaContextManagementConfig.builder()
@@ -495,7 +497,7 @@ $client = new Client();
 $messages = [['role' => 'user', 'content' => 'Help me build a website']];
 
 $message = $client->beta->messages->create(
-    maxTokens: 4096,
+    maxTokens: 16000,
     messages: $messages,
     model: Model::CLAUDE_OPUS_5_5,
     betas: ['compact-2026-01-12'],
@@ -522,7 +524,7 @@ messages = [{ role: "user", content: "Help me build a website" }]
 response = client.beta.messages.create(
   betas: ["compact-2026-01-12"],
   model: Anthropic::Model::CLAUDE_OPUS_5_5,
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages: messages,
   context_management: {
     edits: [
@@ -544,7 +546,7 @@ let client = anthropic::Client::from_env()?;
 
 let edit = BetaCompact20260112Edit::new().trigger(BetaInputTokensTrigger::new(150_000));
 let question = BetaMessageParam::user("Help me build a website");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
     .add_beta(AnthropicBeta::Compact2026_01_12)
     .context_management(BetaContextManagementConfig::new().add_edit(edit));
 let response = client.beta().messages().create(params).await?;
@@ -558,7 +560,7 @@ The default summarization prompt varies by model. Each default instructs Claude 
 You have written a partial transcript for the initial task above. Please write a summary of the transcript. The purpose of this summary is to provide continuity so you can continue to make progress towards solving the task in a future context, where the raw history above may not be accessible and will be replaced with this summary. Write down anything that would be helpful, including the state, next steps, learnings etc. You must wrap your summary in a <summary></summary> block.
 ```
 
-You can provide custom instructions through the `instructions` parameter. Custom instructions don’t supplement the default prompt. They replace it completely:
+To use your own prompt, set `instructions` (csharp, go: `Instructions`). It replaces the default prompt completely:
 
 ```bash cURL
 curl https://api.anthropic.com/v1/messages \
@@ -568,7 +570,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
   -d '{
     "model": "claude-opus-5-5",
-    "max_tokens": 4096,
+    "max_tokens": 16000,
     "messages": [
       {
         "role": "user",
@@ -589,7 +591,7 @@ curl https://api.anthropic.com/v1/messages \
 ```bash CLI
 ant beta:messages create --beta compact-2026-01-12 <<'YAML'
 model: claude-opus-5-5
-max_tokens: 4096
+max_tokens: 16000
 messages:
   - role: user
     content: Help me build a website
@@ -608,7 +610,7 @@ messages = [{"role": "user", "content": "Help me build a website"}]
 response = client.beta.messages.create(
     betas=["compact-2026-01-12"],
     model="claude-opus-5-5",
-    max_tokens=4096,
+    max_tokens=16000,
     messages=messages,
     context_management={
         "edits": [
@@ -630,7 +632,7 @@ const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
 const response = await client.beta.messages.create({
   betas: ["compact-2026-01-12"],
   model: "claude-opus-5-5",
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages,
   context_management: {
     edits: [
@@ -651,7 +653,7 @@ var parameters = new MessageCreateParams
 {
     Betas = ["compact-2026-01-12"],
     Model = Model.ClaudeOpus5_5,
-    MaxTokens = 4096,
+    MaxTokens = 16000,
     Messages =
     [
         new BetaUserMessageParam { Content = "Help me build a Python web scraper" },
@@ -676,7 +678,7 @@ client := anthropic.NewClient()
 
 response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
 	Model:     anthropic.ModelClaudeOpus5_5,
-	MaxTokens: 4096,
+	MaxTokens: 16000,
 	Messages: []anthropic.BetaMessageParam{
 		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Help me build a Python web scraper")),
 		{OfAssistant: &anthropic.BetaAssistantMessageParam{Content: []anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock("I'll help you build a web scraper...")}}},
@@ -708,7 +710,7 @@ void main() {
     MessageCreateParams params = MessageCreateParams.builder()
         .addBeta("compact-2026-01-12")
         .model(Model.CLAUDE_OPUS_5_5)
-        .maxTokens(4096L)
+        .maxTokens(16000L)
         .addUserMessage("Help me build a Python web scraper")
         .addAssistantMessage("I'll help you build a web scraper...")
         .addUserMessage("Add support for JavaScript-rendered pages")
@@ -728,7 +730,7 @@ void main() {
 $client = new Client();
 
 $response = $client->beta->messages->create(
-    maxTokens: 4096,
+    maxTokens: 16000,
     messages: [
         ['role' => 'user', 'content' => 'Help me build a Python web scraper'],
         ['role' => 'assistant', 'content' => "I'll help you build a web scraper..."],
@@ -755,7 +757,7 @@ client = Anthropic::Client.new
 response = client.beta.messages.create(
   betas: ["compact-2026-01-12"],
   model: Anthropic::Model::CLAUDE_OPUS_5_5,
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages: [
     { role: "user", content: "Help me build a Python web scraper" },
     { role: "assistant", content: "I'll help you build a web scraper..." },
@@ -782,13 +784,21 @@ let edit = BetaCompact20260112Edit::new().instructions(
     "Focus on preserving code snippets, variable names, and technical decisions.",
 );
 let question = BetaMessageParam::user("Help me build a website");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
     .add_beta(AnthropicBeta::Compact2026_01_12)
     .context_management(BetaContextManagementConfig::new().add_edit(edit));
 let response = client.beta().messages().create(params).await?;
 ```
 
-On some models, a request with custom `instructions` summarizes from the visible conversation only, without earlier thinking blocks. Those models are Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5.
+With custom `instructions` (csharp, go: `Instructions`), the following models summarize from the visible conversation alone, so details found only in earlier thinking blocks don’t reach the summary:
+
+* Claude Fable 5.2 and Claude Fable 5.1
+* Claude Mythos 5.2 and Claude Mythos 5.1
+* Claude Opus 5.5
+* Claude Sonnet 5.5
+* Claude Haiku 5.5
+
+If the summary needs those details, keep the default prompt.
 
 ### Pausing after compaction
 
@@ -807,7 +817,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
   -d '{
     "model": "claude-opus-5-5",
-    "max_tokens": 4096,
+    "max_tokens": 16000,
     "messages": [
       {
         "role": "user",
@@ -831,7 +841,7 @@ curl https://api.anthropic.com/v1/messages \
 # needs more logic than a one-off CLI command. Single paused request:
 ant beta:messages create --beta compact-2026-01-12 <<'YAML'
 model: claude-opus-5-5
-max_tokens: 4096
+max_tokens: 16000
 messages:
   - role: user
     content: Help me build a website
@@ -848,7 +858,7 @@ messages = [{"role": "user", "content": "Help me build a website"}]
 response = client.beta.messages.create(
     betas=["compact-2026-01-12"],
     model="claude-opus-5-5",
-    max_tokens=4096,
+    max_tokens=16000,
     messages=messages,
     context_management={
         "edits": [{"type": "compact_20260112", "pause_after_compaction": True}]
@@ -864,7 +874,7 @@ if response.stop_reason == "compaction":
     response = client.beta.messages.create(
         betas=["compact-2026-01-12"],
         model="claude-opus-5-5",
-        max_tokens=4096,
+        max_tokens=16000,
         messages=messages,
         context_management={"edits": [{"type": "compact_20260112"}]},
     )
@@ -879,7 +889,7 @@ const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
 let response = await client.beta.messages.create({
   betas: ["compact-2026-01-12"],
   model: "claude-opus-5-5",
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages,
   context_management: {
     edits: [
@@ -903,7 +913,7 @@ if (response.stop_reason === "compaction") {
   response = await client.beta.messages.create({
     betas: ["compact-2026-01-12"],
     model: "claude-opus-5-5",
-    max_tokens: 4096,
+    max_tokens: 16000,
     messages,
     context_management: {
       edits: [{ type: "compact_20260112" }]
@@ -922,7 +932,7 @@ var messages = new List<BetaMessageParam>
 var parameters = new MessageCreateParams
 {
     Model = Model.ClaudeOpus5_5,
-    MaxTokens = 4096,
+    MaxTokens = 16000,
     Betas = ["compact-2026-01-12"],
     Messages = messages,
     ContextManagement = new BetaContextManagementConfig
@@ -946,7 +956,7 @@ if (response.StopReason == BetaStopReason.Compaction)
     parameters = new()
     {
         Model = Model.ClaudeOpus5_5,
-        MaxTokens = 4096,
+        MaxTokens = 16000,
         Betas = ["compact-2026-01-12"],
         Messages = messages,
         ContextManagement = new BetaContextManagementConfig
@@ -975,7 +985,7 @@ compactEdit := anthropic.BetaContextManagementConfigParam{
 
 response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
 	Model:             anthropic.ModelClaudeOpus5_5,
-	MaxTokens:         4096,
+	MaxTokens:         16000,
 	Messages:          messages,
 	ContextManagement: compactEdit,
 	Betas:             []anthropic.AnthropicBeta{"compact-2026-01-12"},
@@ -989,7 +999,7 @@ if response.StopReason == "compaction" {
 
 	response, err = client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
 		Model:     anthropic.ModelClaudeOpus5_5,
-		MaxTokens: 4096,
+		MaxTokens: 16000,
 		Messages:  messages,
 		ContextManagement: anthropic.BetaContextManagementConfigParam{
 			Edits: []anthropic.BetaContextManagementConfigEditUnionParam{
@@ -1017,7 +1027,7 @@ void main() {
 
     MessageCreateParams params = MessageCreateParams.builder()
         .model(Model.CLAUDE_OPUS_5_5)
-        .maxTokens(4096L)
+        .maxTokens(16000L)
         .addBeta("compact-2026-01-12")
         .addUserMessage("Help me build a website")
         .contextManagement(BetaContextManagementConfig.builder()
@@ -1036,7 +1046,7 @@ void main() {
         // by building a new request with the compacted context
         MessageCreateParams continueParams = MessageCreateParams.builder()
             .model(Model.CLAUDE_OPUS_5_5)
-            .maxTokens(4096L)
+            .maxTokens(16000L)
             .addBeta("compact-2026-01-12")
             .addUserMessage("Help me build a website")
             .addMessage(response)
@@ -1057,7 +1067,7 @@ $client = new Client();
 $messages = [['role' => 'user', 'content' => 'Help me build a website']];
 
 $response = $client->beta->messages->create(
-    maxTokens: 4096,
+    maxTokens: 16000,
     messages: $messages,
     model: Model::CLAUDE_OPUS_5_5,
     betas: ['compact-2026-01-12'],
@@ -1078,7 +1088,7 @@ if ($response->stopReason === 'compaction') {
     ];
 
     $response = $client->beta->messages->create(
-        maxTokens: 4096,
+        maxTokens: 16000,
         messages: $messages,
         model: Model::CLAUDE_OPUS_5_5,
         betas: ['compact-2026-01-12'],
@@ -1100,7 +1110,7 @@ messages = [{ role: "user", content: "Help me build a website" }]
 response = client.beta.messages.create(
   betas: ["compact-2026-01-12"],
   model: Anthropic::Model::CLAUDE_OPUS_5_5,
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages: messages,
   context_management: {
     edits: [
@@ -1118,7 +1128,7 @@ if response.stop_reason == :compaction
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
     model: Anthropic::Model::CLAUDE_OPUS_5_5,
-    max_tokens: 4096,
+    max_tokens: 16000,
     messages: messages,
     context_management: {
       edits: [{ type: "compact_20260112" }]
@@ -1134,7 +1144,7 @@ let client = anthropic::Client::from_env()?;
 
 let edit = BetaCompact20260112Edit::new().pause_after_compaction(true);
 let question = BetaMessageParam::user("Help me build a website");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
     .add_beta(AnthropicBeta::Compact2026_01_12)
     .context_management(BetaContextManagementConfig::new().add_edit(edit));
 let mut response = client.beta().messages().create(&params).await?;
@@ -1151,7 +1161,9 @@ if response.stop_reason == Some(BetaStopReason::Compaction) {
 }
 ```
 
-The API pauses even if no summary is generated. The `compaction` block’s `content` is then `null`, so keep the original messages when you continue. If safeguards block the summary, `content` is also `null` and the stop reason is `refusal` instead of `compaction`. [`stop_details`](handling-stop-reasons.md#refusal) gives the policy category, if there is one. Continue the same way in both cases: look for the `compaction` block instead of testing `stop_reason`, as the [example that preserves recent messages](compaction-threshold.md#examples) does.
+The API pauses even if it writes no summary. The `compaction` block’s `content` (csharp, go: `Content`) is then `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`), so keep the original messages when you continue.
+
+The same applies if safeguards block the summary. In that case, the [stop reason is `refusal`](handling-stop-reasons.md#refusal), and `stop_details` (java, php: `stopDetails`; csharp, go: `StopDetails`) gives the policy category, if there is one. This example tests only for the `compaction` stop reason, so it misses a refusal. To catch every pause, look for the `compaction` block, as the example in [Keeping recent turns](compaction-threshold.md#keeping-recent-turns) does.
 
 #### Enforcing a total token budget
 
@@ -1173,7 +1185,7 @@ n_compactions = 0
 response = client.beta.messages.create(
     betas=["compact-2026-01-12"],
     model="claude-opus-5-5",
-    max_tokens=4096,
+    max_tokens=16000,
     messages=messages,
     context_management={
         "edits": [
@@ -1212,7 +1224,7 @@ let compactionCount = 0;
 const response = await client.beta.messages.create({
   betas: ["compact-2026-01-12"],
   model: "claude-opus-5-5",
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages,
   context_management: {
     edits: [
@@ -1251,7 +1263,7 @@ var response = await client.Beta.Messages.Create(new()
 {
     Betas = ["compact-2026-01-12"],
     Model = Model.ClaudeOpus5_5,
-    MaxTokens = 4096,
+    MaxTokens = 16000,
     Messages = messages,
     ContextManagement = new BetaContextManagementConfig
     {
@@ -1294,7 +1306,7 @@ compactionCount := 0
 
 response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
 	Model:     anthropic.ModelClaudeOpus5_5,
-	MaxTokens: 4096,
+	MaxTokens: 16000,
 	Messages:  messages,
 	ContextManagement: anthropic.BetaContextManagementConfigParam{
 		Edits: []anthropic.BetaContextManagementConfigEditUnionParam{
@@ -1343,7 +1355,7 @@ void main() {
     MessageCreateParams params = MessageCreateParams.builder()
         .addBeta("compact-2026-01-12")
         .model(Model.CLAUDE_OPUS_5_5)
-        .maxTokens(4096L)
+        .maxTokens(16000L)
         .messages(messages)
         .contextManagement(BetaContextManagementConfig.builder()
             .addEdit(BetaCompact20260112Edit.builder()
@@ -1383,7 +1395,7 @@ $compactionCount = 0;
 $messages = [['role' => 'user', 'content' => 'Help me build a website']];
 
 $response = $client->beta->messages->create(
-    maxTokens: 4096,
+    maxTokens: 16000,
     messages: $messages,
     model: Model::CLAUDE_OPUS_5_5,
     betas: ['compact-2026-01-12'],
@@ -1422,7 +1434,7 @@ compaction_count = 0
 response = client.beta.messages.create(
   betas: ["compact-2026-01-12"],
   model: Anthropic::Model::CLAUDE_OPUS_5_5,
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages: messages,
   context_management: {
     edits: [
@@ -1460,7 +1472,7 @@ let edit = BetaCompact20260112Edit::new()
     .trigger(BetaInputTokensTrigger::new(TRIGGER_THRESHOLD))
     .pause_after_compaction(true);
 let question = BetaMessageParam::user("Help me build a website");
-let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
     .add_beta(AnthropicBeta::Compact2026_01_12)
     .context_management(BetaContextManagementConfig::new().add_edit(edit));
 let response = client.beta().messages().create(&params).await?;
@@ -1513,7 +1525,7 @@ messages = [{"role": "user", "content": "Help me build a website"}]
 response = client.beta.messages.create(
     betas=["compact-2026-01-12"],
     model="claude-opus-5-5",
-    max_tokens=4096,
+    max_tokens=16000,
     messages=messages,
     context_management={"edits": [{"type": "compact_20260112"}]},
 )
@@ -1526,7 +1538,7 @@ messages.append({"role": "user", "content": "Now add error handling"})
 response = client.beta.messages.create(
     betas=["compact-2026-01-12"],
     model="claude-opus-5-5",
-    max_tokens=4096,
+    max_tokens=16000,
     messages=messages,
     context_management={"edits": [{"type": "compact_20260112"}]},
 )
@@ -1543,7 +1555,7 @@ const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
 const response = await client.beta.messages.create({
   betas: ["compact-2026-01-12"],
   model: "claude-opus-5-5",
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages,
   context_management: {
     edits: [{ type: "compact_20260112" }]
@@ -1562,7 +1574,7 @@ messages.push({ role: "user", content: "Now add error handling" });
 const nextResponse = await client.beta.messages.create({
   betas: ["compact-2026-01-12"],
   model: "claude-opus-5-5",
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages,
   context_management: {
     edits: [{ type: "compact_20260112" }]
@@ -1582,7 +1594,7 @@ var response = await client.Beta.Messages.Create(new()
 {
     Betas = ["compact-2026-01-12"],
     Model = Model.ClaudeOpus5_5,
-    MaxTokens = 4096,
+    MaxTokens = 16000,
     Messages = messages,
     ContextManagement = new BetaContextManagementConfig
     {
@@ -1601,7 +1613,7 @@ var nextResponse = await client.Beta.Messages.Create(new()
 {
     Betas = ["compact-2026-01-12"],
     Model = Model.ClaudeOpus5_5,
-    MaxTokens = 4096,
+    MaxTokens = 16000,
     Messages = messages,
     ContextManagement = new BetaContextManagementConfig
     {
@@ -1627,7 +1639,7 @@ compactEdit := anthropic.BetaContextManagementConfigParam{
 
 response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
 	Model:             anthropic.ModelClaudeOpus5_5,
-	MaxTokens:         4096,
+	MaxTokens:         16000,
 	Messages:          messages,
 	ContextManagement: compactEdit,
 	Betas:             []anthropic.AnthropicBeta{"compact-2026-01-12"},
@@ -1642,7 +1654,7 @@ messages = append(messages, anthropic.NewBetaUserMessage(anthropic.NewBetaTextBl
 
 nextResponse, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
 	Model:             anthropic.ModelClaudeOpus5_5,
-	MaxTokens:         4096,
+	MaxTokens:         16000,
 	Messages:          messages,
 	ContextManagement: compactEdit,
 	Betas:             []anthropic.AnthropicBeta{"compact-2026-01-12"},
@@ -1667,7 +1679,7 @@ void main() {
         MessageCreateParams.builder()
             .addBeta("compact-2026-01-12")
             .model(Model.CLAUDE_OPUS_5_5)
-            .maxTokens(4096L)
+            .maxTokens(16000L)
             .addUserMessage("Help me build a web scraper")
             .contextManagement(BetaContextManagementConfig.builder()
                 .addEdit(BetaCompact20260112Edit.builder().build())
@@ -1680,7 +1692,7 @@ void main() {
         MessageCreateParams.builder()
             .addBeta("compact-2026-01-12")
             .model(Model.CLAUDE_OPUS_5_5)
-            .maxTokens(4096L)
+            .maxTokens(16000L)
             .addUserMessage("Help me build a web scraper")
             .addMessage(response)
             .addUserMessage("Now add error handling")
@@ -1701,7 +1713,7 @@ $messages = [
 ];
 
 $response = $client->beta->messages->create(
-    maxTokens: 4096,
+    maxTokens: 16000,
     messages: $messages,
     model: Model::CLAUDE_OPUS_5_5,
     betas: ['compact-2026-01-12'],
@@ -1715,7 +1727,7 @@ $messages[] = ['role' => 'assistant', 'content' => $response->content];
 $messages[] = ['role' => 'user', 'content' => 'Now add error handling'];
 
 $nextResponse = $client->beta->messages->create(
-    maxTokens: 4096,
+    maxTokens: 16000,
     messages: $messages,
     model: Model::CLAUDE_OPUS_5_5,
     betas: ['compact-2026-01-12'],
@@ -1737,7 +1749,7 @@ messages = [
 response = client.beta.messages.create(
   betas: ["compact-2026-01-12"],
   model: Anthropic::Model::CLAUDE_OPUS_5_5,
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages: messages,
   context_management: {
     edits: [{ type: "compact_20260112" }]
@@ -1751,7 +1763,7 @@ messages << { role: "user", content: "Now add error handling" }
 next_response = client.beta.messages.create(
   betas: ["compact-2026-01-12"],
   model: Anthropic::Model::CLAUDE_OPUS_5_5,
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages: messages,
   context_management: {
     edits: [{ type: "compact_20260112" }]
@@ -1766,7 +1778,7 @@ let client = anthropic::Client::from_env()?;
 
 let edit = BetaCompact20260112Edit::new();
 let question = BetaMessageParam::user("Help me build a website");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
     .add_beta(AnthropicBeta::Compact2026_01_12)
     .context_management(BetaContextManagementConfig::new().add_edit(edit));
 let response = client.beta().messages().create(&params).await?;
@@ -1802,7 +1814,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
   -d '{
     "model": "claude-opus-5-5",
-    "max_tokens": 4096,
+    "max_tokens": 16000,
     "stream": true,
     "messages": [
       {
@@ -1826,7 +1838,7 @@ ant beta:messages create \
   --beta compact-2026-01-12 \
   --format jsonl <<'YAML'
 model: claude-opus-5-5
-max_tokens: 4096
+max_tokens: 16000
 messages:
   - role: user
     content: Help me build a website
@@ -1843,7 +1855,7 @@ messages = [{"role": "user", "content": "Help me build a website"}]
 with client.beta.messages.stream(
     betas=["compact-2026-01-12"],
     model="claude-opus-5-5",
-    max_tokens=4096,
+    max_tokens=16000,
     messages=messages,
     context_management={"edits": [{"type": "compact_20260112"}]},
 ) as stream:
@@ -1879,7 +1891,7 @@ const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
 const stream = await client.beta.messages.stream({
   betas: ["compact-2026-01-12"],
   model: "claude-opus-5-5",
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages,
   context_management: {
     edits: [{ type: "compact_20260112" }]
@@ -1927,7 +1939,7 @@ var parameters = new MessageCreateParams
 {
     Betas = ["compact-2026-01-12"],
     Model = Model.ClaudeOpus5_5,
-    MaxTokens = 4096,
+    MaxTokens = 16000,
     Messages = messages,
     ContextManagement = new BetaContextManagementConfig
     {
@@ -1968,7 +1980,7 @@ messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.
 
 stream := client.Beta.Messages.NewStreaming(context.TODO(), anthropic.BetaMessageNewParams{
 	Model:     anthropic.ModelClaudeOpus5_5,
-	MaxTokens: 4096,
+	MaxTokens: 16000,
 	Messages:  messages,
 	ContextManagement: anthropic.BetaContextManagementConfigParam{
 		Edits: []anthropic.BetaContextManagementConfigEditUnionParam{
@@ -2012,7 +2024,7 @@ void main() {
 
     MessageCreateParams params = MessageCreateParams.builder()
         .model(Model.CLAUDE_OPUS_5_5)
-        .maxTokens(4096L)
+        .maxTokens(16000L)
         .addBeta("compact-2026-01-12")
         .addUserMessage("Help me build a website")
         .contextManagement(BetaContextManagementConfig.builder()
@@ -2059,7 +2071,7 @@ $client = new Client();
 $messages = [['role' => 'user', 'content' => 'Help me build a website']];
 
 $stream = $client->beta->messages->createStream(
-    maxTokens: 4096,
+    maxTokens: 16000,
     messages: $messages,
     model: Model::CLAUDE_OPUS_5_5,
     betas: ['compact-2026-01-12'],
@@ -2103,7 +2115,7 @@ messages = [{ role: "user", content: "Help me build a website" }]
 stream = client.beta.messages.stream(
   betas: ["compact-2026-01-12"],
   model: Anthropic::Model::CLAUDE_OPUS_5_5,
-  max_tokens: 4096,
+  max_tokens: 16000,
   messages: messages,
   context_management: {
     edits: [{ type: "compact_20260112" }]
@@ -2136,7 +2148,7 @@ let client = anthropic::Client::from_env()?;
 
 let edit = BetaCompact20260112Edit::new();
 let question = BetaMessageParam::user("Help me build a website");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
     .add_beta(AnthropicBeta::Compact2026_01_12)
     .context_management(BetaContextManagementConfig::new().add_edit(edit));
 
@@ -2211,7 +2223,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
   -d '{
     "model": "claude-opus-5-5",
-    "max_tokens": 4096,
+    "max_tokens": 16000,
     "system": [
       {
         "type": "text",
@@ -2240,7 +2252,7 @@ curl https://api.anthropic.com/v1/messages \
 ```bash CLI
 ant beta:messages create --beta compact-2026-01-12 <<'YAML'
 model: claude-opus-5-5
-max_tokens: 4096
+max_tokens: 16000
 system:
   - type: text
     text: You are a helpful coding assistant...
@@ -2261,7 +2273,7 @@ messages = [{"role": "user", "content": "Help me build a website"}]
 response = client.beta.messages.create(
     betas=["compact-2026-01-12"],
     model="claude-opus-5-5",
-    max_tokens=4096,
+    max_tokens=16000,
     system=[
         {
             "type": "text",
@@ -2285,7 +2297,7 @@ const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
 const response = await client.beta.messages.create({
   betas: ["compact-2026-01-12"],
   model: "claude-opus-5-5",
-  max_tokens: 4096,
+  max_tokens: 16000,
   system: [
     {
       type: "text",
@@ -2307,7 +2319,7 @@ var parameters = new MessageCreateParams
 {
     Betas = ["compact-2026-01-12"],
     Model = Model.ClaudeOpus5_5,
-    MaxTokens = 4096,
+    MaxTokens = 16000,
     System = new List<BetaTextBlockParam>
     {
         new()
@@ -2332,7 +2344,7 @@ client := anthropic.NewClient()
 
 response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
 	Model:     anthropic.ModelClaudeOpus5_5,
-	MaxTokens: 4096,
+	MaxTokens: 16000,
 	System: []anthropic.BetaTextBlockParam{
 		{
 			Text:         "You are a helpful coding assistant...",
@@ -2364,7 +2376,7 @@ void main() {
 
     MessageCreateParams params = MessageCreateParams.builder()
         .model(Model.CLAUDE_OPUS_5_5)
-        .maxTokens(4096L)
+        .maxTokens(16000L)
         .addBeta("compact-2026-01-12")
         .systemOfBetaTextBlockParams(List.of(
             BetaTextBlockParam.builder()
@@ -2387,7 +2399,7 @@ void main() {
 $client = new Client();
 
 $response = $client->beta->messages->create(
-    maxTokens: 4096,
+    maxTokens: 16000,
     messages: [['role' => 'user', 'content' => 'Help me build a website']],
     model: Model::CLAUDE_OPUS_5_5,
     betas: ['compact-2026-01-12'],
@@ -2416,7 +2428,7 @@ client = Anthropic::Client.new
 response = client.beta.messages.create(
   betas: ["compact-2026-01-12"],
   model: Anthropic::Model::CLAUDE_OPUS_5_5,
-  max_tokens: 4096,
+  max_tokens: 16000,
   system: [
     {
       type: "text",
@@ -2443,7 +2455,7 @@ let system = BetaTextBlockParam::new("You are a helpful coding assistant...")
 
 let edit = BetaCompact20260112Edit::new();
 let question = BetaMessageParam::user("Help me build a website");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
     .system([system])
     .add_beta(AnthropicBeta::Compact2026_01_12)
     .context_management(BetaContextManagementConfig::new().add_edit(edit));
@@ -2497,7 +2509,7 @@ A thread is append-only, so you can’t replace its earlier turns with a summary
 
 With async tools, a new thread from the summary can’t accept the later results of a tool call that’s still running. Before you follow these steps, see [When an async tool call is still running](compaction-threshold.md#when-an-async-tool-call-is-still-running).
 
-Follow these steps:
+To compact a thread, follow these steps:
 
 1. Send the edit and the beta headers `message-threads-2026-08-12` and `compact-2026-01-12` on every request of the thread, starting with the create request. They are fixed fields, so keep them the same, `trigger` included (see [What to send on each request](message-threads.md#what-to-send)). Below the trigger, the thread works as usual.
 2. Look for a `compaction` block in each response. When the input tokens reach the trigger, the API writes the summary and stops. The response contains a `compaction` block, and `stop_reason` is `"compaction"`. It might contain other blocks too, for example those of server tools. The API doesn’t store this response or the request’s messages, so a continue request from this response’s `id` returns a 404 error.
@@ -2510,7 +2522,7 @@ The following example shows the body of the create request in step 4:
 ```json
 {
   "model": "claude-opus-5-5",
-  "max_tokens": 1024,
+  "max_tokens": 16000,
   "cache_control": { "type": "ephemeral" },
   "system": "You are a support agent for Acme. Keep replies short.",
   "thread": { "type": "create" },
@@ -2531,9 +2543,9 @@ The following example shows the body of the create request in step 4:
 }
 ```
 
-You can also keep recent turns word for word: add them as messages after that `assistant` message, and end with a `user` message. On the models named in [What to send on each request](message-threads.md#what-to-send), leave the `thinking` and `redacted_thinking` blocks out of the turns that you add.
+That request starts the new thread from the summary alone. To also keep recent turns word for word, add them after the `assistant` message and end with a `user` message. On [models with preserved thinking](preserved-thinking/prefix-checks.md#outcomes), leave the `thinking` and `redacted_thinking` blocks out of the turns that you add.
 
-These limits apply:
+These limits apply to any thread that uses threshold compaction:
 
 * Put the block in an `assistant` message, with no messages before it, and don’t end the request with an `assistant` message that contains anything besides the block. Otherwise, the API might serve the request but not store it, and the next continue request returns a 404 error.
 * Don’t send the `task-budgets-2026-03-13` beta header for [task budgets](task-budgets.md) on a thread that uses this edit. With that header, the block might contain a value in `encrypted_content`, and the API serves but doesn’t store a create request with such a block. If you need task budgets, send the conversation without `thread`.
@@ -2776,6 +2788,10 @@ if let Some(context) = count.context_management {
 
 ## Examples
 
+You can continue from the summary alone or keep recent turns after it.
+
+### Continuing from the summary alone
+
 Here’s a complete example of a long-running conversation with compaction:
 
 This workflow needs more logic than a single shell command. Use the [Anthropic SDK](../cli-sdks-libraries/overview.md) to run it.
@@ -2793,7 +2809,8 @@ def chat(user_message: str) -> str:
     response = client.beta.messages.create(
         betas=["compact-2026-01-12"],
         model="claude-opus-5-5",
-        max_tokens=4096,
+        # Also caps the summary, so leave room for a long one
+        max_tokens=16000,
         messages=messages,
         context_management={
             "edits": [
@@ -2829,7 +2846,8 @@ async function chat(userMessage: string): Promise<string> {
   const response = await client.beta.messages.create({
     betas: ["compact-2026-01-12"],
     model: "claude-opus-5-5",
-    max_tokens: 4096,
+    // Also caps the summary, so leave room for a long one
+    max_tokens: 16000,
     messages,
     context_management: {
       edits: [
@@ -2872,7 +2890,8 @@ static async Task<string> Chat(AnthropicClient client, List<BetaMessageParam> me
     {
         Betas = ["compact-2026-01-12"],
         Model = Model.ClaudeOpus5_5,
-        MaxTokens = 4096,
+        // Also caps the summary, so leave room for a long one
+        MaxTokens = 16000,
         Messages = messages,
         ContextManagement = new BetaContextManagementConfig
         {
@@ -2918,8 +2937,9 @@ func chat(userMessage string) string {
 	messages = append(messages, anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(userMessage)))
 
 	response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
-		MaxTokens: 4096,
+		Model: anthropic.ModelClaudeOpus5_5,
+		// Also caps the summary, so leave room for a long one
+		MaxTokens: 16000,
 		Messages:  messages,
 		ContextManagement: anthropic.BetaContextManagementConfigParam{
 			Edits: []anthropic.BetaContextManagementConfigEditUnionParam{
@@ -2971,7 +2991,8 @@ String chat(String userMessage) {
     MessageCreateParams params = MessageCreateParams.builder()
         .addBeta("compact-2026-01-12")
         .model(Model.CLAUDE_OPUS_5_5)
-        .maxTokens(4096L)
+        // Also caps the summary, so leave room for a long one
+        .maxTokens(16000L)
         .messages(messages)
         .contextManagement(BetaContextManagementConfig.builder()
             .addEdit(BetaCompact20260112Edit.builder()
@@ -3004,7 +3025,8 @@ function chat($client, &$messages, $userMessage)
     $messages[] = ['role' => 'user', 'content' => $userMessage];
 
     $response = $client->beta->messages->create(
-        maxTokens: 4096,
+        // Also caps the summary, so leave room for a long one
+        maxTokens: 16000,
         messages: $messages,
         model: Model::CLAUDE_OPUS_5_5,
         betas: ['compact-2026-01-12'],
@@ -3043,7 +3065,8 @@ def chat(client, messages, user_message)
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
     model: Anthropic::Model::CLAUDE_OPUS_5_5,
-    max_tokens: 4096,
+    # Also caps the summary, so leave room for a long one
+    max_tokens: 16000,
     messages: messages,
     context_management: {
       edits: [
@@ -3076,7 +3099,8 @@ async fn chat(
     messages.push(BetaMessageParam::user(user_message));
 
     let edit = BetaCompact20260112Edit::new().trigger(BetaInputTokensTrigger::new(100_000));
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 4096)
+    // max_tokens also caps the summary, so leave room for a long one
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 16_000)
         .add_beta(AnthropicBeta::Compact2026_01_12)
         .context_management(BetaContextManagementConfig::new().add_edit(edit));
     let response = client.beta().messages().create(params).await?;
@@ -3099,19 +3123,13 @@ for prompt in [
 // Continue calling chat() for as long as the conversation needs
 ```
 
-When you reinsert an earlier assistant turn after the compaction block, that turn’s thinking blocks fail the [prefix check](thinking.md#preserved-in-conversation) on some models. Those models are Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5. The blocks fail because they were produced when the full history was present.
+### Keeping recent turns
 
-To avoid the failure, do one of the following:
-
-* **Strip the blocks:** Remove the `thinking` and `redacted_thinking` blocks from the turns you reinsert. The preserved text and tool blocks can stay as they are.
-* **Have the API drop the blocks:** Send `thinking.block_binding.prefix_mismatch_behavior: "drop_block"`. This needs the `thinking-binding-controls-2026-08-01` beta header (see [Beta headers](../api/beta-headers.md)).
-* **Don’t reinsert earlier turns:** Let the API summarize everything.
-
-On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those two models, strip the blocks.
+To keep recent turns word for word, [pause after compaction](compaction-threshold.md#pausing-after-compaction) and reinsert them after the `compaction` block.
 
 With async tools, the next example needs two more checks at each compaction: see [When you keep only the last messages](compaction-threshold.md#when-you-keep-only-the-last-messages).
 
-Here’s an example that uses `pause_after_compaction` to preserve the prior exchange and the current user message (three messages total) instead of summarizing them. It keeps their text and tool blocks unchanged, removes the `thinking` and `redacted_thinking` blocks from the preserved assistant turn, and drops that turn if nothing else is left:
+This example keeps the last three messages: the previous exchange and the current user message. It leaves their text and tool blocks unchanged. It removes the assistant turn’s `thinking` and `redacted_thinking` blocks and drops that turn if nothing is left:
 
 This workflow needs more logic than a single shell command. Use the [Anthropic SDK](../cli-sdks-libraries/overview.md) to run it.
 
@@ -3130,7 +3148,8 @@ def chat(user_message: str) -> str:
     response = client.beta.messages.create(
         betas=["compact-2026-01-12"],
         model="claude-opus-5-5",
-        max_tokens=4096,
+        # Also caps the summary, so leave room for a long one
+        max_tokens=16000,
         messages=messages,
         context_management={
             "edits": [
@@ -3186,7 +3205,7 @@ def chat(user_message: str) -> str:
         response = client.beta.messages.create(
             betas=["compact-2026-01-12"],
             model="claude-opus-5-5",
-            max_tokens=4096,
+            max_tokens=16000,
             messages=messages,
             context_management={"edits": [{"type": "compact_20260112"}]},
         )
@@ -3215,7 +3234,8 @@ async function chat(userMessage: string): Promise<string> {
   let response = await client.beta.messages.create({
     betas: ["compact-2026-01-12"],
     model: "claude-opus-5-5",
-    max_tokens: 4096,
+    // Also caps the summary, so leave room for a long one
+    max_tokens: 16000,
     messages,
     context_management: {
       edits: [
@@ -3266,7 +3286,7 @@ async function chat(userMessage: string): Promise<string> {
     response = await client.beta.messages.create({
       betas: ["compact-2026-01-12"],
       model: "claude-opus-5-5",
-      max_tokens: 4096,
+      max_tokens: 16000,
       messages,
       context_management: {
         edits: [{ type: "compact_20260112" }]
@@ -3305,7 +3325,8 @@ async Task<string> Chat(string userMessage)
     {
         Betas = ["compact-2026-01-12"],
         Model = Model.ClaudeOpus5_5,
-        MaxTokens = 4096,
+        // Also caps the summary, so leave room for a long one
+        MaxTokens = 16000,
         Messages = messages,
         ContextManagement = new BetaContextManagementConfig
         {
@@ -3364,7 +3385,7 @@ async Task<string> Chat(string userMessage)
         {
             Betas = ["compact-2026-01-12"],
             Model = Model.ClaudeOpus5_5,
-            MaxTokens = 4096,
+            MaxTokens = 16000,
             Messages = messages,
             ContextManagement = new BetaContextManagementConfig
             {
@@ -3416,8 +3437,9 @@ func chat(userMessage string) string {
 	}
 
 	response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-		Model:             anthropic.ModelClaudeOpus5_5,
-		MaxTokens:         4096,
+		Model: anthropic.ModelClaudeOpus5_5,
+		// Also caps the summary, so leave room for a long one
+		MaxTokens:         16000,
 		Messages:          messages,
 		ContextManagement: compactEdit,
 		Betas:             []anthropic.AnthropicBeta{"compact-2026-01-12"},
@@ -3468,7 +3490,7 @@ func chat(userMessage string) string {
 		// Continue the request, with the full history if there is no summary
 		response, err = client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
 			Model:     anthropic.ModelClaudeOpus5_5,
-			MaxTokens: 4096,
+			MaxTokens: 16000,
 			Messages:  messages,
 			ContextManagement: anthropic.BetaContextManagementConfigParam{
 				Edits: []anthropic.BetaContextManagementConfigEditUnionParam{
@@ -3513,7 +3535,8 @@ String chat(String userMessage) {
     MessageCreateParams params = MessageCreateParams.builder()
         .addBeta("compact-2026-01-12")
         .model(Model.CLAUDE_OPUS_5_5)
-        .maxTokens(4096L)
+        // Also caps the summary, so leave room for a long one
+        .maxTokens(16000L)
         .messages(messages)
         .contextManagement(BetaContextManagementConfig.builder()
             .addEdit(BetaCompact20260112Edit.builder()
@@ -3566,7 +3589,7 @@ String chat(String userMessage) {
         MessageCreateParams continueParams = MessageCreateParams.builder()
             .addBeta("compact-2026-01-12")
             .model(Model.CLAUDE_OPUS_5_5)
-            .maxTokens(4096L)
+            .maxTokens(16000L)
             .messages(messages)
             .contextManagement(BetaContextManagementConfig.builder()
                 .addEdit(BetaCompact20260112Edit.builder().build())
@@ -3602,7 +3625,8 @@ function chat($client, &$messages, $userMessage)
     $messages[] = ['role' => 'user', 'content' => $userMessage];
 
     $response = $client->beta->messages->create(
-        maxTokens: 4096,
+        // Also caps the summary, so leave room for a long one
+        maxTokens: 16000,
         messages: $messages,
         model: Model::CLAUDE_OPUS_5_5,
         betas: ['compact-2026-01-12'],
@@ -3652,7 +3676,7 @@ function chat($client, &$messages, $userMessage)
     if ($compactionBlock !== null) {
         // Continue the request, with the full history if there is no summary
         $response = $client->beta->messages->create(
-            maxTokens: 4096,
+            maxTokens: 16000,
             messages: $messages,
             model: Model::CLAUDE_OPUS_5_5,
             betas: ['compact-2026-01-12'],
@@ -3687,7 +3711,8 @@ def chat(client, messages, user_message)
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
     model: Anthropic::Model::CLAUDE_OPUS_5_5,
-    max_tokens: 4096,
+    # Also caps the summary, so leave room for a long one
+    max_tokens: 16000,
     messages: messages,
     context_management: {
       edits: [
@@ -3727,7 +3752,7 @@ def chat(client, messages, user_message)
     response = client.beta.messages.create(
       betas: ["compact-2026-01-12"],
       model: Anthropic::Model::CLAUDE_OPUS_5_5,
-      max_tokens: 4096,
+      max_tokens: 16000,
       messages: messages,
       context_management: {
         edits: [{ type: "compact_20260112" }]
@@ -3758,7 +3783,8 @@ async fn chat(
     let edit = BetaCompact20260112Edit::new()
         .trigger(BetaInputTokensTrigger::new(100_000))
         .pause_after_compaction(true);
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 4096)
+    // max_tokens also caps the summary, so leave room for a long one
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 16_000)
         .add_beta(AnthropicBeta::Compact2026_01_12)
         .context_management(BetaContextManagementConfig::new().add_edit(edit));
     let mut response = client.beta().messages().create(&params).await?;
@@ -3824,6 +3850,10 @@ for prompt in [
 // Continue calling chat() for as long as the conversation needs
 ```
 
+The example removes the thinking blocks because Claude produced them with the full history present. On [models with preserved thinking](preserved-thinking/prefix-checks.md#outcomes), those blocks fail the [prefix check](preserved-thinking/prefix-checks.md#prefix-check) once a summary replaces that history. A failed check can cause a 400 error.
+
+To have the API drop the blocks instead, set `prefix_mismatch_behavior` (java, php: `prefixMismatchBehavior`; csharp, go: `PrefixMismatchBehavior`) to `"drop_block"` in your [thinking block binding settings](preserved-thinking/prefix-checks.md#preserved-thinking-controls) and send the `thinking-binding-controls-2026-08-01` [beta header](../api/beta-headers.md). On Claude Sonnet 5.5 and Claude Haiku 5.5, this works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, remove the blocks yourself.
+
 ## Current limitations
 
 * **Same model for summarization:** The model specified in your request is used for summarization. There is no option to use a different (for example, cheaper) model for the summary.
@@ -3856,31 +3886,53 @@ Threshold compaction is in beta on select models and eligible for zero data rete
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+* **[Messages API](working-with-messages.md)**: Opt in with a `compact_20260112` edit in `context_management.edits`. Compaction starts when input tokens reach the trigger, 150,000 by default and at least 50,000.
+* **[Managed Agents](../managed-agents/overview.md)**: Always on. It compacts the session’s conversation history to fit the context window, and each compaction emits an `agent.thread_context_compacted` event.
 
-* Availability: Available
-* Usage: Opt in with a `compact_20260112` edit in `context_management.edits`. Compaction starts when input tokens reach the trigger, 150,000 by default and at least 50,000.
+#### Claude API
 
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Claude Platform on AWS](claude-platform-on-aws.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md) | [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md) |
-| Beta | [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Amazon Bedrock](claude-in-amazon-bedrock.md) | [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md) |
+| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
+| [Managed Agents](../managed-agents/overview.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, [Claude Haiku 4.5](../models/haiku-4-5/overview.md) |
 
-#### [Managed Agents](../managed-agents/overview.md)
+#### [Amazon Bedrock](claude-in-amazon-bedrock.md)
 
-* Availability: Always on
-* Usage: It compacts the session’s conversation history to fit the context window, and each compaction emits an `agent.thread_context_compacted` event.
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Haiku 4.5](../models/haiku-4-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Claude Platform on AWS](claude-platform-on-aws.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Haiku 4.5](../models/haiku-4-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Haiku 4.5](../models/haiku-4-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+
+#### [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+#### [Claude Platform on AWS](claude-platform-on-aws.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Managed Agents](../managed-agents/overview.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+
+#### [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Managed Agents](../managed-agents/overview.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+
+#### [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+#### [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 
 ### Required beta headers
 
@@ -3898,7 +3950,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements)) | Not eligible |
+| Status | Eligible (restrictions apply to [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements)) | Not eligible |
 | Details | Server-side compaction results are returned and round-tripped statelessly through the API response. | — |
 
 Applicable endpoints:

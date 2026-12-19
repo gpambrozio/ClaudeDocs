@@ -139,6 +139,8 @@ Create Skill
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -418,6 +420,8 @@ List Skills
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -670,6 +674,8 @@ Get Skill
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -914,6 +920,8 @@ Delete Skill
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -1231,6 +1239,8 @@ Create Skill Version
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1478,6 +1488,8 @@ List Skill Versions
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1705,6 +1717,8 @@ Download a skill version's content as a zip archive.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1859,6 +1873,8 @@ Get Skill Version
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -2079,6 +2095,8 @@ Delete Skill Version
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 

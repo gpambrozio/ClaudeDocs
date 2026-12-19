@@ -177,6 +177,8 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md#create-a-p
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -698,6 +700,8 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md) for how t
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1171,6 +1175,8 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md) for how t
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -1695,6 +1701,8 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md#update-a-p
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -2172,6 +2180,8 @@ Stop sending the profile's ID first. See the [User profiles guide](../../../mana
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -2341,6 +2351,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -3460,6 +3472,8 @@ See [Send an end customer a link to the Verification Portal](../../../manage-cla
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -3654,6 +3668,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -3870,6 +3886,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -4085,6 +4103,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -4252,6 +4272,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -4823,6 +4845,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 

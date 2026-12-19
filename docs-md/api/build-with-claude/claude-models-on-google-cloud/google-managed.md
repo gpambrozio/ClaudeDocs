@@ -13,9 +13,15 @@ description: Set up Claude Models on Google Cloud (Google managed), which Google
 To use Claude Models on Google Cloud (Google managed), you need:
 
 1. A Google Cloud project that can use Agent Platform. For setup steps, see Google Cloud’s [Anthropic Claude models on Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude) page.
+
 2. The [gcloud CLI](https://cloud.google.com/sdk/docs/install) installed, for local development.
-3. For the identity making the calls, an IAM role that includes the `aiplatform.endpoints.predict` permission, such as Agent Platform User (`roles/aiplatform.user`). For details, see Google Cloud’s [Agent Platform partner models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models) page.
-4. Google Cloud credentials for that identity. To authenticate the SDK with Google Cloud, you might need to run `gcloud auth application-default login`. A cURL request to Claude Models on Google Cloud (Google managed) can get its token from `gcloud auth print-access-token`. That command uses the gcloud CLI’s own login, not Application Default Credentials, so run `gcloud auth login` or `gcloud init` before you use it.
+
+3. For the identity making the calls, an IAM role that includes the `aiplatform.endpoints.predict` permission, such as Agent Platform User (`roles/aiplatform.user`). For details, see [Enable partner models](https://docs.cloud.google.com/gemini/platform/models/partner-models/enable-partner-models) in Google Cloud’s documentation.
+
+4. Google Cloud credentials for that identity:
+
+   * **SDK:** The client uses Application Default Credentials. To set them up, you might need to run `gcloud auth application-default login`.
+   * **cURL:** You can get a token from `gcloud auth print-access-token`. That command uses the gcloud CLI’s own login, so run `gcloud auth login` or `gcloud init` first.
 
 ### Install an SDK
 
@@ -51,8 +57,8 @@ go get github.com/anthropics/anthropic-sdk-go/v2/vertex
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.24.0")
-implementation("com.anthropic:anthropic-java-vertex:3.24.0")
+implementation("com.anthropic:anthropic-java:3.25.0")
+implementation("com.anthropic:anthropic-java-vertex:3.25.0")
 ```
 
 **Maven**
@@ -61,12 +67,12 @@ implementation("com.anthropic:anthropic-java-vertex:3.24.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.24.0</version>
+    <version>3.25.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-vertex</artifactId>
-    <version>3.24.0</version>
+    <version>3.25.0</version>
 </dependency>
 ```
 
@@ -103,9 +109,7 @@ A request is nearly identical to a [Messages API](../../api/messages/create.md) 
 
 The SDK handles both differences for you. It moves your `model` value into the URL and sets `anthropic_version` to the API version that it uses with the Claude API. For the model IDs to pass, see [API model IDs](google-managed.md#api-model-ids).
 
-In the following examples, the SDK client authenticates with Application Default Credentials. To set up Application Default Credentials, see [Before making API calls](google-managed.md#before-making-api-calls).
-
-The following examples use the global endpoint. For the other endpoint types, see [Global, multi-region, and regional endpoints](google-managed.md#global-multi-region-and-regional-endpoints).
+The following examples use the [global endpoint](google-managed.md#global-multi-region-and-regional-endpoints), and the SDK client authenticates with [Application Default Credentials](google-managed.md#before-making-api-calls):
 
 ```bash cURL
 curl https://aiplatform.googleapis.com/v1/projects/MY_PROJECT_ID/locations/global/publishers/anthropic/models/claude-opus-5-5:rawPredict \
@@ -114,7 +118,7 @@ curl https://aiplatform.googleapis.com/v1/projects/MY_PROJECT_ID/locations/globa
   -d '{
     "anthropic_version": "2026-10-21",
     "messages": [{"role": "user", "content": "Hey Claude!"}],
-    "max_tokens": 100
+    "max_tokens": 1024
   }'
 ```
 
@@ -130,7 +134,7 @@ client = AnthropicVertex(project_id=project_id, region=region)
 
 message = client.messages.create(
     model="claude-opus-5-5",
-    max_tokens=100,
+    max_tokens=1024,
     messages=[
         {
             "role": "user",
@@ -155,7 +159,7 @@ const client = new AnthropicVertex({
 
 const result = await client.messages.create({
   model: "claude-opus-5-5",
-  max_tokens: 100,
+  max_tokens: 1024,
   messages: [
     {
       role: "user",
@@ -178,7 +182,7 @@ var client = new AnthropicVertexClient(new AnthropicVertexCredentials(region, pr
 var parameters = new MessageCreateParams
 {
     Model = Model.ClaudeOpus5_5,
-    MaxTokens = 100,
+    MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hey Claude!" }]
 };
 
@@ -203,7 +207,7 @@ func main() {
 
 	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
 		Model:     anthropic.ModelClaudeOpus5_5,
-		MaxTokens: 100,
+		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("Hey Claude!")),
 		},
@@ -240,7 +244,7 @@ void main() throws Exception {
         .create(
             MessageCreateParams.builder()
                 .model(Model.CLAUDE_OPUS_5_5)
-                .maxTokens(100)
+                .maxTokens(1024)
                 .addUserMessage("Hey Claude!")
                 .build()
         );
@@ -260,7 +264,7 @@ $client = Client::fromEnvironment(
 );
 
 $message = $client->messages->create(
-    maxTokens: 100,
+    maxTokens: 1024,
     messages: [
         ['role' => 'user', 'content' => 'Hey Claude!']
     ],
@@ -284,7 +288,7 @@ client = Anthropic::VertexClient.new(
 
 message = client.messages.create(
   model: Anthropic::Model::CLAUDE_OPUS_5_5,
-  max_tokens: 100,
+  max_tokens: 1024,
   messages: [{ role: "user", content: "Hey Claude!" }]
 )
 
@@ -303,7 +307,11 @@ let client = vertex::ClientBuilder::from_env()
     .build()?;
 
 let question = MessageParam::user("Hey Claude!");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 100);
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_5)
+    .max_tokens(1024)
+    .messages([question])
+    .build();
 let message = client.messages().create(params).await?;
 println!("{message:#?}");
 ```
@@ -361,11 +369,11 @@ The endpoint types differ in where they send requests:
 * **Multi-region:** Requests go to any region in the United States (`"us"`) or the European Union (`"eu"`). Use it when you need data residency within a broad geography and higher availability than a single region.
 * **Regional:** Requests go only to the region you name, such as `"us-east5"` or `"europe-west1"`. Use it when you need single-region data residency or must meet strict compliance mandates.
 
-Multi-region and regional endpoints cost 10 percent more than global endpoints. All three endpoint types take pay-as-you-go traffic, and provisioned throughput needs a regional endpoint.
-
 Regional endpoints serve Claude Sonnet 4.6 and earlier models only. For newer models, use a global or multi-region endpoint.
 
-The premium for multi-region and regional endpoints applies only to Claude 4.5 and later models (see [Cloud platform pricing](../../about-claude/pricing.md#cloud-platform-pricing)). For regional endpoints, the premium reflects infrastructure costs for dedicated regional capacity.
+On Claude 4.5 and later models, multi-region and regional endpoints [cost 10 percent more](../../about-claude/pricing.md#cloud-platform-pricing) than global endpoints. For regional endpoints, the premium reflects infrastructure costs for dedicated regional capacity.
+
+All three endpoint types take pay-as-you-go traffic. To see which ones offer provisioned throughput for a model, open its page from [Anthropic’s Claude on Google Cloud models](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude).
 
 The following examples use the `us` multi-region endpoint. The highlighted lines set the region. For a full request on the global endpoint, see [Making requests](google-managed.md#accessing-vertex-ai).
 
@@ -377,7 +385,7 @@ curl https://aiplatform.us.rep.googleapis.com/v1/projects/MY_PROJECT_ID/location
   -d '{
     "anthropic_version": "2026-10-21",
     "messages": [{"role": "user", "content": "Hey Claude!"}],
-    "max_tokens": 100
+    "max_tokens": 1024
   }'
 ```
 
@@ -519,25 +527,7 @@ Instead of server-side fallback, use the [client-side fallback pattern](../refus
 
 ### Context window
 
-Claude Models on Google Cloud (Google managed) offers a [1M-token context window](../context-windows.md) for these models:
-
-* Claude Fable 5.2
-* Claude Mythos 5.2
-* Claude Fable 5.1
-* Claude Mythos 5.1
-* Claude Fable 5
-* Claude Mythos 5
-* Claude Opus 5.5
-* Claude Opus 5
-* Claude Opus 4.8
-* Claude Opus 4.7
-* Claude Opus 4.6
-* Claude Sonnet 5.5
-* Claude Sonnet 5
-* Claude Sonnet 4.6
-* Claude Haiku 5.5
-
-Other Claude models have a 200k-token context window.
+On Claude Models on Google Cloud (Google managed), Claude 4.6 and later models and Claude Mythos Preview have a [1M-token context window](../context-windows.md). Other Claude models have a 200k-token context window.
 
 Agent Platform limits request payloads to 30 MB. When you send large documents or many images, you might reach this limit before the token limit.
 
@@ -673,7 +663,7 @@ curl https://aiplatform.googleapis.com/v1/projects/MY_PROJECT_ID/locations/globa
   -d '{
     "anthropic_version": "2026-10-21",
     "messages": [{"role": "user", "content": "Hey Claude!"}],
-    "max_tokens": 100
+    "max_tokens": 1024
   }'
 ```
 

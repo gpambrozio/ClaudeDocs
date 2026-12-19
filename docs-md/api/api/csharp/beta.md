@@ -807,6 +807,8 @@ The Models API response can be used to determine which models are available for 
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1297,6 +1299,8 @@ The Models API response can be used to determine information about a specific mo
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -2793,19 +2797,25 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlockParam>`
+              - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlockParam`
 
-                - `required string Text`
+                - `class BetaMcpToolResultImageBlockParam`
 
-                  minLength: 1
+                  An image from an MCP tool's result, sent back from an earlier response.
 
-                - `BetaCacheControlEphemeral? CacheControl`
+                  - `JsonElement Type = "image"`
 
-                  Create a cache control breakpoint at this content block.
+                  - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                  - `BetaImageTransformationsParam? Transformations`
+
+                    Configures the transformations the server applies to this image before the model observes it.
 
             - `bool IsError`
 
@@ -2863,7 +2873,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
                 - `JsonElement Type = "tool_addition"`
@@ -2907,7 +2917,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
                     A tool defined by value: `definition` is a `tools` entry (any kind
                     `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                    also requires the `mcp-client-2026-09-15` beta.
+                    also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                     - `JsonElement Type = "tool_definition"`
 
@@ -4983,7 +4993,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -5106,7 +5116,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -5635,6 +5645,8 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -6419,17 +6431,37 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
         - `string`
 
-        - `IReadOnlyList<BetaTextBlock>`
+        - `IReadOnlyList<BetaMcpToolResultContent>`
 
-          - `JsonElement Type = "text"`
+          - `class BetaTextBlock`
 
-          - `required IReadOnlyList<BetaTextCitation>? Citations`
+          - `class BetaMcpToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `JsonElement Type = "image"`
 
-          - `required string Text`
+            - `required BetaMcpToolResultImageBlockSource Source`
+
+              The image's media type and base64 data.
+
+              - `class BetaBase64ImageSource`
+
+                - `JsonElement Type = "base64"`
+
+                - `required string Data`
+
+                  format: byte
+
+                - `required MediaType MediaType`
+
+                  - `ImageJpeg("image/jpeg")`
+
+                  - `ImagePng("image/png")`
+
+                  - `ImageGif("image/gif")`
+
+                  - `ImageWebP("image/webp")`
 
       - `required bool IsError`
 
@@ -9879,6 +9911,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
 
+- `AnthropicSchemaCompilationRateLimitExceededException` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
 - `AnthropicCmekKeyUnreachableException` (HTTP status 503, error code `cmek_key_unreachable`)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -11139,19 +11175,25 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlockParam>`
+              - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlockParam`
 
-                - `required string Text`
+                - `class BetaMcpToolResultImageBlockParam`
 
-                  minLength: 1
+                  An image from an MCP tool's result, sent back from an earlier response.
 
-                - `BetaCacheControlEphemeral? CacheControl`
+                  - `JsonElement Type = "image"`
 
-                  Create a cache control breakpoint at this content block.
+                  - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                  - `BetaImageTransformationsParam? Transformations`
+
+                    Configures the transformations the server applies to this image before the model observes it.
 
             - `bool IsError`
 
@@ -11209,7 +11251,7 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
                 - `JsonElement Type = "tool_addition"`
@@ -11253,7 +11295,7 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
 
                     A tool defined by value: `definition` is a `tools` entry (any kind
                     `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                    also requires the `mcp-client-2026-09-15` beta.
+                    also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                     - `JsonElement Type = "tool_definition"`
 
@@ -13329,7 +13371,7 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -13452,7 +13494,7 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -13852,6 +13894,8 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -15194,19 +15238,25 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
                   - `string`
 
-                  - `IReadOnlyList<BetaTextBlockParam>`
+                  - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                    - `JsonElement Type = "text"`
+                    - `class BetaTextBlockParam`
 
-                    - `required string Text`
+                    - `class BetaMcpToolResultImageBlockParam`
 
-                      minLength: 1
+                      An image from an MCP tool's result, sent back from an earlier response.
 
-                    - `BetaCacheControlEphemeral? CacheControl`
+                      - `JsonElement Type = "image"`
 
-                      Create a cache control breakpoint at this content block.
+                      - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                    - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                        The image's media type and base64 data.
+
+                        - `class BetaBase64ImageSource`
+
+                      - `BetaImageTransformationsParam? Transformations`
+
+                        Configures the transformations the server applies to this image before the model observes it.
 
                 - `bool IsError`
 
@@ -15264,7 +15314,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
                     instead be a reference to a tool defined earlier in `messages`, or a
                     `tool_definition` object that carries an inline tool definition in
                     `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                    definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                    definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                     offered to the model from this point in the conversation onward.
 
                     - `JsonElement Type = "tool_addition"`
@@ -15308,7 +15358,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
                         A tool defined by value: `definition` is a `tools` entry (any kind
                         `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                        also requires the `mcp-client-2026-09-15` beta.
+                        also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                         - `JsonElement Type = "tool_definition"`
 
@@ -17384,7 +17434,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -17507,7 +17557,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -18407,6 +18457,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -18876,6 +18928,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -19170,6 +19224,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -19463,6 +19519,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -19747,6 +19805,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -19939,6 +19999,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -20733,17 +20795,37 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlock>`
+              - `IReadOnlyList<BetaMcpToolResultContent>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlock`
 
-                - `required IReadOnlyList<BetaTextCitation>? Citations`
+                - `class BetaMcpToolResultImageBlock`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `JsonElement Type = "image"`
 
-                - `required string Text`
+                  - `required BetaMcpToolResultImageBlockSource Source`
+
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                      - `JsonElement Type = "base64"`
+
+                      - `required string Data`
+
+                        format: byte
+
+                      - `required MediaType MediaType`
+
+                        - `ImageJpeg("image/jpeg")`
+
+                        - `ImagePng("image/png")`
+
+                        - `ImageGif("image/gif")`
+
+                        - `ImageWebP("image/webp")`
 
             - `required bool IsError`
 
@@ -24834,6 +24916,8 @@ Create Agent
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -25875,6 +25959,8 @@ List Agents
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -26896,6 +26982,8 @@ Get Agent
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -28762,6 +28850,8 @@ Update Agent
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -29770,6 +29860,8 @@ Archive Agent
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -30791,6 +30883,8 @@ List Agent Versions
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -31920,6 +32014,8 @@ Create a new environment with the specified configuration.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -32262,6 +32358,8 @@ List environments with pagination support.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -32594,6 +32692,8 @@ Retrieve a specific environment by ID.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -33035,6 +33135,8 @@ Update an existing environment's configuration.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -33373,6 +33475,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -33559,6 +33663,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -33892,6 +33998,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -34172,6 +34280,8 @@ Long poll for work items in the queue.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -34423,6 +34533,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -34684,6 +34796,8 @@ Record a heartbeat for a work item to maintain the lease.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -34888,6 +35002,8 @@ Stop a work item, initiating graceful or forced shutdown.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -35167,6 +35283,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -35425,6 +35543,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -35697,6 +35817,8 @@ Get statistics about the work queue for an environment.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -37086,6 +37208,8 @@ Create Session
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -38622,6 +38746,8 @@ List Sessions
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -40078,6 +40204,8 @@ Get Session
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -41550,6 +41678,8 @@ Update Session
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -42999,6 +43129,8 @@ Delete Session
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -43162,6 +43294,8 @@ Archive Session
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -44739,6 +44873,8 @@ List Events
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -48463,6 +48599,8 @@ Send Events
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -49090,6 +49228,8 @@ Stream Events
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -52505,6 +52645,8 @@ Add Session Resource
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -52702,6 +52844,8 @@ List Session Resources
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -52990,6 +53134,8 @@ Get Session Resource
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -53274,6 +53420,8 @@ Update Session Resource
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -53553,6 +53701,8 @@ Delete Session Resource
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -53748,6 +53898,8 @@ List Session Threads
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -54827,6 +54979,8 @@ Get Session Thread
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -55901,6 +56055,8 @@ Archive Session Thread
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -56984,6 +57140,8 @@ List Session Thread Events
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -60359,6 +60517,8 @@ Stream Session Thread Events
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -64140,6 +64300,8 @@ Create Deployment
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -64930,6 +65092,8 @@ List Deployments
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -65679,6 +65843,8 @@ Get Deployment
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -66801,6 +66967,8 @@ Update Deployment
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -67543,6 +67711,8 @@ Archive Deployment
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -68287,6 +68457,8 @@ Run Deployment Now
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -68682,6 +68854,8 @@ Pause Deployment
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -69425,6 +69599,8 @@ Unpause Deployment
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -70213,6 +70389,8 @@ List Deployment Runs
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -70615,6 +70793,8 @@ Get Deployment Run
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -71020,6 +71200,8 @@ Create a Vault
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -71231,6 +71413,8 @@ List Vaults
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -71438,6 +71622,8 @@ Retrieve a Vault
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -71650,6 +71836,8 @@ Update a Vault
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -71851,6 +72039,8 @@ Delete a Vault
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -72018,6 +72208,8 @@ Archive a Vault
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -72398,6 +72590,8 @@ Create a Credential
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -72744,6 +72938,8 @@ List Credentials
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -73078,6 +73274,8 @@ Retrieve a Credential
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -73551,6 +73749,8 @@ Update a Credential
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -73883,6 +74083,8 @@ Delete a Credential
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -74058,6 +74260,8 @@ Archive a Credential
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -74391,6 +74595,8 @@ Validate an MCP OAuth Credential
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -74679,6 +74885,8 @@ Create a Memory Store
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -74915,6 +75123,8 @@ List Memory Stores
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -75133,6 +75343,8 @@ Retrieve a Memory Store
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -75370,6 +75582,8 @@ Update a Memory Store
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -75586,6 +75800,8 @@ Delete a Memory Store
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -75755,6 +75971,8 @@ Archive a Memory Store
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -75991,6 +76209,8 @@ Create a Memory
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -76257,6 +76477,8 @@ List Memories
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -76518,6 +76740,8 @@ Retrieve a Memory
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -76778,6 +77002,8 @@ Update a Memory
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -77016,6 +77242,8 @@ Delete a Memory
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -77241,6 +77469,8 @@ List Memory Versions
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -77570,6 +77800,8 @@ Retrieve a Memory Version
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -77890,6 +78122,8 @@ Redact a Memory Version
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -78218,6 +78452,8 @@ Upload File
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -78487,6 +78723,8 @@ List Files
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -78742,6 +78980,8 @@ Download File
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -78916,6 +79156,8 @@ Get File Metadata
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -79165,6 +79407,8 @@ Delete File
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -79364,6 +79608,8 @@ Create Skill
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -79644,6 +79890,8 @@ List Skills
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -79896,6 +80144,8 @@ Get Skill
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -80141,6 +80391,8 @@ Delete Skill
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -80341,6 +80593,8 @@ Create Skill Version
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -80589,6 +80843,8 @@ List Skill Versions
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -80816,6 +81072,8 @@ Download a skill version's content as a zip archive.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -80970,6 +81228,8 @@ Get Skill Version
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -81190,6 +81450,8 @@ Delete Skill Version
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -81428,6 +81690,8 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#create-a-prof
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -81950,6 +82214,8 @@ See the [User profiles guide](../../manage-claude/user-profiles.md) for how to s
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -82423,6 +82689,8 @@ See the [User profiles guide](../../manage-claude/user-profiles.md) for how to s
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -82947,6 +83215,8 @@ See the [User profiles guide](../../manage-claude/user-profiles.md#update-a-prof
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -83424,6 +83694,8 @@ Stop sending the profile's ID first. See the [User profiles guide](../../manage-
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -83593,6 +83865,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -83781,6 +84055,8 @@ See [Send an end customer a link to the Verification Portal](../../manage-claude
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -83976,6 +84252,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -84192,6 +84470,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -84407,6 +84687,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -84574,6 +84856,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -85145,6 +85429,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -85789,6 +86075,8 @@ See the [Dreams guide](../../managed-agents/dreams.md#create-a-dream) to learn m
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -86268,6 +86556,8 @@ See the [Dreams guide](../../managed-agents/dreams.md#list-dreams) for how to pa
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -86692,6 +86982,8 @@ See the [Dreams guide](../../managed-agents/dreams.md#track-progress) for how to
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -87109,6 +87401,8 @@ See the [Dreams guide](../../managed-agents/dreams.md#cancel-a-dream) to learn m
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -87525,6 +87819,8 @@ See the [Dreams guide](../../managed-agents/dreams.md#archive-a-dream) to learn 
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -87945,6 +88241,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -88138,6 +88436,8 @@ Fetches a tunnel by ID.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -88343,6 +88643,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -88544,6 +88846,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -88738,6 +89042,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -88918,6 +89224,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -89101,6 +89409,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -89310,6 +89620,8 @@ Fetches a tunnel certificate by ID.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -89530,6 +89842,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -89741,6 +90055,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -90022,6 +90338,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -90330,6 +90648,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -90734,6 +91054,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -91079,6 +91401,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -91305,6 +91629,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -92165,17 +92491,37 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                   - `string`
 
-                  - `IReadOnlyList<BetaTextBlock>`
+                  - `IReadOnlyList<BetaMcpToolResultContent>`
 
-                    - `JsonElement Type = "text"`
+                    - `class BetaTextBlock`
 
-                    - `required IReadOnlyList<BetaTextCitation>? Citations`
+                    - `class BetaMcpToolResultImageBlock`
 
-                      Citations supporting the text block.
+                      An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                      The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                      - `JsonElement Type = "image"`
 
-                    - `required string Text`
+                      - `required BetaMcpToolResultImageBlockSource Source`
+
+                        The image's media type and base64 data.
+
+                        - `class BetaBase64ImageSource`
+
+                          - `JsonElement Type = "base64"`
+
+                          - `required string Data`
+
+                            format: byte
+
+                          - `required MediaType MediaType`
+
+                            - `ImageJpeg("image/jpeg")`
+
+                            - `ImagePng("image/png")`
+
+                            - `ImageGif("image/gif")`
+
+                            - `ImageWebP("image/webp")`
 
                 - `required bool IsError`
 
@@ -97230,6 +97576,8 @@ matched as the JWT's `iss` claim and is not fetched.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -97564,6 +97912,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -97880,6 +98230,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -98274,6 +98626,8 @@ session.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -98596,6 +98950,8 @@ issuer cannot be changed), or recreate them against another issuer.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -98975,6 +99331,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -99340,6 +99698,8 @@ unless `include_archived=true`.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -99662,6 +100022,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -100039,6 +100401,8 @@ Console session.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -100370,6 +100734,8 @@ other scopes require a Console session.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -100710,6 +101076,8 @@ other scopes require a Console session.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -100924,6 +101292,8 @@ rules with `applies_to_all_workspaces` or a legacy single
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -101123,6 +101493,8 @@ Console session.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -101865,6 +102237,8 @@ create `developer`-role service accounts.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -102109,6 +102483,8 @@ archived service accounts.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -102337,6 +102713,8 @@ Retrieve a service account by its ID (`svac_...`).
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -102579,6 +102957,8 @@ interactive credential (a user OAuth token or a Console session).
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -102813,6 +103193,8 @@ those rules first or change their target to another service account.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -103065,6 +103447,8 @@ rejected.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -103296,6 +103680,8 @@ page to recover.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -103506,6 +103892,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -103730,6 +104118,8 @@ as `pending_configuration` and verified when activated.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -104084,6 +104474,8 @@ List the organization's External Storage, newest first.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -104387,6 +104779,8 @@ Get one External Storage in the organization.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -104698,6 +105092,8 @@ Rename External Storage or clear its name, in any status.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -105016,6 +105412,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -105204,6 +105602,8 @@ check.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -105541,6 +105941,8 @@ Your organization must have proved that it owns the project.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -106112,6 +106514,8 @@ Your organization must have proved that it owns the project. Only one organizati
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -107144,6 +107548,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -107415,6 +107821,8 @@ List Workspaces
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -107783,6 +108191,8 @@ Create Workspace
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -108196,6 +108606,8 @@ Get Workspace
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -108556,6 +108968,8 @@ Update Workspace
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -108986,6 +109400,8 @@ Archive Workspace
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -110248,6 +110664,8 @@ omitted from the results.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -110463,6 +110881,8 @@ accounts cannot be added and are rejected.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -110682,6 +111102,8 @@ account returns 404.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -110893,6 +111315,8 @@ rejected.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -111110,6 +111534,8 @@ membership. Archived workspaces return 400.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -111484,6 +111910,8 @@ organization reads the state inherited from the parent's configuration.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -111681,6 +112109,8 @@ has a feature that requires it. The error message says which feature.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -111883,6 +112313,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -112127,6 +112559,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -114817,6 +115251,8 @@ returns a 400 error.
 
     - `OfficeAgent("office_agent")`
 
+    - `Science("science")`
+
   - `IReadOnlyList<string>? rbacGroupIds` (query parameter)
 
     Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
@@ -114994,6 +115430,8 @@ returns a 400 error.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -115179,7 +115617,7 @@ returns a 400 error.
 
     - `required string? Product`
 
-      Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`, `chat_cowork_unified`, and `claude_meetings`. `claude_tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+      Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude_tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
     - `required string? RbacGroupID`
 
@@ -115614,6 +116052,8 @@ returns a 400 error.
 
     - `OfficeAgent("office_agent")`
 
+    - `Science("science")`
+
   - `IReadOnlyList<string>? rbacGroupIds` (query parameter)
 
     Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
@@ -115791,6 +116231,8 @@ returns a 400 error.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -116008,7 +116450,7 @@ returns a 400 error.
 
     - `required string? Product`
 
-      Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`, `chat_cowork_unified`, and `claude_meetings`. `claude_tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+      Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude_tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
     - `required string? RbacGroupID`
 
@@ -116299,6 +116741,8 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
     - `OfficeAgent("office_agent")`
 
+    - `Science("science")`
+
   - `IReadOnlyList<string>? rbacGroupIds` (query parameter)
 
     Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
@@ -116405,7 +116849,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
     - `required string? Product`
 
-      Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, and `claude_meetings`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+      Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
     - `required string? RbacGroupID`
 
@@ -116676,6 +117120,8 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
     - `OfficeAgent("office_agent")`
 
+    - `Science("science")`
+
   - `IReadOnlyList<string>? rbacGroupIds` (query parameter)
 
     Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
@@ -116804,7 +117250,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `required string? Product`
 
-    Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, and `claude_meetings`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+    Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
   - `required string? RbacGroupID`
 
@@ -117063,6 +117509,8 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
     - `OfficeAgent("office_agent")`
 
+    - `Science("science")`
+
   - `IReadOnlyList<string>? rbacGroupIds` (query parameter)
 
     Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
@@ -117167,7 +117615,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
     - `required string? Product`
 
-      Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, and `claude_meetings`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+      Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
     - `required string? RbacGroupID`
 
@@ -117435,6 +117883,8 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
     - `OfficeAgent("office_agent")`
 
+    - `Science("science")`
+
   - `IReadOnlyList<string>? rbacGroupIds` (query parameter)
 
     Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
@@ -117561,7 +118011,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `required string? Product`
 
-    Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, and `claude_meetings`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
+    Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other".
 
   - `required string? RbacGroupID`
 
@@ -117827,6 +118277,8 @@ Anthropic account team.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -118484,6 +118936,8 @@ come in a fixed order that is not creation order.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -121977,6 +122431,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -122446,6 +122902,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -122906,6 +123364,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -123428,6 +123888,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -123880,6 +124342,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -124096,6 +124560,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -124516,6 +124982,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -124895,6 +125363,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -125287,6 +125757,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -125482,6 +125954,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -125731,6 +126205,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -125989,6 +126465,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -126226,6 +126704,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -126475,6 +126955,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -126747,6 +127229,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -127015,6 +127499,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -127312,6 +127798,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -127590,6 +128078,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -127914,6 +128404,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -128282,6 +128774,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -128661,6 +129155,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -128912,6 +129408,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -129224,6 +129722,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -129560,6 +130060,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -129913,6 +130415,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -130265,6 +130769,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -130562,6 +131068,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -130781,6 +131289,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -131011,6 +131521,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -131240,6 +131752,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -131448,6 +131962,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#ad
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -131819,6 +132335,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md) t
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -132177,6 +132695,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#de
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -132574,6 +133094,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#de
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -132930,6 +133452,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#de
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -133093,6 +133617,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -133291,6 +133817,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#ch
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -133484,6 +134012,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#ch
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -133674,6 +134204,8 @@ See the [OpenTelemetry export guide](../../manage-claude/opentelemetry/api.md#ch
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -133884,6 +134416,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -134144,6 +134678,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -134380,6 +134916,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -134649,6 +135187,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -134877,6 +135417,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -135062,6 +135604,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -135253,6 +135797,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -135465,6 +136011,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -135699,6 +136247,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -135914,6 +136464,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -136132,6 +136684,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -136326,6 +136880,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -136536,6 +137092,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -136752,6 +137310,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -136989,6 +137549,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -137200,6 +137762,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -137439,6 +138003,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -137702,6 +138268,8 @@ A write that returns `503` may have applied. Retrying it is safe.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -137886,6 +138454,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -138076,6 +138646,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -138290,6 +138862,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -138760,6 +139334,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -139201,6 +139777,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -139636,6 +140214,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -140094,6 +140674,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -140106,7 +140688,13 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `JsonElement Type = "slack_channel_deleted"`
 
+  - `required string SlackChannelID`
+
+    The removed channel's identifier, starting with `slch_`.
+
   - `required string ID`
+
+    **Deprecated**: Use `slack_channel_id` instead. It always has the same value as `id`.
 
     The removed channel's identifier.
 
@@ -140153,6 +140741,7 @@ Console.WriteLine(betaClaudeTagDeletedSlackChannel);
 ```json
 {
   "id": "id",
+  "slack_channel_id": "slack_channel_id",
   "type": "slack_channel_deleted"
 }
 ```
@@ -140296,6 +140885,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -140741,6 +141332,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -141179,6 +141772,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -141648,6 +142243,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -141866,6 +142463,8 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -142080,6 +142679,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -142306,6 +142907,8 @@ Get the identifiers of the Plugins a Bundle holds.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -142500,6 +143103,8 @@ Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null o
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -142726,6 +143331,8 @@ Get the GitHub repositories a Bundle grants Claude write access or read-only acc
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -142931,6 +143538,8 @@ Replace the GitHub repositories a Bundle grants Claude write access or read-only
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -143186,6 +143795,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -143412,6 +144023,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -143641,6 +144254,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -143869,6 +144484,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -143881,7 +144498,13 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
 
   - `JsonElement Type = "bundle_target_deleted"`
 
+  - `required string BundleTargetID`
+
+    The identifier the Bundle Target had.
+
   - `required string ID`
+
+    **Deprecated**: Use `bundle_target_id` instead. It always has the same value as `id`.
 
     The identifier the Bundle Target had.
 
@@ -143928,6 +144551,7 @@ Console.WriteLine(betaClaudeTagDeletedBundleTarget);
 ```json
 {
   "id": "id",
+  "bundle_target_id": "bundle_target_id",
   "type": "bundle_target_deleted"
 }
 ```
@@ -144819,6 +145443,8 @@ Create Agent
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -145916,6 +146542,8 @@ List Agents
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -146217,6 +146845,8 @@ Get Agent
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -148053,6 +148683,8 @@ Update Agent
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -149121,6 +149753,8 @@ Archive Agent
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -150202,6 +150836,8 @@ List Agent Versions
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -151576,6 +152212,8 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -153185,6 +153823,8 @@ List Sessions
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -153488,6 +154128,8 @@ Get Session
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -155030,6 +155672,8 @@ Update Session
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -156553,6 +157197,8 @@ Delete Session
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -156720,6 +157366,8 @@ Archive Session
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -158363,6 +159011,8 @@ Lists the session's events. The result of a built-in tool call can be a `user.to
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -161773,6 +162423,8 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -162466,6 +163118,8 @@ Streams the session's events. The result of a built-in tool call can be a `user.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -165586,6 +166240,8 @@ List Session Threads
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -166672,6 +167328,8 @@ Get Session Thread
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -167754,6 +168412,8 @@ Archive Session Thread
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -168849,6 +169509,8 @@ Lists the thread's events. The result of a built-in tool call can be a `user.too
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -171924,6 +172586,8 @@ Streams the thread's events. The result of a built-in tool call can be a `user.t
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -175056,6 +175720,8 @@ Create a Memory Store
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -175385,6 +176051,8 @@ List Memory Stores
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -175601,6 +176269,8 @@ Retrieve a Memory Store
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -175928,6 +176598,8 @@ Update a Memory Store
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -176234,6 +176906,8 @@ Delete a Memory Store
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -176406,6 +177080,8 @@ Archive a Memory Store
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -176735,6 +177411,8 @@ Create a Memory
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -177002,6 +177680,8 @@ List Memories
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -177265,6 +177945,8 @@ Retrieve a Memory
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -177527,6 +178209,8 @@ Update a Memory
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -177769,6 +178453,8 @@ Delete a Memory
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -178000,6 +178686,8 @@ List Memory Versions
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -178381,6 +179069,8 @@ Retrieve a Memory Version
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -178750,6 +179440,8 @@ Redact a Memory Version
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 

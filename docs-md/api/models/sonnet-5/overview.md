@@ -100,7 +100,7 @@ The current Sonnet model: overview, specs, and resources.
 
 **Prompting Claude Sonnet 5**
 
-Model-specific prompting guidance.
+Behavioral differences and prompting patterns specific to Claude Sonnet 5.
 
 **Adaptive thinking**
 
@@ -112,7 +112,7 @@ Effort defaults to `high` on the Claude API and Claude Code. Choose a level for 
 
 **Context windows**
 
-Holds 1M tokens by default. How the window is counted and managed.
+What counts toward the 1M-token context window and how to manage it.
 
 ## Reference
 

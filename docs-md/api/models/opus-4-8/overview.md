@@ -92,7 +92,7 @@ The current Opus model: overview, specs, and resources.
 
 **Prompting Claude Opus 4.8**
 
-Model-specific prompting guidance.
+Behavioral differences and prompting patterns specific to Claude Opus 4.8.
 
 ## Reference
 

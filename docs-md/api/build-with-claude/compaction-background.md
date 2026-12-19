@@ -85,6 +85,10 @@ The compaction request counts against your rate limits like any other request, a
 
 The following program is the loop from [Compact in a loop](compaction-on-demand.md#compact-in-a-loop) with the compaction request taken off the conversation’s path. The highlighted lines show where it differs from the loop, and the following list takes them in the order the program runs them.
 
+This workflow needs more logic than a single shell command. Use the Anthropic SDK to run it.
+
+This workflow needs more logic than a single shell command. Use the Anthropic SDK to run it.
+
 ```python Python
 from concurrent.futures import Future, ThreadPoolExecutor
 
@@ -95,7 +99,7 @@ client = anthropic.Anthropic()
 executor = ThreadPoolExecutor(max_workers=1)
 
 # Set this near your real input budget. It is low here so a short conversation compacts.
-COMPACT_AT_TOKENS = 2500
+COMPACT_AT_TOKENS = 2000
 SYSTEM = "You help design a recipe app's data model. Keep answers short."
 
 QUESTIONS = [
@@ -145,7 +149,7 @@ for turn, question in enumerate(QUESTIONS, start=1):
         pending = executor.submit(
             client.beta.messages.create,
             model="claude-opus-5-5",
-            max_tokens=4096,
+            max_tokens=16000,
             system=SYSTEM,
             betas=["compact-2026-09-04"],
             messages=history.copy(),
@@ -163,7 +167,7 @@ executor.shutdown()
 const client = new Anthropic();
 
 // Set this near your real input budget. It is low here so a short conversation compacts.
-const compactAtTokens = 2500;
+const compactAtTokens = 2000;
 const systemPrompt = "You help design a recipe app's data model. Keep answers short.";
 
 const questions = [
@@ -218,7 +222,7 @@ for (const [index, question] of questions.entries()) {
     sent = history.length;
     pending = client.beta.messages.create({
       model: "claude-opus-5-5",
-      max_tokens: 4096,
+      max_tokens: 16000,
       system: systemPrompt,
       betas: ["compact-2026-09-04"],
       messages: [...history],
@@ -246,7 +250,7 @@ using Model = Anthropic.Models.Messages.Model;
 AnthropicClient client = new();
 
 // Set this near your real input budget. It is low here so a short conversation compacts.
-const int CompactAtTokens = 2500;
+const int CompactAtTokens = 2000;
 const string SystemPrompt = "You help design a recipe app's data model. Keep answers short.";
 
 string[] questions =
@@ -313,7 +317,7 @@ foreach (var (index, question) in questions.Index())
         pending = client.Beta.Messages.Create(new MessageCreateParams
         {
             Model = Model.ClaudeOpus5_5,
-            MaxTokens = 4096,
+            MaxTokens = 16000,
             System = SystemPrompt,
             Betas = [AnthropicBeta.Compact2026_09_04],
             Messages = [.. history],
@@ -334,7 +338,7 @@ ctx := context.Background()
 client := anthropic.NewClient()
 
 // Set this near your real input budget. It is low here so a short conversation compacts.
-const compactAtTokens = 2500
+const compactAtTokens = 2000
 system := []anthropic.BetaTextBlockParam{{Text: "You help design a recipe app's data model. Keep answers short."}}
 
 questions := []string{
@@ -391,7 +395,7 @@ for i, question := range questions {
 		go func(messages []anthropic.BetaMessageParam, result chan<- *anthropic.BetaMessage) {
 			summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
 				Model:     anthropic.ModelClaudeOpus5_5,
-				MaxTokens: 4096,
+				MaxTokens: 16000,
 				System:    system,
 				Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
 				Messages:  messages,
@@ -422,7 +426,7 @@ import com.anthropic.models.beta.messages.BetaStopReason;
 import com.anthropic.models.beta.messages.MessageCreateParams;
 
 // Set this near your real input budget. It is low here so a short conversation compacts.
-static final long COMPACT_AT_TOKENS = 2500;
+static final long COMPACT_AT_TOKENS = 2000;
 static final String SYSTEM = "You help design a recipe app's data model. Keep answers short.";
 
 void swapIn(List<BetaMessageParam> history, BetaMessage summary, int sent) {
@@ -475,7 +479,7 @@ void main() {
             sent = history.size();
             var summaryParams = MessageCreateParams.builder()
                 .model(Model.CLAUDE_OPUS_5_5)
-                .maxTokens(4096)
+                .maxTokens(16000)
                 .system(SYSTEM)
                 .addBeta(AnthropicBeta.COMPACT_2026_09_04)
                 .messages(List.copyOf(history))
@@ -499,7 +503,7 @@ The PHP SDK sends requests synchronously, so it can’t run the compaction reque
 client = Anthropic::Client.new
 
 # Set this near your real input budget. It is low here so a short conversation compacts.
-COMPACT_AT_TOKENS = 2500
+COMPACT_AT_TOKENS = 2000
 SYSTEM = "You help design a recipe app's data model. Keep answers short."
 
 questions = [
@@ -547,7 +551,7 @@ questions.each.with_index(1) do |question, turn|
     pending = Thread.new(history.dup) do |snapshot|
       client.beta.messages.create(
         model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        max_tokens: 4096,
+        max_tokens: 16000,
         system_: SYSTEM,
         betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
         messages: snapshot,
@@ -591,7 +595,7 @@ async fn main() -> anyhow::Result<()> {
     let client = Client::from_env()?;
 
     // Set this near your real input budget. It is low here so a short conversation compacts.
-    const COMPACT_AT_TOKENS: i64 = 2500;
+    const COMPACT_AT_TOKENS: i64 = 2000;
     const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
 
     let questions = [
@@ -629,7 +633,7 @@ async fn main() -> anyhow::Result<()> {
             sent = params.messages.len();
             let summary_params = params
                 .clone()
-                .max_tokens(4096)
+                .max_tokens(16_000)
                 .compaction(BetaCompactionConfig::summarize());
             let call = client.beta().messages().create(summary_params);
             pending = Some(tokio::spawn(call.send()));
@@ -663,17 +667,35 @@ Background compaction is in beta on select models.
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Claude Platform on AWS](claude-platform-on-aws.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md) | [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md) |
-| Beta | [Amazon Bedrock](claude-in-amazon-bedrock.md) | [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md) |
+| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
+
+#### [Amazon Bedrock](claude-in-amazon-bedrock.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+
+#### [Claude Platform on AWS](claude-platform-on-aws.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+#### [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+#### [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 
 ### Required beta headers
 

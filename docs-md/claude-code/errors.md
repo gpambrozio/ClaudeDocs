@@ -57,7 +57,7 @@ The following table lists error messages and the section or step for each.
 | `Auto mode can't check this action because the conversation is too long for its safety check` | [Server errors](#the-server-returned-no-safety-verdict) |
 | `Something on the network between this self-hosted runner and Anthropic may be blocking auto mode's safety check` | [Make the session eligible](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#make-the-session-eligible) |
 | `Auto mode fell back to billed classifier requests` | [What else `denyInsteadOfPrompting` stops](settings-reference.md#what-else-denyinsteadofprompting-stops) |
-| `Auto mode's built-in safety check ends by <date>` | [Server-side classifier review](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) |
+| `Auto mode's built-in safety check ends by <date>` / `Starting <date>, auto mode will require server-side safety checks`, from v2.1.348 | [Server-side classifier review](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) |
 | `<tool> was not reviewed and did not run: the conversation is too long for auto mode's classifier` | [Server errors](#was-not-reviewed-and-did-not-run) |
 | `Auto mode is unavailable — the server returned no safety verdict for the last 10 responses` | [Server errors](#the-server-returned-no-safety-verdict) |
 | `Agent terminated early due to an API error` | [Server errors](#agent-terminated-early-due-to-an-api-error) |
@@ -218,7 +218,7 @@ The following table lists error messages and the section or step for each.
 | `403` with `x-deny-reason: host_not_allowed` in a cloud session or cloud scheduled task | [Network](#host-not-allowed-in-a-cloud-session) |
 | `proxy refused the connection` | [Network](#the-proxy-refused-the-connection) |
 | `403` with `GitHub GraphQL is not available from Claude Code sessions` in a cloud session | [GitHub proxy](https://code.claude.com/docs/en/cloud-environments.md#github-proxy) |
-| `403` with `Access restricted by network policy. Contact IT Administrator.` in a cloud session or cloud scheduled task | [Fix blocked Claude API calls](https://code.claude.com/docs/en/cloud-environments.md#call-the-claude-api) |
+| `403` with `Access restricted by network policy. Contact IT Administrator.` in a cloud session or cloud scheduled task | [Fix blocked Claude API calls](https://code.claude.com/docs/en/cloud-environments.md#call-the-claude-api). Behind a [self-hosted Agent Proxy](self-hosted-agent-proxy.md), see [Claude API errors for programs in a session](https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting.md#claude-api-errors-for-programs-in-a-session). |
 | `ENOTFOUND` with `In this cloud session a host fails to resolve like this` | [Network](#host-not-allowed-in-a-cloud-session) |
 | `The cloud environments service returned an empty response` / `The cloud environments service returned a response in an unexpected format` | [Network](#the-cloud-environments-service-returned-an-empty-or-unexpected-response) |
 | `Failed to fetch session from Sessions API: Failed to fetch session logs` | [Network](#failed-to-fetch-session-from-sessions-api) |
@@ -264,6 +264,7 @@ The following table lists error messages and the section or step for each.
 | `Couldn't confirm model ... with the API` | [Request errors](#couldnt-confirm-model-with-the-api) |
 | `API error: ... · model not changed` | [Request errors](#api-error-model-not-changed) |
 | `Claude Opus is not available with the Claude Pro plan` | [Request errors](#claude-opus-is-not-available-with-the-claude-pro-plan) |
+| `Auto mode needs a newer version of Claude Code` | [Request errors](#auto-mode-needs-a-newer-version-of-claude-code) |
 | `Claude Code ... does not support this model; version ... or newer is required` | [Request errors](#claude-code-does-not-support-this-model) |
 | `Claude Code ... or later is required for your organization` | [Request errors](#claude-code-does-not-support-this-model) |
 | `Claude Code ... is older than the minimum version required by your organization's policy` | [Request errors](#claude-code-does-not-support-this-model) |
@@ -274,6 +275,7 @@ The following table lists error messages and the section or step for each.
 | `Can't switch to the default model` | [Request errors](#cant-switch-to-the-default-model) |
 | `Model switch ... blocked by a PreModelSwitch hook` | [Request errors](#model-switch-was-blocked-by-a-premodelswitch-hook) |
 | `couldn't save it as your default` / `couldn't confirm it was saved as your default` | [Request errors](#couldnt-save-it-as-your-default) |
+| `Advisor is deprecated` / `Advisor turned off` / `The advisor is turned off` | [Advisor tool](https://code.claude.com/docs/en/advisor.md) |
 | `is less capable than the current main model` / `Advisor will not activate on the main model` / `cannot advise` | [Request errors](#advisor-is-less-capable-than-the-current-main-model) |
 | `Fast mode needs Vertex region global, us or eu` | [Use fast mode on Agent Platform](https://code.claude.com/docs/en/fast-mode.md#use-fast-mode-on-agent-platform) |
 | `thinking.type.enabled is not supported for this model` | [Request errors](#thinking-type-enabled-is-not-supported-for-this-model) |
@@ -3080,6 +3082,21 @@ In a session the Claude Desktop app runs, the message says to `sign out and sign
 * If you upgraded your plan recently and still see this, run `/logout` then `/login`. The stored token reflects your plan at the time you signed in, so upgrading on claude.ai does not take effect in an existing session until you re-authenticate.
 * See [claude.com/pricing](https://claude.com/pricing) for which models each plan includes
 
+### Auto mode needs a newer version of Claude Code
+
+The API refused this [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode) request because your Claude Code version is below the minimum it accepts, or because the request is missing auto mode's server-side check. For the date and version, see [When Claude Code's own classifier requests end](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#when-the-fallback-ends).
+
+The message starts with these words:
+
+```text
+API Error: 400 Auto mode needs a newer version of Claude Code
+```
+
+**What to do:**
+
+* Update Claude Code with the [steps for your install](#claude-code-does-not-support-this-model), then restart it or rerun your `claude -p` command
+* On v2.1.345 or later, your gateway may be removing auto mode's server-side check: follow [Debug auto mode checks](https://code.claude.com/docs/en/llm-gateway-protocol.md#debug-auto-mode-checks)
+
 ### Claude Code does not support this model
 
 The API refused the request with a 400 because your Claude Code version is below a required minimum. Either the model you selected requires a newer version, or a newer version is required for your organization. The 400 carries the error code `claude_code_version_too_old`, and the message says which minimum applies.
@@ -3203,7 +3220,7 @@ Note: Opus 4.8 is less capable than the current main model (Sonnet 5.5), so the 
 
 Other messages report the same condition:
 
-* In an interactive session, a notification reads `Advisor will not activate on the main model (advisor is less capable); subagents may still use it and may use more tokens · /advisor`.
+* In an interactive session, a notification reads `Advisor will not activate on the main model (advisor is less capable). Subagents may still use it and may use more tokens · /advisor`.
 * When you launch with the `--advisor` flag in [non-interactive mode](https://code.claude.com/docs/en/headless.md), and the run isn't a [background session](https://code.claude.com/docs/en/agent-view.md), a warning goes to stderr and the run starts anyway. It reads `"<advisor>" cannot advise "<main model>" (the advisor must be at least as capable as the main model). The advisor will not be used for the main model.` An interactive session writes that warning only to the [debug log](#configuration-warnings).
 
 **What to do:**

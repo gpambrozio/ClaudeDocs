@@ -101,7 +101,7 @@ Add the Anthropic SDK to your dependencies, or update it to at least the followi
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.24.0")
+implementation("com.anthropic:anthropic-java:3.25.0")
 ```
 
 **Maven**
@@ -110,7 +110,7 @@ implementation("com.anthropic:anthropic-java:3.24.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.24.0</version>
+    <version>3.25.0</version>
 </dependency>
 ```
 
@@ -922,22 +922,20 @@ SDK tracing is available on every model.
 
 ### API support
 
-#### [Messages API](../../build-with-claude/working-with-messages.md)
+* **[Managed Agents](../../managed-agents/overview.md)**: The SDK traces the requests your code sends, such as the events you send to a session. The Python, TypeScript, and Go SDKs also trace each tool that their session tool runner runs. API tracing covers the session and the agent’s work in it, such as model requests and the tools that the API runs. In a self-hosted sandbox, the environment worker in those SDKs traces the tools that it runs.
 
-* Availability: Available
+#### Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Available | [All models](../../models/overview.md) |
+| [Managed Agents](../../managed-agents/overview.md) | Available | All models |
 
-#### [Managed Agents](../../managed-agents/overview.md)
+#### [Amazon Bedrock](../../build-with-claude/claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](../../build-with-claude/claude-on-amazon-bedrock-legacy.md), [Claude Models on Google Cloud (Google managed)](../../build-with-claude/claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](../../build-with-claude/claude-in-microsoft-foundry.md)
 
-* Availability: Available
-* Usage: The SDK traces the requests your code sends, such as the events you send to a session. The Python, TypeScript, and Go SDKs also trace each tool that their session tool runner runs. API tracing covers the session and the agent’s work in it, such as model requests and the tools that the API runs. In a self-hosted sandbox, the environment worker in those SDKs traces the tools that it runs.
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Available | All models |
 
 ---
 

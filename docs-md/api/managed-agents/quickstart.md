@@ -79,28 +79,17 @@ Follow the steps for one of the following options.
 
 **Install the CLI**
 
+**curl (macOS, Linux, WSL)**
+
+```bash
+curl -fsSL https://platform.claude.com/install/ant.sh | sh
+```
+
 **Homebrew (macOS)**
 
 ```bash
 brew install anthropics/tap/ant
 ```
-
-**curl (Linux/WSL)**
-
-For Linux environments, download the release binary directly.
-
-```bash
-VERSION=2.21.0
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-case $(uname -m) in
-  x86_64) ARCH=amd64 ;;
-  aarch64) ARCH=arm64 ;;
-esac
-curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-  | sudo tar -xz -C /usr/local/bin ant
-```
-
-You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
 
 **go install**
 
@@ -116,7 +105,7 @@ go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
 export PATH="$PATH:$(go env GOPATH)/bin"
 ```
 
-On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 **Sign in**
 
@@ -148,28 +137,17 @@ The SDK and the CLI read `ANTHROPIC_API_KEY` automatically. To set it for every 
 
 To run the CLI examples, install the CLI:
 
+**curl (macOS, Linux, WSL)**
+
+```bash
+curl -fsSL https://platform.claude.com/install/ant.sh | sh
+```
+
 **Homebrew (macOS)**
 
 ```bash
 brew install anthropics/tap/ant
 ```
-
-**curl (Linux/WSL)**
-
-For Linux environments, download the release binary directly.
-
-```bash
-VERSION=2.21.0
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-case $(uname -m) in
-  x86_64) ARCH=amd64 ;;
-  aarch64) ARCH=arm64 ;;
-esac
-curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-  | sudo tar -xz -C /usr/local/bin ant
-```
-
-You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
 
 **go install**
 
@@ -185,7 +163,7 @@ go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
 export PATH="$PATH:$(go env GOPATH)/bin"
 ```
 
-On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 ## Install the SDK
 
@@ -206,7 +184,7 @@ npm install @anthropic-ai/sdk
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.24.0")
+implementation("com.anthropic:anthropic-java:3.25.0")
 ```
 
 **Maven**
@@ -215,7 +193,7 @@ implementation("com.anthropic:anthropic-java:3.24.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.24.0</version>
+    <version>3.25.0</version>
 </dependency>
 ```
 

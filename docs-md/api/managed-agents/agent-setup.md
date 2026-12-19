@@ -196,7 +196,7 @@ resource "anthropic_beta_agent" "coding_assistant" {
 }
 ```
 
-The response echoes your configuration and adds `id`, `type`, `version`, `created_at`, `updated_at`, and `archived_at` fields, and fills in `model` fields you omit, such as `effort`, with their defaults. The `version` starts at 1 and increments each time an update changes the agent.
+The response echoes your configuration and fills in defaults for the `model` fields you omit, such as `effort`. It also adds the agent’s `id`, `type`, `version`, and timestamps. The `version` starts at 1 and increments each time an update changes the agent.
 
 ```json
 {
@@ -231,9 +231,11 @@ The response echoes your configuration and adds `id`, `type`, `version`, `create
 
 The `default_config` on the toolset shows its default [permission policy](permission-policies.md), `always_allow`, which applies unless you configure one.
 
-To use [fast mode](../build-with-claude/fast-mode.md), pass `model` (csharp, go: `Model`) as an object, such as `{"id": "claude-opus-5-5", "speed": "fast"}`. See [Availability of fast mode](../build-with-claude/fast-mode.md#feature-availability) for the models that support it on Claude Managed Agents.
+### Set effort and speed
 
-To set the model’s effort level, pass `model` (csharp, go: `Model`) as an object, for example: `{"id": "claude-opus-5-5", "effort": "high"}`. The `effort` (csharp, go: `Effort`) field accepts a level string (`low`, `medium`, `high`, `xhigh`, or `max`) or an object such as `{"type": "high"}`. See [Effort levels](../build-with-claude/effort.md#effort-levels) for what each level does.
+To set the [effort level](../build-with-claude/effort.md#effort-levels), pass `model` (csharp, go: `Model`) as an object, such as `{"id": "claude-opus-5-5", "effort": "high"}`. The `effort` (csharp, go: `Effort`) field accepts a level string (`low`, `medium`, `high`, `xhigh`, or `max`) or an object such as `{"type": "high"}`.
+
+To use [fast mode](../build-with-claude/fast-mode.md), choose a [model that supports it](../build-with-claude/fast-mode.md#feature-availability) on Claude Managed Agents. Then, set `speed` (csharp, go: `Speed`) in the model object, as in `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
 ### Pin the inference geo
 
@@ -958,13 +960,11 @@ Agent configurations are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](overview.md)
+#### Claude API, [Amazon Bedrock](../build-with-claude/claude-in-amazon-bedrock.md), [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md)
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Amazon Bedrock](../build-with-claude/claude-in-amazon-bedrock.md), [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) | [All models](../models/overview.md) |
+| [Managed Agents](overview.md) | Beta | [All models](../models/overview.md) |
 
 ### Required beta headers
 

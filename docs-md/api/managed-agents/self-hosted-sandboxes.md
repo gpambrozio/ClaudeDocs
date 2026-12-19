@@ -232,28 +232,17 @@ export ANTHROPIC_ENVIRONMENT_ID="env_..."
 
 Run this on the worker host.
 
+**curl (macOS, Linux, WSL)**
+
+```bash
+curl -fsSL https://platform.claude.com/install/ant.sh | sh
+```
+
 **Homebrew (macOS)**
 
 ```bash
 brew install anthropics/tap/ant
 ```
-
-**curl (Linux/WSL)**
-
-For Linux environments, download the release binary directly.
-
-```bash
-VERSION=2.21.0
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-case $(uname -m) in
-  x86_64) ARCH=amd64 ;;
-  aarch64) ARCH=arm64 ;;
-esac
-curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-  | sudo tar -xz -C /usr/local/bin ant
-```
-
-You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
 
 **go install**
 
@@ -269,7 +258,7 @@ go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
 export PATH="$PATH:$(go env GOPATH)/bin"
 ```
 
-On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 Check the installation:
 
@@ -714,14 +703,17 @@ Self-hosted sandboxes are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](overview.md)
+#### Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md)
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md) | [All models](../models/overview.md) |
-| Beta<sup>1</sup> | [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) | [All models](../models/overview.md) |
+| [Managed Agents](overview.md) | Beta | [All models](../models/overview.md) |
+
+#### [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](overview.md) | Beta<sup>1</sup> | All models |
 
 1. You write your own worker, which calls the Environments Work endpoints.
 

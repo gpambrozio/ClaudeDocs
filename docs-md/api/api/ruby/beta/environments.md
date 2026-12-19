@@ -241,6 +241,8 @@ Create a new environment with the specified configuration.
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -582,6 +584,8 @@ List environments with pagination support.
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -911,6 +915,8 @@ Retrieve a specific environment by ID.
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
 
@@ -1351,6 +1357,8 @@ Update an existing environment's configuration.
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -1688,6 +1696,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -1873,6 +1883,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
 
@@ -2782,6 +2794,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -3060,6 +3074,8 @@ Long poll for work items in the queue.
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -3310,6 +3326,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
 
@@ -3569,6 +3587,8 @@ Record a heartbeat for a work item to maintain the lease.
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -3771,6 +3791,8 @@ Stop a work item, initiating graceful or forced shutdown.
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
 
@@ -4048,6 +4070,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -4303,6 +4327,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
 
@@ -4572,6 +4598,8 @@ Get statistics about the work queue for an environment.
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
 

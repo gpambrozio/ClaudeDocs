@@ -129,8 +129,8 @@ go get github.com/anthropics/anthropic-sdk-go/v2/bedrock
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.24.0")
-implementation("com.anthropic:anthropic-java-bedrock:3.24.0")
+implementation("com.anthropic:anthropic-java:3.25.0")
+implementation("com.anthropic:anthropic-java-bedrock:3.25.0")
 ```
 
 **Maven**
@@ -139,12 +139,12 @@ implementation("com.anthropic:anthropic-java-bedrock:3.24.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.24.0</version>
+    <version>3.25.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-bedrock</artifactId>
-    <version>3.24.0</version>
+    <version>3.25.0</version>
 </dependency>
 ```
 
@@ -387,7 +387,7 @@ With the SDK, you can also create the standard client with `Anthropic` (go: `ant
 
 ## Supported models
 
-Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For model capabilities and behaviors, see [Models overview](../models/overview.md). Claude Fable 5.2 and Claude Mythos 5.2 aren’t available in Claude in Amazon Bedrock. Amazon Bedrock serves them on the `bedrock-runtime` endpoint only. For their model IDs, see [API model IDs](claude-on-amazon-bedrock-legacy.md#api-model-ids). To see which endpoint serves each model, see [Endpoint availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-endpoint-availability.html) in the AWS documentation.
+Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For model capabilities and behaviors, see [Models overview](../models/overview.md).
 
 | Model | Model ID | Access |
 | :---- | :---- | :---- |
@@ -403,6 +403,8 @@ Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For
 | Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Open |
 | Claude Haiku 5.5 | `anthropic.claude-haiku-5-5` | [See Access](claude-in-amazon-bedrock.md#access) |
 | Claude Haiku 4.5 | `anthropic.claude-haiku-4-5` | Open |
+
+If the table doesn’t list your model, check the [models on the `bedrock-runtime` endpoint](claude-on-amazon-bedrock-legacy.md#api-model-ids). For example, Amazon Bedrock serves Claude Fable 5.2 and Claude Mythos 5.2 on that endpoint only. To see which endpoint serves each model, see [Endpoint availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-endpoint-availability.html) in the AWS documentation.
 
 Use the latest version of Claude Code with Claude in Amazon Bedrock; run `claude update` to upgrade.
 

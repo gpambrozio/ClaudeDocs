@@ -94,9 +94,9 @@ For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../cl
 
 Send traces to any platform that accepts the OpenTelemetry Protocol (OTLP), including these partners:
 
-**Amazon CloudWatch**
+**Amazon CloudWatch Omni**
 
-Monitoring and observability service.
+Build, observe, evaluate, and optimize your agents.
 
 **Arize AI**
 
@@ -276,21 +276,18 @@ OpenTelemetry is available on every model.
 
 ### API support
 
-#### [Messages API](../build-with-claude/working-with-messages.md)
+#### Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md)
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Available | All supported platforms | [All models](../models/overview.md) |
+| [Messages API](../build-with-claude/working-with-messages.md) | Available | [All models](../models/overview.md) |
+| [Managed Agents](../managed-agents/overview.md) | Available | All models |
 
-#### [Managed Agents](../managed-agents/overview.md)
+#### [Amazon Bedrock](../build-with-claude/claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](../build-with-claude/claude-on-amazon-bedrock-legacy.md), [Claude Models on Google Cloud (Google managed)](../build-with-claude/claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](../build-with-claude/claude-in-microsoft-foundry.md)
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) | [All models](../models/overview.md) |
+| [Messages API](../build-with-claude/working-with-messages.md) | Available | All models |
 
 ---
 

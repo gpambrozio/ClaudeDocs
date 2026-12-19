@@ -107,7 +107,7 @@ url: https://platform.claude.com/docs/en/api/$shared
 
 ### Error Details
 
-- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 188 more`
+- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 189 more`
 
   - `AvailableToolsLimitExceededErrorDetails object`
 
@@ -388,6 +388,12 @@ url: https://platform.claude.com/docs/en/api/$shared
     The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
 
     - `error_code: "ramp_limit_exceeded"`
+
+  - `SchemaCompilationRateLimitExceededErrorDetails object`
+
+    The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
+    - `error_code: "schema_compilation_rate_limit_exceeded"`
 
   - `CMEKKeyUnreachableErrorDetails object`
 

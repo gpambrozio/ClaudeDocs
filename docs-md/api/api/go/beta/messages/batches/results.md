@@ -133,6 +133,8 @@ Learn more about the Message Batches API in our [user guide](../../../../../buil
 
     - `const AnthropicBetaGoogleManagedDataControls2026_09_01 AnthropicBeta = "google-managed-data-controls-2026-09-01"`
 
+    - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
+
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -1016,19 +1018,39 @@ Learn more about the Message Batches API in our [user guide](../../../../../buil
 
               - `string`
 
-              - `[]BetaTextBlock`
+              - `[]BetaMCPToolResultContentUnion`
 
-                - `Type Text`
+                - `type BetaTextBlock`
 
-                  default: text
+                - `type BetaMCPToolResultImageBlock`
 
-                - `Citations []BetaTextCitationUnion`
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  Citations supporting the text block.
+                  - `Type Image`
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                    default: image
 
-                - `Text string`
+                  - `Source BetaMCPToolResultImageBlockSourceUnion`
+
+                    The image's media type and base64 data.
+
+                    - `type BetaBase64ImageSource`
+
+                      - `Type Base64`
+
+                      - `Data string`
+
+                        format: byte
+
+                      - `MediaType BetaBase64ImageSourceMediaType`
+
+                        - `const BetaBase64ImageSourceMediaTypeImageJPEG BetaBase64ImageSourceMediaType = "image/jpeg"`
+
+                        - `const BetaBase64ImageSourceMediaTypeImagePNG BetaBase64ImageSourceMediaType = "image/png"`
+
+                        - `const BetaBase64ImageSourceMediaTypeImageGIF BetaBase64ImageSourceMediaType = "image/gif"`
+
+                        - `const BetaBase64ImageSourceMediaTypeImageWebP BetaBase64ImageSourceMediaType = "image/webp"`
 
             - `IsError bool`
 

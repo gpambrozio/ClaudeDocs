@@ -1142,19 +1142,25 @@ Learn more about the Messages API in our [user guide](../../../../get-started.md
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlockParam>`
+              - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlockParam`
 
-                - `required string Text`
+                - `class BetaMcpToolResultImageBlockParam`
 
-                  minLength: 1
+                  An image from an MCP tool's result, sent back from an earlier response.
 
-                - `BetaCacheControlEphemeral? CacheControl`
+                  - `JsonElement Type = "image"`
 
-                  Create a cache control breakpoint at this content block.
+                  - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                  - `BetaImageTransformationsParam? Transformations`
+
+                    Configures the transformations the server applies to this image before the model observes it.
 
             - `bool IsError`
 
@@ -1212,7 +1218,7 @@ Learn more about the Messages API in our [user guide](../../../../get-started.md
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
                 - `JsonElement Type = "tool_addition"`
@@ -1256,7 +1262,7 @@ Learn more about the Messages API in our [user guide](../../../../get-started.md
 
                     A tool defined by value: `definition` is a `tools` entry (any kind
                     `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                    also requires the `mcp-client-2026-09-15` beta.
+                    also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                     - `JsonElement Type = "tool_definition"`
 
@@ -3332,7 +3338,7 @@ Learn more about the Messages API in our [user guide](../../../../get-started.md
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -3455,7 +3461,7 @@ Learn more about the Messages API in our [user guide](../../../../get-started.md
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -3984,6 +3990,8 @@ Learn more about the Messages API in our [user guide](../../../../get-started.md
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -4768,17 +4776,37 @@ Learn more about the Messages API in our [user guide](../../../../get-started.md
 
         - `string`
 
-        - `IReadOnlyList<BetaTextBlock>`
+        - `IReadOnlyList<BetaMcpToolResultContent>`
 
-          - `JsonElement Type = "text"`
+          - `class BetaTextBlock`
 
-          - `required IReadOnlyList<BetaTextCitation>? Citations`
+          - `class BetaMcpToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `JsonElement Type = "image"`
 
-          - `required string Text`
+            - `required BetaMcpToolResultImageBlockSource Source`
+
+              The image's media type and base64 data.
+
+              - `class BetaBase64ImageSource`
+
+                - `JsonElement Type = "base64"`
+
+                - `required string Data`
+
+                  format: byte
+
+                - `required MediaType MediaType`
+
+                  - `ImageJpeg("image/jpeg")`
+
+                  - `ImagePng("image/png")`
+
+                  - `ImageGif("image/gif")`
+
+                  - `ImageWebP("image/webp")`
 
       - `required bool IsError`
 
@@ -8227,6 +8255,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `AnthropicRampLimitExceededException` (HTTP status 429, error code `ramp_limit_exceeded`)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `AnthropicSchemaCompilationRateLimitExceededException` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `AnthropicCmekKeyUnreachableException` (HTTP status 503, error code `cmek_key_unreachable`)
 

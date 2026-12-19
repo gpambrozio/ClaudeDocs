@@ -39,7 +39,7 @@ Accepting the card’s current terms covers your own use of EFS and your custome
 
 During the beta, wait for Anthropic to set up your organization. Anthropic Human Review is an Anthropic team’s review of what safety monitoring finds. Access Transparency records when Anthropic personnel access covered data.
 
-Until Anthropic confirms the setup, no Organization Admin should register a bucket, attach a key, turn on EFS, or turn off [Anthropic Human Review](human-review-and-access-transparency.md#turn-off-anthropic-human-review). Each can turn on [Access Transparency](../access-transparency.md) permanently for your whole organization.
+Until Anthropic confirms the setup, no Organization Admin should register a bucket, attach a key, turn on EFS, or turn off [Anthropic Human Review](human-review-and-access-transparency.md#turn-off-anthropic-human-review). Anthropic can refuse these changes, and some can turn on [Access Transparency](../access-transparency.md) for a workspace. You can’t turn Access Transparency off.
 
 Ask your Anthropic account team to confirm each setup you need:
 

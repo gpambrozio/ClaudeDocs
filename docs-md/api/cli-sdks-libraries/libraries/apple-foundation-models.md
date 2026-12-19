@@ -294,13 +294,11 @@ Apple Foundation Models are in beta on every model.
 
 ### API support
 
-#### [Messages API](../../build-with-claude/working-with-messages.md)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Beta | [All models](../../models/overview.md) |
 
 ---
 
