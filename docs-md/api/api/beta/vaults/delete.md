@@ -155,7 +155,13 @@ Delete a Vault
 
   - `type: "vault_deleted"`
 
+  - `vault_id: string`
+
+    The unique ID of the deleted vault (`vlt_...`).
+
   - `id: string`
+
+    **Deprecated**: Use `vault_id` instead; `id` always has the same value.
 
     The unique ID of the deleted vault (`vlt_...`).
 
@@ -174,7 +180,8 @@ curl https://api.anthropic.com/v1/vaults/$VAULT_ID \
 ```json
 {
   "id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-  "type": "vault_deleted"
+  "type": "vault_deleted",
+  "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
 ```
 

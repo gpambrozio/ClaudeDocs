@@ -93,6 +93,12 @@ url: https://platform.claude.com/docs/en/api/$shared
 
   - `error_code: "cmek_key_unreachable"`
 
+### CMEK Not Approved Error Details
+
+- `CMEKNotApprovedErrorDetails object`
+
+  - `error_code: "cmek_not_approved"`
+
 ### Contract Spend Limit Reached Error Details
 
 - `ContractSpendLimitReachedErrorDetails object`
@@ -138,6 +144,12 @@ url: https://platform.claude.com/docs/en/api/$shared
     The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
     - `error_code: "cmek_key_network_blocked"`
+
+  - `CMEKNotApprovedErrorDetails object`
+
+    Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+    - `error_code: "cmek_not_approved"`
 
   - `CompactionBlockAmbiguousErrorDetails object`
 
@@ -950,12 +962,6 @@ url: https://platform.claude.com/docs/en/api/$shared
     - `field: optional string or null`
 
       The request field at fault. Sent when the refused request is a Workspace's create or update.
-
-  - `BetaCMEKNotApprovedErrorDetails object`
-
-    Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
-
-    - `error_code: "cmek_not_approved"`
 
   - `BetaExternalKeyNotFoundErrorDetails object`
 
@@ -2118,6 +2124,18 @@ HTTP status 400
   - `details: CMEKKeyNetworkBlockedErrorDetails`
 
     - `error_code: "cmek_key_network_blocked"`
+
+### cmek_not_approved
+
+HTTP status 400
+
+- `error_code: "cmek_not_approved"`
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+  - `details: CMEKNotApprovedErrorDetails`
+
+    - `error_code: "cmek_not_approved"`
 
 ### inference_geo_required
 

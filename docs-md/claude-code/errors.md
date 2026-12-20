@@ -2981,7 +2981,7 @@ Before v2.1.281, the overlong name stayed in the history and the API rejected ev
 
 ### There's an issue with the selected model
 
-The configured model name was not recognized or your account lacks access to it. As of v2.1.160 the trailing hint, shown here in its interactive form, varies by surface.
+The configured model name was not recognized or your account lacks access to it. The trailing hint, shown here in its interactive form, varies by surface.
 
 ```text
 There's an issue with the selected model (claude-...). It may not exist or you may not have access to it. Run /model to pick a different model.

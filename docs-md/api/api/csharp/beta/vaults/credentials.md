@@ -1820,7 +1820,13 @@ Delete a Credential
 
   - `JsonElement Type = "vault_credential_deleted"`
 
+  - `required string VaultCredentialID`
+
+    The unique ID of the deleted credential (`vcrd_...`).
+
   - `required string ID`
+
+    **Deprecated**: Use `vault_credential_id` instead; `id` always has the same value.
 
     The unique ID of the deleted credential (`vcrd_...`).
 
@@ -1846,7 +1852,8 @@ Console.WriteLine(betaManagedAgentsDeletedCredential);
 ```json
 {
   "id": "vcrd_011CZkZEMt8gZan2iYPQfSkw",
-  "type": "vault_credential_deleted"
+  "type": "vault_credential_deleted",
+  "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
 ```
 
@@ -2764,7 +2771,13 @@ Console.WriteLine(betaManagedAgentsCredentialValidation);
 
   - `JsonElement Type = "vault_credential_deleted"`
 
+  - `required string VaultCredentialID`
+
+    The unique ID of the deleted credential (`vcrd_...`).
+
   - `required string ID`
+
+    **Deprecated**: Use `vault_credential_id` instead; `id` always has the same value.
 
     The unique ID of the deleted credential (`vcrd_...`).
 

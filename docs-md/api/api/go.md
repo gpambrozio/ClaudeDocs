@@ -95,8 +95,6 @@ url: https://platform.claude.com/docs/en/api/go
 
   - [Update API Key](/docs/en/api/go/organization/api_keys/update.md)
 
-  - [Delete Admin API Key](/docs/en/api/go/organization/api_keys/delete.md)
-
 - [External Keys](/docs/en/api/go/organization/external_keys.md)
 
   - [Create External Key](/docs/en/api/go/organization/external_keys/create.md)
@@ -384,6 +382,12 @@ url: https://platform.claude.com/docs/en/api/go
     - [Add a Telemetry Destination Workspace](/docs/en/api/go/organization/telemetry_destinations/workspaces/add.md)
 
     - [Remove a Telemetry Destination Workspace](/docs/en/api/go/organization/telemetry_destinations/workspaces/remove.md)
+
+- [Academy](/docs/en/api/go/organization/academy.md)
+
+  - [Enrollments](/docs/en/api/go/organization/academy/enrollments.md)
+
+    - [List Academy Enrollments](/docs/en/api/go/organization/academy/enrollments/list.md)
 
 ## [Beta](/docs/en/api/go/beta.md)
 
@@ -741,8 +745,6 @@ url: https://platform.claude.com/docs/en/api/go
 
     - [Update API Key](/docs/en/api/go/beta/organization/api_keys/update.md)
 
-    - [Delete Admin API Key](/docs/en/api/go/beta/organization/api_keys/delete.md)
-
   - [External Keys](/docs/en/api/go/beta/organization/external_keys.md)
 
     - [Create External Key](/docs/en/api/go/beta/organization/external_keys/create.md)
@@ -1078,6 +1080,12 @@ url: https://platform.claude.com/docs/en/api/go
     - [Validate Plugin Marketplace Repository](/docs/en/api/go/beta/organization/plugin_marketplaces/validate_repository.md)
 
     - [Validate Plugin Marketplace Archive](/docs/en/api/go/beta/organization/plugin_marketplaces/validate_archive.md)
+
+  - [Academy](/docs/en/api/go/beta/organization/academy.md)
+
+    - [Enrollments](/docs/en/api/go/beta/organization/academy/enrollments.md)
+
+      - [List Academy Enrollments](/docs/en/api/go/beta/organization/academy/enrollments/list.md)
 
   - [Connectors](/docs/en/api/go/beta/organization/connectors.md)
 

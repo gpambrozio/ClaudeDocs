@@ -3755,7 +3755,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
       - `FrontierLlm("frontier_llm")`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `ReasoningExtraction("reasoning_extraction")`
 
@@ -4120,6 +4120,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `AnthropicCmekKeyNetworkBlockedException` (HTTP status 400, error code `cmek_key_network_blocked`)
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
+
+- `AnthropicCmekNotApprovedException` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
 - `AnthropicCompactionBlockAmbiguousException` (HTTP status 400, error code `compaction_block_ambiguous`)
 
@@ -21428,7 +21432,7 @@ Console.WriteLine(messageTokensCount);
 
       - `FrontierLlm("frontier_llm")`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `ReasoningExtraction("reasoning_extraction")`
 
@@ -26422,7 +26426,7 @@ Console.WriteLine(messageTokensCount);
 
         - `FrontierLlm("frontier_llm")`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `ReasoningExtraction("reasoning_extraction")`
 
@@ -27414,7 +27418,7 @@ Console.WriteLine(messageTokensCount);
 
         - `FrontierLlm("frontier_llm")`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `ReasoningExtraction("reasoning_extraction")`
 
@@ -28472,7 +28476,7 @@ Console.WriteLine(messageTokensCount);
 
           - `FrontierLlm("frontier_llm")`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `ReasoningExtraction("reasoning_extraction")`
 
@@ -28852,7 +28856,7 @@ Console.WriteLine(messageTokensCount);
 
     - `FrontierLlm("frontier_llm")`
 
-      The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+      The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
     - `ReasoningExtraction("reasoning_extraction")`
 
@@ -43838,7 +43842,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
             - `FrontierLlm("frontier_llm")`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `ReasoningExtraction("reasoning_extraction")`
 

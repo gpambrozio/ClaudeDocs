@@ -41,7 +41,13 @@ Stop sending the profile's ID first. See the [User profiles guide](../../manage-
 
     Object type. Always `user_profile_deleted`.
 
+  - `user_profile_id: string`
+
+    Identifier of the deleted user profile, prefixed `uprof_`.
+
   - `id: string`
+
+    **Deprecated**: Use `user_profile_id` instead; `id` always has the same value.
 
     Identifier of the deleted user profile, prefixed `uprof_`.
 
@@ -59,7 +65,8 @@ curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "type": "user_profile_deleted"
+  "type": "user_profile_deleted",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
 ```
 

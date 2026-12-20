@@ -117,7 +117,7 @@ on for this organization, and is omitted on plans without the Compliance API.
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 117 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 119 more`
 
       - `"access_transparency_enabled"`
 
@@ -258,6 +258,10 @@ on for this organization, and is omitted on plans without the Compliance API.
       - `"computer_access_enabled"`
 
       - `"connector_domain_guard_enabled"`
+
+      - `"connector_file_downloads_enabled"`
+
+      - `"connector_file_uploads_enabled"`
 
       - `"connector_requests_enabled"`
 
@@ -863,7 +867,7 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
         default: boolean
 
-      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 117 more`
+      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 119 more`
 
         - `"access_transparency_enabled"`
 
@@ -1004,6 +1008,10 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
         - `"computer_access_enabled"`
 
         - `"connector_domain_guard_enabled"`
+
+        - `"connector_file_downloads_enabled"`
+
+        - `"connector_file_uploads_enabled"`
 
         - `"connector_requests_enabled"`
 

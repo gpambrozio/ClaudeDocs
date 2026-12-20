@@ -1009,7 +1009,13 @@ Delete a Vault
 
   - `type: Literal["vault_deleted"]`
 
+  - `vault_id: str`
+
+    The unique ID of the deleted vault (`vlt_...`).
+
   - `id: str`
+
+    **Deprecated**: Use `vault_id` instead; `id` always has the same value.
 
     The unique ID of the deleted vault (`vlt_...`).
 
@@ -1035,7 +1041,8 @@ print(beta_managed_agents_deleted_vault.id)
 ```json
 {
   "id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-  "type": "vault_deleted"
+  "type": "vault_deleted",
+  "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
 ```
 
@@ -1256,7 +1263,13 @@ print(beta_managed_agents_vault.id)
 
   - `type: Literal["vault_deleted"]`
 
+  - `vault_id: str`
+
+    The unique ID of the deleted vault (`vlt_...`).
+
   - `id: str`
+
+    **Deprecated**: Use `vault_id` instead; `id` always has the same value.
 
     The unique ID of the deleted vault (`vlt_...`).
 
@@ -3119,7 +3132,13 @@ Delete a Credential
 
   - `type: Literal["vault_credential_deleted"]`
 
+  - `vault_credential_id: str`
+
+    The unique ID of the deleted credential (`vcrd_...`).
+
   - `id: str`
+
+    **Deprecated**: Use `vault_credential_id` instead; `id` always has the same value.
 
     The unique ID of the deleted credential (`vcrd_...`).
 
@@ -3146,7 +3165,8 @@ print(beta_managed_agents_deleted_credential.id)
 ```json
 {
   "id": "vcrd_011CZkZEMt8gZan2iYPQfSkw",
-  "type": "vault_credential_deleted"
+  "type": "vault_credential_deleted",
+  "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
 ```
 

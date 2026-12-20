@@ -698,7 +698,13 @@ Stop sending the profile's ID first. See the [User profiles guide](../../../mana
 
     Object type. Always `user_profile_deleted`.
 
+  - `string userProfileID`
+
+    Identifier of the deleted user profile, prefixed `uprof_`.
+
   - `string id`
+
+    **Deprecated**: Use `user_profile_id` instead; `id` always has the same value.
 
     Identifier of the deleted user profile, prefixed `uprof_`.
 
@@ -728,7 +734,8 @@ var_dump($betaDeletedUserProfile);
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "type": "user_profile_deleted"
+  "type": "user_profile_deleted",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
 ```
 
@@ -819,7 +826,13 @@ var_dump($betaUserProfileEnrollmentURL);
 
     Object type. Always `user_profile_deleted`.
 
+  - `string userProfileID`
+
+    Identifier of the deleted user profile, prefixed `uprof_`.
+
   - `string id`
+
+    **Deprecated**: Use `user_profile_id` instead; `id` always has the same value.
 
     Identifier of the deleted user profile, prefixed `uprof_`.
 

@@ -11,13 +11,15 @@ url: https://platform.claude.com/docs/en/api/beta/compliance/review/items
 
 **GET** `/v1/compliance/review/items/{item_id}`
 
-Read one message that Anthropic flagged for your organization to review, with its request and response.
+Get a message that Anthropic flagged for your organization to review, including its request and response. If the message was recorded with a user profile, send the profile's ID in the `anthropic-user-profile-id` header.
 
-A message that the API key can't read, or that isn't flagged, returns the same 404 as one that doesn't exist. For a message recorded with a user profile, send that profile's ID in the `anthropic-user-profile-id` header. A flagged message can also return 404 if it belongs to another organization than the key's own, or to your end customer's user profile or Workspace.
+In a Claude Console organization, use an OAuth token with the `flagged_messages:read` scope. Its user or service account must have the Admin role.
 
-If your encryption key or storage bucket refuses the read, the API returns a 400 with `cmek_key_disabled`, `storage_bucket_unreadable` or `customer_storage_refusal_unattributed` in `error.details.error_code`.
+For a Compliance Access Key, use the `read:compliance_review_items` scope. If the key belongs to a parent organization or to an organization under one, you can use `read:compliance_user_data` or `read:org_audit` instead.
 
-The API key must have the `read:compliance_review_items`, `read:compliance_user_data` or `read:org_audit` scope. A key of an organization with no parent organization must have `read:compliance_review_items`.
+You'll get the same 404 whether the message doesn't exist, isn't flagged or can't be read with your credential. You may also get a 404 if a flagged message is outside your credential's organization or belongs to your end customer's user profile or Workspace.
+
+If your encryption key or storage bucket refuses the read, you'll get a 400 with `error.details.error_code` set to `cmek_key_disabled`, `storage_bucket_unreadable` or `customer_storage_refusal_unattributed`.
 
 ### Path parameters
 
@@ -3370,7 +3372,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                     - `"frontier_llm"`
 
-                      The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                      The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
                     - `"reasoning_extraction"`
 
@@ -3583,7 +3585,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                 - `"frontier_llm"`
 
-                  The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                  The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
                 - `"reasoning_extraction"`
 
@@ -7544,7 +7546,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
             - `"frontier_llm"`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `"reasoning_extraction"`
 
@@ -7757,7 +7759,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
         - `"frontier_llm"`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `"reasoning_extraction"`
 
@@ -11552,7 +11554,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                     - `"frontier_llm"`
 
-                      The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                      The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
                     - `"reasoning_extraction"`
 
@@ -11765,7 +11767,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                 - `"frontier_llm"`
 
-                  The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                  The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
                 - `"reasoning_extraction"`
 
@@ -15540,7 +15542,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                   - `"frontier_llm"`
 
-                    The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                    The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
                   - `"reasoning_extraction"`
 
@@ -15753,7 +15755,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
               - `"frontier_llm"`
 
-                The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
               - `"reasoning_extraction"`
 
@@ -19496,7 +19498,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
               - `"frontier_llm"`
 
-                The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
               - `"reasoning_extraction"`
 
@@ -19709,7 +19711,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
           - `"frontier_llm"`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `"reasoning_extraction"`
 
@@ -23438,7 +23440,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                 - `"frontier_llm"`
 
-                  The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                  The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
                 - `"reasoning_extraction"`
 
@@ -23651,7 +23653,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
             - `"frontier_llm"`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `"reasoning_extraction"`
 

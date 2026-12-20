@@ -2230,7 +2230,13 @@ Stop sending the profile's ID first. See the [User profiles guide](../../../mana
 
     Object type. Always `user_profile_deleted`.
 
+  - `String userProfileId`
+
+    Identifier of the deleted user profile, prefixed `uprof_`.
+
   - `String id`
+
+    **Deprecated**: Use `user_profile_id` instead; `id` always has the same value.
 
     Identifier of the deleted user profile, prefixed `uprof_`.
 
@@ -2260,7 +2266,8 @@ public final class Main {
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "type": "user_profile_deleted"
+  "type": "user_profile_deleted",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
 ```
 
@@ -2463,7 +2470,13 @@ public final class Main {
 
     Object type. Always `user_profile_deleted`.
 
+  - `String userProfileId`
+
+    Identifier of the deleted user profile, prefixed `uprof_`.
+
   - `String id`
+
+    **Deprecated**: Use `user_profile_id` instead; `id` always has the same value.
 
     Identifier of the deleted user profile, prefixed `uprof_`.
 

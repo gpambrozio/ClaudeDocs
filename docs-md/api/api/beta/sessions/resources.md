@@ -1230,7 +1230,13 @@ Delete Session Resource
 
   - `type: "session_resource_deleted"`
 
+  - `session_resource_id: string`
+
+    ID of the deleted session resource.
+
   - `id: string`
+
+    **Deprecated**: Use `session_resource_id` instead; `id` always has the same value.
 
 ### Example
 
@@ -1247,6 +1253,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/resources/$RESOURCE_ID \
 ```json
 {
   "id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  "session_resource_id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
   "type": "session_resource_deleted"
 }
 ```
@@ -1261,7 +1268,13 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/resources/$RESOURCE_ID \
 
   - `type: "session_resource_deleted"`
 
+  - `session_resource_id: string`
+
+    ID of the deleted session resource.
+
   - `id: string`
+
+    **Deprecated**: Use `session_resource_id` instead; `id` always has the same value.
 
 ### Beta Managed Agents File Resource
 

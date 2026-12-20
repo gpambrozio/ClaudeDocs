@@ -1265,7 +1265,13 @@ Delete Session Resource
 
   - `Type SessionResourceDeleted`
 
+  - `SessionResourceID string`
+
+    ID of the deleted session resource.
+
   - `ID string`
+
+    **Deprecated**: Use `session_resource_id` instead; `id` always has the same value.
 
 ### Example
 
@@ -1303,6 +1309,7 @@ func main() {
 ```json
 {
   "id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  "session_resource_id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
   "type": "session_resource_deleted"
 }
 ```
@@ -1317,7 +1324,13 @@ func main() {
 
   - `Type SessionResourceDeleted`
 
+  - `SessionResourceID string`
+
+    ID of the deleted session resource.
+
   - `ID string`
+
+    **Deprecated**: Use `session_resource_id` instead; `id` always has the same value.
 
 ### Beta Managed Agents File Resource
 

@@ -95,8 +95,6 @@ url: https://platform.claude.com/docs/en/api/ruby
 
   - [Update API Key](/docs/en/api/ruby/organization/api_keys/update.md)
 
-  - [Delete Admin API Key](/docs/en/api/ruby/organization/api_keys/delete.md)
-
 - [External Keys](/docs/en/api/ruby/organization/external_keys.md)
 
   - [Create External Key](/docs/en/api/ruby/organization/external_keys/create.md)
@@ -384,6 +382,12 @@ url: https://platform.claude.com/docs/en/api/ruby
     - [Add a Telemetry Destination Workspace](/docs/en/api/ruby/organization/telemetry_destinations/workspaces/add.md)
 
     - [Remove a Telemetry Destination Workspace](/docs/en/api/ruby/organization/telemetry_destinations/workspaces/remove.md)
+
+- [Academy](/docs/en/api/ruby/organization/academy.md)
+
+  - [Enrollments](/docs/en/api/ruby/organization/academy/enrollments.md)
+
+    - [List Academy Enrollments](/docs/en/api/ruby/organization/academy/enrollments/list.md)
 
 ## [Beta](/docs/en/api/ruby/beta.md)
 
@@ -741,8 +745,6 @@ url: https://platform.claude.com/docs/en/api/ruby
 
     - [Update API Key](/docs/en/api/ruby/beta/organization/api_keys/update.md)
 
-    - [Delete Admin API Key](/docs/en/api/ruby/beta/organization/api_keys/delete.md)
-
   - [External Keys](/docs/en/api/ruby/beta/organization/external_keys.md)
 
     - [Create External Key](/docs/en/api/ruby/beta/organization/external_keys/create.md)
@@ -1078,6 +1080,12 @@ url: https://platform.claude.com/docs/en/api/ruby
     - [Validate Plugin Marketplace Repository](/docs/en/api/ruby/beta/organization/plugin_marketplaces/validate_repository.md)
 
     - [Validate Plugin Marketplace Archive](/docs/en/api/ruby/beta/organization/plugin_marketplaces/validate_archive.md)
+
+  - [Academy](/docs/en/api/ruby/beta/organization/academy.md)
+
+    - [Enrollments](/docs/en/api/ruby/beta/organization/academy/enrollments.md)
+
+      - [List Academy Enrollments](/docs/en/api/ruby/beta/organization/academy/enrollments/list.md)
 
   - [Connectors](/docs/en/api/ruby/beta/organization/connectors.md)
 
