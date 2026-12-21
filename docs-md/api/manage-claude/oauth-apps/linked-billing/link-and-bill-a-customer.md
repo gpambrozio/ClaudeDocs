@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -1138,7 +1140,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-user-profile-id: uprof_01HV9Z" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "Hello, Claude"}],
     "billing_policy": {"type": "billing_policy", "bill_to": "user_profile"}
@@ -1149,7 +1151,7 @@ curl https://api.anthropic.com/v1/messages \
 ant beta:messages create \
   --beta user-profiles-billing-2026-10-01 \
   --user-profile-id uprof_01HV9Z \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}' \
   --billing-policy '{type: billing_policy, bill_to: user_profile}'
@@ -1159,7 +1161,7 @@ ant beta:messages create \
 client = anthropic.Anthropic()
 
 message = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
     betas=["user-profiles-billing-2026-10-01"],
@@ -1176,7 +1178,7 @@ for block in message.content:
 const client = new Anthropic();
 
 const message = await client.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
   betas: ["user-profiles-billing-2026-10-01"],
@@ -1200,7 +1202,7 @@ AnthropicClient client = new();
 var message = await client.Beta.Messages.Create(
     new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new BetaUserMessageParam { Content = "Hello, Claude" }],
         Betas = ["user-profiles-billing-2026-10-01"],
@@ -1222,7 +1224,7 @@ foreach (var block in message.Content)
 client := anthropic.NewClient()
 
 message, err := client.Beta.Messages.New(context.Background(), anthropic.BetaMessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.BetaMessageParam{
 		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude")),
@@ -1252,7 +1254,7 @@ void main() {
     AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024)
         .addUserMessage("Hello, Claude")
         .addBeta("user-profiles-billing-2026-10-01")
@@ -1280,7 +1282,7 @@ $client = new Client();
 $message = $client->beta->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     betas: ['user-profiles-billing-2026-10-01'],
     userProfileID: 'uprof_01HV9Z',
     billingPolicy: BetaBillingPolicy::with(billTo: BetaBillTo::USER_PROFILE),
@@ -1297,7 +1299,7 @@ foreach ($message->content as $block) {
 client = Anthropic::Client.new
 
 message = client.beta.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
   betas: ["user-profiles-billing-2026-10-01"],
@@ -1328,7 +1330,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = BetaMessageParam::user("Hello, Claude");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)
@@ -1363,7 +1365,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-user-profile-id: uprof_01HV9Z" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "Hello, Claude"}]
   }'
@@ -1372,7 +1374,7 @@ curl https://api.anthropic.com/v1/messages \
 ```bash CLI
 ant messages create \
   --user-profile-id uprof_01HV9Z \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
@@ -1381,7 +1383,7 @@ ant messages create \
 client = anthropic.Anthropic()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
     user_profile_id="uprof_01HV9Z",
@@ -1396,7 +1398,7 @@ for block in message.content:
 const client = new Anthropic();
 
 const message = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
   user_profile_id: "uprof_01HV9Z"
@@ -1417,7 +1419,7 @@ AnthropicClient client = new();
 var message = await client.Messages.Create(
     new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new UserMessageParam { Content = "Hello, Claude" }],
         UserProfileID = "uprof_01HV9Z",
@@ -1437,7 +1439,7 @@ foreach (var block in message.Content)
 client := anthropic.NewClient()
 
 message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -1463,7 +1465,7 @@ void main() {
     AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024)
         .addUserMessage("Hello, Claude")
         .userProfileId("uprof_01HV9Z")
@@ -1485,7 +1487,7 @@ $client = new Client();
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     userProfileID: 'uprof_01HV9Z',
 );
 
@@ -1500,7 +1502,7 @@ foreach ($message->content as $block) {
 client = Anthropic::Client.new
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
   user_profile_id: "uprof_01HV9Z"
@@ -1523,7 +1525,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = MessageParam::user("Hello, Claude");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .user_profile_id("uprof_01HV9Z")
@@ -1544,7 +1546,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-user-profile-id: uprof_01HV9Z" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "Hello, Claude"}],
     "billing_policy": {"type": "billing_policy", "bill_to": "self"}
@@ -1555,7 +1557,7 @@ curl https://api.anthropic.com/v1/messages \
 ant beta:messages create \
   --beta user-profiles-billing-2026-10-01 \
   --user-profile-id uprof_01HV9Z \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}' \
   --billing-policy '{type: billing_policy, bill_to: self}'
@@ -1565,7 +1567,7 @@ ant beta:messages create \
 client = anthropic.Anthropic()
 
 message = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
     betas=["user-profiles-billing-2026-10-01"],
@@ -1582,7 +1584,7 @@ for block in message.content:
 const client = new Anthropic();
 
 const message = await client.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
   betas: ["user-profiles-billing-2026-10-01"],
@@ -1606,7 +1608,7 @@ AnthropicClient client = new();
 var message = await client.Beta.Messages.Create(
     new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new BetaUserMessageParam { Content = "Hello, Claude" }],
         Betas = ["user-profiles-billing-2026-10-01"],
@@ -1628,7 +1630,7 @@ foreach (var block in message.Content)
 client := anthropic.NewClient()
 
 message, err := client.Beta.Messages.New(context.Background(), anthropic.BetaMessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.BetaMessageParam{
 		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude")),
@@ -1658,7 +1660,7 @@ void main() {
     AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024)
         .addUserMessage("Hello, Claude")
         .addBeta("user-profiles-billing-2026-10-01")
@@ -1686,7 +1688,7 @@ $client = new Client();
 $message = $client->beta->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     betas: ['user-profiles-billing-2026-10-01'],
     userProfileID: 'uprof_01HV9Z',
     billingPolicy: BetaBillingPolicy::with(billTo: BetaBillTo::SELF),
@@ -1703,7 +1705,7 @@ foreach ($message->content as $block) {
 client = Anthropic::Client.new
 
 message = client.beta.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
   betas: ["user-profiles-billing-2026-10-01"],
@@ -1734,7 +1736,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = BetaMessageParam::user("Hello, Claude");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)

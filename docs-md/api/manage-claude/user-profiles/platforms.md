@@ -25,7 +25,7 @@ If you offer end customers zero data retention (ZDR), [plan how to separate traf
 ## If you use Amazon Bedrock
 
 * **Where you create user profiles:** In an organization on the Claude API, unless you [create them on Claude Platform on AWS instead](platforms.md#if-you-create-profiles-on-claude-platform-on-aws).
-* **What you link first:** Each AWS account that sends user profile IDs to Amazon Bedrock. Link each one to the organization that creates your user profiles. If you want [Enterprise Frontier Safeguards](../enterprise-frontier-safeguards/overview.md) or ZDR for an account, always start its link from AWS, and ask your Anthropic account team how. Otherwise, [link it from the Verification Portal](../user-profiles-verification-portal.md#link-an-aws-account-or-google-cloud-project). Then, tell your account team which accounts you linked.
+* **What you link first:** Each AWS account that sends user profile IDs to Amazon Bedrock. Link each one to the organization that creates your user profiles. If you want [Enterprise Frontier Safeguards](../enterprise-frontier-safeguards/overview.md) or ZDR for an account, always start its link from AWS, and ask your Anthropic account team how (for ZDR, see [Set up ZDR for your end customers](offer-zero-data-retention.md#set-up-zdr)). Otherwise, [link it from the Verification Portal](../user-profiles-verification-portal.md#link-an-aws-account-or-google-cloud-project). Then, tell your account team which accounts you linked.
 * **Where the ID goes:** [In the request body](platforms.md#send-the-id-on-amazon-bedrock), on the [requests that can carry it](platforms.md#amazon-bedrock-models).
 
 ### Requests that can carry a user profile ID
@@ -232,17 +232,19 @@ If you call Amazon Bedrock another way, send the ID as follows:
 * **What you link first:** Nothing, if you create the user profiles in this organization. If another organization created them, see [If a request returns a `400`](attribute-requests.md#if-a-request-returns-a-400).
 * **Where the ID goes:** In the `anthropic-user-profile-id` header, which the SDK’s [user profile argument](attribute-requests.md#attribute-each-request) sets.
 * **Restrictions and bans:** The enforcement fields don’t always report them. For what these fields show, see [Manage user profiles on Claude Platform on AWS](manage-profiles.md#if-you-use-claude-platform-on-aws).
+* **ZDR for end customers:** You accept the **Platform Zero Data Retention terms** in the Verification Portal. See [how to open the portal on your platform](check-eligibility.md#accept-the-terms).
 
 ## If you use Claude Models on Google Cloud (Anthropic managed)
 
 * **Where you create user profiles:** In your organization on [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md). Authenticate with Google Cloud credentials, not an API key. Use the latest version of the [SDK client for Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#install-an-sdk) or the [organization-level base URL](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#making-requests).
 * **What you link first:** Nothing, if you create the user profiles in this organization. If another organization created them, see [If a request returns a `400`](attribute-requests.md#if-a-request-returns-a-400).
 * **Where the ID goes:** In the `anthropic-user-profile-id` header, which the SDK’s [user profile argument](attribute-requests.md#attribute-each-request) sets.
+* **ZDR for end customers:** You accept the **Platform Zero Data Retention terms** in the Verification Portal. See [how to open the portal on your platform](check-eligibility.md#accept-the-terms).
 
 ## If you use Claude Models on Google Cloud (Google managed)
 
 * **Where you create user profiles:** In an organization on the Claude API, unless you [create them on Claude Platform on AWS instead](platforms.md#if-you-create-profiles-on-claude-platform-on-aws).
-* **What you link first:** Each Google Cloud project that sends user profile IDs to Claude Models on Google Cloud (Google managed). [Link each project](../user-profiles-verification-portal.md#link-an-aws-account-or-google-cloud-project) to the organization that creates your user profiles. Then, tell your Anthropic account team which projects you linked.
+* **What you link first:** Each Google Cloud project that sends user profile IDs to Claude Models on Google Cloud (Google managed). If you offer ZDR, see [Keep ZDR off a Google Cloud project](check-eligibility.md#keep-zdr-off-a-google-cloud-project) before you link a project for end customers who aren’t eligible. [Link each project](../user-profiles-verification-portal.md#link-an-aws-account-or-google-cloud-project) to the organization that creates your user profiles. Then, tell your Anthropic account team which projects you linked.
 * **Where the ID goes:** In the `anthropic-user-profile-id` header, not in the request body.
 
 With an SDK, use the latest version of the [SDK client for Claude Models on Google Cloud (Google managed)](../../build-with-claude/claude-models-on-google-cloud/google-managed.md#install-an-sdk-for-accessing-vertex-ai), which you create with `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`; rust: `vertex::Client`). Pass the ID in its [user profile argument](attribute-requests.md#attribute-each-request), and the client sends the header.

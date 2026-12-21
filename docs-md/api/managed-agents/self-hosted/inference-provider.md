@@ -27,7 +27,7 @@ The `inference.provider` setting takes these values:
 
 Under every value except `anthropic`, the server needs no Claude API key. It ignores `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and `ANTHROPIC_BASE_URL`. The one exception is a [model gateway](inference-provider.md#model-gateway) whose key you tell the server to read from one of those variables.
 
-Agents name models by their Claude API IDs, such as `claude-opus-5-5`. The server translates the ID, so an agent definition works unchanged under any provider that serves that model. If the model is newer than your server’s release, you might need to [add it to the server’s settings](inference-provider.md#use-a-newer-model).
+Agents name models by their Claude API IDs, such as `claude-opus-5-6`. The server translates the ID, so an agent definition works unchanged under any provider that serves that model. If the model is newer than your server’s release, you might need to [add it to the server’s settings](inference-provider.md#use-a-newer-model).
 
 Some tools and agent settings depend on the provider. Before you choose one, check [Feature support by inference provider](inference-provider/feature-support.md).
 
@@ -255,7 +255,7 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 
 The line doesn’t prove that your account has a model enabled. A missing model shows up as a `session.error` on the first turn that uses it.
 
-A gateway that you name in `ANTHROPIC_BASE_URL` might reject the [server-side fallback](../../build-with-claude/refusals-and-fallback.md#server-side-fallback) field or header. If every turn fails for that reason, set `inference.model_fallback` to `false` in the [settings file](configuration-reference.md#where-settings-go).
+A gateway that you name in `ANTHROPIC_BASE_URL` might reject the [server-side fallback](../../build-with-claude/refusals-and-fallback/server-side-fallback.md) field or header. If every turn fails for that reason, set `inference.model_fallback` to `false` in the [settings file](configuration-reference.md#where-settings-go).
 
 ## Use a newer model
 

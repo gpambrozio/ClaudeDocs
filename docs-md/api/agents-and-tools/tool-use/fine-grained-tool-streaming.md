@@ -17,8 +17,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -56,7 +58,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 65536,
     "tools": [
       {
@@ -91,7 +93,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create --stream <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 65536
 tools:
   - name: make_file
@@ -120,7 +122,7 @@ client = anthropic.Anthropic()
 
 with client.messages.stream(
     max_tokens=65536,
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     tools=[
         {
             "name": "make_file",
@@ -164,7 +166,7 @@ for block in final_message.content:
 const client = new Anthropic();
 
 const stream = client.messages.stream({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 65536,
   tools: [
     {
@@ -213,7 +215,7 @@ AnthropicClient client = new();
 
 MessageCreateParams parameters = new()
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 65536,
     Tools =
     [
@@ -298,7 +300,7 @@ makeFileTool := anthropic.ToolParam{
 }
 
 stream := client.Messages.NewStreaming(context.Background(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 65536,
 	Tools:     []anthropic.ToolUnionParam{{OfTool: &makeFileTool}},
 	Messages: []anthropic.MessageParam{
@@ -354,7 +356,7 @@ Tool makeFileTool = Tool.builder()
     .build();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(65536L)
     .addTool(makeFileTool)
     .addUserMessage("Can you write a long poem and make a file called poem.txt?")
@@ -393,7 +395,7 @@ $client = new Client();
 
 $stream = $client->messages->createStream(
     maxTokens: 65536,
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     tools: [
         [
             'name' => 'make_file',
@@ -452,7 +454,7 @@ foreach ($toolInputs as $toolInput) {
 client = Anthropic::Client.new
 
 stream = client.messages.stream(
-  model: Anthropic::Models::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Models::Model::CLAUDE_OPUS_5_6,
   max_tokens: 65_536,
   tools: [
     {
@@ -513,7 +515,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = MessageParam::user("Can you write a long poem and make a file called poem.txt?");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(65536)
         .messages([question])
         .add_tool(make_file)
@@ -547,6 +549,8 @@ Complete tool input: {"filename": "poem.txt", "lines_of_text": ["The Wanderer's 
 
 Without `eager_input_streaming`, the API buffers and validates each parameter value before streaming it back, so nothing prints for a large parameter until Claude has finished generating it. With it, fragments arrive from the moment Claude starts the parameter, and they are typically longer, with fewer mid-word breaks.
 
+On [models later than Claude 5.5](../../build-with-claude/structured-outputs/later-models.md), the input of a [strict tool](strict-tool-use.md) can arrive in larger parts or all at once at the end of the call. This happens even with fine-grained streaming on. The call’s block can stay open with its input cut short, so run the tool only when the stop reason is `tool_use`. Don’t send an open block back in your next request. See [Streaming strict tool calls](strict-tool-use.md#streaming-strict-tool-calls).
+
 ## Accumulating tool input deltas
 
 The accumulation contract is the same as for standard tool-use streaming, so this section applies with and without `eager_input_streaming`. See [Input JSON delta](../../build-with-claude/streaming.md#input-json-delta) in Streaming messages for the event format. Fine-grained tool streaming changes what you can assume about the result: the server streams fragments without validating them, so the accumulated string might not be valid JSON.
@@ -575,7 +579,7 @@ client = anthropic.Anthropic()
 tool_inputs: dict[int, str] = {}  # index -> accumulated JSON string
 
 with client.messages.stream(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[
         {
@@ -615,7 +619,7 @@ const client = new Anthropic();
 const toolInputs = new Map<number, string>();
 
 const stream = client.messages.stream({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   tools: [
     {
@@ -668,7 +672,7 @@ AnthropicClient client = new();
 
 MessageCreateParams parameters = new()
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Tools =
     [
@@ -737,7 +741,7 @@ client := anthropic.NewClient()
 toolInputs := map[int64]string{} // content block index -> accumulated JSON
 
 stream := client.Messages.NewStreaming(context.Background(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Tools: []anthropic.ToolUnionParam{{
 		OfTool: &anthropic.ToolParam{
@@ -802,7 +806,7 @@ Tool weatherTool = Tool.builder()
     .build();
 
 MessageCreateParams createParams = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024)
     .addTool(weatherTool)
     .addUserMessage("Weather in Paris?")
@@ -861,7 +865,7 @@ $toolInputs = []; // index => accumulated JSON string
 
 $stream = $client->messages->createStream(
     maxTokens: 1024,
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     tools: [
         [
             'name' => 'get_weather',
@@ -912,7 +916,7 @@ client = Anthropic::Client.new
 tool_inputs = {} # index -> accumulated JSON string
 
 stream = client.messages.stream_raw(
-  model: Anthropic::Models::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Models::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   tools: [
     {
@@ -970,7 +974,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = MessageParam::user("Weather in Paris?");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .add_tool(get_weather)
@@ -1033,6 +1037,8 @@ Return the wrapper, serialized to a string, as the `content` of a [tool result](
 ```
 
 Build the wrapper with your JSON library rather than by concatenating strings, so quotes and other special characters in the invalid input are escaped correctly.
+
+This section doesn’t apply to a [strict tool call whose block stays open](strict-tool-use.md#streaming-strict-tool-calls). Leave that call out of your next request.
 
 ## Next steps
 

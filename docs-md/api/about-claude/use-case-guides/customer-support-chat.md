@@ -171,7 +171,7 @@ The average time it takes for the chatbot to resolve an inquiry. This varies wid
 
 ### Choose the right Claude model
 
-The choice of model depends on the trade-offs among cost, accuracy, and response time. For a balance of all three, start with Claude Opus 5.5. It suits even the most complex support scenarios, which require deep reasoning across long, multistep conversations.
+The choice of model depends on the trade-offs among cost, accuracy, and response time. For a balance of all three, start with Claude Opus 5.6. It suits even the most complex support scenarios, which require deep reasoning across long, multistep conversations.
 
 For faster replies, lower the [effort](../../build-with-claude/effort.md) level. If retrieval-augmented generation (RAG), tool use, or long prompts still make replies too slow, try Claude Haiku 5.5. That model is fastest at `low` effort, which suits chat and short tool tasks.
 
@@ -366,7 +366,7 @@ Add the model name, the tool definition, and a stub implementation to `config.py
 ```python
 import time
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 
 TOOLS = [
     {

@@ -8799,7 +8799,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
           - `REASONING_EXTRACTION("reasoning_extraction")`
 
-            The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking-steering-and-cost.md).
+            The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking/adaptive.md).
 
           - `GENERAL_HARMS("general_harms")`
 
@@ -8990,7 +8990,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
       - `REASONING_EXTRACTION("reasoning_extraction")`
 
-        The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking-steering-and-cost.md).
+        The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking/adaptive.md).
 
       - `GENERAL_HARMS("general_harms")`
 
@@ -23081,7 +23081,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
                 - `REASONING_EXTRACTION("reasoning_extraction")`
 
-                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking-steering-and-cost.md).
+                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking/adaptive.md).
 
                 - `GENERAL_HARMS("general_harms")`
 
@@ -23272,7 +23272,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
             - `REASONING_EXTRACTION("reasoning_extraction")`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking-steering-and-cost.md).
+              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking/adaptive.md).
 
             - `GENERAL_HARMS("general_harms")`
 
@@ -97544,7 +97544,7 @@ If your encryption key or storage bucket refuses the read, you'll get a 400 with
 
                     - `REASONING_EXTRACTION("reasoning_extraction")`
 
-                      The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking-steering-and-cost.md).
+                      The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking/adaptive.md).
 
                     - `GENERAL_HARMS("general_harms")`
 
@@ -97735,7 +97735,7 @@ If your encryption key or storage bucket refuses the read, you'll get a 400 with
 
                 - `REASONING_EXTRACTION("reasoning_extraction")`
 
-                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking-steering-and-cost.md).
+                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../build-with-claude/thinking/adaptive.md).
 
                 - `GENERAL_HARMS("general_harms")`
 

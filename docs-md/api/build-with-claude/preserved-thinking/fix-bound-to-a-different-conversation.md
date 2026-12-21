@@ -11,7 +11,9 @@ featureMetadata:
     - claude-mythos-5-2
     - claude-fable-5-1
     - claude-mythos-5-1
+    - claude-opus-5-6
     - claude-opus-5-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:
@@ -36,7 +38,7 @@ messages.1.content.0: Invalid `signature` in `thinking` block. The block is boun
 
 “A different conversation” means different content before the block: the [prefix check](prefix-checks.md#prefix-check) doesn’t compare sessions or users. The error message says to remove the block, but [removing only that block isn’t enough](fix-bound-to-a-different-conversation.md#remove-by-hand). [Other errors](fix-bound-to-a-different-conversation.md#similar-errors) can look similar.
 
-If the app isn’t yours, start a new conversation and tell its maintainer. If you [removed a secret, personal data, or injected text](change-tools-or-instructions.md#remove-sensitive-content), or your requests [turn thinking off](../thinking.md#turning-thinking-off), [remove the thinking by hand](fix-bound-to-a-different-conversation.md#remove-by-hand) instead of step 1.
+If the app isn’t yours, start a new conversation and tell its maintainer. If you [removed a secret, personal data, or injected text](change-tools-or-instructions.md#remove-sensitive-content), or your requests [turn thinking off](../thinking/turn-off.md), [remove the thinking by hand](fix-bound-to-a-different-conversation.md#remove-by-hand) instead of step 1.
 
 **Stop the errors now**
 
@@ -155,15 +157,16 @@ Use this where you can’t send the setting, or in one of these cases:
 * After you removed a secret, personal data, or injected text, because `"drop_block"` leaves the thinking in your stored history.
 * When thinking is off (`"disabled"` or `"between_tools"`), because `"drop_block"` needs `"adaptive"`, which would turn thinking on and add output tokens.
 
-1. Remove the block the error names, and every `thinking` and [`redacted_thinking`](../thinking.md#redacted-thinking-blocks) block after it, or the same error then names the next invalid one. But if your history holds `role: "system"` messages, or two messages of the same role in a row, remove every `thinking` and `redacted_thinking` block. The error counts such a message as part of the message before it, so the position it names can be lower than the index in your array. The `path` of an `input_transformations` entry counts every message separately.
+1. Remove the block the error names, and every `thinking` and [`redacted_thinking`](../thinking/reference/blocks.md#redacted-thinking-blocks) block after it, or the same error then names the next invalid one. But if your history holds `role: "system"` messages, or two messages of the same role in a row, remove every `thinking` and `redacted_thinking` block. The error counts such a message as part of the message before it, so the position it names can be lower than the index in your array. The `path` of an `input_transformations` entry counts every message separately.
 2. Keep every other block, and send the request again. Don’t put the removed blocks back.
 
 ### Errors that look like this one
 
 These errors don’t say that the block is bound to a different conversation, and setting `prefix_mismatch_behavior` might not clear them:
 
-* A message that stops after “Invalid `signature` in `thinking` block”, says “cannot be modified”, or is about `budget_tokens`: [Troubleshooting thinking](../thinking-troubleshooting.md)
-* A message about `temperature` or a prefilled reply: [Limits and feature compatibility](../thinking.md#limits-and-feature-compatibility)
+* A message that stops after “Invalid `signature` in `thinking` block” or says “cannot be modified”: [Thinking troubleshooting](../thinking-troubleshooting.md)
+* A message about `budget_tokens`: [Extended thinking troubleshooting](../extended-thinking/troubleshooting.md)
+* A message about `temperature` or a prefilled reply: [Other request fields](../thinking/reference/configuration.md#other-request-fields)
 
 ### When you can stop sending `"drop_block"`
 
@@ -214,7 +217,7 @@ messages = []
 for turn, user_turn in enumerate(user_turns, start=1):
     messages.append({"role": "user", "content": user_turn})
     response = client.beta.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=16000,
         thinking={
             "type": "adaptive",
@@ -247,7 +250,7 @@ const messages: Anthropic.Beta.BetaMessageParam[] = [];
 for (const [turnIndex, userTurn] of userTurns.entries()) {
   messages.push({ role: "user", content: userTurn });
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     thinking: {
       type: "adaptive",
@@ -291,7 +294,7 @@ foreach (var (turnIndex, userTurn) in userTurns.Index())
     var response = await client.Beta.Messages.Create(
         new()
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 16000,
             Thinking = new BetaThinkingConfigAdaptive
             {
@@ -341,7 +344,7 @@ for turnIndex, userTurn := range userTurns {
 		system = []anthropic.BetaTextBlockParam{{Text: "Answer briefly."}}
 	}
 	response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 16000,
 		Thinking: anthropic.BetaThinkingConfigParamUnion{
 			OfAdaptive: &anthropic.BetaThinkingConfigAdaptiveParam{
@@ -393,7 +396,7 @@ void main() {
         "How many have exactly 10?");
 
     MessageCreateParams.Builder conversation = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(16000L)
         .thinking(BetaThinkingConfigAdaptive.builder()
             .blockBinding(BetaThinkingBlockBinding.builder()
@@ -445,7 +448,7 @@ $messages = [];
 foreach ($userTurns as $turnIndex => $userTurn) {
     $messages[] = ['role' => 'user', 'content' => $userTurn];
     $response = $client->beta->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 16000,
         thinking: BetaThinkingConfigAdaptive::with(
             blockBinding: BetaThinkingBlockBinding::with(
@@ -487,7 +490,7 @@ user_turns.each_with_index do |user_turn, turn_index|
   # Only the last request adds a system prompt, which changes the prefix on purpose
   system_param = (turn_index == user_turns.length - 1) ? { system_: "Answer briefly." } : {}
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16_000,
     thinking: {
       type: "adaptive",
@@ -538,7 +541,7 @@ async fn main() -> anthropic::Result<()> {
     let binding = BetaThinkingBlockBinding::new()
         .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
     let mut params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(16_000)
         .messages([])
         .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
@@ -627,7 +630,7 @@ What to send instead of each change your code makes to a conversation.
 
 What preserved thinking is, what a thinking block is tied to, and switching models or accounts.
 
-**Troubleshooting thinking**
+**Thinking troubleshooting**
 
 Fixes for other thinking errors, such as a signature that doesn’t verify.
 

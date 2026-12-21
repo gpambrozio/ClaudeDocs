@@ -18,8 +18,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -90,7 +92,7 @@ curl https://api.anthropic.com/v1/messages \
       {
         "type": "advisor_20260301",
         "name": "advisor",
-        "model": "claude-opus-5-5"
+        "model": "claude-opus-5-6"
       }
     ],
     "messages": [{
@@ -107,7 +109,7 @@ max_tokens: 16000
 tools:
   - type: advisor_20260301
     name: advisor
-    model: claude-opus-5-5
+    model: claude-opus-5-6
 messages:
   - role: user
     content: Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.
@@ -125,7 +127,7 @@ response = client.beta.messages.create(
         {
             "type": "advisor_20260301",
             "name": "advisor",
-            "model": "claude-opus-5-5",
+            "model": "claude-opus-5-6",
         }
     ],
     messages=[
@@ -150,7 +152,7 @@ const response = await client.beta.messages.create({
     {
       type: "advisor_20260301",
       name: "advisor",
-      model: "claude-opus-5-5"
+      model: "claude-opus-5-6"
     }
   ],
   messages: [
@@ -178,7 +180,7 @@ var parameters = new MessageCreateParams
     {
         new BetaAdvisorTool20260301
         {
-            Model = Messages::Model.ClaudeOpus5_5
+            Model = Messages::Model.ClaudeOpus5_6
         }
     },
     Messages =
@@ -203,7 +205,7 @@ response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageN
 	MaxTokens: 16000,
 	Tools: []anthropic.BetaToolUnionParam{
 		{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-			Model: anthropic.ModelClaudeOpus5_5,
+			Model: anthropic.ModelClaudeOpus5_6,
 		}},
 	},
 	Messages: []anthropic.BetaMessageParam{
@@ -232,7 +234,7 @@ void main() {
         .model(Model.CLAUDE_SONNET_5)
         .maxTokens(16000L)
         .addTool(BetaAdvisorTool20260301.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .build())
         .addUserMessage("Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.")
         .addBeta("advisor-tool-2026-03-01")
@@ -259,7 +261,7 @@ $response = $client->beta->messages->create(
         [
             'type' => 'advisor_20260301',
             'name' => 'advisor',
-            'model' => Model::CLAUDE_OPUS_5_5,
+            'model' => Model::CLAUDE_OPUS_5_6,
         ],
     ],
     betas: ['advisor-tool-2026-03-01'],
@@ -278,7 +280,7 @@ response = client.beta.messages.create(
     {
       type: "advisor_20260301",
       name: "advisor",
-      model: Anthropic::Model::CLAUDE_OPUS_5_5
+      model: Anthropic::Model::CLAUDE_OPUS_5_6
     }
   ],
   messages: [
@@ -317,7 +319,7 @@ async fn main() -> anthropic::Result<()> {
         .max_tokens(16000)
         .messages([question])
         .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
-        .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+        .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6))
         .build();
     let response = client.beta().messages().create(params).await?;
     println!("{response:#?}");
@@ -338,7 +340,7 @@ When you add the advisor tool to your `tools` array, the executor model determin
 
 All of this occurs inside a single `/v1/messages` request, with no extra round trips on your side. The exception is a turn that pauses mid-call, which you resume with a follow-up request (see [Resuming a paused turn](advisor-tool.md#resuming-a-paused-turn)).
 
-The transcript that the advisor reads includes your system prompt, the tool definitions, earlier turns and tool results, and the executor’s text so far in this turn.
+The transcript that the advisor reads includes your system prompt, the tool definitions, earlier turns and tool results, and the executor’s text so far in this turn. Don’t rely on the advisor seeing the executor’s thinking blocks. A plan that appears only in thinking might not reach it.
 
 The advisor runs under its own Anthropic-supplied system prompt, without tools or context management. The executor receives only the advice text, not the advisor’s thinking.
 
@@ -348,7 +350,7 @@ The advisor runs under its own Anthropic-supplied system prompt, without tools o
 | ----- | ----- | ----- | ----- |
 | `type` | string | *required* | Must be `"advisor_20260301"`. |
 | `name` | string | *required* | Must be `"advisor"`. |
-| `model` | string | *required* | The advisor model ID, such as `claude-opus-5-5`. Must form a [valid pair](advisor-tool.md#model-compatibility) with the executor. Advisor calls are billed at this model’s rates. |
+| `model` | string | *required* | The advisor model ID, such as `claude-opus-5-6`. Must form a [valid pair](advisor-tool.md#model-compatibility) with the executor. Advisor calls are billed at this model’s rates. |
 | `max_uses` | integer | unlimited | Maximum number of advisor calls allowed in a single turn. Once the executor reaches this cap, further advisor calls return an `advisor_tool_result_error` with `error_code: "max_uses_exceeded"` and the executor continues without further advice. See [Cost control](advisor-tool.md#cost-control) for conversation-level limits. |
 | `max_tokens` | integer | advisor model’s output cap | Caps the advisor’s total output (thinking plus text) per call. Minimum 1024. See [Capping advisor output](advisor-tool.md#capping-advisor-output). |
 | `caching` | object \| null | `null` (off) | Enables [prompt caching](../../build-with-claude/prompt-caching.md) for the advisor’s own transcript across calls within a conversation. See [Advisor prompt caching](advisor-tool.md#advisor-prompt-caching). |
@@ -421,7 +423,7 @@ With `claude-opus-4-8` as the advisor, the advice is plaintext:
 }
 ```
 
-With `claude-opus-5-5` as the advisor, the advice is encrypted:
+With `claude-opus-5-6` as the advisor, the advice is encrypted:
 
 ```json
 {
@@ -484,7 +486,7 @@ tools = [
     {
         "type": "advisor_20260301",
         "name": "advisor",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
     }
 ]
 
@@ -525,7 +527,7 @@ const tools: Anthropic.Beta.Messages.BetaToolUnion[] = [
   {
     type: "advisor_20260301",
     name: "advisor",
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   }
 ];
 
@@ -567,7 +569,7 @@ var client = new AnthropicClient();
 
 var tools = new BetaToolUnion[]
 {
-    new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_5 }
+    new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_6 }
 };
 
 var messages = new List<BetaMessageParam>
@@ -608,7 +610,7 @@ client := anthropic.NewClient()
 
 tools := []anthropic.BetaToolUnionParam{
 	{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-		Model: anthropic.ModelClaudeOpus5_5,
+		Model: anthropic.ModelClaudeOpus5_6,
 	}},
 }
 
@@ -663,7 +665,7 @@ void main() {
     List<BetaToolUnion> tools = List.of(
         BetaToolUnion.ofAdvisorTool20260301(
             BetaAdvisorTool20260301.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .build()));
 
     List<BetaMessageParam> messages = new ArrayList<>();
@@ -701,7 +703,7 @@ $tools = [
     [
         'type' => 'advisor_20260301',
         'name' => 'advisor',
-        'model' => Model::CLAUDE_OPUS_5_5,
+        'model' => Model::CLAUDE_OPUS_5_6,
     ],
 ];
 
@@ -742,7 +744,7 @@ tools = [
   {
     type: "advisor_20260301",
     name: "advisor",
-    model: Anthropic::Model::CLAUDE_OPUS_5_5
+    model: Anthropic::Model::CLAUDE_OPUS_5_6
   }
 ]
 
@@ -800,7 +802,7 @@ async fn main() -> anthropic::Result<()> {
         .max_tokens(16000)
         .messages([question])
         .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
-        .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+        .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6))
         .build();
     let response = client.beta().messages().create(&params).await?;
 
@@ -873,7 +875,7 @@ tools = [
     {
         "type": "advisor_20260301",
         "name": "advisor",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
     },
     # ... your other tools
 ]
@@ -933,7 +935,7 @@ function runYourTools(
 }
 
 const tools: Anthropic.Beta.Messages.BetaToolUnion[] = [
-  { type: "advisor_20260301", name: "advisor", model: "claude-opus-5-5" }
+  { type: "advisor_20260301", name: "advisor", model: "claude-opus-5-6" }
   // ... your other tools
 ];
 const task = "Build a concurrent worker pool in Go with graceful shutdown.";
@@ -1007,7 +1009,7 @@ List<BetaContentBlockParam> RunYourTools(IReadOnlyList<BetaContentBlock> content
 
 var tools = new BetaToolUnion[]
 {
-    new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_5 }
+    new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_6 }
     // ... your other tools
 };
 var task = "Build a concurrent worker pool in Go with graceful shutdown.";
@@ -1083,7 +1085,7 @@ func main() {
 
 	tools := []anthropic.BetaToolUnionParam{
 		{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-			Model: anthropic.ModelClaudeOpus5_5,
+			Model: anthropic.ModelClaudeOpus5_6,
 		}},
 		// ... your other tools
 	}
@@ -1176,7 +1178,7 @@ void main() {
     List<BetaToolUnion> tools = List.of(
         BetaToolUnion.ofAdvisorTool20260301(
             BetaAdvisorTool20260301.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .build())
         // ... your other tools
     );
@@ -1246,7 +1248,7 @@ function runYourTools(array $content): array
 }
 
 $tools = [
-    ['type' => 'advisor_20260301', 'name' => 'advisor', 'model' => Model::CLAUDE_OPUS_5_5],
+    ['type' => 'advisor_20260301', 'name' => 'advisor', 'model' => Model::CLAUDE_OPUS_5_6],
     // ... your other tools
 ];
 $task = 'Build a concurrent worker pool in Go with graceful shutdown.';
@@ -1306,7 +1308,7 @@ def run_your_tools(content)
 end
 
 tools = [
-  { type: "advisor_20260301", name: "advisor", model: Anthropic::Model::CLAUDE_OPUS_5_5 }
+  { type: "advisor_20260301", name: "advisor", model: Anthropic::Model::CLAUDE_OPUS_5_6 }
   # ... your other tools
 ]
 task = "Build a concurrent worker pool in Go with graceful shutdown."
@@ -1377,7 +1379,7 @@ async fn main() -> anthropic::Result<()> {
         .model(Model::ClaudeHaiku5_5)
         .max_tokens(4096)
         .messages([task])
-        .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+        .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6))
         // ... your other tools
         .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
         .build();
@@ -1435,7 +1437,7 @@ Anthropic’s tests of a nudge at turn 2 had these results:
 To force an advisor call on a request, set `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) to `{"type": "tool", "name": "advisor"}`. The API returns a `400 invalid_request_error` in either of these cases:
 
 * The executor is a [model that rejects forced tool use](define-tools.md#forcing-tool-use).
-* The request uses manual [extended thinking](../../build-with-claude/extended-thinking.md) (`thinking: {type: "enabled"}`) rather than [adaptive thinking](../../build-with-claude/thinking.md).
+* The request uses manual [extended thinking](../../build-with-claude/extended-thinking.md) (`thinking: {type: "enabled"}`) rather than [adaptive thinking](../../build-with-claude/thinking/adaptive.md).
 
 If you can’t force a call, prompt for one. For an Opus executor, follow [Increasing advisor calls on Opus executors](advisor-tool.md#increasing-advisor-calls-on-opus-executors). For other executors, use the [mid-conversation nudge](advisor-tool.md#mid-conversation-nudge-for-under-calling-executors). A prompt doesn’t guarantee a call, so measure how often your executor makes one.
 
@@ -1470,7 +1472,7 @@ Advisor calls run as a separate sub-inference billed at the advisor model’s ra
       },
       {
         "type": "advisor_message",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "input_tokens": 823,
         "cache_read_input_tokens": 0,
         "cache_creation_input_tokens": 0,
@@ -1515,7 +1517,7 @@ tools = [
     {
         "type": "advisor_20260301",
         "name": "advisor",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "caching": {"type": "ephemeral", "ttl": "5m"},
     }
 ]
@@ -1526,7 +1528,7 @@ const tools: Anthropic.Beta.Messages.BetaToolUnion[] = [
   {
     type: "advisor_20260301",
     name: "advisor",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     caching: { type: "ephemeral", ttl: "5m" }
   }
 ];
@@ -1540,7 +1542,7 @@ var tools = new BetaToolUnion[]
 {
     new BetaAdvisorTool20260301
     {
-        Model = Messages::Model.ClaudeOpus5_5,
+        Model = Messages::Model.ClaudeOpus5_6,
         Caching = new BetaCacheControlEphemeral { Ttl = Ttl.Ttl5m }
     }
 };
@@ -1549,7 +1551,7 @@ var tools = new BetaToolUnion[]
 ```go Go
 tools := []anthropic.BetaToolUnionParam{
 	{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-		Model:   anthropic.ModelClaudeOpus5_5,
+		Model:   anthropic.ModelClaudeOpus5_6,
 		Caching: anthropic.BetaCacheControlEphemeralParam{TTL: anthropic.BetaCacheControlEphemeralTTLTTL5m},
 	}},
 }
@@ -1563,7 +1565,7 @@ import com.anthropic.models.messages.Model;
 
 List<BetaToolUnion> tools = List.of(
     BetaToolUnion.ofAdvisorTool20260301(BetaAdvisorTool20260301.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .caching(BetaCacheControlEphemeral.builder()
             .ttl(BetaCacheControlEphemeral.Ttl.TTL_5M)
             .build())
@@ -1575,7 +1577,7 @@ $tools = [
     [
         'type' => 'advisor_20260301',
         'name' => 'advisor',
-        'model' => Model::CLAUDE_OPUS_5_5,
+        'model' => Model::CLAUDE_OPUS_5_6,
         'caching' => ['type' => 'ephemeral', 'ttl' => '5m'],
     ],
 ];
@@ -1586,7 +1588,7 @@ tools = [
   {
     type: "advisor_20260301",
     name: "advisor",
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     caching: { type: "ephemeral", ttl: "5m" }
   }
 ]
@@ -1602,7 +1604,7 @@ use anthropic::types::{
 
 #[tokio::main]
 async fn main() -> anthropic::Result<()> {
-    let advisor = BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5)
+    let advisor = BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6)
         .caching(BetaCacheControlEphemeral::new().ttl(BetaCacheControlEphemeralTtl::FiveMinutes));
     let tools = [advisor];
     Ok(())
@@ -1631,7 +1633,7 @@ tools = [
     {
         "type": "advisor_20260301",
         "name": "advisor",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
     },
     {
         "name": "run_bash",
@@ -1654,7 +1656,7 @@ const tools: Anthropic.Beta.Messages.BetaToolUnion[] = [
   {
     type: "advisor_20260301",
     name: "advisor",
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   },
   {
     name: "run_bash",
@@ -1675,7 +1677,7 @@ using Messages = Anthropic.Models.Messages;
 var tools = new BetaToolUnion[]
 {
     new BetaWebSearchTool20250305 { MaxUses = 5 },
-    new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_5 },
+    new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_6 },
     new BetaTool
     {
         Name = "run_bash",
@@ -1697,7 +1699,7 @@ tools := []anthropic.BetaToolUnionParam{
 		MaxUses: anthropic.Int(5),
 	}},
 	{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-		Model: anthropic.ModelClaudeOpus5_5,
+		Model: anthropic.ModelClaudeOpus5_6,
 	}},
 	{OfTool: &anthropic.BetaToolParam{
 		Name:        "run_bash",
@@ -1724,7 +1726,7 @@ List<BetaToolUnion> tools = List.of(
         .maxUses(5L)
         .build()),
     BetaToolUnion.ofAdvisorTool20260301(BetaAdvisorTool20260301.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .build()),
     BetaToolUnion.ofBetaTool(BetaTool.builder()
         .name("run_bash")
@@ -1746,7 +1748,7 @@ $tools = [
     [
         'type' => 'advisor_20260301',
         'name' => 'advisor',
-        'model' => Model::CLAUDE_OPUS_5_5,
+        'model' => Model::CLAUDE_OPUS_5_6,
     ],
     [
         'name' => 'run_bash',
@@ -1769,7 +1771,7 @@ tools = [
   {
     type: "advisor_20260301",
     name: "advisor",
-    model: Anthropic::Model::CLAUDE_OPUS_5_5
+    model: Anthropic::Model::CLAUDE_OPUS_5_6
   },
   {
     name: "run_bash",
@@ -1801,7 +1803,7 @@ async fn main() -> anthropic::Result<()> {
 
     let tools: Vec<BetaToolUnion> = vec![
         BetaWebSearchTool20250305::new().max_uses(5).into(),
-        BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).into(),
+        BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6).into(),
         run_bash.into(),
     ];
     Ok(())
@@ -1923,7 +1925,7 @@ tools = [
     {
         "type": "advisor_20260301",
         "name": "advisor",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 2048,
     }
 ]
@@ -1934,7 +1936,7 @@ const tools: Anthropic.Beta.Messages.BetaToolUnion[] = [
   {
     type: "advisor_20260301",
     name: "advisor",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 2048
   }
 ];
@@ -1948,7 +1950,7 @@ var tools = new BetaToolUnion[]
 {
     new BetaAdvisorTool20260301
     {
-        Model = Messages::Model.ClaudeOpus5_5,
+        Model = Messages::Model.ClaudeOpus5_6,
         MaxTokens = 2048
     }
 };
@@ -1957,7 +1959,7 @@ var tools = new BetaToolUnion[]
 ```go Go
 tools := []anthropic.BetaToolUnionParam{
 	{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: anthropic.Int(2048),
 	}},
 }
@@ -1970,7 +1972,7 @@ import com.anthropic.models.messages.Model;
 
 List<BetaToolUnion> tools = List.of(
     BetaToolUnion.ofAdvisorTool20260301(BetaAdvisorTool20260301.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(2048L)
         .build()));
 ```
@@ -1980,7 +1982,7 @@ $tools = [
     [
         'type' => 'advisor_20260301',
         'name' => 'advisor',
-        'model' => Model::CLAUDE_OPUS_5_5,
+        'model' => Model::CLAUDE_OPUS_5_6,
         'max_tokens' => 2048,
     ],
 ];
@@ -1991,7 +1993,7 @@ tools = [
   {
     type: "advisor_20260301",
     name: "advisor",
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 2048
   }
 ]
@@ -2002,7 +2004,7 @@ use anthropic::types::{beta::messages::BetaAdvisorTool20260301, messages::Model}
 
 #[tokio::main]
 async fn main() -> anthropic::Result<()> {
-    let tools = [BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).max_tokens(2048)];
+    let tools = [BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6).max_tokens(2048)];
     Ok(())
 }
 ```
@@ -2061,7 +2063,7 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Mythos 5.2](../../models/mythos-5-2/overview.md) (claude-mythos-5-2)
 * [Claude Fable 5.2](../../models/fable-5-2/overview.md) (claude-fable-5-2)
 
-**[Claude Opus 5.5](../../models/opus-5-5/overview.md)** — *For long-running agentic coding and knowledge work*
+**[Claude Opus 5.6](../../models/opus-5-6/overview.md)** — *For long-running agentic coding and knowledge work*
 
 **Supported advisor models**
 
@@ -2071,10 +2073,11 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
 * [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
 * [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
 * [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
 * [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
 
-**[Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md)** — *The best combination of speed and intelligence*
+**[Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md)** — *The best combination of speed and intelligence*
 
 **Supported advisor models**
 
@@ -2084,9 +2087,10 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
 * [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
 * [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
 * [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
 * [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
-* [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md) (claude-sonnet-5-5)
+* [Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md) (claude-sonnet-5-6)
 
 **[Claude Haiku 5.5](../../models/haiku-5-5/overview.md)** — *For high-volume, latency-sensitive tasks such as classification, extraction, and routing*
 
@@ -2098,10 +2102,12 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
 * [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
 * [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
 * [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
 * [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
 * [Claude Opus 4.8](../../models/opus-4-8/overview.md) (claude-opus-4-8)
 * [Claude Opus 4.7](../../models/opus-4-7/overview.md) (claude-opus-4-7)
+* [Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md) (claude-sonnet-5-5)
 * [Claude Sonnet 5](../../models/sonnet-5/overview.md) (claude-sonnet-5)
 * [Claude Haiku 5.5](../../models/haiku-5-5/overview.md) (claude-haiku-5-5)
@@ -2125,6 +2131,21 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
 * [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
 * [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
+* [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
+* [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
+
+**[Claude Opus 5.5](../../models/opus-5-5/overview.md)**
+
+**Supported advisor models**
+
+* [Claude Mythos 5.2](../../models/mythos-5-2/overview.md) (claude-mythos-5-2)
+* [Claude Fable 5.2](../../models/fable-5-2/overview.md) (claude-fable-5-2)
+* [Claude Mythos 5.1](../../models/mythos-5-1/overview.md) (claude-mythos-5-1)
+* [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
+* [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
+* [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
 * [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
 * [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
 
@@ -2138,6 +2159,7 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
 * [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
 * [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
 * [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
 * [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
 
@@ -2151,10 +2173,12 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
 * [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
 * [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
 * [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
 * [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
 * [Claude Opus 4.8](../../models/opus-4-8/overview.md) (claude-opus-4-8)
 * [Claude Opus 4.7](../../models/opus-4-7/overview.md) (claude-opus-4-7)
+* [Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md) (claude-sonnet-5-5)
 
 **[Claude Opus 4.7](../../models/opus-4-7/overview.md)**
@@ -2167,10 +2191,12 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
 * [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
 * [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
 * [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
 * [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
 * [Claude Opus 4.8](../../models/opus-4-8/overview.md) (claude-opus-4-8)
 * [Claude Opus 4.7](../../models/opus-4-7/overview.md) (claude-opus-4-7)
+* [Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md) (claude-sonnet-5-5)
 
 **[Claude Opus 4.6](../../models/opus-4-6/overview.md)**
@@ -2183,14 +2209,32 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
 * [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
 * [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
 * [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
 * [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
 * [Claude Opus 4.8](../../models/opus-4-8/overview.md) (claude-opus-4-8)
 * [Claude Opus 4.7](../../models/opus-4-7/overview.md) (claude-opus-4-7)
 * [Claude Opus 4.6](../../models/opus-4-6/overview.md) (claude-opus-4-6)
+* [Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md) (claude-sonnet-5-5)
 * [Claude Sonnet 5](../../models/sonnet-5/overview.md) (claude-sonnet-5)
 * [Claude Haiku 5.5](../../models/haiku-5-5/overview.md) (claude-haiku-5-5)
+
+**[Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md)**
+
+**Supported advisor models**
+
+* [Claude Mythos 5.2](../../models/mythos-5-2/overview.md) (claude-mythos-5-2)
+* [Claude Fable 5.2](../../models/fable-5-2/overview.md) (claude-fable-5-2)
+* [Claude Mythos 5.1](../../models/mythos-5-1/overview.md) (claude-mythos-5-1)
+* [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
+* [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
+* [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
+* [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
+* [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
+* [Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md) (claude-sonnet-5-6)
+* [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md) (claude-sonnet-5-5)
 
 **[Claude Sonnet 5](../../models/sonnet-5/overview.md)**
 
@@ -2202,10 +2246,12 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
 * [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
 * [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
 * [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
 * [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
 * [Claude Opus 4.8](../../models/opus-4-8/overview.md) (claude-opus-4-8)
 * [Claude Opus 4.7](../../models/opus-4-7/overview.md) (claude-opus-4-7)
+* [Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md) (claude-sonnet-5-5)
 * [Claude Sonnet 5](../../models/sonnet-5/overview.md) (claude-sonnet-5)
 * [Claude Haiku 5.5](../../models/haiku-5-5/overview.md) (claude-haiku-5-5)
@@ -2220,11 +2266,13 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
 * [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
 * [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
 * [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
 * [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
 * [Claude Opus 4.8](../../models/opus-4-8/overview.md) (claude-opus-4-8)
 * [Claude Opus 4.7](../../models/opus-4-7/overview.md) (claude-opus-4-7)
 * [Claude Opus 4.6](../../models/opus-4-6/overview.md) (claude-opus-4-6)
+* [Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md) (claude-sonnet-5-5)
 * [Claude Sonnet 5](../../models/sonnet-5/overview.md) (claude-sonnet-5)
 * [Claude Sonnet 4.6](../../models/sonnet-4-6/overview.md) (claude-sonnet-4-6)
@@ -2240,15 +2288,23 @@ In general, the advisor must be at least as capable as both the executor and Cla
 * [Claude Fable 5.1](../../models/fable-5-1/overview.md) (claude-fable-5-1)
 * [Claude Mythos 5](../../models/mythos-5/overview.md) (claude-mythos-5)
 * [Claude Fable 5](../../models/fable-5/overview.md) (claude-fable-5)
+* [Claude Opus 5.6](../../models/opus-5-6/overview.md) (claude-opus-5-6)
 * [Claude Opus 5.5](../../models/opus-5-5/overview.md) (claude-opus-5-5)
 * [Claude Opus 5](../../models/opus-5/overview.md) (claude-opus-5)
 * [Claude Opus 4.8](../../models/opus-4-8/overview.md) (claude-opus-4-8)
 * [Claude Opus 4.7](../../models/opus-4-7/overview.md) (claude-opus-4-7)
 * [Claude Opus 4.6](../../models/opus-4-6/overview.md) (claude-opus-4-6)
+* [Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md) (claude-sonnet-5-5)
 * [Claude Sonnet 5](../../models/sonnet-5/overview.md) (claude-sonnet-5)
 * [Claude Sonnet 4.6](../../models/sonnet-4-6/overview.md) (claude-sonnet-4-6)
 * [Claude Haiku 5.5](../../models/haiku-5-5/overview.md) (claude-haiku-5-5)
+
+### Advisor data retention requirements
+
+[Covered Models](../../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements), such as Claude Opus 5.6, require 30-day data retention unless your organization qualifies to use them with zero data retention. This requirement also applies when a Covered Model is the advisor. If your organization or workspace doesn’t meet it, the request fails. For the error and your options, see [Data retention required](../../api/errors.md#data-retention-required).
+
+If you can’t meet the requirement for Claude Opus 5.6, use Claude Opus 5.5. It isn’t a Covered Model, and it can advise the same executors.
 
 ### Platform availability
 
@@ -2289,21 +2345,21 @@ Advisor tool is in beta on select models and eligible for zero data retention.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](../../build-with-claude/working-with-messages.md) | Beta | [Claude Fable 5.2](../../models/fable-5-2/overview.md), [Claude Mythos 5.2](../../models/mythos-5-2/overview.md), [Claude Fable 5.1](../../models/fable-5-1/overview.md), [Claude Mythos 5.1](../../models/mythos-5-1/overview.md), [Claude Fable 5](../../models/fable-5/overview.md), [Claude Mythos 5](../../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../../models/opus-5-5/overview.md), [Claude Opus 5](../../models/opus-5/overview.md), [Claude Opus 4.8](../../models/opus-4-8/overview.md), [Claude Opus 4.7](../../models/opus-4-7/overview.md), [Claude Opus 4.6](../../models/opus-4-6/overview.md), [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../../models/sonnet-5/overview.md), [Claude Sonnet 4.6](../../models/sonnet-4-6/overview.md), [Claude Haiku 5.5](../../models/haiku-5-5/overview.md), [Claude Haiku 4.5](../../models/haiku-4-5/overview.md) |
-| [Managed Agents](../../managed-agents/overview.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Beta | [Claude Fable 5.2](../../models/fable-5-2/overview.md), [Claude Mythos 5.2](../../models/mythos-5-2/overview.md), [Claude Fable 5.1](../../models/fable-5-1/overview.md), [Claude Mythos 5.1](../../models/mythos-5-1/overview.md), [Claude Fable 5](../../models/fable-5/overview.md), [Claude Mythos 5](../../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.6](../../models/opus-5-6/overview.md), [Claude Opus 5.5](../../models/opus-5-5/overview.md), [Claude Opus 5](../../models/opus-5/overview.md), [Claude Opus 4.8](../../models/opus-4-8/overview.md), [Claude Opus 4.7](../../models/opus-4-7/overview.md), [Claude Opus 4.6](../../models/opus-4-6/overview.md), [Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md), [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../../models/sonnet-5/overview.md), [Claude Sonnet 4.6](../../models/sonnet-4-6/overview.md), [Claude Haiku 5.5](../../models/haiku-5-5/overview.md), [Claude Haiku 4.5](../../models/haiku-4-5/overview.md) |
+| [Managed Agents](../../managed-agents/overview.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
 
 #### [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md)
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](../../build-with-claude/working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
-| [Managed Agents](../../managed-agents/overview.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+| [Managed Agents](../../managed-agents/overview.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
 
 #### [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md)
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](../../build-with-claude/working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
 
 ### Required beta headers
 

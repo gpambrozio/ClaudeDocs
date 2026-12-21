@@ -26,7 +26,7 @@ This table shows which other features work with async tools and how:
 | [Compaction at a token threshold](../../build-with-claude/compaction-threshold.md) | Supported. The `compact_20260112` edit isn’t the `compaction` parameter. See [which messages to keep](async-tools-with-other-features.md#compaction-at-a-token-threshold). |
 | [Message threads](../../build-with-claude/message-threads.md) | Supported with limits: see [Async tools on a message thread](async-tools-with-other-features.md#async-tools-on-a-message-thread). |
 | [Mid-conversation tool changes](../../build-with-claude/mid-conversation-system-messages.md#mid-conversation-tool-changes) | Supported: see [what applies to a tool that you add or withdraw](async-tools-with-other-features.md#mid-conversation-tool-changes). |
-| [Server-side fallback](../../build-with-claude/refusals-and-fallback.md#server-side-fallback) | Supported with limits: see [Fallback models](async-tools-with-other-features.md#fallback-models). |
+| [Server-side fallback](../../build-with-claude/refusals-and-fallback/server-side-fallback.md) | Supported with limits: see [Fallback models](async-tools-with-other-features.md#fallback-models). |
 | [Server tools](server-tools.md), the [MCP connector](../mcp-connector.md), and [programmatic tool calling](programmatic-tool-calling.md) | Supported with limits. Their calls [can’t be async](make-tool-calls-async.md#which-calls-can-be-async). For what to send beside them, see [With server tools in the request](async-tools-with-other-features.md#with-server-tools-in-the-request). |
 | [Advisor tool](advisor-tool.md) | Supported. The advisor’s `model` must [support async tools](async-tools.md#availability-feature-support) if the request has the wait tool, a running result, or a late result. Otherwise, the request returns a 400 error. |
 | [Inference hooks](../../manage-claude/inference-hooks.md) | Available only to Claude Enterprise organizations: see [Current limitations](../../manage-claude/inference-hooks.md#current-limitations). For what an AI security server receives, see [What the transcript contains](../../manage-claude/inference-hooks-endpoint.md#what-the-transcript-contains). |
@@ -97,7 +97,7 @@ These rules apply to a request with the wait tool, a running result, or a late r
 
 * Each model that you list in `fallbacks` must [support async tools](async-tools.md#availability-feature-support), or the request returns a 400 error.
 * With `fallbacks: "default"`, the API skips fallback models that don’t support them. If that leaves no fallback model for the refusal’s category, the refusal stands.
-* A model that you [fall back to on the client side](../../build-with-claude/refusals-and-fallback.md#client-side-fallback) must support them too.
+* A model that you [fall back to on the client side](../../build-with-claude/refusals-and-fallback/client-side-fallback.md) must support them too.
 
 ## With server tools in the request
 

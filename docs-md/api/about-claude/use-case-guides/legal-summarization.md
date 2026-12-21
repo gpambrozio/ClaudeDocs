@@ -164,9 +164,9 @@ See the guide on [establishing success criteria](../../test-and-evaluate/develop
 
 ### Select the right Claude model
 
-Legal summaries must be accurate, so start with Claude Opus 5.5. If the size or number of your documents makes cost a concern, try a smaller model such as Claude Haiku 5.5.
+Legal summaries must be accurate, so start with Claude Opus 5.6. If the size or number of your documents makes cost a concern, try a smaller model such as Claude Haiku 5.5.
 
-The following table estimates the cost to summarize 1,000 sublease agreements of 300,000 characters each.
+The following table estimates the cost to summarize 1,000 sublease agreements of 300,000 characters each. For Claude Opus 5.6, use the Claude Opus 5.5 column as a guide. The prices are the same, but token counts can differ.
 
 | Estimate | Claude Opus 5.5 | Claude Haiku 5.5 |
 | ----- | ----- | ----- |
@@ -477,7 +477,7 @@ This workflow needs more logic than a single shell command. Use the Anthropic SD
 client = anthropic.Anthropic()
 
 def summarize_document(
-    text, details_to_extract, model="claude-opus-5-5", max_tokens=16000
+    text, details_to_extract, model="claude-opus-5-6", max_tokens=16000
 ):
     # Format the details to extract to be placed within the prompt's context
     details_to_extract_str = "\n".join(details_to_extract)
@@ -522,7 +522,7 @@ const client = new Anthropic();
 async function summarizeDocument(
   text: string,
   detailsToExtract: string[],
-  model: Anthropic.Model = "claude-opus-5-5",
+  model: Anthropic.Model = "claude-opus-5-6",
   maxTokens = 16000
 ): Promise<string> {
   // Format the details to extract to be placed within the prompt's context
@@ -572,7 +572,7 @@ var client = new AnthropicClient();
 async Task<string> SummarizeDocument(
     string text,
     IReadOnlyList<string> detailsToExtract,
-    Model model = Model.ClaudeOpus5_5,
+    Model model = Model.ClaudeOpus5_6,
     long maxTokens = 16000
 )
 {
@@ -672,7 +672,7 @@ func summarizeDocument(text string, detailsToExtract []string, model anthropic.M
 
 // printSubleaseSummary summarizes the sublease agreement and prints the summary.
 func printSubleaseSummary() {
-	subleaseSummary := summarizeDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_5, 16000)
+	subleaseSummary := summarizeDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_6, 16000)
 	fmt.Println(subleaseSummary)
 }
 ```
@@ -721,7 +721,7 @@ String summarizeDocument(String text, List<String> detailsToExtract, Model model
 
 void printSubleaseSummary() {
     String subleaseSummary = summarizeDocument(
-        documentText, detailsToExtract, Model.CLAUDE_OPUS_5_5, 16000);
+        documentText, detailsToExtract, Model.CLAUDE_OPUS_5_6, 16000);
     IO.println(subleaseSummary);
 }
 ```
@@ -733,7 +733,7 @@ $client = new Client();
 $summarizeDocument = function (
     string $text,
     array $detailsToExtract,
-    Model $model = Model::CLAUDE_OPUS_5_5,
+    Model $model = Model::CLAUDE_OPUS_5_6,
     int $maxTokens = 16000,
 ) use ($client): string {
     // Format the details to extract to be placed within the prompt's context
@@ -779,7 +779,7 @@ echo $subleaseSummary . "\n";
 # Initialize the Anthropic client
 CLIENT = Anthropic::Client.new
 
-def summarize_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_5, max_tokens: 16_000)
+def summarize_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_6, max_tokens: 16_000)
   # Format the details to extract to be placed within the prompt's context
   details_to_extract_str = details_to_extract.join("\n")
 
@@ -848,7 +848,7 @@ Sublease agreement text:
                   accurate and detailed summaries of sublease agreements.";
     let question = MessageParam::user(prompt);
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(16_000)
         .messages([question])
         .system(system)
@@ -927,7 +927,7 @@ def chunk_text(text, chunk_size=20000):
     return [text[i : i + chunk_size] for i in range(0, len(text), chunk_size)]
 
 def summarize_long_document(
-    text, details_to_extract, model="claude-opus-5-5", max_tokens=16000
+    text, details_to_extract, model="claude-opus-5-6", max_tokens=16000
 ):
     # Format the details to extract to be placed within the prompt's context
     details_to_extract_str = "\n".join(details_to_extract)
@@ -987,7 +987,7 @@ function chunkText(text: string, chunkSize = 20000): string[] {
 async function summarizeLongDocument(
   text: string,
   detailsToExtract: string[],
-  model: Anthropic.Model = "claude-opus-5-5",
+  model: Anthropic.Model = "claude-opus-5-6",
   maxTokens = 16000
 ): Promise<string> {
   // Format the details to extract to be placed within the prompt's context
@@ -1046,7 +1046,7 @@ IEnumerable<string> ChunkText(string text, int chunkSize = 20000) =>
 async Task<string> SummarizeLongDocument(
     string text,
     IReadOnlyList<string> detailsToExtract,
-    Model model = Model.ClaudeOpus5_5,
+    Model model = Model.ClaudeOpus5_6,
     long maxTokens = 16000
 )
 {
@@ -1171,7 +1171,7 @@ func summarizeLongDocument(text string, detailsToExtract []string, model anthrop
 
 // printLongSummary summarizes the sublease agreement chunk by chunk and prints the combined summary.
 func printLongSummary() {
-	longSummary := summarizeLongDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_5, 16000)
+	longSummary := summarizeLongDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_6, 16000)
 	fmt.Println(longSummary)
 }
 ```
@@ -1231,7 +1231,7 @@ String summarizeLongDocument(String text, List<String> detailsToExtract, Model m
 
 void printLongSummary() {
     String longSummary = summarizeLongDocument(
-        documentText, detailsToExtract, Model.CLAUDE_OPUS_5_5, 16000);
+        documentText, detailsToExtract, Model.CLAUDE_OPUS_5_6, 16000);
     IO.println(longSummary);
 }
 ```
@@ -1242,7 +1242,7 @@ $chunkText = fn (string $text, int $chunkSize = 20000): array => mb_str_split($t
 $summarizeLongDocument = function (
     string $text,
     array $detailsToExtract,
-    Model $model = Model::CLAUDE_OPUS_5_5,
+    Model $model = Model::CLAUDE_OPUS_5_6,
     int $maxTokens = 16000,
 ) use ($client, $chunkText, $summarizeDocument): string {
     // Format the details to extract to be placed within the prompt's context
@@ -1299,7 +1299,7 @@ def chunk_text(text, chunk_size: 20_000)
   text.chars.each_slice(chunk_size).map(&:join)
 end
 
-def summarize_long_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_5, max_tokens: 16_000)
+def summarize_long_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_6, max_tokens: 16_000)
   # Format the details to extract to be placed within the prompt's context
   details_to_extract_str = details_to_extract.join("\n")
 
@@ -1387,7 +1387,7 @@ If any information is not explicitly stated in the document, note it as "Not spe
 
     let question = MessageParam::user(final_summary_prompt);
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(16_000)
         .messages([question])
         .system("You are a legal expert that summarizes notes on one document.")

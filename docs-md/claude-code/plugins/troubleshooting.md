@@ -669,7 +669,7 @@ If the plugin loads with no error and its skills still don't appear, the next st
 
 The install summary in `/plugin` ended with `Run /reload-plugins to apply.` instead of `Plugin is now active.` A `Plugins changed. Run /reload-plugins to activate.` notice can appear at the same time.
 
-You don't need to type the command. The panel closes and Claude Code runs `/reload-plugins` for you, or queues it until the response that's streaming finishes.
+The `/plugin` panel closes and Claude Code runs `/reload-plugins` for you, or queues it until the response that's streaming finishes.
 
 Read what that reload prints:
 
@@ -679,6 +679,17 @@ Read what that reload prints:
 Before v2.1.268, an install that didn't activate during the install stayed pending until you ran `/reload-plugins` yourself.
 
 Before v2.1.246, the skills count in that summary included only a plugin's `commands/` entries, so a reload could load a plugin's `SKILL.md` skills and still report `0 skills`.
+
+### A plugin doesn't update in the desktop app
+
+If a plugin you installed stays at an old version in the desktop app, update it from a terminal:
+
+1. Open a terminal in the session's folder. For an [SSH session](https://code.claude.com/docs/en/desktop-ssh.md), open that terminal on the SSH host and another on your computer, since the plugin can be on either.
+2. In each terminal, [install Claude Code](https://code.claude.com/docs/en/setup.md#install-claude-code) if the machine has no `claude` command. Run `claude plugin list` to find the plugin's name.
+3. Run `claude plugin update <plugin>` in each terminal whose list shows the plugin
+4. Start a new session in the desktop app to load the new version
+
+For automatic updates in [local sessions](https://code.claude.com/docs/en/desktop.md#environment-configuration), check [which marketplaces and plugins auto-update](https://code.claude.com/docs/en/plugins/loading.md#which-marketplaces-and-plugins-auto-update). Settings errors stop auto-update in those sessions, so run [`claude doctor`](../debug-your-config.md) in a terminal in the session's folder to find them. After changing auto-update or settings, quit and reopen the desktop app.
 
 ### `The packages it lists are not installed` or `were not installed, because ...`
 
@@ -1180,7 +1191,7 @@ A marketplace you added before the policy became more restrictive stops refreshi
 
 The **Errors** tab shows this line, or `Marketplace "<name>" is blocked by enterprise policy`, for a marketplace you already have registered.
 
-The same managed settings that block a [marketplace source](#marketplace-source-is-blocked-by-enterprise-policy) apply at load time. `strictKnownMarketplaces` doesn't include this marketplace, or `blockedMarketplaces` names it, so Claude Code stops loading it and its plugins. For the allowlist variant, the guidance line shows the allowed sources, or `Contact your administrator to configure allowed marketplace sources`. For the blocklist variant it reads `This marketplace source is explicitly blocked by your administrator`.
+The same managed settings that block a [marketplace source](#marketplace-source-is-blocked-by-enterprise-policy) apply at load time. `strictKnownMarketplaces` doesn't include this marketplace, or `blockedMarketplaces` names it, so Claude Code didn't load one or more of its plugins. For the allowlist variant, the guidance line shows the allowed sources, or `Contact your administrator to configure allowed marketplace sources`. For the blocklist variant it reads `This marketplace source is explicitly blocked by your administrator`.
 
 ### `Plugin "<name>" is blocked by your organization's policy and cannot be installed`
 

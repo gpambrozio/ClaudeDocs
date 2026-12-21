@@ -17,8 +17,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -42,13 +44,23 @@ Structured outputs guarantee schema compliance in most cases. Parse JSON output 
 
 ## The JSON is cut off
 
-Retry with a higher `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) value to get the complete structured output. Leave room for both thinking and the JSON: thinking tokens count toward that limit, and [thinking is on by default for many models](../thinking.md#configuring-thinking).
+Retry with a higher `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) value to get the complete structured output. Leave room for both thinking and the JSON: thinking tokens count toward that limit, and [thinking is on by default for many models](../thinking/reference/configuration.md#thinking-types-by-model).
 
 A response that reaches the limit has `stop_reason: "max_tokens"`. Its output might be incomplete and not match your schema.
 
+On models later than Claude 5.5, the response can stop before it reaches the limit. See [Early stops](later-models.md#early-stops) in Structured outputs on later models.
+
+## The stop reason is `schema_enforcement_failed`
+
+Discard the response, and don’t run its tool calls. Only models later than Claude 5.5 return this stop reason. For the full steps, see [Handling output that never matches a schema](output-that-never-matches.md).
+
+## A request returns a 429 or 529 error before Claude runs
+
+Retry later. Models later than Claude 5.5 can return these errors while the API compiles a JSON output schema. For the causes, see [Schema compilation](later-models.md#schema-compilation) in Structured outputs on later models.
+
 ## Claude refuses the request
 
-If a property asks for the model’s thinking or step-by-step reasoning, ask for a short explanation instead. Such a property might lead to a `reasoning_extraction` refusal. For the details, see [Keep reasoning in thinking blocks](../refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) in Refusals and fallback.
+If a property asks for the model’s thinking or step-by-step reasoning, ask for a short explanation instead. Such a property might lead to a `reasoning_extraction` refusal. For the details, see [Reasoning extraction](../refusals-and-fallback/reference/categories.md#reasoning-extraction) in Refusal categories.
 
 Claude keeps its safety and helpfulness properties with structured outputs. If Claude refuses a request for safety reasons:
 
@@ -57,6 +69,8 @@ Claude keeps its safety and helpfulness properties with structured outputs. If C
 * The output might not match your schema, because the refusal message takes precedence over schema constraints.
 
 ## An enum value has different capitalization
+
+This section describes Claude 5.5 and earlier models. On later models, values [match your schema exactly](later-models.md#responses).
 
 Compare enum values case-insensitively, and avoid enum values that differ only in capitalization.
 
@@ -77,11 +91,11 @@ List the object’s keys, or use an array if you don’t know them. See [Objects
 
 ## The API rejects the schema with a 400 error
 
-Remove the [unsupported features](schema-rules.md#unsupported-features) from your schema. Most SDK helpers can [transform a schema](sdk-helpers.md#how-sdk-transformation-works) that uses unsupported constraints.
+Remove the [unsupported features](schema-rules.md#unsupported-features) from your schema. On models later than Claude 5.5, also remove the [keyword that the error names](later-models.md#schema-keywords). Most SDK helpers can [transform a schema](sdk-helpers.md#how-sdk-transformation-works) that uses unsupported constraints.
 
 ## The schema is too complex
 
-If a request hits the [complexity limits](schema-rules.md#schema-complexity-limits) or returns `Schema is too complex for compilation.`, try these strategies in order:
+If a request hits the [complexity limits](schema-rules.md#schema-complexity-limits) or returns `Schema is too complex for compilation.`, try these strategies in order (the advice about optional parameters describes Claude 5.5 and earlier models):
 
 1. **Mark only critical tools as strict.** If you have many tools, reserve strict tool use for those where schema violations cause real problems, and rely on Claude’s natural adherence for simpler tools.
 2. **Reduce optional parameters.** Make parameters `required` where possible. Each optional parameter roughly doubles a portion of the grammar’s state space. If a parameter always has a reasonable default, consider making it required and having Claude provide that default explicitly.

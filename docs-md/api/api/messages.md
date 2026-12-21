@@ -4115,7 +4115,7 @@ Learn more about the Messages API in our [user guide](../get-started.md)
 
       - `"reasoning_extraction"`
 
-        The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking-steering-and-cost.md).
+        The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
 
       - `"general_harms"`
 
@@ -22636,7 +22636,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       - `"reasoning_extraction"`
 
-        The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking-steering-and-cost.md).
+        The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
 
       - `"general_harms"`
 
@@ -27850,7 +27850,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         - `"reasoning_extraction"`
 
-          The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking-steering-and-cost.md).
+          The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
 
         - `"general_harms"`
 
@@ -28948,7 +28948,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         - `"reasoning_extraction"`
 
-          The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking-steering-and-cost.md).
+          The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
 
         - `"general_harms"`
 
@@ -30114,7 +30114,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           - `"reasoning_extraction"`
 
-            The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking-steering-and-cost.md).
+            The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
 
           - `"general_harms"`
 
@@ -30518,7 +30518,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     - `"reasoning_extraction"`
 
-      The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking-steering-and-cost.md).
+      The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
 
     - `"general_harms"`
 
@@ -45741,7 +45741,7 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
 
             - `"reasoning_extraction"`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking-steering-and-cost.md).
+              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
 
             - `"general_harms"`
 

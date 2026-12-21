@@ -227,8 +227,8 @@ go get github.com/anthropics/anthropic-sdk-go/v2/googlecloud
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.25.0")
-implementation("com.anthropic:anthropic-java-google-cloud:3.25.0")
+implementation("com.anthropic:anthropic-java:3.26.0")
+implementation("com.anthropic:anthropic-java-google-cloud:3.26.0")
 ```
 
 **Maven**
@@ -237,12 +237,12 @@ implementation("com.anthropic:anthropic-java-google-cloud:3.25.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.25.0</version>
+    <version>3.26.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-google-cloud</artifactId>
-    <version>3.25.0</version>
+    <version>3.26.0</version>
 </dependency>
 ```
 
@@ -303,7 +303,7 @@ One exception is request size: Messages and Token Counting requests have a lower
 
 Code samples elsewhere in this documentation create the Claude API client and read an API key. To run one with Claude Models on Google Cloud (Anthropic managed), replace its import and client constructor with the ones in the following examples. For a cURL sample, apply the three differences listed earlier.
 
-Before running these examples, complete the steps in [Before making API calls](anthropic-managed.md#before-making-api-calls).
+Before running these examples, complete the steps in [Before making API calls](anthropic-managed.md#before-making-api-calls). If you have a zero data retention (ZDR) arrangement, [check that it applies to Claude Opus 5.6](anthropic-managed.md#data-retention) before you call that model.
 
 ```bash cURL
 curl "https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/workspaces/$ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID/invoke/v1/messages" \
@@ -311,7 +311,7 @@ curl "https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/
   -H "content-type: application/json" \
   -H "anthropic-version: 2026-10-21" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "Hello, Claude"}
@@ -321,7 +321,7 @@ curl "https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/
 
 ```bash CLI
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
@@ -332,7 +332,7 @@ from anthropic import AnthropicGoogleCloud
 client = AnthropicGoogleCloud()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -345,7 +345,7 @@ import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
 const client = new AnthropicGoogleCloud();
 
 const message = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }]
 });
@@ -360,7 +360,7 @@ var client = new AnthropicGoogleCloudClient();
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello, Claude" }]
 };
@@ -385,7 +385,7 @@ func main() {
 	}
 
 	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -414,7 +414,7 @@ void main() {
 
     Message message = client.messages().create(
         MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .addUserMessage("Hello, Claude")
             .build()
@@ -431,7 +431,7 @@ use Anthropic\Messages\Model;
 $client = new Client();
 
 $message = $client->messages->create(
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
 );
@@ -445,7 +445,7 @@ require "anthropic"
 client = Anthropic::GoogleCloudClient.new
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }]
 )
@@ -462,7 +462,7 @@ use anthropic::{
 let client = google_cloud::Client::from_env()?;
 
 let question = MessageParam::user("Hello, Claude");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
 let message = client.messages().create(params).await?;
 println!("{message:#?}");
 ```
@@ -481,12 +481,14 @@ Claude Models on Google Cloud (Anthropic managed) uses the same model IDs as the
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |
 | Claude Fable 5 | `claude-fable-5` |
 | Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |
+| Claude Opus 5.6 | `claude-opus-5-6` |
 | Claude Opus 5.5 | `claude-opus-5-5` |
 | Claude Opus 5 | `claude-opus-5` |
 | Claude Opus 4.8 | `claude-opus-4-8` |
 | Claude Opus 4.7 | `claude-opus-4-7` |
 | Claude Opus 4.6 | `claude-opus-4-6` |
 | Claude Opus 4.5 ([deprecated](../../about-claude/model-deprecations.md)) | `claude-opus-4-5-20251101` |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
@@ -618,9 +620,9 @@ The [Messages API](../../api/messages/create.md), the [Models API](../../api/mod
 * [Browser use tool](../../agents-and-tools/tool-use/browser-use-tool.md)
 * [Citations](../citations.md)
 * [Classifier refusals](../refusals-and-fallback.md)
-  * [Client-side fallback](../refusals-and-fallback.md#client-side-fallback) (Beta)
+  * [Client-side fallback](../refusals-and-fallback/client-side-fallback.md) (Beta)
   * [Fallback credit](../fallback-credit.md) (Beta)
-  * [Server-side fallback](../refusals-and-fallback.md#server-side-fallback) (Beta)
+  * [Server-side fallback](../refusals-and-fallback/server-side-fallback.md) (Beta)
 * [Code execution tool](../../agents-and-tools/tool-use/code-execution-tool.md)
 * [Computer use tool](../../agents-and-tools/tool-use/computer-use-tool.md)
 * [Context editing](../context-editing.md) (Beta)
@@ -669,9 +671,13 @@ The [Messages API](../../api/messages/create.md), the [Models API](../../api/mod
 * [Task budgets](../task-budgets.md) (Beta)
 * [Text editor tool](../../agents-and-tools/tool-use/text-editor-tool.md)
 * [Thinking](../thinking.md)
-  * [Adaptive thinking](../thinking-steering-and-cost.md)
+  * [Adaptive thinking](../thinking/adaptive.md)
   * [Extended thinking](../extended-thinking.md)
+  * [Interleaved thinking](../thinking/interleaved.md)
   * [Preserved thinking](../preserved-thinking.md)
+  * [Progress updates](../thinking/progress-updates.md) (Beta)
+  * [Thinking titles](../thinking/titles.md) (Beta)
+  * [Turning off thinking](../thinking/turn-off.md)
 * [Threshold compaction](../compaction-threshold.md) (Beta)
 * [Token counting](../token-counting.md)
 * [Tool runner](../../agents-and-tools/tool-use/tool-runner.md) (Beta)
@@ -868,6 +874,8 @@ Claude Models on Google Cloud (Anthropic managed) follows the same [data retenti
 
 To request zero data retention (ZDR), contact your Anthropic account representative. A ZDR arrangement on another Anthropic organization doesn’t carry over to your organization for Claude Models on Google Cloud (Anthropic managed).
 
+A ZDR arrangement might not apply to every model. [Covered Models](../../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements), including Claude Opus 5.6, require 30-day data retention unless your organization qualifies to use them under ZDR. Ask your account representative whether you qualify. If you don’t qualify, keep workloads that need ZDR on a model without this requirement, or see the [other ways to use a Covered Model](../../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements).
+
 ### Monitoring and logging
 
 [Cloud Audit Logs](https://cloud.google.com/logging/docs/audit) records API activity for Claude Models on Google Cloud (Anthropic managed) in your project. The entries appear under the `claude.googleapis.com` service. They cover only requests that pass through that service. They show when someone opens the Claude Console (in the Admin Activity logs), but they can miss what happens after that. To record changes made in the Claude Console, [turn on the Compliance API](anthropic-managed.md#compliance-api) and read its [Activity Feed](../../manage-claude/compliance-activity-feed.md).
@@ -918,7 +926,7 @@ Install the package that provides the client for Claude Models on Google Cloud (
 Change the code that imports and creates your client. Use `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`; rust: `google_cloud::Client`) in place of `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`; rust: `vertex::ClientBuilder`). In a cURL request, change the URL, the headers, and the body. Your current code creates a client for Claude Models on Google Cloud (Google managed). For example, the following code creates that client with the global endpoint:
 
 ```bash cURL
-curl https://aiplatform.googleapis.com/v1/projects/MY_PROJECT_ID/locations/global/publishers/anthropic/models/claude-opus-5-5:rawPredict \
+curl https://aiplatform.googleapis.com/v1/projects/MY_PROJECT_ID/locations/global/publishers/anthropic/models/claude-opus-5-6:rawPredict \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
   -d '{
@@ -1028,7 +1036,7 @@ curl "https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/
   -H "content-type: application/json" \
   -H "anthropic-version: 2026-10-21" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "Hello, Claude"}
@@ -1038,7 +1046,7 @@ curl "https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/
 
 ```bash CLI
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```

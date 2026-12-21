@@ -4843,7 +4843,7 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
             - `:reasoning_extraction`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../build-with-claude/thinking-steering-and-cost.md).
+              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../build-with-claude/thinking/adaptive.md).
 
             - `:general_harms`
 
@@ -6287,7 +6287,7 @@ end
 
             - `:reasoning_extraction`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../build-with-claude/thinking-steering-and-cost.md).
+              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../build-with-claude/thinking/adaptive.md).
 
             - `:general_harms`
 
@@ -7487,7 +7487,7 @@ end
 
           - `:reasoning_extraction`
 
-            The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../build-with-claude/thinking-steering-and-cost.md).
+            The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../build-with-claude/thinking/adaptive.md).
 
           - `:general_harms`
 
@@ -8649,7 +8649,7 @@ end
 
         - `:reasoning_extraction`
 
-          The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../build-with-claude/thinking-steering-and-cost.md).
+          The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../build-with-claude/thinking/adaptive.md).
 
         - `:general_harms`
 

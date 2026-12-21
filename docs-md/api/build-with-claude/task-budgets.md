@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
     - claude-opus-4-8
@@ -53,7 +55,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-beta: task-budgets-2026-03-13" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 128000,
     "stream": true,
     "messages": [{
@@ -69,7 +71,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant beta:messages create --beta task-budgets-2026-03-13 --stream <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 128000
 messages:
   - role: user
@@ -86,7 +88,7 @@ YAML
 client = anthropic.Anthropic()
 
 with client.beta.messages.stream(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=128000,
     output_config={
         "effort": "high",
@@ -106,7 +108,7 @@ print(response.usage)
 const client = new Anthropic();
 
 const stream = client.beta.messages.stream({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 128000,
   output_config: {
     effort: "high",
@@ -126,7 +128,7 @@ var client = new AnthropicClient();
 
 var responseUpdates = client.Beta.Messages.CreateStreaming(new MessageCreateParams
 {
-    Model = Messages::Model.ClaudeOpus5_5,
+    Model = Messages::Model.ClaudeOpus5_6,
     MaxTokens = 128000,
     Messages = [new BetaUserMessageParam { Content = "Review the codebase and propose a refactor plan." }],
     OutputConfig = new BetaOutputConfig
@@ -145,7 +147,7 @@ Console.WriteLine(response.Usage);
 client := anthropic.NewClient()
 
 stream := client.Beta.Messages.NewStreaming(context.TODO(), anthropic.BetaMessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 128000,
 	Betas:     []anthropic.AnthropicBeta{"task-budgets-2026-03-13"},
 	Messages: []anthropic.BetaMessageParam{
@@ -177,7 +179,7 @@ fmt.Printf("Usage: input_tokens=%d, output_tokens=%d\n", message.Usage.InputToke
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(128000L)
     .addUserMessage("Review the codebase and propose a refactor plan.")
     .outputConfig(BetaOutputConfig.builder()
@@ -206,7 +208,7 @@ use Anthropic\Messages\Model;
 $client = new Client();
 
 $stream = $client->beta->messages->createStream(
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     maxTokens: 128000,
     messages: [
         ['role' => 'user', 'content' => 'Review the codebase and propose a refactor plan.'],
@@ -233,7 +235,7 @@ echo $usage;
 client = Anthropic::Client.new
 
 stream = client.beta.messages.stream(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 128_000,
   messages: [
     { role: "user", content: "Review the codebase and propose a refactor plan." }
@@ -258,7 +260,7 @@ let output_config = BetaOutputConfig::new()
     .task_budget(BetaTokenTaskBudget::new(64_000));
 let question = BetaMessageParam::user("Review the codebase and propose a refactor plan.");
 let params = MessageCreateParams::builder()
-    .model(Model::ClaudeOpus5_5)
+    .model(Model::ClaudeOpus5_6)
     .max_tokens(128_000)
     .messages([question])
     .output_config(output_config)
@@ -550,7 +552,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "messages": [{
       "role": "user",
@@ -561,7 +563,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 messages:
   - role: user
@@ -573,7 +575,7 @@ YAML
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {"role": "user", "content": "Review the codebase and propose a refactor plan."}
@@ -588,7 +590,7 @@ print(response.usage.output_tokens)
 const client = new Anthropic();
 
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   messages: [{ role: "user", content: "Review the codebase and propose a refactor plan." }]
 });
@@ -603,7 +605,7 @@ var client = new AnthropicClient();
 
 var response = await client.Messages.Create(new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Messages = [new UserMessageParam { Content = "Review the codebase and propose a refactor plan." }],
 });
@@ -616,7 +618,7 @@ Console.WriteLine(response.Usage.OutputTokens);
 client := anthropic.NewClient()
 
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Review the codebase and propose a refactor plan.")),
@@ -634,7 +636,7 @@ fmt.Println(response.Usage.OutputTokens)
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(4096L)
     .addUserMessage("Review the codebase and propose a refactor plan.")
     .build();
@@ -648,7 +650,7 @@ IO.println(response.usage().outputTokens());
 $client = new Client();
 
 $response = $client->messages->create(
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     maxTokens: 4096,
     messages: [
         ['role' => 'user', 'content' => 'Review the codebase and propose a refactor plan.'],
@@ -663,7 +665,7 @@ echo $response->usage->outputTokens . "\n";
 client = Anthropic::Client.new
 
 response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   messages: [
     { role: "user", content: "Review the codebase and propose a refactor plan." }
@@ -679,7 +681,7 @@ let client = Client::from_env()?;
 
 let question = MessageParam::user("Review the codebase and propose a refactor plan.");
 let params = MessageCreateParams::builder()
-    .model(Model::ClaudeOpus5_5)
+    .model(Model::ClaudeOpus5_6)
     .max_tokens(4096)
     .messages([question])
     .build();
@@ -697,7 +699,7 @@ The minimum accepted `task_budget.total` (java, php: `taskBudget.total`; csharp,
 
 * **`max_tokens`:** Orthogonal to task budgets. `max_tokens` is a hard per-request cap on generated tokens, whereas `task_budget` is an advisory cap across the full agentic loop (potentially spanning many requests). At `xhigh` or `max` effort, set `max_tokens` to at least 64k to give Claude room to think and act on each request.
 * **[Effort](effort.md):** Effort controls how deeply Claude reasons about each step. Task budgets control how much total work Claude does across an agentic loop. The two are complementary: effort tunes depth, and task budgets tune breadth.
-* **[Adaptive thinking](thinking.md):** Task budgets include thinking tokens in the count, so adaptive thinking scales down as the budget depletes.
+* **[Adaptive thinking](thinking/adaptive.md):** Task budgets include thinking tokens in the count, so adaptive thinking scales down as the budget depletes.
 * **[Prompt caching](prompt-caching.md):** The budget-countdown marker is injected server-side on each request, so it does not match across requests. If your client decrements `task_budget.remaining` on each follow-up request, the changed value invalidates any cache prefix that contains it. To preserve caching, set the budget once on the initial request and let the model self-regulate against the server-side countdown rather than mutating the budget client-side.
 
 ## Feature support
@@ -737,25 +739,25 @@ Task budgets are in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
+| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.6](../models/opus-5-6/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Sonnet 5.6](../models/sonnet-5-6/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
 
 #### [Claude Platform on AWS](claude-platform-on-aws.md)
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md)
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md)
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 ### Required beta headers
 

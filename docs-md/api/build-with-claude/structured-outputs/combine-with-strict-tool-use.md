@@ -17,8 +17,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -42,7 +44,7 @@ featureMetadata:
 
 ## Send a schema and a strict tool
 
-Set `output_config.format` and mark the tool `strict: true`. Claude can then call tools with guaranteed-valid parameters and return structured JSON responses. Claude might call the tool first (a `tool_use` block) or respond with the JSON (a `text` block), so check each block’s type.
+Set `output_config.format` and mark the tool `strict: true`. Claude can then call tools with validated parameters and return structured JSON responses. Claude might call the tool first (a `tool_use` block) or respond with the JSON (a `text` block), so check each block’s type.
 
 This request sends the access token from your [CLI sign-in](../../manage-claude/authentication.md#sign-in-with-the-cli). A workload, such as a CI job, uses a token from [Workload Identity Federation](../../manage-claude/workload-identity-federation.md#authenticate-from-your-workload) instead. If you have a Developer API key, [send the key in place of the token](../../manage-claude/api-keys.md#run-the-docs-samples-with-a-key).
 
@@ -52,7 +54,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
   -H "anthropic-version: 2026-10-21" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {
@@ -95,7 +97,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 1024
 messages:
   - role: user
@@ -137,7 +139,7 @@ YAML
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -186,7 +188,7 @@ print(response)
 const client = new Anthropic();
 
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Help me plan a trip to Paris departing May 15, 2026" }],
   // JSON outputs: structured response format
@@ -242,7 +244,7 @@ AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Help me plan a trip to Paris departing May 15, 2026" }],
     // JSON outputs: structured response format
@@ -293,7 +295,7 @@ Console.WriteLine(message);
 client := anthropic.NewClient()
 
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Help me plan a trip to Paris departing May 15, 2026")),
@@ -361,7 +363,7 @@ InputSchema toolSchema = InputSchema.builder()
     .build();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024L)
     .addUserMessage("Help me plan a trip to Paris departing May 15, 2026")
     .outputConfig(OutputConfig.builder()
@@ -401,7 +403,7 @@ $message = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'Help me plan a trip to Paris departing May 15, 2026']
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     // JSON outputs: structured response format
     outputConfig: ['format' => TripPlan::class],
     // Strict tool use: guaranteed tool parameters
@@ -436,7 +438,7 @@ if ($plan instanceof TripPlan) {
 client = Anthropic::Client.new
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [
     { role: "user", content: "Help me plan a trip to Paris departing May 15, 2026" }
@@ -505,7 +507,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = MessageParam::user("Help me plan a trip to Paris departing May 15, 2026");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .output_config(OutputConfig::new().format(format))

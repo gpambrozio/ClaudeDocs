@@ -40,7 +40,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "Hello, Claude"}]
   }'
@@ -48,7 +48,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ANTHROPIC_AUTH_TOKEN="$CUSTOMER_ACCESS_TOKEN" ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
@@ -57,7 +57,7 @@ ANTHROPIC_AUTH_TOKEN="$CUSTOMER_ACCESS_TOKEN" ant messages create \
 client = anthropic.Anthropic(auth_token=customer_access_token)
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -71,7 +71,7 @@ for block in message.content:
 const client = new Anthropic({ authToken: customerAccessToken });
 
 const message = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }]
 });
@@ -89,7 +89,7 @@ AnthropicClient client = new() { AuthToken = customerAccessToken };
 var message = await client.Messages.Create(
     new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new UserMessageParam { Content = "Hello, Claude" }],
     }
@@ -108,7 +108,7 @@ foreach (var block in message.Content)
 client := anthropic.NewClient(option.WithAuthToken(customerAccessToken))
 
 message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -132,7 +132,7 @@ AnthropicClient client = AnthropicOkHttpClient.builder()
 // ...
 
 var params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024)
     .addUserMessage("Hello, Claude")
     .build();
@@ -149,7 +149,7 @@ $client = new Client(authToken: $customerAccessToken);
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
 );
 
 foreach ($message->content as $block) {
@@ -163,7 +163,7 @@ foreach ($message->content as $block) {
 client = Anthropic::Client.new(auth_token: customer_access_token)
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }]
 )
@@ -180,7 +180,7 @@ let client = ClientBuilder::from_env()
 
 let question = MessageParam::user("Hello, Claude");
 let params = MessageCreateParams::builder()
-    .model(Model::ClaudeOpus5_5)
+    .model(Model::ClaudeOpus5_6)
     .max_tokens(1024)
     .messages([question])
     .build();

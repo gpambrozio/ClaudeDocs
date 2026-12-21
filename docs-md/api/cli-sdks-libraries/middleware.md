@@ -13,8 +13,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -267,7 +269,7 @@ client = Anthropic(middleware=[logging_middleware])
 # In the copy, the client's middleware comes first, and the added middleware comes last.
 # The copy shares the client's HTTP client, so don't close the copy.
 message = client.with_middleware(timing_middleware).messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -280,7 +282,7 @@ const client = new Anthropic({ middleware: [loggingMiddleware] });
 // middleware list. The SDK doesn't replace the client's middleware.
 const message = await client.messages.create(
   {
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   },
@@ -299,7 +301,7 @@ var message = await client
     )
     .Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new UserMessageParam { Content = "Hello, Claude" }],
     });
@@ -315,7 +317,7 @@ client := anthropic.NewClient(option.WithMiddleware(loggingMiddleware))
 // For this request, the SDK adds timingMiddleware to the end of the client's
 // middleware list. The SDK doesn't replace the client's middleware.
 message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -341,7 +343,7 @@ AnthropicClient client = AnthropicOkHttpClient.builder()
     .build();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024)
     .addUserMessage("Hello, Claude")
     .build();
@@ -363,7 +365,7 @@ $client = new Client(requestOptions: ['middleware' => [$loggingMiddleware]]);
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     requestOptions: ['middleware' => [$timingMiddleware]],
 );
 ```
@@ -374,7 +376,7 @@ client = Anthropic::Client.new(middleware: [logging_middleware])
 # For this request, the SDK adds timing_middleware to the end of the client's
 # middleware list. The SDK doesn't replace the client's middleware.
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
   request_options: { middleware: [timing_middleware] }
@@ -386,7 +388,7 @@ let client = ClientBuilder::from_env().middleware(logging).build()?;
 
 let question = MessageParam::user("Hello, Claude");
 let params = MessageCreateParams::builder()
-    .model(Model::ClaudeOpus5_5)
+    .model(Model::ClaudeOpus5_6)
     .max_tokens(1024)
     .messages([question])
     .build();
@@ -421,7 +423,7 @@ A custom HTTP client doesn’t bypass middleware. A request reaches the HTTP cli
 
 The SDK includes a refusal-fallback middleware. When Claude declines a request sent through `client.beta.messages` (csharp, go: `client.Beta.Messages`; java: `client.beta().messages()`; php: `$client->beta->messages`) (`stop_reason: "refusal"`), this middleware automatically sends the request again to a fallback model. That second request passes through only the middleware registered after the refusal-fallback middleware. On a streaming request, the refusal-fallback middleware can return a refusal to your code without sending the request again, even when a fallback model remains. The refusal-fallback middleware runs only if you register it.
 
-[Refusals and fallback](../build-with-claude/refusals-and-fallback.md) lists the models whose safety classifiers can decline requests. [Client-side fallback with the SDK middleware](../build-with-claude/refusals-and-fallback.md#client-side-fallback) covers setup and gives examples for each language.
+[Refusals and fallback](../build-with-claude/refusals-and-fallback.md) lists the models whose safety classifiers can decline requests. [Client-side fallback](../build-with-claude/refusals-and-fallback/client-side-fallback.md) covers setup and gives examples for each language.
 
 ## Availability
 

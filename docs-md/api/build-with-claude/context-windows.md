@@ -86,7 +86,7 @@ The API keeps previous thinking blocks by default on these models, where those b
 * Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
 * Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, and Claude Mythos Preview
 
-On earlier Opus and Sonnet models and all Haiku models through Claude Haiku 4.5, the API automatically strips previous thinking blocks from the conversation history when you pass them back. This preserves token capacity for conversation content. For the per-model defaults, see [thinking block preservation by model](thinking.md#thinking-block-preservation-by-model). To override the default in either direction, use [thinking block clearing](context-editing.md#thinking-block-clearing).
+On earlier Opus and Sonnet models and all Haiku models through Claude Haiku 4.5, the API automatically strips previous thinking blocks from the conversation history when you pass them back. This preserves token capacity for conversation content. For the per-model defaults, see [blocks kept by model](thinking/reference/context-and-caching.md#blocks-kept-by-model). To override the default in either direction, use [thinking block clearing](context-editing.md#thinking-block-clearing).
 
 The following diagram shows how tokens are managed when thinking is enabled on a model that strips previous thinking blocks:
 
@@ -186,7 +186,7 @@ The following diagram illustrates how tokens are managed when you combine thinki
 **Tool result handling (turn 2)**
 
 * **Input components:** Every block in the first turn and the `tool_result`. Return the thinking block with the corresponding tool results.
-* **Output components:** After tool results have been passed back to Claude, Claude responds with only text (no additional thinking until the next `user` message, unless [interleaved thinking](thinking.md#interleaved-thinking) is enabled).
+* **Output components:** After tool results have been passed back to Claude, Claude responds with only text (no additional thinking until the next `user` message, unless [interleaved thinking](thinking/interleaved.md) is enabled).
 * **Token calculation:** All input and output components count toward the context window, and all output components are billed as output tokens.
 
 **New user turn (turn 3)**
@@ -200,9 +200,9 @@ The following diagram illustrates how tokens are managed when you combine thinki
   * When you post tool results, include the entire unmodified thinking block that accompanies that tool request, including its signature.
   * The API uses cryptographic signatures to verify thinking block authenticity.
 
-[Interleaved thinking](thinking.md#interleaved-thinking) lets Claude think between tool calls, including after it receives tool results. It is automatic when a request uses adaptive thinking. With manual extended thinking, support depends on the model: see [Interleaved thinking in manual mode](extended-thinking.md#interleaved-thinking).
+[Interleaved thinking](thinking/interleaved.md) lets Claude think between tool calls, including after it receives tool results. It is automatic when a request uses adaptive thinking. With manual extended thinking, support depends on the model: see [Interleaving by model](extended-thinking/reference.md#interleaving-by-model).
 
-For more information about using tools with thinking, see [Thinking with tool use](thinking.md#thinking-with-tool-use).
+For more information about using tools with thinking, see [Thinking with tool use](thinking/reference/tool-use.md).
 
 To reduce the context consumed by the tool definitions themselves, see [Manage tool context](../agents-and-tools/tool-use/manage-tool-context.md), or defer tool definitions with the [tool search tool](../agents-and-tools/tool-use/tool-search-tool.md).
 

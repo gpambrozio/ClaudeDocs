@@ -21,8 +21,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -522,7 +524,7 @@ curl -fsSL https://api.anthropic.com/v1/sessions \
     "agent": {
       "type": "agent_with_overrides",
       "id": "'"$AGENT_ID"'",
-      "model": {"id": "claude-sonnet-5-5"},
+      "model": {"id": "claude-sonnet-5-6"},
       "system": null
     },
     "environment_id": "'"$ENVIRONMENT_ID"'"
@@ -535,7 +537,7 @@ agent:
   type: agent_with_overrides
   id: $AGENT_ID
   model:
-    id: claude-sonnet-5-5
+    id: claude-sonnet-5-6
   system: null
 environment_id: $ENVIRONMENT_ID
 YAML
@@ -546,7 +548,7 @@ override_session = client.beta.sessions.create(
     agent={
         "type": "agent_with_overrides",
         "id": agent.id,
-        "model": {"id": "claude-sonnet-5-5"},
+        "model": {"id": "claude-sonnet-5-6"},
         "system": None,  # clear the agent's system prompt for this session
     },
     environment_id=environment.id,
@@ -561,7 +563,7 @@ const overrideSession = await client.beta.sessions.create({
   agent: {
     type: "agent_with_overrides",
     id: agent.id,
-    model: { id: "claude-sonnet-5-5" },
+    model: { id: "claude-sonnet-5-6" },
     system: null // clear the agent's system prompt for this session
   },
   environment_id: environment.id
@@ -579,7 +581,7 @@ var overrideSession = await client.Beta.Sessions.Create(new()
         ID = agent.ID,
         Model = new BetaManagedAgentsModelConfigParams
         {
-            ID = BetaManagedAgentsModel.ClaudeSonnet5_5,
+            ID = BetaManagedAgentsModel.ClaudeSonnet5_6,
         },
         System = null, // clear the agent's system prompt for this session
     },
@@ -596,7 +598,7 @@ overrideSession, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewPa
 		OfBetaManagedAgentsAgentWithOverrides: &anthropic.BetaManagedAgentsAgentWithOverridesParams{
 			ID: agent.ID,
 			Model: anthropic.BetaManagedAgentsModelConfigParams{
-				ID: anthropic.BetaManagedAgentsModelClaudeSonnet5_5,
+				ID: anthropic.BetaManagedAgentsModelClaudeSonnet5_6,
 			},
 			// Clear the agent's system prompt for this session.
 			System: param.Null[string](),
@@ -617,7 +619,7 @@ var overrideSession = client.beta().sessions().create(SessionCreateParams.builde
     .agent(BetaManagedAgentsAgentWithOverridesParams.builder()
         .id(agent.id())
         .model(BetaManagedAgentsModelConfigParams.builder()
-            .id(BetaManagedAgentsModel.CLAUDE_SONNET_5_5)
+            .id(BetaManagedAgentsModel.CLAUDE_SONNET_5_6)
             .build())
         .system((String) null) // clear the agent's system prompt for this session
         .build())
@@ -631,7 +633,7 @@ IO.println("System: " + overrideSession.agent().system().orElse("null"));
 ```php PHP
 $overrides = BetaManagedAgentsAgentWithOverridesParams::with(
     id: $agent->id,
-    model: ['id' => BetaManagedAgentsModel::CLAUDE_SONNET_5_5],
+    model: ['id' => BetaManagedAgentsModel::CLAUDE_SONNET_5_6],
 );
 // Clear the system prompt for this session. Array access is required here:
 // create() strips nulls from raw arrays and ::with() treats null args as omitted.
@@ -653,7 +655,7 @@ override_session = client.beta.sessions.create(
   agent: Anthropic::Beta::BetaManagedAgentsAgentWithOverridesParams.new(
     type: :agent_with_overrides,
     id: agent.id,
-    model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_SONNET_5_5},
+    model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_SONNET_5_6},
     system_: nil
   ),
   environment_id: environment.id
@@ -665,7 +667,7 @@ puts "System: #{override_session.agent.system_.inspect}"
 
 ```rust Rust
 let model =
-    BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeSonnet5_5);
+    BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeSonnet5_6);
 let overrides = BetaManagedAgentsAgentWithOverridesParams::new(&agent.id)
     .model(model)
     .system(Nullable::Null); // clear the agent's system prompt for this session
@@ -697,7 +699,7 @@ curl -fsSL https://api.anthropic.com/v1/sessions \
     "agent": {
       "type": "agent_with_overrides",
       "id": "'"$AGENT_ID"'",
-      "model": {"id": "claude-opus-5-5", "inference_geo": "us"}
+      "model": {"id": "claude-opus-5-6", "inference_geo": "us"}
     },
     "environment_id": "'"$ENVIRONMENT_ID"'"
   }'
@@ -710,7 +712,7 @@ agent:
   type: agent_with_overrides
   id: $AGENT_ID
   model:
-    id: claude-opus-5-5
+    id: claude-opus-5-6
     inference_geo: us
 environment_id: $ENVIRONMENT_ID
 YAML
@@ -722,7 +724,7 @@ session = client.beta.sessions.create(
         "type": "agent_with_overrides",
         "id": agent.id,
         # Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
-        "model": {"id": "claude-opus-5-5", "inference_geo": "us"},
+        "model": {"id": "claude-opus-5-6", "inference_geo": "us"},
     },
     environment_id=environment.id,
 )
@@ -735,7 +737,7 @@ const session = await client.beta.sessions.create({
     type: "agent_with_overrides",
     id: agent.id,
     // Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
-    model: { id: "claude-opus-5-5", inference_geo: "us" }
+    model: { id: "claude-opus-5-6", inference_geo: "us" }
   },
   environment_id: environment.id
 });
@@ -751,7 +753,7 @@ var session = await client.Beta.Sessions.Create(new()
         // Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
         Model = new BetaManagedAgentsModelConfigParams
         {
-            ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+            ID = BetaManagedAgentsModel.ClaudeOpus5_6,
             InferenceGeo = "us",
         },
     },
@@ -767,7 +769,7 @@ session, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewParams{
 			ID: agent.ID,
 			// Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
 			Model: anthropic.BetaManagedAgentsModelConfigParams{
-				ID:           anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+				ID:           anthropic.BetaManagedAgentsModelClaudeOpus5_6,
 				InferenceGeo: anthropic.String("us"),
 			},
 		},
@@ -786,7 +788,7 @@ var session = client.beta().sessions().create(SessionCreateParams.builder()
         .id(agent.id())
         // Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
         .model(BetaManagedAgentsModelConfigParams.builder()
-            .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+            .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
             .inferenceGeo("us")
             .build())
         .build())
@@ -801,7 +803,7 @@ $session = $client->beta->sessions->create(
         id: $agent->id,
         // Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
         model: BetaManagedAgentsModelConfigParams::with(
-            id: 'claude-opus-5-5',
+            id: 'claude-opus-5-6',
             inferenceGeo: 'us',
         ),
     ),
@@ -816,7 +818,7 @@ session = client.beta.sessions.create(
     type: :agent_with_overrides,
     id: agent.id,
     # Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
-    model: {id: "claude-opus-5-5", inference_geo: "us"}
+    model: {id: "claude-opus-5-6", inference_geo: "us"}
   },
   environment_id: environment.id
 )
@@ -825,7 +827,7 @@ puts "Inference geo: #{session.agent.model.inference_geo}"
 
 ```rust Rust
 // Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
-let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_6)
     .inference_geo("us");
 let params = SessionCreateParams::builder()
     .agent(BetaManagedAgentsAgentWithOverridesParams::new(&agent.id).model(model))

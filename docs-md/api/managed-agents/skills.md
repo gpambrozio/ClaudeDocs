@@ -21,8 +21,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -278,7 +280,7 @@ curl -sS https://api.anthropic.com/v1/agents \
   -H "anthropic-beta: managed-agents-2026-04-01" \
   --json '{
     "name": "Financial Analyst",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "system": "You are a financial analysis agent.",
     "skills": [
       {"type": "anthropic", "skill_id": "xlsx"},
@@ -294,7 +296,7 @@ ant apply agent.md
 ```markdown
 ---
 name: Financial Analyst
-model: claude-opus-5-5
+model: claude-opus-5-6
 skills:
   - type: anthropic
     skill_id: xlsx
@@ -309,7 +311,7 @@ You are a financial analysis agent.
 ```python Python
 agent = client.beta.agents.create(
     name="Financial Analyst",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system="You are a financial analysis agent.",
     skills=[
         {
@@ -328,7 +330,7 @@ agent = client.beta.agents.create(
 ```typescript TypeScript
 const agent = await client.beta.agents.create({
   name: "Financial Analyst",
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   system: "You are a financial analysis agent.",
   skills: [
     {
@@ -350,7 +352,7 @@ using Anthropic.Models.Beta.Agents;
 var agent = await client.Beta.Agents.Create(new()
 {
     Name = "Financial Analyst",
-    Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+    Model = BetaManagedAgentsModel.ClaudeOpus5_6,
     System = "You are a financial analysis agent.",
     Skills =
     [
@@ -364,7 +366,7 @@ var agent = await client.Beta.Agents.Create(new()
 agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
 	Name: "Financial Analyst",
 	Model: anthropic.BetaManagedAgentsModelConfigParams{
-		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
 	},
 	System: anthropic.String("You are a financial analysis agent."),
 	Skills: []anthropic.BetaManagedAgentsSkillParamsUnion{
@@ -388,7 +390,7 @@ import com.anthropic.models.beta.agents.*;
 var agent = client.beta().agents().create(
     AgentCreateParams.builder()
         .name("Financial Analyst")
-        .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+        .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
         .system("You are a financial analysis agent.")
         .addSkill(
             BetaManagedAgentsAnthropicSkillParams.builder()
@@ -410,7 +412,7 @@ use Anthropic\Beta\Agents\BetaManagedAgentsModel;
 
 $agent = $client->beta->agents->create(
     name: 'Financial Analyst',
-    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     system: 'You are a financial analysis agent.',
     skills: [
         ['type' => 'anthropic', 'skillID' => 'xlsx'],
@@ -422,7 +424,7 @@ $agent = $client->beta->agents->create(
 ```ruby Ruby
 agent = client.beta.agents.create(
   name: "Financial Analyst",
-  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
   system_: "You are a financial analysis agent.",
   skills: [
     {type: "anthropic", skill_id: "xlsx"},
@@ -448,7 +450,7 @@ async fn main() -> anthropic::Result<()> {
         BetaManagedAgentsCustomSkillParams::new("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
     let params = AgentCreateParams::builder()
         .name("Financial Analyst")
-        .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+        .model(BetaManagedAgentsModel::ClaudeOpus5_6)
         .system("You are a financial analysis agent.")
         .add_skill(BetaManagedAgentsAnthropicSkillParams::new("xlsx"))
         .add_skill(custom_skill)
@@ -461,7 +463,7 @@ async fn main() -> anthropic::Result<()> {
 ```hcl Terraform
 resource "anthropic_beta_agent" "financial_analyst" {
   name  = "Financial Analyst"
-  model = { id = "claude-opus-5-5" }
+  model = { id = "claude-opus-5-6" }
   skills = [
     {
       anthropic = {

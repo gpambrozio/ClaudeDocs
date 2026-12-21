@@ -161,7 +161,7 @@ You can make developers use an API key when they sign in to Claude Code with Con
 Before you turn it off, prepare the developers that it affects:
 
 * **Developers who sign in to Claude Code with Console**: on the Security page, check that the **Allow creating new API keys** setting is on. Give each developer a [role that can create API keys](#claude-console-authentication). Developers need both to keep signing in to your Console organization.
-* **People who use other apps**: turning off sign-ins without an API key also stops [`ant auth login`](../api/cli-sdks-libraries/cli/authentication.md) and signing in to Claude Desktop with a Console account. Have them [use an API key with `ant`](../api/cli-sdks-libraries/cli/authentication.md#api-key) and [set up Claude Desktop with an API key](https://claude.com/docs/third-party/claude-desktop/claude-api).
+* **Users of other apps**: they won't be able to use [`ant auth login`](../api/cli-sdks-libraries/cli/authentication.md) or sign in to Claude Desktop with a Console account. Have them [use an API key with `ant`](../api/cli-sdks-libraries/cli/authentication.md#api-key) and [set up Claude Desktop with an API key](https://claude.com/docs/third-party/claude-desktop/claude-api).
 
 After you turn it off:
 

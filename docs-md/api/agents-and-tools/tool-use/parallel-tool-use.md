@@ -13,8 +13,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -113,7 +115,7 @@ messages = [
 # Make initial request
 print("Requesting parallel tool calls...")
 response = client.messages.create(
-    model="claude-opus-5-5", max_tokens=1024, messages=messages, tools=tools
+    model="claude-opus-5-6", max_tokens=1024, messages=messages, tools=tools
 )
 
 # Check for parallel tool calls
@@ -156,7 +158,7 @@ messages.extend(
 # Get final response
 print("\nGetting final response...")
 final_response = client.messages.create(
-    model="claude-opus-5-5", max_tokens=1024, messages=messages, tools=tools
+    model="claude-opus-5-6", max_tokens=1024, messages=messages, tools=tools
 )
 
 final_text = next(
@@ -209,7 +211,7 @@ const tools: Anthropic.Tool[] = [
 // Make initial request
 console.log("Requesting parallel tool calls...");
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -259,7 +261,7 @@ const toolResults: Anthropic.ToolResultBlockParam[] = toolUses
 // Get final response with correct formatting
 console.log("\nGetting final response...");
 const finalResponse = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -321,7 +323,7 @@ var tools = new List<ToolUnion>
 Console.WriteLine("Requesting parallel tool calls...");
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "What's the weather in SF and NYC, and what time is it there?" }],
     Tools = tools
@@ -379,7 +381,7 @@ foreach (var toolUse in toolUses)
 Console.WriteLine("\nGetting final response...");
 var finalParameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [
         new UserMessageParam { Content = "What's the weather in SF and NYC, and what time is it there?" },
@@ -433,7 +435,7 @@ tools := []anthropic.ToolUnionParam{
 
 fmt.Println("Requesting parallel tool calls...")
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("What's the weather in SF and NYC, and what time is it there?")),
@@ -498,7 +500,7 @@ for _, toolUse := range toolUses {
 
 fmt.Println("\nGetting final response...")
 finalResponse, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("What's the weather in SF and NYC, and what time is it there?")),
@@ -559,7 +561,7 @@ Tool timeTool = Tool.builder()
     .build();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024L)
     .addTool(weatherTool)
     .addTool(timeTool)
@@ -611,7 +613,7 @@ for (ToolUseBlock toolUse : toolUses) {
 
 IO.println("\nGetting final response...");
 MessageCreateParams finalParams = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024L)
     .addTool(weatherTool)
     .addTool(timeTool)
@@ -671,7 +673,7 @@ $response = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => "What's the weather in SF and NYC, and what time is it there?"]
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     tools: $tools,
 );
 
@@ -714,7 +716,7 @@ $finalResponse = $client->messages->create(
         ['role' => 'assistant', 'content' => $response->content],
         ['role' => 'user', 'content' => $toolResults]
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     tools: $tools,
 );
 
@@ -763,7 +765,7 @@ tools = [
 
 puts "Requesting parallel tool calls..."
 response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [
     { role: "user", content: "What's the weather in SF and NYC, and what time is it there?" }
@@ -801,7 +803,7 @@ end
 
 puts "\nGetting final response..."
 final_response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [
     { role: "user", content: "What's the weather in SF and NYC, and what time is it there?" },
@@ -849,7 +851,7 @@ async fn main() -> anthropic::Result<()> {
     let question =
         MessageParam::user("What's the weather in SF and NYC, and what time is it there?");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .tools([get_weather, get_time])
@@ -969,7 +971,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "tools": [{
       "name": "get_weather",
@@ -994,7 +996,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 1024
 tools:
   - name: get_weather
@@ -1019,7 +1021,7 @@ YAML
 client = Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[
         {
@@ -1052,7 +1054,7 @@ print(response.content)
 const client = new Anthropic();
 
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   tools: [
     {
@@ -1081,7 +1083,7 @@ AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Tools = [
         new ToolUnion(new Tool()
@@ -1110,7 +1112,7 @@ Console.WriteLine(response);
 client := anthropic.NewClient()
 
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Tools: []anthropic.ToolUnionParam{
 		{OfTool: &anthropic.ToolParam{
@@ -1160,7 +1162,7 @@ InputSchema schema = InputSchema.builder()
     .build();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024L)
     .addTool(
         Tool.builder()
@@ -1187,7 +1189,7 @@ $response = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'What is the weather in San Francisco and New York?']
     ],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
     tools: [
         [
@@ -1214,7 +1216,7 @@ echo $response;
 client = Anthropic::Client.new
 
 response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   tools: [
     {
@@ -1257,7 +1259,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = MessageParam::user("What is the weather in San Francisco and New York?");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .add_tool(get_weather)

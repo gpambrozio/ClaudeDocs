@@ -6,7 +6,7 @@ url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/pr
 description: "Prompting patterns specific to Claude Sonnet 5.5: effort, initiative and scope, running without up-front thinking, JSON output, progress updates, tool use, mid-turn messages, coding verification, tool calls, visual inputs, and refusals."
 ---
 
-This guide covers the prompting patterns specific to Claude Sonnet 5.5. For the model’s API changes, see [What’s new in Claude Sonnet 5.5](../../models/sonnet-5-5/whats-new-sonnet-5-5.md). For techniques that apply across all current Claude models, see [Prompting best practices](claude-prompting-best-practices.md).
+This guide covers the prompting patterns specific to Claude Sonnet 5.5. For the model’s specifications, see [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md). For techniques that apply across all current Claude models, see [Prompting best practices](claude-prompting-best-practices.md).
 
 Existing Claude Sonnet 5 prompts should perform well without changes, and the patterns in [Prompting Claude Sonnet 5](prompting-claude-sonnet-5.md) remain a reasonable starting point. For the hardest long-horizon work, an Opus model is the better choice. Start with the section that matches what you observe:
 
@@ -21,8 +21,6 @@ Existing Claude Sonnet 5 prompts should perform well without changes, and the pa
 * The model calls a tool with the wrong letter case or passes a parameter under a slightly different name: [Tolerant tool-call handling](prompting-claude-sonnet-5-5.md#tolerant-tool-call-handling)
 * Answers about dense charts or technical drawings miss detail: [Tools for complex visual inputs](prompting-claude-sonnet-5-5.md#tools-for-complex-visual-inputs)
 * Requests return `stop_reason: "refusal"`: [Safeguard refusals](prompting-claude-sonnet-5-5.md#safeguard-refusals)
-
-For the five breaking API changes when migrating from Claude Sonnet 5, see the [Claude Sonnet 5.5 migration guide](../../models/sonnet-5-5/migration-guide.md#migrating-from-claude-sonnet-5).
 
 ## Calibrate effort
 
@@ -104,7 +102,7 @@ If you can’t use structured outputs, ask for JSON in the prompt instead. The m
 
 ## User-facing progress updates
 
-Between tool calls, Claude Sonnet 5.5 writes user-facing notes about what it just found and what it’s doing next. Notes longer than a sentence or two come back as [progress-update `thinking` blocks](../thinking.md#progress-updates). Shorter remarks stay `text`. At the default `thinking.display`, a progress-update block’s text is empty, so a client that renders only `text` blocks can look silent during a long agentic turn. This matters most in chat interfaces and other products where the user follows the model’s work in real time.
+Between tool calls, Claude Sonnet 5.5 writes user-facing notes about what it just found and what it’s doing next. Notes longer than a sentence or two come back as [progress-update `thinking` blocks](../thinking/progress-updates.md). Shorter remarks stay `text`. At the default `thinking.display`, a progress-update block’s text is empty, so a client that renders only `text` blocks can look silent during a long agentic turn. This matters most in chat interfaces and other products where the user follows the model’s work in real time.
 
 ### Show the model’s notes
 
@@ -180,7 +178,7 @@ For dense charts and technical drawings, give Claude Sonnet 5.5 a way to crop, z
 
 ## Safeguard refusals
 
-Claude Sonnet 5.5 runs safety classifiers that can decline a request. A decline arrives as a normal response with `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](../refusals-and-fallback.md#refusal-response):
+Claude Sonnet 5.5 runs safety classifiers that can decline a request. A decline arrives as a normal response with `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](../refusals-and-fallback/reference/categories.md):
 
 * `cyber`: the request could enable cyber harm, such as malware or exploit development. Finding vulnerabilities in source code is allowed. High-risk dual-use cybersecurity work isn’t allowed.
 * `bio`: the request could enable biological harm, such as dangerous lab methods. Everyday health and educational questions aren’t affected.
@@ -190,9 +188,9 @@ Claude Sonnet 5.5 runs safety classifiers that can decline a request. A decline 
 
 If the `cyber` classifier blocks your organization’s legitimate security work, you can apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). If the `bio` classifier blocks your organization’s life sciences work, you can apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 
-[Server-side fallback](../refusals-and-fallback.md#server-side-fallback) (in beta) can retry a declined request on another model. With `fallbacks: "default"`, the API retries `cyber` and `frontier_llm` declines on Claude Sonnet 5. It doesn’t retry `bio`, `reasoning_extraction`, or `general_harms` declines. For what a declined request costs, see [How refusals are billed](../refusals-and-fallback.md#how-refusals-are-billed).
+[Server-side fallback](../refusals-and-fallback/server-side-fallback.md) (in beta) can retry a declined request on another model. With `fallbacks: "default"`, the API retries `cyber` and `frontier_llm` declines on Claude Sonnet 5. It doesn’t retry `bio`, `reasoning_extraction`, or `general_harms` declines. For what a declined request costs, see [Refusals and fallback pricing](../refusals-and-fallback/pricing.md).
 
-If your prompts ask the model to include its reasoning in the response, remove those instructions, because they invite `reasoning_extraction` declines. With adaptive thinking, read the reasoning from [summarized thinking](../thinking.md#summarized-thinking) blocks instead (`display: "summarized"`). You can still ask for a short explanation of the answer or a summary of the actions taken; see [Keep reasoning in thinking blocks](../refusals-and-fallback.md#keep-reasoning-in-thinking-blocks).
+If your prompts ask the model to include its reasoning in the response, remove those instructions, because they invite `reasoning_extraction` declines. With adaptive thinking, read the reasoning from [summarized thinking](../thinking/reference/blocks.md#summaries) blocks instead (`display: "summarized"`). You can still ask for a short explanation of the answer or a summary of the actions taken; see [Reasoning extraction](../refusals-and-fallback/reference/categories.md#reasoning-extraction).
 
 ---
 

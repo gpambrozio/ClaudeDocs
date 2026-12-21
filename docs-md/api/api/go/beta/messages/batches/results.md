@@ -2929,6 +2929,10 @@ Learn more about the Message Batches API in our [user guide](../../../../../buil
 
                           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                          - `const ModelClaudeSonnet5_6 Model = "claude-sonnet-5-6"`
+
+                            Efficient model for coding and agents
+
                           - `const ModelClaudeFable5_2 Model = "claude-fable-5-2"`
 
                             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -3298,7 +3302,7 @@ Learn more about the Message Batches API in our [user guide](../../../../../buil
 
                 - `const BetaFallbackRefusalTriggerCategoryReasoningExtraction BetaFallbackRefusalTriggerCategory = "reasoning_extraction"`
 
-                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../../build-with-claude/thinking-steering-and-cost.md).
+                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../../build-with-claude/thinking/adaptive.md).
 
                 - `const BetaFallbackRefusalTriggerCategoryGeneralHarms BetaFallbackRefusalTriggerCategory = "general_harms"`
 
@@ -3511,7 +3515,7 @@ Learn more about the Message Batches API in our [user guide](../../../../../buil
 
             - `const BetaRefusalStopDetailsCategoryReasoningExtraction BetaRefusalStopDetailsCategory = "reasoning_extraction"`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../../build-with-claude/thinking-steering-and-cost.md).
+              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../../build-with-claude/thinking/adaptive.md).
 
             - `const BetaRefusalStopDetailsCategoryGeneralHarms BetaRefusalStopDetailsCategory = "general_harms"`
 

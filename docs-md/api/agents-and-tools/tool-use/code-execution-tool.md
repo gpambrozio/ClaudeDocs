@@ -17,8 +17,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -75,7 +77,7 @@ curl --fail-with-body -sS https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "messages": [
       {
@@ -94,7 +96,7 @@ curl --fail-with-body -sS https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 4096 \
   --message '{
     role: user,
@@ -108,7 +110,7 @@ ant messages create \
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -126,7 +128,7 @@ print(response.to_json())
 const client = new Anthropic();
 
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   messages: [
     {
@@ -146,7 +148,7 @@ AnthropicClient client = new();
 
 var message = await client.Messages.Create(new()
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Messages = [new UserMessageParam { Content = "Use the code execution tool to calculate the mean and standard deviation of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]" }],
     Tools = [new CodeExecutionTool20250825()]
@@ -159,7 +161,7 @@ Console.WriteLine(message);
 client := anthropic.NewClient()
 
 response, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Use the code execution tool to calculate the mean and standard deviation of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]")),
@@ -178,7 +180,7 @@ fmt.Println(response.RawJSON())
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(4096L)
     .addUserMessage("Use the code execution tool to calculate the mean and standard deviation of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]")
     .addTool(CodeExecutionTool20250825.builder().build())
@@ -199,7 +201,7 @@ $message = $client->messages->create(
             'content' => 'Use the code execution tool to calculate the mean and standard deviation of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]',
         ],
     ],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     tools: [new CodeExecutionTool20250825()],
 );
 
@@ -210,7 +212,7 @@ echo json_encode($message, JSON_PRETTY_PRINT), PHP_EOL;
 client = Anthropic::Client.new
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   messages: [
     {
@@ -231,7 +233,7 @@ let prompt = "Use the code execution tool to calculate the mean and standard dev
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]";
 let question = MessageParam::user(prompt);
 let params = MessageCreateParams::builder()
-    .model(Model::ClaudeOpus5_5)
+    .model(Model::ClaudeOpus5_6)
     .max_tokens(4096)
     .messages([question])
     .add_tool(CodeExecutionTool20250825::new())
@@ -316,7 +318,7 @@ curl --fail-with-body -sS https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "messages": [{
       "role": "user",
@@ -338,7 +340,7 @@ ant files upload --file ./data.csv
 
 # Then use the file with code execution: FILE_ID is the ID from the upload response
 ant messages create <<YAML
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 messages:
   - role: user
@@ -361,7 +363,7 @@ file_object = client.files.upload(file=Path("data.csv"))
 
 # Use the file_id with code execution
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -390,7 +392,7 @@ const fileObject = await client.files.upload({
 
 // Use the file_id with code execution
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   messages: [
     {
@@ -424,7 +426,7 @@ var fileObject = await client.Files.Upload(new FileUploadParams
 // Use the file_id with code execution
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Messages = [
         new UserMessageParam
@@ -462,7 +464,7 @@ if err != nil {
 
 // Use the file_id with code execution
 response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(
@@ -494,7 +496,7 @@ FileMetadata fileObject = client.files().upload(
 // Use the file_id with code execution
 Message response = client.messages().create(
     MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(4096L)
         .addUserMessageOfContentBlockParams(List.of(
             ContentBlockParam.ofText(TextBlockParam.builder()
@@ -521,7 +523,7 @@ $fileObject = $client->files->upload(
 
 // Use the file_id with code execution
 $response = $client->messages->create(
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     maxTokens: 4096,
     messages: [
         [
@@ -548,7 +550,7 @@ file_object = client.files.upload(
 
 # Use the file_id with code execution
 response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   messages: [
     {
@@ -580,7 +582,7 @@ let question = MessageParam::user([
     ContentBlockParam::container_upload(file.id),
 ]);
 let params = MessageCreateParams::builder()
-    .model(Model::ClaudeOpus5_5)
+    .model(Model::ClaudeOpus5_6)
     .max_tokens(4096)
     .messages([question])
     .add_tool(CodeExecutionTool20250825::new())
@@ -602,7 +604,7 @@ client = Anthropic()
 
 # Request code execution that creates files
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -639,7 +641,7 @@ const client = new Anthropic();
 
 // Request code execution that creates files
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   messages: [
     {
@@ -678,7 +680,7 @@ AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Messages = [new UserMessageParam { Content = "Create a matplotlib visualization and save it as output.png" }],
     Tools = [new CodeExecutionTool20250825()]
@@ -717,7 +719,7 @@ foreach (var fileId in fileIds)
 	ctx := context.Background()
 
 	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 4096,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("Create a matplotlib visualization and save it as output.png")),
@@ -781,7 +783,7 @@ void main() throws Exception {
     AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
     MessageCreateParams params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(4096L)
         .addUserMessage("Create a matplotlib visualization and save it as output.png")
         .addTool(CodeExecutionTool20250825.builder().build())
@@ -833,7 +835,7 @@ $response = $client->messages->create(
             'content' => 'Create a matplotlib visualization and save it as output.png',
         ],
     ],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     tools: [new CodeExecutionTool20250825()],
 );
 
@@ -874,7 +876,7 @@ foreach (extractFileIds($response) as $fileId) {
 client = Anthropic::Client.new
 
 response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   messages: [
     {
@@ -926,7 +928,7 @@ let client = Client::from_env()?;
 let question =
     MessageParam::user("Create a matplotlib visualization and save it as output.png");
 let params = MessageCreateParams::builder()
-    .model(Model::ClaudeOpus5_5)
+    .model(Model::ClaudeOpus5_6)
     .max_tokens(4096)
     .messages([question])
     .add_tool(CodeExecutionTool20250825::new())
@@ -1211,7 +1213,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "messages": [{
       "role": "user",
@@ -1231,7 +1233,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
   -d '{
     "container": "'"$CONTAINER_ID"'",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "messages": [{
       "role": "user",
@@ -1247,7 +1249,7 @@ curl https://api.anthropic.com/v1/messages \
 ```bash CLI
 # First request: Create a file with a random number
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 4096 \
   --message '{role: user, content: Write a file with a random number and save it to "/tmp/number.txt"}' \
   --tool '{type: code_execution_20250825, name: code_execution}'
@@ -1256,7 +1258,7 @@ ant messages create \
 # CONTAINER_ID is the container.id from the first response
 ant messages create \
   --container "$CONTAINER_ID" \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 4096 \
   --message '{role: user, content: Read the number from "/tmp/number.txt" and calculate its square}' \
   --tool '{type: code_execution_20250825, name: code_execution}'
@@ -1267,7 +1269,7 @@ client = anthropic.Anthropic()
 
 # First request: create a file with a random number in a new container
 response1 = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -1281,7 +1283,7 @@ response1 = client.messages.create(
 # Second request: pass the container ID back so Claude reuses the same container
 response2 = client.messages.create(
     container=response1.container.id,
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -1300,7 +1302,7 @@ const client = new Anthropic();
 
 // First request: Claude creates a file inside a fresh code execution container
 const response1 = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   messages: [
     {
@@ -1319,7 +1321,7 @@ if (!response1.container) {
 // Second request: pass the container ID back so it reuses the same container
 const response2 = await client.messages.create({
   container: response1.container.id,
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   messages: [
     { role: "user", content: "Read the number from /tmp/number.txt and calculate its square" }
@@ -1336,7 +1338,7 @@ AnthropicClient client = new();
 // First request: Claude creates a file inside a fresh code execution container
 var response1 = await client.Messages.Create(new()
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Messages = [new UserMessageParam { Content = "Write a file with a random number and save it to '/tmp/number.txt'" }],
     Tools = [new CodeExecutionTool20250825()]
@@ -1346,7 +1348,7 @@ var response1 = await client.Messages.Create(new()
 var response2 = await client.Messages.Create(new()
 {
     Container = response1.Container!.ID,
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Messages = [new UserMessageParam { Content = "Read the number from '/tmp/number.txt' and calculate its square" }],
     Tools = [new CodeExecutionTool20250825()]
@@ -1365,7 +1367,7 @@ codeExecution := []anthropic.ToolUnionParam{
 
 // First request: create a file with a random number in a new container
 response1, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Write a file with a random number and save it to '/tmp/number.txt'")),
@@ -1381,7 +1383,7 @@ response2, err := client.Messages.New(ctx, anthropic.MessageNewParams{
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfString: anthropic.String(response1.Container.ID),
 	},
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Read the number from '/tmp/number.txt' and calculate its square")),
@@ -1400,7 +1402,7 @@ AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
 // First request: create a file with a random number in a new container
 MessageCreateParams params1 = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(4096L)
     .addUserMessage("Write a file with a random number and save it to '/tmp/number.txt'")
     .addTool(CodeExecutionTool20250825.builder().build())
@@ -1411,7 +1413,7 @@ Message response1 = client.messages().create(params1);
 // Second request: pass the container ID back so it reuses the same container
 MessageCreateParams params2 = MessageCreateParams.builder()
     .container(response1.container().orElseThrow().id())
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(4096L)
     .addUserMessage("Read the number from '/tmp/number.txt' and calculate its square")
     .addTool(CodeExecutionTool20250825.builder().build())
@@ -1433,7 +1435,7 @@ $response1 = $client->messages->create(
             'content' => "Write a file with a random number and save it to '/tmp/number.txt'",
         ],
     ],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     tools: [new CodeExecutionTool20250825()],
 );
 
@@ -1447,7 +1449,7 @@ $response2 = $client->messages->create(
             'content' => "Read the number from '/tmp/number.txt' and calculate its square",
         ],
     ],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     tools: [new CodeExecutionTool20250825()],
 );
 
@@ -1459,7 +1461,7 @@ client = Anthropic::Client.new
 
 # First request: Claude creates the file inside a fresh code execution container
 response1 = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   messages: [
     {
@@ -1473,7 +1475,7 @@ response1 = client.messages.create(
 # Second request: pass the container ID back so Claude reuses the same container
 response2 = client.messages.create(
   container: response1.container.id,
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   messages: [
     {
@@ -1496,7 +1498,7 @@ async fn main() -> anyhow::Result<()> {
     let question =
         MessageParam::user("Write a file with a random number and save it to '/tmp/number.txt'");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(4096)
         .messages([question])
         .add_tool(CodeExecutionTool20250825::new())
@@ -1510,7 +1512,7 @@ async fn main() -> anyhow::Result<()> {
     let question =
         MessageParam::user("Read the number from '/tmp/number.txt' and calculate its square");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(4096)
         .messages([question])
         .container(container.id)

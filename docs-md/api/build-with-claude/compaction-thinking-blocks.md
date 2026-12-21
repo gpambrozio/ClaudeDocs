@@ -12,7 +12,9 @@ featureMetadata:
     - claude-mythos-5-2
     - claude-fable-5-1
     - claude-mythos-5-1
+    - claude-opus-5-6
     - claude-opus-5-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:
@@ -76,7 +78,7 @@ If your code writes the summary, the thinking in turns you keep after it fails t
 
 The same goes for turns you keep by [pausing after compaction](compaction-threshold.md#pausing-after-compaction) at a token threshold, turns Claude produced while your code summarized in the background, and turns after a cut.
 
-Remove those turns’ `thinking` and [`redacted_thinking`](thinking.md#redacted-thinking-blocks) blocks and keep their other blocks, or send [`"drop_block"`](preserved-thinking/prefix-checks.md#preserved-thinking-controls) on every request that includes them. Either way, Claude reads those turns without that thinking, and [output tokens can increase](preserved-thinking/fix-bound-to-a-different-conversation.md#drop-block-cost).
+Remove those turns’ `thinking` and [`redacted_thinking`](thinking/reference/blocks.md#redacted-thinking-blocks) blocks and keep their other blocks, or send [`"drop_block"`](preserved-thinking/prefix-checks.md#preserved-thinking-controls) on every request that includes them. Either way, Claude reads those turns without that thinking, and [output tokens can increase](preserved-thinking/fix-bound-to-a-different-conversation.md#drop-block-cost).
 
 If you send only your summary and the next instruction, as one user message, no earlier thinking is sent, and later thinking is valid.
 
@@ -806,7 +808,7 @@ Compaction and preserved thinking are in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
+| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Opus 5.6](../models/opus-5-6/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Sonnet 5.6](../models/sonnet-5-6/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
 
 #### [Amazon Bedrock](claude-in-amazon-bedrock.md)
 
@@ -818,13 +820,13 @@ Compaction and preserved thinking are in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md)
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 ### Required beta headers
 

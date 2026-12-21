@@ -38,7 +38,7 @@ curl -fsSL https://api.anthropic.com/v1/agents \
   -H "content-type: application/json" \
   -d '{
     "name": "Release Agent",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "tools": [
       {
         "type": "custom",
@@ -63,7 +63,7 @@ ant apply agent.md
 ```markdown
 ---
 name: Release Agent
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: custom
     name: deploy
@@ -88,7 +88,7 @@ client = Anthropic()
 
 agent = client.beta.agents.create(
     name="Release Agent",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     tools=[
         {
             "type": "custom",
@@ -114,7 +114,7 @@ const client = new Anthropic();
 
 const agent = await client.beta.agents.create({
   name: "Release Agent",
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   tools: [
     {
       type: "custom",
@@ -141,7 +141,7 @@ var client = new AnthropicClient();
 var agent = await client.Beta.Agents.Create(new()
 {
     Name = "Release Agent",
-    Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+    Model = BetaManagedAgentsModel.ClaudeOpus5_6,
     Tools =
     [
         new BetaManagedAgentsCustomToolParams
@@ -181,7 +181,7 @@ func main() {
 	agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
 		Name: "Release Agent",
 		Model: anthropic.BetaManagedAgentsModelConfigParams{
-			ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+			ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
 		},
 		Tools: []anthropic.BetaAgentNewParamsToolUnion{{
 			OfCustom: &anthropic.BetaManagedAgentsCustomToolParams{
@@ -217,7 +217,7 @@ void main() {
 
     var agent = client.beta().agents().create(AgentCreateParams.builder()
         .name("Release Agent")
-        .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+        .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
         .addTool(BetaManagedAgentsCustomToolParams.builder()
             .name("deploy")
             .description("Deploy a Git branch to staging")
@@ -247,7 +247,7 @@ $client = new Client();
 
 $agent = $client->beta->agents->create(
     name: 'Release Agent',
-    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     tools: [
         BetaManagedAgentsCustomToolParams::with(
             name: 'deploy',
@@ -269,7 +269,7 @@ client = Anthropic::Client.new
 
 agent = client.beta.agents.create(
   name: "Release Agent",
-  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
   tools: [
     {
       type: :custom,
@@ -314,7 +314,7 @@ async fn main() -> anthropic::Result<()> {
         .build();
     let params = AgentCreateParams::builder()
         .name("Release Agent")
-        .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+        .model(BetaManagedAgentsModel::ClaudeOpus5_6)
         .add_tool(deploy)
         .build();
     let agent = client.beta().agents().create(params).await?;

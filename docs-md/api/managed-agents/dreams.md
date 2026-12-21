@@ -14,8 +14,10 @@ featureMetadata:
     - claude-fable-5-2
     - claude-fable-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -60,7 +62,7 @@ curl -s https://api.anthropic.com/v1/dreams \
       { "type": "memory_store", "memory_store_id": "'"$store_id"'" },
       { "type": "sessions", "session_ids": ["'"$session_a"'", "'"$session_b"'"] }
     ],
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "instructions": "Focus on coding-style preferences; ignore one-off debugging notes."
   }'
 ```
@@ -72,7 +74,7 @@ inputs:
     memory_store_id: $store_id
   - type: sessions
     session_ids: [$session_a, $session_b]
-model: claude-opus-5-5
+model: claude-opus-5-6
 instructions: Focus on coding-style preferences; ignore one-off debugging notes.
 YAML
 ```
@@ -83,7 +85,7 @@ dream = client.beta.dreams.create(
         {"type": "memory_store", "memory_store_id": store_id},
         {"type": "sessions", "session_ids": [session_a, session_b]},
     ],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     instructions="Focus on coding-style preferences; ignore one-off debugging notes.",
 )
 print(dream.id)  # drm_01...
@@ -95,7 +97,7 @@ let dream = await client.beta.dreams.create({
     { type: "memory_store", memory_store_id: storeId },
     { type: "sessions", session_ids: [sessionA, sessionB] }
   ],
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   instructions: "Focus on coding-style preferences; ignore one-off debugging notes."
 });
 console.log(dream.id); // drm_01...
@@ -109,7 +111,7 @@ var dream = await client.Beta.Dreams.Create(new()
         new BetaDreamMemoryStoreInput { MemoryStoreID = storeID },
         new BetaDreamSessionsInput { SessionIds = [sessionA, sessionB] },
     ],
-    Model = "claude-opus-5-5",
+    Model = "claude-opus-5-6",
     Instructions = "Focus on coding-style preferences; ignore one-off debugging notes.",
 });
 Console.WriteLine(dream.ID);  // drm_01...
@@ -122,7 +124,7 @@ dream, err := client.Beta.Dreams.New(ctx, anthropic.BetaDreamNewParams{
 		anthropic.BetaDreamInputParamOfSessions([]string{sessionA, sessionB}),
 	},
 	Model: anthropic.BetaDreamNewParamsModelUnion{
-		OfString: anthropic.String("claude-opus-5-5"),
+		OfString: anthropic.String("claude-opus-5-6"),
 	},
 	Instructions: anthropic.String("Focus on coding-style preferences; ignore one-off debugging notes."),
 })
@@ -137,7 +139,7 @@ var dream = client.beta().dreams().create(
     DreamCreateParams.builder()
         .addMemoryStoreInput(storeId)
         .addSessionsInput(List.of(sessionA, sessionB))
-        .model("claude-opus-5-5")
+        .model("claude-opus-5-6")
         .instructions("Focus on coding-style preferences; ignore one-off debugging notes.")
         .build()
 );
@@ -150,7 +152,7 @@ $dream = $client->beta->dreams->create(
         ['type' => 'memory_store', 'memory_store_id' => $storeId],
         ['type' => 'sessions', 'session_ids' => [$sessionA, $sessionB]],
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     instructions: 'Focus on coding-style preferences; ignore one-off debugging notes.',
 );
 echo "{$dream->id}\n"; // drm_01...
@@ -162,7 +164,7 @@ dream = client.beta.dreams.create(
     {type: "memory_store", memory_store_id: store_id},
     {type: "sessions", session_ids: [session_a, session_b]}
   ],
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   instructions: "Focus on coding-style preferences; ignore one-off debugging notes."
 )
 puts dream.id # drm_01...
@@ -172,7 +174,7 @@ puts dream.id # drm_01...
 let params = DreamCreateParams::builder()
     .add_input(BetaDreamInput::memory_store(store_id))
     .add_input(BetaDreamInput::sessions([session_a, session_b]))
-    .model("claude-opus-5-5")
+    .model("claude-opus-5-6")
     .instructions("Focus on coding-style preferences; ignore one-off debugging notes.")
     .build();
 let mut dream = client.beta().dreams().create(params).await?;
@@ -193,7 +195,7 @@ The response is the full `dream` resource with `status: "pending"`:
     { "type": "sessions", "session_ids": ["sesn_01...", "sesn_02..."] }
   ],
   "outputs": [],
-  "model": { "id": "claude-opus-5-5" },
+  "model": { "id": "claude-opus-5-6" },
   "instructions": "Focus on coding-style preferences; ignore one-off debugging notes.",
   "session_id": null,
   "created_at": "2026-04-29T17:04:10Z",
@@ -700,7 +702,7 @@ Dreams are in research preview on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Managed Agents](overview.md) | Research preview | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
+| [Managed Agents](overview.md) | Research preview | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.6](../models/opus-5-6/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Sonnet 5.6](../models/sonnet-5-6/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
 
 ### Required beta headers
 

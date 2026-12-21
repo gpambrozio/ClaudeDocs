@@ -17,8 +17,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -52,7 +54,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
   -H "anthropic-version: 2026-10-21" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "messages": [
       {
@@ -94,7 +96,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 messages:
   - role: user
@@ -157,7 +159,7 @@ Total: $500.00
 """
 
 response = client.messages.parse(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     output_format=Invoice,
     messages=[
@@ -198,7 +200,7 @@ Total: $500.00
 `;
 
 const response = await client.messages.parse({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   output_config: { format: zodOutputFormat(InvoiceSchema) },
   messages: [{ role: "user", content: `Extract invoice data from: ${invoiceText}` }]
@@ -220,7 +222,7 @@ string invoiceText = """
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     OutputConfig = new OutputConfig
     {
@@ -302,7 +304,7 @@ schema := map[string]any{
 }
 
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	OutputConfig: anthropic.OutputConfigParam{
 		Format: anthropic.JSONOutputFormatParam{
@@ -368,7 +370,7 @@ void main() {
         """;
 
     StructuredMessageCreateParams<Invoice> params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(4096L)
         .outputConfig(Invoice.class)
         .addUserMessage("Extract invoice data from: " + invoiceText)
@@ -427,7 +429,7 @@ $message = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => "Extract invoice data from: $invoiceText"]
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     outputConfig: ['format' => Invoice::class],
 );
 
@@ -467,7 +469,7 @@ invoice_text = <<~TEXT
 TEXT
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   output_config: { format: Invoice },
   messages: [
@@ -513,7 +515,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = MessageParam::user(format!("Extract invoice data from: {INVOICE_TEXT}"));
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(4096)
         .messages([question])
         .build();

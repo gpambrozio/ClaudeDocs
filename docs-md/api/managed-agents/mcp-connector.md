@@ -21,8 +21,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -64,7 +66,7 @@ curl -sS --fail-with-body https://api.anthropic.com/v1/agents \
   -H "content-type: application/json" \
   -d '{
     "name": "GitHub Assistant",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "mcp_servers": [
       {
         "type": "url",
@@ -86,7 +88,7 @@ ant apply github-assistant.md
 ```markdown
 ---
 name: GitHub Assistant
-model: claude-opus-5-5
+model: claude-opus-5-6
 mcp_servers:
   - type: url
     name: github
@@ -101,7 +103,7 @@ tools:
 ```python Python
 agent = client.beta.agents.create(
     name="GitHub Assistant",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     mcp_servers=[
         {
             "type": "url",
@@ -119,7 +121,7 @@ agent = client.beta.agents.create(
 ```typescript TypeScript
 const agent = await client.beta.agents.create({
   name: "GitHub Assistant",
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   mcp_servers: [
     {
       type: "url",
@@ -138,7 +140,7 @@ const agent = await client.beta.agents.create({
 var agent = await client.Beta.Agents.Create(new()
 {
     Name = "GitHub Assistant",
-    Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+    Model = BetaManagedAgentsModel.ClaudeOpus5_6,
     McpServers =
     [
         new() { Name = "github", Url = "https://api.githubcopilot.com/mcp/" },
@@ -155,7 +157,7 @@ var agent = await client.Beta.Agents.Create(new()
 agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
 	Name: "GitHub Assistant",
 	Model: anthropic.BetaManagedAgentsModelConfigParams{
-		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
 	},
 	MCPServers: []anthropic.BetaManagedAgentsURLMCPServerParams{{
 		Name: "github",
@@ -181,7 +183,7 @@ if err != nil {
 var agent = client.beta().agents().create(
     AgentCreateParams.builder()
         .name("GitHub Assistant")
-        .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+        .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
         .addMcpServer(
             BetaManagedAgentsUrlMcpServerParams.builder()
                 .name("github")
@@ -201,7 +203,7 @@ var agent = client.beta().agents().create(
 ```php PHP
 $agent = $client->beta->agents->create(
     name: 'GitHub Assistant',
-    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     mcpServers: [
         BetaManagedAgentsURLMCPServerParams::with(
             name: 'github',
@@ -220,7 +222,7 @@ $agent = $client->beta->agents->create(
 ```ruby Ruby
 agent = client.beta.agents.create(
   name: "GitHub Assistant",
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   mcp_servers: [
     {
       type: "url",
@@ -242,7 +244,7 @@ let server = BetaManagedAgentsUrlMcpServerParams::builder()
     .build();
 let params = AgentCreateParams::builder()
     .name("GitHub Assistant")
-    .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+    .model(BetaManagedAgentsModel::ClaudeOpus5_6)
     .add_mcp_server(server)
     .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
     .add_tool(BetaManagedAgentsAgentToolParams::mcp_toolset("github"))
@@ -253,7 +255,7 @@ let agent = client.beta().agents().create(params).await?;
 ```hcl Terraform
 resource "anthropic_beta_agent" "github_assistant" {
   name  = "GitHub Assistant"
-  model = { id = "claude-opus-5-5" }
+  model = { id = "claude-opus-5-6" }
   mcp_servers = [
     { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
   ]

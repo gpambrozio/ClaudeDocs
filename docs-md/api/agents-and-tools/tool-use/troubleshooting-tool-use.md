@@ -34,7 +34,7 @@ Find the symptom or error you see, and then apply the fix listed for it.
 
 | Symptom | Likely cause | Fix |
 | ----- | ----- | ----- |
-| Every request is a cache miss | `tool_choice`, the thinking configuration, or `output_config.effort` varying between requests | Keep `tool_choice` stable or place the `cache_control` breakpoint before the variation point; hold the thinking configuration and effort level constant for the life of a cached conversation. See [Tool use with prompt caching](tool-use-with-prompt-caching.md) and [Thinking and prompt caching](../../build-with-claude/thinking.md#thinking-and-prompt-caching). |
+| Every request is a cache miss | `tool_choice`, the thinking configuration, or `output_config.effort` varying between requests | Keep `tool_choice` stable or place the `cache_control` breakpoint before the variation point; hold the thinking configuration and effort level constant for the life of a cached conversation. See [Tool use with prompt caching](tool-use-with-prompt-caching.md) and [Thinking context and caching](../../build-with-claude/thinking/reference/context-and-caching.md#prompt-caching). |
 | Adding a tool mid-conversation breaks cache | Tool prepended to the tools array | Declare the tool with `defer_loading: true` from the first request and let tool search load it inline, instead of adding it to the array later. |
 
 ## Errors at request time
@@ -59,6 +59,10 @@ A [server tool](server-tools.md) is still waiting to run when its `server_tool_u
 * **The previous `stop_reason` was `pause_turn`:** You added a user message. Remove it so that the request ends with the paused response as an `assistant` message.
 
 For the full steps, see [When a server tool is still waiting](../../build-with-claude/handling-stop-reasons.md#when-a-server-tool-is-still-waiting) and the [`pause_turn` stop reason](../../build-with-claude/handling-stop-reasons.md#pause-turn).
+
+## The response stops with `schema_enforcement_failed`
+
+Only [models later than Claude 5.5](../../build-with-claude/structured-outputs/later-models.md) return this stop reason. It means that the output didn’t match your [strict tools](strict-tool-use.md#when-a-call-does-not-match) or your JSON output format. Discard the response, and don’t run its tool calls. For the next steps, see [Handling output that never matches a schema](../../build-with-claude/structured-outputs/output-that-never-matches.md).
 
 ## Error: thinking blocks cannot be modified
 

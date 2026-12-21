@@ -17,8 +17,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -141,7 +143,7 @@ The spans that have the following attributes say so in their sections. The value
 
 For a Messages API request, the token counts can differ between the API spans and the SDK span:
 
-* **API spans:** The token counts can include tokens that aren’t billed. For example, a [refusal before any output](../../build-with-claude/refusals-and-fallback.md#how-refusals-are-billed) isn’t billed in some categories, but its span still has its tokens. The counts are kept even when the application cancels the request.
+* **API spans:** The token counts can include tokens that aren’t billed. For example, a [refusal before any output](../../build-with-claude/refusals-and-fallback/pricing.md) isn’t billed in some categories, but its span still has its tokens. The counts are kept even when the application cancels the request.
 * **SDK span:** The token counts are the ones that the response reports. For a failed or canceled request, they can be lower than on the API span, or absent.
 
 ## Spans

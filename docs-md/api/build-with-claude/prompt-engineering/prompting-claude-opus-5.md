@@ -24,7 +24,7 @@ Compared with Claude Opus 4.8, the improvements most relevant to prompting are:
 
 ## Response length and verbosity
 
-Claude Opus 5’s default user-facing responses run longer than prior Opus models’. The [effort parameter](../effort.md) controls how much the model [thinks](../thinking-steering-and-cost.md) rather than how much it says: lowering effort can reduce thinking volume without reliably shortening the visible response. To control response length, prompt for it explicitly.
+Claude Opus 5’s default user-facing responses run longer than prior Opus models’. The [effort parameter](../effort.md) controls how much the model [thinks](../thinking/adaptive.md) rather than how much it says: lowering effort can reduce thinking volume without reliably shortening the visible response. To control response length, prompt for it explicitly.
 
 A short conciseness instruction is effective. For example, for a user-facing multi-turn product:
 
@@ -106,7 +106,7 @@ Instructions that call out thinking tags by name are less effective than the gen
 
 ## Reasoning in the response
 
-Prompts, skills, and tool descriptions that ask Claude Opus 5 to write its thinking or reasoning, verbatim or in a fixed format, might be declined with the `reasoning_extraction` [refusal category](../refusals-and-fallback.md#refusal-response). Ask for a short explanation of the answer or a summary of the actions taken instead, and, if you need the reasoning, keep thinking on and read the [summarized thinking](../thinking.md#summarized-thinking) blocks (`display: "summarized"`). See [Keep reasoning in thinking blocks](../refusals-and-fallback.md#keep-reasoning-in-thinking-blocks).
+Prompts, skills, and tool descriptions that ask Claude Opus 5 to write its thinking or reasoning, verbatim or in a fixed format, might be declined with the `reasoning_extraction` [refusal category](../refusals-and-fallback/reference/categories.md). Ask for a short explanation of the answer or a summary of the actions taken instead, and, if you need the reasoning, keep thinking on and read the [summarized thinking](../thinking/reference/blocks.md#summaries) blocks (`display: "summarized"`). See [Reasoning extraction](../refusals-and-fallback/reference/categories.md#reasoning-extraction).
 
 ---
 

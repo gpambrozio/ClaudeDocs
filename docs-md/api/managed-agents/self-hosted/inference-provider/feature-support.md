@@ -31,7 +31,7 @@ Before you switch from `anthropic`, check that the new provider runs in the regi
 
 ## Model fallback
 
-With `anthropic`, another Claude model can answer a request that a safety classifier declines. Your server requests this [server-side fallback](../../../build-with-claude/refusals-and-fallback.md#server-side-fallback) by default, except for agents that pin a region. Anthropic chooses the fallback model, which might be less capable than the agent’s own.
+With `anthropic`, another Claude model can answer a request that a safety classifier declines. Your server requests this [server-side fallback](../../../build-with-claude/refusals-and-fallback/server-side-fallback.md) by default, except for agents that pin a region. Anthropic chooses the fallback model, which might be less capable than the agent’s own.
 
 No event reports a fallback. If a fallback model wrote the latest reply, retrieving the session shows that model’s ID in place of the agent’s own.
 

@@ -19,7 +19,7 @@ client = anthropic.Anthropic()
 
 try:
     client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": "Hello, Claude"}],
     )
@@ -47,7 +47,7 @@ const client = new Anthropic();
 
 try {
   await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   });
@@ -86,7 +86,7 @@ try
 {
     await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new UserMessageParam { Content = "Hello, Claude" }]
     });
@@ -122,7 +122,7 @@ catch (AnthropicApiException e)
 client := anthropic.NewClient()
 
 _, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -168,7 +168,7 @@ void main() {
     AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
     MessageCreateParams params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addUserMessage("Hello, Claude")
         .build();
@@ -207,7 +207,7 @@ $client = new Client();
 
 try {
     $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 1024,
         messages: [['role' => 'user', 'content' => 'Hello, Claude']],
     );
@@ -236,7 +236,7 @@ client = Anthropic::Client.new
 
 begin
   client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   )
@@ -273,7 +273,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = MessageParam::user("Hello, Claude");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .build();
@@ -337,7 +337,7 @@ client = anthropic.Anthropic()
 
 try:
     with client.messages.stream(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": "Hello, Claude"}],
     ) as stream:
@@ -357,7 +357,7 @@ const client = new Anthropic();
 try {
   await client.messages
     .stream({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     })
@@ -383,7 +383,7 @@ AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello, Claude" }]
 };
@@ -414,7 +414,7 @@ catch (AnthropicServiceException e) when (e.Type?.Raw() == "overloaded_error")
 client := anthropic.NewClient()
 
 stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -454,7 +454,7 @@ void main() {
     AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
     MessageCreateParams params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addUserMessage("Hello, Claude")
         .build();
@@ -489,7 +489,7 @@ $client = new Client();
 
 try {
     $stream = $client->messages->createStream(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 1024,
         messages: [['role' => 'user', 'content' => 'Hello, Claude']],
     );
@@ -517,7 +517,7 @@ client = Anthropic::Client.new
 
 begin
   stream = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   )
@@ -547,7 +547,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = MessageParam::user("Hello, Claude");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .build();

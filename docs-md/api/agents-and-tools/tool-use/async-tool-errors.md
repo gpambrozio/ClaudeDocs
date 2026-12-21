@@ -103,7 +103,7 @@ To keep the model, [turn the async calls into ordinary calls](async-tool-errors.
 
 ### `uses async tools, which that model does not support`
 
-For each model in the [`fallbacks` list](../../build-with-claude/refusals-and-fallback.md#naming-your-own-fallback-models) that doesn’t support async tools, remove it or replace it with a [model that supports async tools](async-tools.md#availability-feature-support). If none is left, leave `fallbacks` out.
+For each model in the [`fallbacks` list](../../build-with-claude/refusals-and-fallback/server-side-fallback.md#name-your-own-fallback-models) that doesn’t support async tools, remove it or replace it with a [model that supports async tools](async-tools.md#availability-feature-support). If none is left, leave `fallbacks` out.
 
 **Cause:** The request uses async tools, and one of its fallback models doesn’t support them.
 

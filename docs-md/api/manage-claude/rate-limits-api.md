@@ -348,6 +348,8 @@ while let Some(entry) = rate_limits.try_next().await? {
 }
 ```
 
+An entry can cover models that its `display_name` doesn’t name. In this response, Claude Opus 5.6 and Claude Opus 5.5 share the first entry’s limits:
+
 ```json
 {
   "data": [
@@ -359,7 +361,7 @@ while let Some(entry) = rate_limits.try_next().await? {
         "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
         "display_name": "Claude Opus 5.5"
       },
-      "models": ["claude-opus-5-5"],
+      "models": ["claude-opus-5-5", "claude-opus-5-6"],
       "limits": [
         { "type": "requests_per_minute", "value": 4000 },
         { "type": "input_tokens_per_minute", "value": 10000000 },
@@ -405,20 +407,20 @@ Pass any model ID or alias as the `model` query parameter to return only the ent
 
 ```bash cURL
 # Returns one page, which holds every entry when `limit` is omitted.
-curl "https://api.anthropic.com/v1/organizations/rate_limits?model=claude-opus-5-5" \
+curl "https://api.anthropic.com/v1/organizations/rate_limits?model=claude-opus-5-6" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21"
 ```
 
 ```bash CLI
 # Automatically fetches more pages as needed.
-ant organization:rate-limits list --model claude-opus-5-5
+ant organization:rate-limits list --model claude-opus-5-6
 ```
 
 ```python Python
 client = anthropic.Anthropic()
 
-rate_limits = client.organization.rate_limits.list(model="claude-opus-5-5")
+rate_limits = client.organization.rate_limits.list(model="claude-opus-5-6")
 
 # Automatically fetches more pages as needed.
 for entry in rate_limits:
@@ -432,7 +434,7 @@ for entry in rate_limits:
 const client = new Anthropic();
 
 const rateLimits = await client.organization.rateLimits.list({
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 
 // Automatically fetches more pages as needed.
@@ -450,7 +452,7 @@ AnthropicClient client = new();
 
 var rateLimits = await client.Organization.RateLimits.List(new()
 {
-    Model = "claude-opus-5-5"
+    Model = "claude-opus-5-6"
 });
 
 // Automatically fetches more pages as needed.
@@ -469,7 +471,7 @@ await foreach (var entry in rateLimits.Paginate())
 client := anthropic.NewClient()
 
 rateLimits := client.Organization.RateLimits.ListAutoPaging(context.Background(), anthropic.OrganizationRateLimitListParams{
-	Model: anthropic.String(anthropic.ModelClaudeOpus5_5),
+	Model: anthropic.String(anthropic.ModelClaudeOpus5_6),
 })
 
 // Automatically fetches more pages as needed.
@@ -497,7 +499,7 @@ void main() {
     AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
     var params = RateLimitListParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5.asString())
+        .model(Model.CLAUDE_OPUS_5_6.asString())
         .build();
     var rateLimits = client.organization().rateLimits().list(params);
 
@@ -520,7 +522,7 @@ use Anthropic\Messages\Model;
 $client = new Client();
 
 $rateLimits = $client->organization->rateLimits->list(
-    model: Model::CLAUDE_OPUS_5_5->value,
+    model: Model::CLAUDE_OPUS_5_6->value,
 );
 
 // Reads only the first page, which holds every entry when `limit` is omitted.
@@ -536,7 +538,7 @@ foreach ($rateLimits->data as $entry) {
 ```ruby Ruby
 client = Anthropic::Client.new
 
-rate_limits = client.organization.rate_limits.list(model: Anthropic::Model::CLAUDE_OPUS_5_5)
+rate_limits = client.organization.rate_limits.list(model: Anthropic::Model::CLAUDE_OPUS_5_6)
 
 # Reads only the first page, which holds every entry when `limit` is omitted.
 rate_limits.data.each do |entry|
@@ -551,7 +553,7 @@ end
 ```rust Rust
 let client = Client::from_env()?;
 
-let params = RateLimitListParams::new().model(Model::ClaudeOpus5_5.as_str());
+let params = RateLimitListParams::new().model(Model::ClaudeOpus5_6.as_str());
 let mut rate_limits = client
     .organization()
     .rate_limits()
@@ -763,7 +765,7 @@ while let Some(entry) = rate_limits.try_next().await? {
         "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
         "display_name": "Claude Opus 5.5"
       },
-      "models": ["claude-opus-5-5"],
+      "models": ["claude-opus-5-5", "claude-opus-5-6"],
       "limits": [
         {
           "type": "requests_per_minute",
@@ -1017,7 +1019,7 @@ while let Some(entry) = rate_limits.try_next().await? {
         "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
         "display_name": "Claude Opus 5.5"
       },
-      "models": ["claude-opus-5-5"],
+      "models": ["claude-opus-5-5", "claude-opus-5-6"],
       "limits": [
         {
           "type": "requests_per_minute",
@@ -1106,7 +1108,7 @@ The request body has a `limits` array of one or more `{type, value}` entries, ea
 * A `value` of `null` clears the override, so the workspace inherits the organization’s value again. Clearing a limiter type that has no override changes nothing.
 * Limiter types that the request doesn’t name keep their current values.
 
-The following request updates a workspace’s limits for the Claude Opus 5.5 group. It raises requests per minute to 2,000 and clears the override for input tokens per minute:
+The following request updates a workspace’s limits for the Claude Opus 5.5 group, which also covers Claude Opus 5.6. It raises requests per minute to 2,000 and clears the override for input tokens per minute:
 
 ```bash cURL
 curl "https://api.anthropic.com/v1/organizations/workspaces/wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ/rate_limits/rlt_01NwFawrTvAijwqn8AjKVBPS" \
@@ -1330,7 +1332,7 @@ The response is the group’s entry, in the shape of one entry in the workspace 
     "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
     "display_name": "Claude Opus 5.5"
   },
-  "models": ["claude-opus-5-5"],
+  "models": ["claude-opus-5-5", "claude-opus-5-6"],
   "limits": [
     {
       "type": "requests_per_minute",

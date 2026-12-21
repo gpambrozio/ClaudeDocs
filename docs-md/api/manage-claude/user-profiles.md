@@ -18,8 +18,9 @@ To set up user profiles, you need to do the following:
 
 1. [Create a user profile for each end customer](user-profiles/attribute-requests.md), and send the user profile’s ID on every request you make for them.
 2. [Check that your end customers’ requests carry a user profile ID](user-profiles/attribute-requests.md#check-your-traffic).
+3. If you offer your end customers zero data retention (ZDR) in [promptable offerings](user-profiles/promptable-offerings.md) on [certain models](api-and-data-retention.md#model-specific-data-retention-requirements), accept terms that cover their traffic. Then, check which end customers are eligible and split your traffic into workspaces. You can start this step before you finish the others. See [Offer zero data retention to your end customers](user-profiles/offer-zero-data-retention.md).
 
-If you use Claude through a cloud platform, start with [Use user profiles on a cloud platform](user-profiles/platforms.md).
+If you use Claude through a cloud platform, start with [Use user profiles on a cloud platform](user-profiles/platforms.md). If you plan to offer ZDR, first ask your account team whether you can.
 
 ## Choose your path
 
@@ -27,6 +28,7 @@ If you use Claude through a cloud platform, start with [Use user profiles on a c
 * [Create user profiles and attribute requests](user-profiles/attribute-requests.md): if you write the code that creates user profiles and sends a user profile’s ID on each request.
 * [Check which end customers are eligible](user-profiles/check-eligibility.md): if you offer zero data retention (ZDR) to your end customers and have to check which ones are eligible.
 * [Let end customers apply for zero data retention](user-profiles/end-customer-applications.md): if Anthropic told you that your end customers apply to Anthropic for ZDR, so you don’t check them yourself.
+* [Offer zero data retention to your end customers](user-profiles/offer-zero-data-retention.md): if you offer ZDR to your end customers and have to accept terms that cover their traffic.
 * [Use user profiles on a cloud platform](user-profiles/platforms.md): if you use Claude through a cloud platform.
 * [Manage user profiles](user-profiles/manage-profiles.md): if an end customer’s details change or Anthropic restricts or bans one of your user profiles.
 * [Send an end customer a link to the Verification Portal](user-profiles-verification-portal.md): if an end customer wants to use an Anthropic program, such as the Cyber Verification Program, through your platform.

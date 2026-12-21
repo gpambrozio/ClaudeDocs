@@ -12,6 +12,7 @@ featureMetadata:
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
   supportedPlatforms:
@@ -32,7 +33,7 @@ featureMetadata:
 
 Fast mode delivers up to 2.5x higher output tokens per second at premium pricing. Set `speed: "fast"` on your request to opt in.
 
-Fast mode is available for Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. It’s in research preview for Claude Opus 5. [Availability](fast-mode.md#feature-availability) lists the platforms for each model.
+Fast mode is available for Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. For Claude Opus 5.6, it’s available on Claude Models on Google Cloud (Google managed). It’s in research preview for Claude Opus 5. [Availability](fast-mode.md#feature-availability) lists the platforms for each model.
 
 ## How fast mode works
 
@@ -234,6 +235,8 @@ Fast mode has a dedicated rate limit that is separate from standard rate limits.
 
 Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 have a default fast mode rate limit. The default limit applies in the Start, Build, and Scale [usage tiers](../api/rate-limits.md). You don’t need to request fast mode access for these models. Organizations in the Evaluation tier can use fast mode with these models once they move to the Start, Build, or Scale tier.
 
+Claude Opus 5.6 and Claude Opus 5.5 share one fast mode rate limit on [platforms where both have fast mode](fast-mode.md#feature-availability).
+
 The response includes headers that indicate your fast mode rate limit status:
 
 | Header | Description |
@@ -426,7 +429,7 @@ If you’d prefer to fall back to standard speed rather than wait for fast mode 
 
 Falling back from fast to standard speed results in a [prompt cache](prompt-caching.md) miss. Requests at different speeds do not share cached prefixes.
 
-If Claude refuses a fast mode request, [Fallback for fast mode requests](refusals-and-fallback.md#falling-back-from-fast-mode) shows how to fall back at standard speed.
+If Claude refuses a fast mode request, [Fallback with fast mode](refusals-and-fallback/reference/fast-mode.md) shows how to fall back at standard speed.
 
 Because setting `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`; rust: `.max_retries()`) to `0` also disables retries for other transient errors (overloaded, internal server errors), the following examples resend the request after those errors.
 
@@ -805,7 +808,7 @@ To access fast mode on Claude Opus 5, contact your account manager.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Available | Claude Fable 5.2, Claude Mythos 5.2 |
+| [Messages API](working-with-messages.md) | Available | Claude Fable 5.2, Claude Mythos 5.2, [Claude Opus 5.6](../models/opus-5-6/overview.md) |
 
 #### [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md)
 

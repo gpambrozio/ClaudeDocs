@@ -21,8 +21,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -184,7 +186,7 @@ npm install @anthropic-ai/sdk
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.25.0")
+implementation("com.anthropic:anthropic-java:3.26.0")
 ```
 
 **Maven**
@@ -193,7 +195,7 @@ implementation("com.anthropic:anthropic-java:3.25.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.25.0</version>
+    <version>3.26.0</version>
 </dependency>
 ```
 
@@ -244,7 +246,7 @@ curl -sS --fail-with-body https://api.anthropic.com/v1/agents \
   -H "content-type: application/json" \
   -d '{
     "name": "Coding Assistant",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "system": "You are a helpful coding assistant. Write clean, well-documented code.",
     "tools": [
       {
@@ -270,7 +272,7 @@ curl -sS --fail-with-body https://api.anthropic.com/v1/agents \
   -H "content-type: application/json" \
   -d '{
     "name": "Coding Assistant",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "system": "You are a helpful coding assistant. Write clean, well-documented code.",
     "tools": [
       {
@@ -293,7 +295,7 @@ ant apply coding-assistant.md
 ```markdown
 ---
 name: Coding Assistant
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     configs:
@@ -315,7 +317,7 @@ client = Anthropic()
 
 agent = client.beta.agents.create(
     name="Coding Assistant",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system="You are a helpful coding assistant. Write clean, well-documented code.",
     tools=[
         {
@@ -340,7 +342,7 @@ const client = new Anthropic();
 
 const agent = await client.beta.agents.create({
   name: "Coding Assistant",
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   system: "You are a helpful coding assistant. Write clean, well-documented code.",
   tools: [
     {
@@ -370,7 +372,7 @@ var client = new AnthropicClient();
 var agent = await client.Beta.Agents.Create(new()
 {
     Name = "Coding Assistant",
-    Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+    Model = BetaManagedAgentsModel.ClaudeOpus5_6,
     System = "You are a helpful coding assistant. Write clean, well-documented code.",
     Tools =
     [
@@ -407,7 +409,7 @@ func main() {
 	agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
 		Name: "Coding Assistant",
 		Model: anthropic.BetaManagedAgentsModelConfigParams{
-			ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+			ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
 		},
 		System: anthropic.String("You are a helpful coding assistant. Write clean, well-documented code."),
 		Tools: []anthropic.BetaAgentNewParamsToolUnion{{
@@ -451,7 +453,7 @@ void main() {
 
     var agent = client.beta().agents().create(AgentCreateParams.builder()
         .name("Coding Assistant")
-        .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+        .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
         .system("You are a helpful coding assistant. Write clean, well-documented code.")
         .addTool(BetaManagedAgentsAgentToolset20260401Params.builder()
             .addConfig(BetaManagedAgentsWebSearchToolConfigParams.builder()
@@ -479,7 +481,7 @@ $client = new Client();
 
 $agent = $client->beta->agents->create(
     name: 'Coding Assistant',
-    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     system: 'You are a helpful coding assistant. Write clean, well-documented code.',
     tools: [
         BetaManagedAgentsAgentToolset20260401Params::with(
@@ -503,7 +505,7 @@ client = Anthropic::Client.new
 
 agent = client.beta.agents.create(
   name: "Coding Assistant",
-  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
   system_: "You are a helpful coding assistant. Write clean, well-documented code.",
   tools: [
     {
@@ -549,7 +551,7 @@ async fn main() -> anthropic::Result<()> {
         .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
     let params = AgentCreateParams::builder()
         .name("Coding Assistant")
-        .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+        .model(BetaManagedAgentsModel::ClaudeOpus5_6)
         .system("You are a helpful coding assistant. Write clean, well-documented code.")
         .add_tool(toolset)
         .build();
@@ -575,7 +577,7 @@ provider "anthropic" {
 
 resource "anthropic_beta_agent" "coding_assistant" {
   name   = "Coding Assistant"
-  model  = { id = "claude-opus-5-5" }
+  model  = { id = "claude-opus-5-6" }
   system = "You are a helpful coding assistant. Write clean, well-documented code."
   tools = [
     {

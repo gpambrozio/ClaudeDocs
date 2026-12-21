@@ -17,8 +17,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -97,7 +99,7 @@ A small number of Messages API parameters are **not** supported in batch request
 | ----- | ----- |
 | `stream: true` | Batch results come back as a single file, not a stream. |
 | `speed` ([Fast mode](fast-mode.md)) | Fast mode tunes synchronous latency, which doesn’t apply to asynchronous batch processing. |
-| `fallbacks` ([Server-side fallback](refusals-and-fallback.md#server-side-fallback)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Refusals in Message Batches](refusals-and-fallback.md#refusals-in-message-batches). |
+| `fallbacks` ([Server-side fallback](refusals-and-fallback/server-side-fallback.md)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Retrying refused batch requests](refusals-and-fallback/examples/retrying-refused-batch-requests.md). |
 | `max_tokens: 0` | See [Batch limitations](batch-processing.md#batch-limitations). |
 | `status` on a `tool_result` block and the `wait_20261101` tool ([Async tools](../agents-and-tools/tool-use/async-tools.md)) | Async tools aren’t available in batch requests. |
 
@@ -115,6 +117,7 @@ The Batches API offers significant cost savings. All usage is charged at 50 perc
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | $5 / MTok | $25 / MTok |
 | Claude Fable 5 | $5 / MTok | $25 / MTok |
 | Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | $5 / MTok | $25 / MTok |
+| Claude Opus 5.6 | $2 / MTok | $10 / MTok |
 | Claude Opus 5.5 | $2 / MTok | $10 / MTok |
 | Claude Opus 5 | $2.50 / MTok | $12.50 / MTok |
 | Claude Opus 4.8 | $2.50 / MTok | $12.50 / MTok |
@@ -123,6 +126,7 @@ The Batches API offers significant cost savings. All usage is charged at 50 perc
 | Claude Opus 4.5 | $2.50 / MTok | $12.50 / MTok |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](../about-claude/model-deprecations.md)) | $7.50 / MTok | $37.50 / MTok |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](../about-claude/model-deprecations.md)) | $7.50 / MTok | $37.50 / MTok |
+| Claude Sonnet 5.6 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 5.5 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 5 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 4.6 | $1.50 / MTok | $7.50 / MTok |
@@ -157,7 +161,7 @@ curl https://api.anthropic.com/v1/messages/batches \
       {
         "custom_id": "my-first-request",
         "params": {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "max_tokens": 1024,
           "messages": [
             {"role": "user", "content": "Hello, world"}
@@ -167,7 +171,7 @@ curl https://api.anthropic.com/v1/messages/batches \
       {
         "custom_id": "my-second-request",
         "params": {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "max_tokens": 1024,
           "messages": [
             {"role": "user", "content": "Hi again, friend"}
@@ -183,14 +187,14 @@ ant messages:batches create <<'YAML'
 requests:
   - custom_id: my-first-request
     params:
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       max_tokens: 1024
       messages:
         - role: user
           content: Hello, world
   - custom_id: my-second-request
     params:
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       max_tokens: 1024
       messages:
         - role: user
@@ -209,7 +213,7 @@ message_batch = client.messages.batches.create(
         Request(
             custom_id="my-first-request",
             params=MessageCreateParamsNonStreaming(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=1024,
                 messages=[
                     {
@@ -222,7 +226,7 @@ message_batch = client.messages.batches.create(
         Request(
             custom_id="my-second-request",
             params=MessageCreateParamsNonStreaming(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=1024,
                 messages=[
                     {
@@ -246,7 +250,7 @@ const messageBatch = await client.messages.batches.create({
     {
       custom_id: "my-first-request",
       params: {
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Hello, world" }]
       }
@@ -254,7 +258,7 @@ const messageBatch = await client.messages.batches.create({
     {
       custom_id: "my-second-request",
       params: {
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Hi again, friend" }]
       }
@@ -281,7 +285,7 @@ var batch = await client.Messages.Batches.Create(new BatchCreateParams
             CustomID = "my-first-request",
             Params = new()
             {
-                Model = Model.ClaudeOpus5_5,
+                Model = Model.ClaudeOpus5_6,
                 MaxTokens = 1024,
                 Messages = [new UserMessageParam { Content = "Hello, world" }]
             }
@@ -291,7 +295,7 @@ var batch = await client.Messages.Batches.Create(new BatchCreateParams
             CustomID = "my-second-request",
             Params = new()
             {
-                Model = Model.ClaudeOpus5_5,
+                Model = Model.ClaudeOpus5_6,
                 MaxTokens = 1024,
                 Messages = [new UserMessageParam { Content = "Hi again, friend" }]
             }
@@ -311,7 +315,7 @@ batch, _ := client.Messages.Batches.New(context.Background(),
 			{
 				CustomID: "my-first-request",
 				Params: anthropic.MessageBatchNewParamsRequestParams{
-					Model:     anthropic.ModelClaudeOpus5_5,
+					Model:     anthropic.ModelClaudeOpus5_6,
 					MaxTokens: 1024,
 					Messages: []anthropic.MessageParam{
 						anthropic.NewUserMessage(
@@ -323,7 +327,7 @@ batch, _ := client.Messages.Batches.New(context.Background(),
 			{
 				CustomID: "my-second-request",
 				Params: anthropic.MessageBatchNewParamsRequestParams{
-					Model:     anthropic.ModelClaudeOpus5_5,
+					Model:     anthropic.ModelClaudeOpus5_6,
 					MaxTokens: 1024,
 					Messages: []anthropic.MessageParam{
 						anthropic.NewUserMessage(
@@ -347,7 +351,7 @@ BatchCreateParams params = BatchCreateParams.builder()
             .customId("my-first-request")
             .params(
                 BatchCreateParams.Request.Params.builder()
-                    .model(Model.CLAUDE_OPUS_5_5)
+                    .model(Model.CLAUDE_OPUS_5_6)
                     .maxTokens(1024)
                     .addUserMessage("Hello, world")
                     .build()
@@ -359,7 +363,7 @@ BatchCreateParams params = BatchCreateParams.builder()
             .customId("my-second-request")
             .params(
                 BatchCreateParams.Request.Params.builder()
-                    .model(Model.CLAUDE_OPUS_5_5)
+                    .model(Model.CLAUDE_OPUS_5_6)
                     .maxTokens(1024)
                     .addUserMessage("Hi again, friend")
                     .build()
@@ -381,7 +385,7 @@ $batch = $client->messages->batches->create(
         [
             'custom_id' => 'my-first-request',
             'params' => [
-                'model' => 'claude-opus-5-5',
+                'model' => 'claude-opus-5-6',
                 'max_tokens' => 1024,
                 'messages' => [
                     ['role' => 'user', 'content' => 'Hello, world']
@@ -391,7 +395,7 @@ $batch = $client->messages->batches->create(
         [
             'custom_id' => 'my-second-request',
             'params' => [
-                'model' => 'claude-opus-5-5',
+                'model' => 'claude-opus-5-6',
                 'max_tokens' => 1024,
                 'messages' => [
                     ['role' => 'user', 'content' => 'Hi again, friend']
@@ -412,7 +416,7 @@ batch = client.messages.batches.create(
     {
       custom_id: "my-first-request",
       params: {
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
+        model: Anthropic::Model::CLAUDE_OPUS_5_6,
         max_tokens: 1024,
         messages: [
           { role: "user", content: "Hello, world" }
@@ -422,7 +426,7 @@ batch = client.messages.batches.create(
     {
       custom_id: "my-second-request",
       params: {
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
+        model: Anthropic::Model::CLAUDE_OPUS_5_6,
         max_tokens: 1024,
         messages: [
           { role: "user", content: "Hi again, friend" }
@@ -449,7 +453,7 @@ let prompts = [
 ];
 let requests = prompts.map(|(custom_id, prompt)| {
     let question = MessageParam::user(prompt);
-    let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_6, [question], 1024);
     BatchCreateRequest::builder()
         .custom_id(custom_id)
         .params(params)
@@ -782,6 +786,8 @@ Once batch processing has ended, each Messages request in the batch has a result
 | `canceled` | User canceled the batch before this request could be sent to the model. You aren’t billed for these requests. |
 | `expired` | Batch reached its 24-hour expiration before this request could be sent to the model. You aren’t billed for these requests. |
 
+On [models later than Claude 5.5](structured-outputs/later-models.md), a request whose [output never matches its schema](structured-outputs/output-that-never-matches.md) has the result type `succeeded`, with `stop_reason: "schema_enforcement_failed"`. Check the stop reason before you use a result. You’re billed for the request. You can send it again, but it can fail the same way.
+
 The batch’s `request_counts` object counts the requests still processing and the requests with each result type.
 
 (See `message_batch.request_counts` on `messages/batches/retrieve` in [the API reference](../api/messages/batches/retrieve.md#message_batch.request_counts).)
@@ -1015,8 +1021,8 @@ while let Some(entry) = results.try_next().await? {
 The results are in `.jsonl` format, where each line is a valid JSON object representing the result of a single request in the Message Batch. For each streamed result, you can do something different depending on its `custom_id` and result type. Here is an example set of results:
 
 ```jsonl .jsonl file
-{"custom_id":"my-second-request","result":{"type":"succeeded","message":{"id":"msg_014VwiXbi91y3JMjcpyGBHX5","type":"message","role":"assistant","model":"claude-opus-5-5","content":[{"type":"text","text":"Hello again! It's nice to see you. How can I assist you today? Is there anything specific you'd like to chat about or any questions you have?"}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":11,"output_tokens":36}}}}
-{"custom_id":"my-first-request","result":{"type":"succeeded","message":{"id":"msg_01FqfsLoHwgeFbguDgpz48m7","type":"message","role":"assistant","model":"claude-opus-5-5","content":[{"type":"text","text":"Hello! How can I assist you today? Feel free to ask me any questions or let me know if there's anything you'd like to chat about."}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":34}}}}
+{"custom_id":"my-second-request","result":{"type":"succeeded","message":{"id":"msg_014VwiXbi91y3JMjcpyGBHX5","type":"message","role":"assistant","model":"claude-opus-5-6","content":[{"type":"text","text":"Hello again! It's nice to see you. How can I assist you today? Is there anything specific you'd like to chat about or any questions you have?"}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":11,"output_tokens":36}}}}
+{"custom_id":"my-first-request","result":{"type":"succeeded","message":{"id":"msg_01FqfsLoHwgeFbguDgpz48m7","type":"message","role":"assistant","model":"claude-opus-5-6","content":[{"type":"text","text":"Hello! How can I assist you today? Feel free to ask me any questions or let me know if there's anything you'd like to chat about."}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":34}}}}
 ```
 
 If your result has an error, its `result.error` will be set to the standard [error shape](../api/errors.md#error-shapes).
@@ -1160,7 +1166,7 @@ curl https://api.anthropic.com/v1/messages/batches \
       {
         "custom_id": "my-first-request",
         "params": {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "max_tokens": 1024,
           "system": [
             {
@@ -1181,7 +1187,7 @@ curl https://api.anthropic.com/v1/messages/batches \
       {
         "custom_id": "my-second-request",
         "params": {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "max_tokens": 1024,
           "system": [
             {
@@ -1208,7 +1214,7 @@ ant messages:batches create <<'YAML'
 requests:
   - custom_id: my-first-request
     params:
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       max_tokens: 1024
       system:
         - type: text
@@ -1225,7 +1231,7 @@ requests:
           content: Analyze the major themes in Pride and Prejudice.
   - custom_id: my-second-request
     params:
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       max_tokens: 1024
       system:
         - type: text
@@ -1254,7 +1260,7 @@ message_batch = client.messages.batches.create(
         Request(
             custom_id="my-first-request",
             params=MessageCreateParamsNonStreaming(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=1024,
                 system=[
                     {
@@ -1278,7 +1284,7 @@ message_batch = client.messages.batches.create(
         Request(
             custom_id="my-second-request",
             params=MessageCreateParamsNonStreaming(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=1024,
                 system=[
                     {
@@ -1311,7 +1317,7 @@ const messageBatch = await client.messages.batches.create({
     {
       custom_id: "my-first-request",
       params: {
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         system: [
           {
@@ -1332,7 +1338,7 @@ const messageBatch = await client.messages.batches.create({
     {
       custom_id: "my-second-request",
       params: {
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         system: [
           {
@@ -1368,7 +1374,7 @@ var messageBatch = await client.Messages.Batches.Create(new BatchCreateParams
             CustomID = "my-first-request",
             Params = new()
             {
-                Model = Model.ClaudeOpus5_5,
+                Model = Model.ClaudeOpus5_6,
                 MaxTokens = 1024,
                 System = new List<TextBlockParam>
                 {
@@ -1393,7 +1399,7 @@ var messageBatch = await client.Messages.Batches.Create(new BatchCreateParams
             CustomID = "my-second-request",
             Params = new()
             {
-                Model = Model.ClaudeOpus5_5,
+                Model = Model.ClaudeOpus5_6,
                 MaxTokens = 1024,
                 System = new List<TextBlockParam>
                 {
@@ -1425,7 +1431,7 @@ messageBatch, err := client.Messages.Batches.New(context.TODO(), anthropic.Messa
 		{
 			CustomID: "my-first-request",
 			Params: anthropic.MessageBatchNewParamsRequestParams{
-				Model:     anthropic.ModelClaudeOpus5_5,
+				Model:     anthropic.ModelClaudeOpus5_6,
 				MaxTokens: 1024,
 				System: []anthropic.TextBlockParam{
 					{
@@ -1444,7 +1450,7 @@ messageBatch, err := client.Messages.Batches.New(context.TODO(), anthropic.Messa
 		{
 			CustomID: "my-second-request",
 			Params: anthropic.MessageBatchNewParamsRequestParams{
-				Model:     anthropic.ModelClaudeOpus5_5,
+				Model:     anthropic.ModelClaudeOpus5_6,
 				MaxTokens: 1024,
 				System: []anthropic.TextBlockParam{
 					{
@@ -1481,7 +1487,7 @@ import com.anthropic.models.messages.batches.*;
                     .customId("my-first-request")
                     .params(
                         BatchCreateParams.Request.Params.builder()
-                            .model(Model.CLAUDE_OPUS_5_5)
+                            .model(Model.CLAUDE_OPUS_5_6)
                             .maxTokens(1024)
                             .systemOfTextBlockParams(
                                 List.of(
@@ -1506,7 +1512,7 @@ import com.anthropic.models.messages.batches.*;
                     .customId("my-second-request")
                     .params(
                         BatchCreateParams.Request.Params.builder()
-                            .model(Model.CLAUDE_OPUS_5_5)
+                            .model(Model.CLAUDE_OPUS_5_6)
                             .maxTokens(1024)
                             .systemOfTextBlockParams(
                                 List.of(
@@ -1539,7 +1545,7 @@ $messageBatch = $client->messages->batches->create(
         [
             'custom_id' => 'my-first-request',
             'params' => [
-                'model' => 'claude-opus-5-5',
+                'model' => 'claude-opus-5-6',
                 'max_tokens' => 1024,
                 'system' => [
                     [
@@ -1560,7 +1566,7 @@ $messageBatch = $client->messages->batches->create(
         [
             'custom_id' => 'my-second-request',
             'params' => [
-                'model' => 'claude-opus-5-5',
+                'model' => 'claude-opus-5-6',
                 'max_tokens' => 1024,
                 'system' => [
                     [
@@ -1590,7 +1596,7 @@ message_batch = client.messages.batches.create(
     {
       custom_id: "my-first-request",
       params: {
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
+        model: Anthropic::Model::CLAUDE_OPUS_5_6,
         max_tokens: 1024,
         system: [
           {
@@ -1611,7 +1617,7 @@ message_batch = client.messages.batches.create(
     {
       custom_id: "my-second-request",
       params: {
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
+        model: Anthropic::Model::CLAUDE_OPUS_5_6,
         max_tokens: 1024,
         system: [
           {
@@ -1661,7 +1667,7 @@ let prompts = [
 ];
 let requests = prompts.map(|(custom_id, prompt)| {
     let question = MessageParam::user(prompt);
-    let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024)
+    let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_6, [question], 1024)
         .system(system.clone());
     BatchCreateRequest::builder()
         .custom_id(custom_id)
@@ -1686,7 +1692,7 @@ The batch worker additionally throttles `web_search` for each organization so th
 
 Use extended output for long single-turn responses, such as book-length drafts, technical documentation, exhaustive data extraction, large code scaffolds, and long reasoning chains. Send the `output-300k-2026-03-24` beta header to raise a batch request’s `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) cap from 128,000 to 300,000.
 
-Extended output works only on the Message Batches API. Use a model that has a batches ceiling in the [output limits table](thinking.md#output-limits).
+Extended output works only on the Message Batches API. Use a model that has a batches ceiling in the [output limits table](thinking/reference/configuration.md#output-limit). On Claude Opus 5.6 and Claude Sonnet 5.6, a request for more than 128,000 output tokens fails, even with the header. You might not see the error until the batch ends.
 
 The following example requests extended output from Claude Opus 5.5:
 

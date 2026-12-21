@@ -127,10 +127,10 @@ Each row in the following tables has its own RPM, ITPM, and OTPM limits. Models 
 | ----- | ----- | ----- | ----- |
 | Claude Fable 5.2 | 4,000 | 500,000 | 100,000 |
 | Claude Fable 5.1 and Claude Fable 5<sup>1</sup> | 4,000 | 500,000 | 100,000 |
-| Claude Opus 5.5 | 4,000 | 2,000,000 | 400,000 |
+| Claude Opus 5.6 and Claude Opus 5.5 | 4,000 | 2,000,000 | 400,000 |
 | Claude Opus 5 | 1,000 | 2,000,000 | 400,000 |
 | Claude Opus 4.x<sup>2</sup> | 1,000 | 2,000,000 | 400,000 |
-| Claude Sonnet 5.5 | 4,000 | 2,000,000 | 400,000 |
+| Claude Sonnet 5.6 and Claude Sonnet 5.5 | 4,000 | 2,000,000 | 400,000 |
 | Claude Sonnet 5 | 1,000 | 2,000,000 | 400,000 |
 | Claude Sonnet 4.6 | 1,000 | 2,000,000 | 400,000 |
 | Claude Haiku 5.5 | 4,000 | 2,000,000 | 400,000 |
@@ -142,10 +142,10 @@ Each row in the following tables has its own RPM, ITPM, and OTPM limits. Models 
 | ----- | ----- | ----- | ----- |
 | Claude Fable 5.2 | 10,000 | 1,500,000 | 300,000 |
 | Claude Fable 5.1 and Claude Fable 5<sup>1</sup> | 10,000 | 1,500,000 | 300,000 |
-| Claude Opus 5.5 | 10,000 | 5,000,000 | 1,000,000 |
+| Claude Opus 5.6 and Claude Opus 5.5 | 10,000 | 5,000,000 | 1,000,000 |
 | Claude Opus 5 | 5,000 | 5,000,000 | 1,000,000 |
 | Claude Opus 4.x<sup>2</sup> | 5,000 | 5,000,000 | 1,000,000 |
-| Claude Sonnet 5.5 | 10,000 | 5,000,000 | 1,000,000 |
+| Claude Sonnet 5.6 and Claude Sonnet 5.5 | 10,000 | 5,000,000 | 1,000,000 |
 | Claude Sonnet 5 | 5,000 | 5,000,000 | 1,000,000 |
 | Claude Sonnet 4.6 | 5,000 | 5,000,000 | 1,000,000 |
 | Claude Haiku 5.5 | 10,000 | 5,000,000 | 1,000,000 |
@@ -157,10 +157,10 @@ Each row in the following tables has its own RPM, ITPM, and OTPM limits. Models 
 | ----- | ----- | ----- | ----- |
 | Claude Fable 5.2 | 13,000 | 4,000,000 | 800,000 |
 | Claude Fable 5.1 and Claude Fable 5<sup>1</sup> | 13,000 | 4,000,000 | 800,000 |
-| Claude Opus 5.5 | 13,000 | 10,000,000 | 2,000,000 |
+| Claude Opus 5.6 and Claude Opus 5.5 | 13,000 | 10,000,000 | 2,000,000 |
 | Claude Opus 5 | 10,000 | 10,000,000 | 2,000,000 |
 | Claude Opus 4.x<sup>2</sup> | 10,000 | 10,000,000 | 2,000,000 |
-| Claude Sonnet 5.5 | 13,000 | 10,000,000 | 2,000,000 |
+| Claude Sonnet 5.6 and Claude Sonnet 5.5 | 13,000 | 10,000,000 | 2,000,000 |
 | Claude Sonnet 5 | 10,000 | 10,000,000 | 2,000,000 |
 | Claude Sonnet 4.6 | 10,000 | 10,000,000 | 2,000,000 |
 | Claude Haiku 5.5 | 13,000 | 10,000,000 | 2,000,000 |
@@ -239,9 +239,11 @@ If you need limits higher than the Scale tier, contact sales through the [Rate l
 
 ### Fast mode rate limits
 
-[Fast mode](../build-with-claude/fast-mode.md) requests (`speed: "fast"`) have their own rate limits, separate from standard rate limits. These limits apply to Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. Fast mode is in research preview for Claude Opus 5. When you exceed a fast mode rate limit, the API returns a 429 error with a `retry-after` header.
+[Fast mode](../build-with-claude/fast-mode.md) requests (`speed: "fast"`) have their own rate limits, separate from standard rate limits. These limits apply to every [model with fast mode](../build-with-claude/fast-mode.md#feature-availability). Fast mode is in research preview for Claude Opus 5. When you exceed a fast mode rate limit, the API returns a 429 error with a `retry-after` header.
 
 Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 have a default fast mode rate limit. The default limit applies in the Start, Build, and Scale tiers. You don’t need to request fast mode access for these models. Organizations in the Evaluation tier can use fast mode with these models once they move to the Start, Build, or Scale tier.
+
+Claude Opus 5.6 and Claude Opus 5.5 share one fast mode rate limit on [platforms where both have fast mode](../build-with-claude/fast-mode.md#feature-availability).
 
 To see your limits, go to the [Rate limits](https://platform.claude.com/spending/rate-limits) page in the Claude Console. To track your usage against them, read the [`anthropic-fast-*` response headers](../build-with-claude/fast-mode.md#rate-limits).
 

@@ -33,7 +33,7 @@ If a running result already carried the last output, end the call with a final r
 
 ## Show Claude’s text to the user
 
-Claude’s text doesn’t always reach you as a `text` block. On some models, text that Claude writes before a tool call (including `wait`) can come back as a `thinking` block. At the default `thinking.display` on those models, the block is empty. For the models and the settings, see [Progress updates between tool calls](../../build-with-claude/thinking.md#progress-updates) on the Thinking page. There, a progress update is Claude’s own note, not a result that you send.
+Claude’s text doesn’t always reach you as a `text` block. On some models, text that Claude writes before a tool call (including `wait`) can come back as a `thinking` block. At the default `thinking.display` on those models, the block is empty. For the models and the settings, see [Progress updates](../../build-with-claude/thinking/progress-updates.md). There, a progress update is Claude’s own note, not a result that you send.
 
 Claude can report on one call and then use `wait` for another, so the report is text before a tool call. If your application has to show such a report, give Claude a tool that sends the user a message:
 

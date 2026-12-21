@@ -17,8 +17,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -101,7 +103,7 @@ Add the Anthropic SDK to your dependencies, or update it to at least the followi
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.25.0")
+implementation("com.anthropic:anthropic-java:3.26.0")
 ```
 
 **Maven**
@@ -110,7 +112,7 @@ implementation("com.anthropic:anthropic-java:3.25.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.25.0</version>
+    <version>3.26.0</version>
 </dependency>
 ```
 
@@ -180,7 +182,7 @@ trace.set_tracer_provider(provider)
 client = Anthropic()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -220,7 +222,7 @@ propagation.setGlobalPropagator(
 const client = new Anthropic();
 
 const message = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }]
 });
@@ -243,7 +245,7 @@ AnthropicClient client = new();
 
 var message = await client.Messages.Create(new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello, Claude" }],
 });
@@ -282,7 +284,7 @@ func main() {
 	client := anthropic.NewClient()
 
 	message, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -324,7 +326,7 @@ void main() {
     var client = AnthropicOkHttpClient.fromEnv();
 
     var message = client.messages().create(MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024)
         .addUserMessage("Hello, Claude")
         .build());
@@ -364,7 +366,7 @@ $client = new Client();
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
 );
 echo $message;
 ```
@@ -385,7 +387,7 @@ end
 client = Anthropic::Client.new
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}]
 )
@@ -413,7 +415,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = MessageParam::user("Hello, Claude");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .build();
@@ -461,7 +463,7 @@ quiet_client = Anthropic(open_telemetry=False)
 message = client.with_options(
     open_telemetry={**client.open_telemetry, "conversation_id": "conv_42"}
 ).messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -480,7 +482,7 @@ const quietClient = new Anthropic({ openTelemetry: false });
 // Set a conversation ID in the request options of one call.
 const message = await client.messages.create(
   {
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   },
@@ -512,7 +514,7 @@ var conversation = client.WithOptions(options => options with
 });
 var message = await conversation.Messages.Create(new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello, Claude" }],
 });
@@ -530,7 +532,7 @@ quietClient := anthropic.NewClient(option.WithoutOpenTelemetry())
 
 // Set a conversation ID in the request options of one call.
 message, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -565,7 +567,7 @@ var quietClient = AnthropicOkHttpClient.builder()
 
 // Set a conversation ID in the request options of one call.
 var params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024)
     .addUserMessage("Hello, Claude")
     .build();
@@ -590,7 +592,7 @@ $quietClient = new Client(openTelemetry: false);
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     requestOptions: ['openTelemetry' => ['conversationId' => 'conv_42']],
 );
 ```
@@ -610,7 +612,7 @@ quiet_client = Anthropic::Client.new(open_telemetry: false)
 
 # Set a conversation ID in the request options of one call.
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
   request_options: {open_telemetry: {conversation_id: "conv_42"}}
@@ -631,7 +633,7 @@ let quiet_client = ClientBuilder::from_env().open_telemetry(false).build()?;
 // Set a conversation ID for one request.
 let question = MessageParam::user("Hello, Claude");
 let params = MessageCreateParams::builder()
-    .model(Model::ClaudeOpus5_5)
+    .model(Model::ClaudeOpus5_6)
     .max_tokens(1024)
     .messages([question])
     .build();
@@ -742,7 +744,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
   -H "baggage: user.id=4f2a" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "Hello, Claude"}
@@ -752,7 +754,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ANTHROPIC_CUSTOM_HEADERS="baggage: user.id=4f2a" ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
@@ -765,7 +767,7 @@ client = Anthropic()
 token = context.attach(baggage.set_baggage("user.id", "4f2a"))
 try:
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": "Hello, Claude"}],
     )
@@ -781,7 +783,7 @@ const client = new Anthropic();
 const userBaggage = propagation.createBaggage({ "user.id": { value: "4f2a" } });
 const message = await context.with(propagation.setBaggage(context.active(), userBaggage), () =>
   client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   })
@@ -800,7 +802,7 @@ using var activity = source.StartActivity("chat");
 activity?.SetBaggage("user.id", "4f2a");
 var message = await client.Messages.Create(new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello, Claude" }],
 });
@@ -813,7 +815,7 @@ member, _ := baggage.NewMember("user.id", "4f2a")
 userBaggage, _ := baggage.New(member)
 ctx := baggage.ContextWithBaggage(context.Background(), userBaggage)
 message, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -829,7 +831,7 @@ void main() {
 
     try (var scope = Baggage.current().toBuilder().put("user.id", "4f2a").build().makeCurrent()) {
         var message = client.messages().create(MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .addUserMessage("Hello, Claude")
             .build());
@@ -847,7 +849,7 @@ try {
     $message = $client->messages->create(
         maxTokens: 1024,
         messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
     );
 } finally {
     $scope->detach();
@@ -861,7 +863,7 @@ client = Anthropic::Client.new
 
 OpenTelemetry::Context.with_current(OpenTelemetry::Baggage.set_value("user.id", "4f2a")) do
   client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello, Claude"}]
   )
@@ -891,7 +893,7 @@ async fn main() -> anthropic::Result<()> {
 
     let question = MessageParam::user("Hello, Claude");
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .build();

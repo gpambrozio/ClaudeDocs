@@ -16,11 +16,11 @@ Get API key
 
 ## Explore Claude models
 
-If you’re unsure which model to use, start with [Claude Opus 5.5](models/opus-5-5/overview.md) for most workloads. Use [Claude Fable 5.2](models/fable-5-2/overview.md) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.
+If you’re unsure which model to use, start with [Claude Opus 5.6](models/opus-5-6/overview.md) for most workloads. Use [Claude Fable 5.2](models/fable-5-2/overview.md) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use. If your organization uses zero data retention, check the [data retention requirements](manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements) before you choose Claude Opus 5.6 or Claude Fable 5.2.
 
 * [Claude Fable 5.2](models/fable-5-2/overview.md) (`claude-fable-5-2`) — Most capable — *For demanding reasoning and long-horizon agentic work* — $8 / input MTok, $40 / output MTok
-* [Claude Opus 5.5](models/opus-5-5/overview.md) (`claude-opus-5-5`) — Complex projects — *For long-running agentic coding and knowledge work* — $4 / input MTok, $20 / output MTok
-* [Claude Sonnet 5.5](models/sonnet-5-5/overview.md) (`claude-sonnet-5-5`) — Everyday tasks — *The best combination of speed and intelligence* — $2 / input MTok, $10 / output MTok
+* [Claude Opus 5.6](models/opus-5-6/overview.md) (`claude-opus-5-6`) — Complex projects — *For long-running agentic coding and knowledge work* — $4 / input MTok, $20 / output MTok
+* [Claude Sonnet 5.6](models/sonnet-5-6/overview.md) (`claude-sonnet-5-6`) — Everyday tasks — *The best combination of speed and intelligence* — $2 / input MTok, $10 / output MTok
 * [Claude Haiku 5.5](models/haiku-5-5/overview.md) (`claude-haiku-5-5`) — Fastest — *For high-volume, latency-sensitive tasks* — From $0.10 / input MTok, From $0.50 / output MTok
 
 [Compare models](models/overview.md)
@@ -57,7 +57,7 @@ import anthropic
 
 client = anthropic.Anthropic()
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -78,7 +78,7 @@ import Anthropic from "@anthropic-ai/sdk";
 
 const client = new Anthropic();
 const message = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }]
 });
@@ -101,7 +101,7 @@ using Anthropic.Models.Messages;
 var client = new AnthropicClient();
 var message = await client.Messages.Create(new()
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello, Claude" }]
 });
@@ -132,7 +132,7 @@ func main() {
 	client := anthropic.NewClient()
 	hello := anthropic.NewTextBlock("Hello, Claude")
 	params := anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages:  []anthropic.MessageParam{anthropic.NewUserMessage(hello)},
 	}
@@ -150,7 +150,7 @@ func main() {
 * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.25.0")
+implementation("com.anthropic:anthropic-java:3.26.0")
 ```
 
 ```java Java
@@ -161,7 +161,7 @@ import com.anthropic.models.messages.Model;
 static void main() {
     var client = AnthropicOkHttpClient.fromEnv();
     var message = client.messages().create(MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024)
         .addUserMessage("Hello, Claude")
         .build());
@@ -188,7 +188,7 @@ use Anthropic\Messages\Model;
 
 $client = new Client();
 $message = $client->messages->create(
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
 );
@@ -209,7 +209,7 @@ require "anthropic"
 
 client = Anthropic::Client.new
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }]
 )
@@ -236,7 +236,7 @@ use anthropic::{
 async fn main() -> anthropic::Result<()> {
     let client = Client::from_env()?;
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([MessageParam::user("Hello, Claude")])
         .build();
@@ -257,7 +257,7 @@ curl -fsSL https://platform.claude.com/install/ant.sh | sh
 
 ```bash CLI
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
@@ -272,7 +272,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "Hello, Claude"}]
   }'
@@ -284,7 +284,7 @@ Connect Claude to your tools and data, and control how it responds. See the [fea
 
 Claude asks to call them; your code runs them and returns the result.
 
-Makes Claude’s response follow a JSON schema that you give, so the output is valid and parseable.
+Makes Claude’s response follow a JSON schema that you give.
 
 Controls how many tokens Claude spends on a response, trading thoroughness for token efficiency.
 
@@ -311,11 +311,11 @@ Keep the account and billing you already have.
 
 ## What’s new
 
-* December 18, 2026: [Images from MCP tools](release-notes/overview.md#mcp-tool-images-beta) — We’ve launched images from MCP tools in beta for the MCP connector.
-* December 18, 2026: [TLS certificates are changing to P-384 keys](release-notes/overview.md#p-384-tls-certificates) — The TLS certificates for the Claude API, Claude Console, and claude.ai are changing to P-384 keys.
-* December 18, 2026: [Git-synced plugin updates can wait for their content scan](release-notes/overview.md#plugins-api-synced-updates-wait-for-scan) — Git-synced updates to organization-owned plugins can now wait for their content scan while members keep the version they have.
-* December 17, 2026: [Enterprise Frontier Safeguards for your customers](release-notes/overview.md#enterprise-frontier-safeguards-for-your-customers) — Approved companies can now offer Enterprise Frontier Safeguards (EFS) to their own eligible customers.
-* December 16, 2026: [OpenTelemetry export is out of beta](release-notes/overview.md#opentelemetry-out-of-beta) — OpenTelemetry export is out of beta, and the telemetry destinations API no longer requires the telemetry-destinations-2026-08-11 beta header.
+* December 21, 2026: [Claude Opus 5.6](release-notes/overview.md#claude-opus-5-6) — We’ve launched Claude Opus 5.6 (claude-opus-5-6), built for long-running agentic coding and knowledge work.
+* December 21, 2026: [Claude Sonnet 5.6](release-notes/overview.md#claude-sonnet-5-6) — We’ve launched Claude Sonnet 5.6 (claude-sonnet-5-6), built for well-scoped coding, agent, and enterprise workloads.
+* December 21, 2026: [Structured outputs on models later than Claude 5.5](release-notes/overview.md#structured-outputs-later-models) — On models later than Claude 5.5, a response with structured outputs or strict tool calls can stop with the new stop reason schema\_enforcement\_failed.
+* December 21, 2026: [Claude Academy enrollments in the Admin API](release-notes/overview.md#academy-enrollments) — Claude Enterprise organizations can now use the Admin API to read which members took which Claude Academy courses and who completed them.
+* December 21, 2026: [Fast mode for Claude Opus 5.6 on Claude Models on Google Cloud (Google managed)](release-notes/overview.md#fast-mode-claude-opus-5-6-google-cloud-google-managed) — On Claude Models on Google Cloud (Google managed), we’ve launched fast mode for Claude Opus 5.6.
 
 [Release notes](release-notes/overview.md)
 

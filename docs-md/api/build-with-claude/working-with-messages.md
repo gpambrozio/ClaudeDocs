@@ -17,8 +17,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -51,7 +53,7 @@ For complete API specifications, see the [Messages API reference](../api/message
 
 ## Basic request and response
 
-The `temperature`, `top_p`, and `top_k` sampling parameters are not supported on Claude 4.7 and later models and Claude Mythos Preview, or on any model starting with [API version `2026-10-21`](../api/migration-2026-10-21.md#sampling-parameters). Setting them to a non-default value returns a 400 error, and starting with `2026-10-21` any value does. Omit them from request payloads and use prompting to guide the model’s behavior instead. See the [breaking changes in the migration guide](../models/opus-5-5/migration-guide.md#opus-46-breaking-changes).
+The `temperature`, `top_p`, and `top_k` sampling parameters are not supported on Claude 4.7 and later models and Claude Mythos Preview, or on any model starting with [API version `2026-10-21`](../api/migration-2026-10-21.md#sampling-parameters). Setting them to a non-default value returns a 400 error, and starting with `2026-10-21` any value does. Omit them from request payloads and use prompting to guide the model’s behavior instead. See the [breaking changes in the migration guide](../models/opus-5-6/migration-guide.md#opus-46-breaking-changes).
 
 ```bash cURL
 curl https://api.anthropic.com/v1/messages \
@@ -59,7 +61,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "Hello, Claude"}
@@ -69,14 +71,14 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
 
 ```python Python
 message = anthropic.Anthropic().messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -87,7 +89,7 @@ print(message)
 const anthropic = new Anthropic();
 
 const message = await anthropic.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }]
 });
@@ -99,7 +101,7 @@ AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello, Claude" }]
 };
@@ -111,7 +113,7 @@ Console.WriteLine(message);
 client := anthropic.NewClient()
 
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -127,7 +129,7 @@ fmt.Println(response.RawJSON())
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024L)
     .addUserMessage("Hello, Claude")
     .build();
@@ -142,7 +144,7 @@ $client = new Client();
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
 );
 echo json_encode($message, JSON_PRETTY_PRINT), PHP_EOL;
 ```
@@ -151,7 +153,7 @@ echo json_encode($message, JSON_PRETTY_PRINT), PHP_EOL;
 client = Anthropic::Client.new
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [
     { role: "user", content: "Hello, Claude" }
@@ -164,7 +166,7 @@ puts message
 let client = anthropic::Client::from_env()?;
 
 let params = MessageCreateParams::new(
-    Model::ClaudeOpus5_5,
+    Model::ClaudeOpus5_6,
     [MessageParam::user("Hello, Claude")],
     1024, // max_tokens
 );
@@ -183,7 +185,7 @@ println!("{message:#?}");
       "text": "Hello!"
     }
   ],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
@@ -193,7 +195,7 @@ println!("{message:#?}");
 }
 ```
 
-Refusal responses (`stop_reason: "refusal"`) also include a `stop_details` object identifying the policy category that triggered the refusal, on every model. See [What a refusal looks like](refusals-and-fallback.md#refusal-response) for the field reference and example handling code.
+Refusal responses (`stop_reason: "refusal"`) also include a `stop_details` object identifying the policy category that triggered the refusal, on every model. See [Refusal responses](refusals-and-fallback/reference/responses.md) for the field reference and [Refusals and fallback](refusals-and-fallback.md#what-to-do) for example handling code.
 
 ## Multiple conversational turns
 
@@ -207,7 +209,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "Hello, Claude"},
@@ -219,7 +221,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}' \
   --message '{role: assistant, content: "Hello!"}' \
@@ -228,7 +230,7 @@ ant messages create \
 
 ```python Python
 message = anthropic.Anthropic().messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "Hello, Claude"},
@@ -243,7 +245,7 @@ print(message)
 const anthropic = new Anthropic();
 
 const message = await anthropic.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     { role: "user", content: "Hello, Claude" },
@@ -259,7 +261,7 @@ AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages =
     [
@@ -277,7 +279,7 @@ Console.WriteLine(message);
 client := anthropic.NewClient()
 
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -295,7 +297,7 @@ fmt.Println(response.RawJSON())
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024L)
     .addUserMessage("Hello, Claude")
     .addAssistantMessage("Hello!")
@@ -316,7 +318,7 @@ $message = $client->messages->create(
         ['role' => 'assistant', 'content' => 'Hello!'],
         ['role' => 'user', 'content' => 'Can you describe LLMs to me?'],
     ],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
 );
 
 echo json_encode($message, JSON_PRETTY_PRINT), PHP_EOL;
@@ -326,7 +328,7 @@ echo json_encode($message, JSON_PRETTY_PRINT), PHP_EOL;
 client = Anthropic::Client.new
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [
     { role: "user", content: "Hello, Claude" },
@@ -345,7 +347,7 @@ let messages = [
     MessageParam::assistant("Hello!"),
     MessageParam::user("Can you describe LLMs to me?"),
 ];
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, messages, 1024);
 let message = client.messages().create(params).await?;
 println!("{message:#?}");
 ```
@@ -361,7 +363,7 @@ println!("{message:#?}");
       "text": "Sure, I'd be happy to provide..."
     }
   ],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
@@ -600,7 +602,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "system": "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
     "messages": [
@@ -611,7 +613,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --system "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer." \
   --message '{role: user, content: "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"}'
@@ -619,7 +621,7 @@ ant messages create \
 
 ```python Python
 message = anthropic.Anthropic().messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     system="Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
     messages=[
@@ -641,7 +643,7 @@ print(answer)
 const anthropic = new Anthropic();
 
 const message = await anthropic.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   system:
     "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
@@ -664,7 +666,7 @@ AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     System = "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
     Messages = [
@@ -693,7 +695,7 @@ Console.WriteLine(answer);
 client := anthropic.NewClient()
 
 message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	System: []anthropic.TextBlockParam{
 		{Text: "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer."},
@@ -722,7 +724,7 @@ fmt.Println(answer)
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024L)
     .system("Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.")
     .addUserMessage("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae")
@@ -748,7 +750,7 @@ $message = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae'],
     ],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     system: 'Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.',
 );
 $answer = null;
@@ -768,7 +770,7 @@ echo $answer, PHP_EOL;
 client = Anthropic::Client.new
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   system_: "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
   messages: [
@@ -794,7 +796,7 @@ async fn main() -> anyhow::Result<()> {
     let system = "Answer with only the letter of the correct option. Work it out in your thinking \
         first. The reply is plain text with no Markdown and holds nothing but the answer.";
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .system(system)
@@ -827,7 +829,7 @@ The API returns a response like the following. With the SDK, the example prints 
       "text": "C"
     }
   ],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
@@ -837,7 +839,7 @@ The API returns a response like the following. With the SDK, the example prints 
 }
 ```
 
-The `thinking` field is empty because the request doesn’t [ask for a summary of the thinking](thinking.md#controlling-thinking-display). Thinking is still billed as output, so this response counts 31 output tokens for a one-letter answer. To use fewer, set a lower [effort](effort.md) level.
+The `thinking` field is empty because the request doesn’t [ask for a summary of the thinking](thinking/reference/configuration.md#display-values). Thinking is still billed as output, so this response counts 31 output tokens for a one-letter answer. To use fewer, set a lower [effort](effort.md) level.
 
 On a question this simple, Claude might skip thinking and return only the `text` block. Find that block by its `type`, not by its position. Then, trim the text’s whitespace and check that it’s `A`, `B`, or `C`.
 
@@ -847,7 +849,7 @@ What to do when the check fails depends on the response’s `stop_reason`:
 * **`refusal`:** Claude declined to respond. To retry on another model, see [Refusals and fallback](refusals-and-fallback.md).
 * **Any other value:** Send the request again or report the failure.
 
-The example’s model has thinking on by default. To use thinking on a Claude 4.6 or later model that has it [off by default](thinking.md#configuring-thinking), send `thinking: {"type": "adaptive"}`.
+The example’s model has thinking on by default. To use thinking on a Claude 4.6 or later model that has it [off by default](thinking/reference/configuration.md#thinking-types-by-model), send `thinking: {"type": "adaptive"}`.
 
 ## Vision
 
@@ -865,7 +867,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
   -d @- <<EOF
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 1024,
   "messages": [
     {"role": "user", "content": [
@@ -886,7 +888,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": [
@@ -906,7 +908,7 @@ curl -s "https://platform.claude.com/docs/images/vision-example.jpg" \
   -o ./vision-example.jpg
 
 ant messages create <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 1024
 messages:
   - role: user
@@ -922,7 +924,7 @@ YAML
 
 # Option 2: URL-referenced image
 ant messages create <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 1024
 messages:
   - role: user
@@ -946,7 +948,7 @@ image_media_type = "image/jpeg"
 image_data = base64.standard_b64encode(httpx2.get(image_url).content).decode("utf-8")
 
 message = anthropic.Anthropic().messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -969,7 +971,7 @@ print(message)
 
 # Option 2: URL-referenced image
 message_from_url = anthropic.Anthropic().messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -1000,7 +1002,7 @@ const imageArrayBuffer = await (await fetch(imageUrl)).arrayBuffer();
 const imageData = Buffer.from(imageArrayBuffer).toString("base64");
 
 const message = await anthropic.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -1026,7 +1028,7 @@ console.log(message);
 
 // Option 2: URL-referenced image
 const messageFromUrl = await anthropic.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -1067,7 +1069,7 @@ string imageData = Convert.ToBase64String(imageBytes);
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages =
     [
@@ -1094,7 +1096,7 @@ Console.WriteLine(message);
 // Option 2: URL-referenced image
 var parametersFromUrl = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages =
     [
@@ -1143,7 +1145,7 @@ if err != nil {
 imageData := base64.StdEncoding.EncodeToString(imageBytes)
 
 message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(
@@ -1159,7 +1161,7 @@ fmt.Println(message.RawJSON())
 
 // Option 2: URL-referenced image
 messageFromURL, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(
@@ -1205,7 +1207,7 @@ List<ContentBlockParam> base64Content = List.of(
 
 Message message = client.messages().create(
     MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addUserMessageOfContentBlockParams(base64Content)
         .build());
@@ -1227,7 +1229,7 @@ List<ContentBlockParam> urlContent = List.of(
 
 Message messageFromUrl = client.messages().create(
     MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addUserMessageOfContentBlockParams(urlContent)
         .build());
@@ -1263,7 +1265,7 @@ $message = $client->messages->create(
             ],
         ],
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
 );
 echo $message;
 
@@ -1288,7 +1290,7 @@ $message_from_url = $client->messages->create(
             ],
         ],
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
 );
 echo $message_from_url;
 ```
@@ -1305,7 +1307,7 @@ image_media_type = "image/jpeg"
 image_data = Base64.strict_encode64(Net::HTTP.get(URI(image_url)))
 
 message = client.messages.create(
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -1331,7 +1333,7 @@ puts message
 
 # Option 2: URL-referenced image
 message_from_url = client.messages.create(
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -1372,7 +1374,7 @@ async fn main() -> anyhow::Result<()> {
         ImageBlockParam::from_bytes(image_data, Base64ImageSourceMediaType::Jpeg).into(),
         ContentBlockParam::text("What is in the above image?"),
     ]);
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
     let message = client.messages().create(params).await?;
     println!("{message:#?}");
 
@@ -1381,7 +1383,7 @@ async fn main() -> anyhow::Result<()> {
         ImageBlockParam::from_url(image_url).into(),
         ContentBlockParam::text("What is in the above image?"),
     ]);
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
     let message_from_url = client.messages().create(params).await?;
     println!("{message_from_url:#?}");
     Ok(())
@@ -1399,7 +1401,7 @@ async fn main() -> anyhow::Result<()> {
       "text": "This image is a beautiful minimalist/flat-design illustration of a sunset landscape. Here's what it contains:\n\n**Sky & Sun:**\n- A warm gradient sky transitioning from golden-yellow at the top to deep orange toward the horizon\n- A large pale yellow sun positioned in the upper-right area\n\n**Birds:**\n- Three small silhouetted birds flying in the upper-left portion of the sky, depicted as simple \"M\" or \"v\" shapes\n\n**Mountains:**\n- Multiple layered mountain peaks in purple and maroon tones\n- The mountains overlap to create depth, with varying shades of dusty purple and deep burgundy\n\n**Water:**\n- A dark purple body of water at the bottom of the image\n- A reflection of the sun shown as horizontal cream/peach colored lines in the center-bottom area\n\nThe overall style is clean, geometric, and uses a warm sunset color palette (oranges, yellows, purples, and maroons), giving it a peaceful, serene aesthetic typical of modern vector/flat design artwork."
     }
   ],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {

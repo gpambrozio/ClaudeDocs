@@ -29,7 +29,7 @@ Your existing Claude Fable 5 prompts should perform well on Claude Fable 5.1 wit
 
 Claude Fable 5.1 runs safety classifiers and can return `stop_reason: "refusal"`. See [Refusals and fallback](../refusals-and-fallback.md) and [Reduce safeguard false positives](prompting-claude-fable-5-1.md#reduce-safeguard-false-positives).
 
-Prompts, skills, and tool descriptions that ask the model to write its thinking or reasoning might be declined with the `reasoning_extraction` category. Ask for a short explanation or a summary of the actions taken instead, or read the reasoning from [summarized thinking](../thinking.md#summarized-thinking) blocks (`display: "summarized"`). See [Keep reasoning in thinking blocks](../refusals-and-fallback.md#keep-reasoning-in-thinking-blocks).
+Prompts, skills, and tool descriptions that ask the model to write its thinking or reasoning might be declined with the `reasoning_extraction` category. Ask for a short explanation or a summary of the actions taken instead, or read the reasoning from [summarized thinking](../thinking/reference/blocks.md#summaries) blocks (`display: "summarized"`). See [Reasoning extraction](../refusals-and-fallback/reference/categories.md#reasoning-extraction).
 
 ## Consider all effort levels
 
@@ -43,7 +43,7 @@ Two effort-specific behaviors have their own sections: at `low`, Claude Fable 5.
 
 Claude Fable 5.1’s default behavior is to write fewer user-facing updates during long tool-calling turns than Claude Fable 5 does. This becomes more pronounced at higher effort and in longer tool chains. Users see the agent go quiet for minutes at a time, or a final message that covers only the last step rather than the whole task.
 
-First, check that your client receives progress updates at all. The model’s short notes between tool calls, what it just found and what it’s doing next, come back as [progress-update `thinking` blocks](../thinking.md#progress-updates), and those blocks are empty under the default `thinking.display` of `"omitted"`. Set `display: "updates"` (beta, `thinking-display-updates-2026-08-18` header) and render each non-empty `thinking` block as a status line, or set `"summarized"` to receive them along with summarized reasoning. If you aren’t requesting them, the model’s updates might simply not be reaching your users.
+First, check that your client receives progress updates at all. The model’s short notes between tool calls, what it just found and what it’s doing next, come back as [progress-update `thinking` blocks](../thinking/progress-updates.md), and those blocks are empty under the default `thinking.display` of `"omitted"`. Set `display: "updates"` (beta, `thinking-display-updates-2026-08-18` header) and render each non-empty `thinking` block as a status line, or set `"summarized"` to receive them along with summarized reasoning. If you aren’t requesting them, the model’s updates might simply not be reaching your users.
 
 Second, audit your prompt for instructions that suppress narration. Some earlier models gave frequent updates while working, which led to system prompt lines such as “hold all findings for the final response.” Remove lines like that before adding anything.
 
@@ -837,7 +837,7 @@ async fn main() -> anthropic::Result<()> {
 
 ## Keep the conversation history append-only
 
-Append each assistant turn to the history exactly as the API returned it, thinking blocks included, and don’t edit earlier turns between requests. The API’s [prefix check](../preserved-thinking/prefix-checks.md#prefix-check) passes a thinking block [only while everything before it is unchanged](../thinking.md#preserved-in-conversation): the system prompt, the tool list, and every earlier message.
+Append each assistant turn to the history exactly as the API returned it, thinking blocks included, and don’t edit earlier turns between requests. The API’s [prefix check](../preserved-thinking/prefix-checks.md#prefix-check) passes a thinking block only while everything before it is unchanged: the system prompt, the tool list, and every earlier message.
 
 Failing the [prefix check](../preserved-thinking/prefix-checks.md#prefix-check) might or might not result in a [400 error](../../api/errors.md#thinking-block-conversation-mismatch). To identify and handle both cases, see [Prefix checks on thinking blocks](../preserved-thinking/prefix-checks.md).
 

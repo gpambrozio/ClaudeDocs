@@ -65,6 +65,10 @@ Update Agent
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+      - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+        Efficient model for coding and agents
+
       - `ClaudeFable5_2("claude-fable-5-2")`
 
         Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -138,6 +142,10 @@ Update Agent
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+          Efficient model for coding and agents
 
         - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -1062,6 +1070,10 @@ Update Agent
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+        Efficient model for coding and agents
 
       - `ClaudeFable5_2("claude-fable-5-2")`
 

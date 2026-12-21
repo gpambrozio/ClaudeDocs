@@ -14,6 +14,8 @@ The API follows a predictable HTTP error code format:
 
 * 400 - `invalid_request_error`: There’s an issue with the format or content of your request. The API might also use this error type for other 4XX status codes not listed in this section. The API also returns a 400 when usage reaches an organization or workspace [spend limit you set](rate-limits.md#setting-your-own-spend-limit). Limits on the [Claude Code workspace](../manage-claude/workspaces.md#claude-code-workspace) are the exception: they can return a 429 instead. If the message names a problem with your request, look for it in [Common validation errors](errors.md#common-validation-errors).
 
+  On [models later than Claude 5.5](../build-with-claude/structured-outputs/later-models.md), output that never matches your schema usually returns a 200 with `stop_reason: "schema_enforcement_failed"`. Some requests return an error instead. See [Where the result differs](../build-with-claude/structured-outputs/output-that-never-matches.md#where-the-result-differs).
+
 * 401 - `authentication_error`: There’s an issue with your credential (for example, an API key that’s malformed, revoked, or expired; see [Key expiration](../manage-claude/api-keys.md#key-expiration)). On Claude Platform on AWS, this can also indicate a problem with your AWS credentials or SigV4 signature. For the credentials you can send, see [Authentication](../manage-claude/authentication.md). To create a key, see [Get your Claude API key](../get-api-key.md).
 
   On Claude Models on Google Cloud (Anthropic managed), a 401 can mean a problem with your [Google Cloud credentials](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#authentication).
@@ -40,6 +42,8 @@ The API follows a predictable HTTP error code format:
 
   To tell the spend cap from a rate limit in code, check the [error code](errors.md#error-codes).
 
+  On models later than Claude 5.5, a 429 can have the error code `schema_compilation_rate_limit_exceeded`. It means that your organization used up its share of the time to compile JSON output schemas. Retry later, or send fewer different schemas. See [Schema compilation](../build-with-claude/structured-outputs/later-models.md#schema-compilation) in Structured outputs on later models.
+
 * 500 - `api_error`: An unexpected error has occurred internal to Anthropic’s systems. Don’t retry if the response’s `x-should-retry` header is `false` (see [Retries](errors.md#retries)). If the error persists, contact support with the [request ID](errors.md#request-id). If the error type is `timeout_error` instead, see the 504 entry.
 
 * 504 - `timeout_error`: The request timed out while processing. The API also returns `timeout_error` with other status codes, such as a 500 when a request reaches the server’s time limit before the response starts. For long-running Messages API requests, use the [streaming Messages API](../build-with-claude/streaming.md). See [Long requests](errors.md#long-requests) for more options.
@@ -47,6 +51,8 @@ The API follows a predictable HTTP error code format:
 * 529 - `overloaded_error`: The API is temporarily overloaded.
 
   A 529 error can occur when the API experiences high traffic across all users.
+
+  On models later than Claude 5.5, a 529 can also mean that the API can’t compile your JSON output schema right now. Retry later. See [Schema compilation](../build-with-claude/structured-outputs/later-models.md#schema-compilation) in Structured outputs on later models.
 
 When receiving a [streaming](../build-with-claude/streaming.md) response over server-sent events (SSE), an error can occur after the API returns a 200 response. In that case, error handling doesn’t follow these standard mechanisms. See [Error events](../build-with-claude/streaming.md#error-events) for the shape of mid-stream errors.
 
@@ -489,7 +495,7 @@ from anthropic import AnthropicAWS
 client = AnthropicAWS(aws_region="us-west-2")
 
 response = client.messages.with_raw_response.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -505,7 +511,7 @@ const client = new AnthropicAws({ awsRegion: "us-west-2" });
 
 const { response: raw, request_id } = await client.messages
   .create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   })
@@ -736,7 +742,7 @@ If thinking blocks in the request don’t match what the API returned, the reque
 `thinking` or `redacted_thinking` blocks in the latest assistant message cannot be modified. These blocks must remain as they were in the original response.
 ```
 
-With tool use, pass back every `thinking` and `redacted_thinking` block from the assistant turn exactly as received, including blocks whose `thinking` field is empty. If your application filters content blocks by type before resending, include both `thinking` and `redacted_thinking`. This is a different failure from the [prefix check](../build-with-claude/preserved-thinking/prefix-checks.md#prefix-check), whose error says that a block is bound to a different conversation. Setting `prefix_mismatch_behavior` might not clear it. See the [fix for modified thinking blocks](../build-with-claude/thinking-troubleshooting.md#error-thinking-blocks-modified) in Troubleshooting thinking.
+With tool use, pass back every `thinking` and `redacted_thinking` block from the assistant turn exactly as received, including blocks whose `thinking` field is empty. If your application filters content blocks by type before resending, include both `thinking` and `redacted_thinking`. This is a different failure from the [prefix check](../build-with-claude/preserved-thinking/prefix-checks.md#prefix-check), whose error says that a block is bound to a different conversation. Setting `prefix_mismatch_behavior` might not clear it. See the [fix for modified thinking blocks](../build-with-claude/thinking-troubleshooting.md#error-thinking-blocks-modified) in Thinking troubleshooting.
 
 ### Extended thinking not supported
 
@@ -746,7 +752,7 @@ Claude 4.7 and later models don’t support extended thinking. Sending `thinking
 "thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
 ```
 
-Use [adaptive thinking](../build-with-claude/thinking.md) instead. For the parameter mapping, see [Migrating to adaptive thinking](../build-with-claude/extended-thinking.md#migrating-to-adaptive-thinking). To fix the error from its symptom, see [A 400 error says `"thinking.type.enabled"` is not supported](../build-with-claude/thinking-troubleshooting.md#error-thinking-type-enabled).
+Use [adaptive thinking](../build-with-claude/thinking/adaptive.md) instead. For the parameter mapping, see [Extended thinking migration](../build-with-claude/extended-thinking/migration.md). To fix the error from its symptom, see [Extended thinking not supported](../build-with-claude/extended-thinking/troubleshooting.md#extended-thinking-not-supported) in Extended thinking troubleshooting.
 
 ### Adaptive thinking not supported
 
@@ -756,17 +762,17 @@ Models that support only extended thinking (Claude 4.5 and earlier models) rejec
 adaptive thinking is not supported on this model
 ```
 
-Use `thinking: {"type": "enabled", "budget_tokens": N}` on these models; see [Extended thinking](../build-with-claude/extended-thinking.md) for the configuration and the [symptom-first fix for the adaptive thinking error](../build-with-claude/thinking-troubleshooting.md#error-thinking-type-adaptive) in Troubleshooting thinking.
+Use `thinking: {"type": "enabled", "budget_tokens": N}` on these models; see [Extended thinking](../build-with-claude/extended-thinking.md) for the configuration and the [symptom-first fix for the adaptive thinking error](../build-with-claude/thinking-troubleshooting.md#error-thinking-type-adaptive) in Thinking troubleshooting.
 
 ### Thinking cannot be disabled
 
-Sending `thinking: {"type": "disabled"}` to a [model with thinking always on](../build-with-claude/thinking-troubleshooting.md#rejected-configurations) returns a 400 `invalid_request_error`:
+Sending `thinking: {"type": "disabled"}` to a [model with thinking always on](../build-with-claude/thinking/reference/configuration.md#thinking-types-by-model) returns a 400 `invalid_request_error`:
 
 ```text wrap
 "thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
 ```
 
-Omit the `thinking` (csharp, go: `Thinking`) field to use adaptive thinking. To reduce cost or latency, lower the [effort](../build-with-claude/effort.md) level. If your goal is to hide the thinking text, always-on models already [omit it by default](../build-with-claude/thinking.md#controlling-thinking-display).
+Omit the `thinking` (csharp, go: `Thinking`) field to use adaptive thinking. To reduce cost or latency, lower the [effort](../build-with-claude/effort.md) level. If your goal is to hide the thinking text, always-on models already [omit it by default](../build-with-claude/thinking/reference/configuration.md#display-defaults-by-model).
 
 On [Claude Mythos Preview](https://anthropic.com/glasswing), the only always-on model that accepts extended thinking, the fix is the same, but the message reads:
 
@@ -784,13 +790,13 @@ To turn off up-front thinking on Claude Sonnet 5.5, send `thinking: {"type": "be
 
 ### Effort not supported while thinking is off
 
-[Some models limit effort](../build-with-claude/thinking-troubleshooting.md#error-effort-thinking-disabled) when you turn thinking off with `"disabled"` or `"between_tools"`. Setting [effort](../build-with-claude/effort.md) to `xhigh` or `max` then returns a 400 `invalid_request_error`:
+[Some models limit effort](../build-with-claude/thinking/turn-off/troubleshooting.md#effort-too-high) when you turn thinking off with `"disabled"` or `"between_tools"`. Setting [effort](../build-with-claude/effort.md) to `xhigh` or `max` then returns a 400 `invalid_request_error`:
 
 ```text wrap
 output_config.effort 'xhigh' is not supported when thinking is disabled on this model. Use effort 'high' or below, or enable thinking.
 ```
 
-On these models, [changing effort mid-conversation](../build-with-claude/thinking-troubleshooting.md#error-effort-cannot-change) with thinking off also returns a 400 error. The error names the position of the message that set the new level:
+On these models, [changing effort mid-conversation](../build-with-claude/thinking/turn-off/troubleshooting.md#effort-changed-during-the-conversation) with thinking off also returns a 400 error. The error names the position of the message that set the new level:
 
 ```text wrap
 messages.N: output_config.effort 'low' differs from the 'high' in effect before it; effort cannot change when thinking is disabled on this model. Use effort 'high', or enable thinking.
@@ -809,7 +815,7 @@ Sending `thinking: {"type": "between_tools"}` to any model other than Claude Son
 "thinking.type.between_tools" is not supported for this model.
 ```
 
-Omit the `thinking` (csharp, go: `Thinking`) field or send a [value that your model accepts](../build-with-claude/thinking.md#configuring-thinking). To minimize thinking on a model where it’s always on, set [effort](../build-with-claude/effort.md) to `low`.
+Omit the `thinking` (csharp, go: `Thinking`) field or send a [value that your model accepts](../build-with-claude/thinking/reference/configuration.md#thinking-types-by-model). To minimize thinking on a model where it’s always on, set [effort](../build-with-claude/effort.md) to `low`. If you’re moving to Claude Sonnet 5.6, see the [`between_tools` error](../build-with-claude/thinking/turn-off/troubleshooting.md#between-tools-not-supported) in Turn off thinking troubleshooting.
 
 ### Forced tool use not supported
 
@@ -853,7 +859,7 @@ Resending the same history fails the same way. Fixing the code that made the edi
 * Send the `thinking-binding-controls-2026-08-01` beta header and set `thinking.block_binding.prefix_mismatch_behavior` to `"drop_block"`, on the retry and on every later request in that conversation. On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`.
 * Strip the block the error names and every `thinking` and `redacted_thinking` block after it, in that message and in every later message. Retry, and leave the stripped blocks out of later requests.
 
-To stop new conversations from failing, [keep the history append-only](../build-with-claude/preserved-thinking/prefix-checks.md#what-to-check). See the [fix for an invalid thinking block signature](../build-with-claude/thinking-troubleshooting.md#error-thinking-block-signature) in Troubleshooting thinking.
+To stop new conversations from failing, [keep the history append-only](../build-with-claude/preserved-thinking/prefix-checks.md#what-to-check). See the [fix for an invalid thinking block signature](../build-with-claude/thinking-troubleshooting.md#error-thinking-block-signature) in Thinking troubleshooting.
 
 Sending `thinking.block_binding` without the `thinking-binding-controls-2026-08-01` [beta header](beta-headers.md) returns a 400 `invalid_request_error` whose message ends in:
 
@@ -862,6 +868,24 @@ block_binding: Extra inputs are not permitted
 ```
 
 Add the header, turn thinking on, or remove the field.
+
+### Data retention required
+
+Some [models require 30-day data retention](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements). If your [legacy zero data retention (Legacy ZDR)](../manage-claude/api-and-data-retention.md#zero-data-retention-zdr-scope) arrangement doesn’t cover the one you call, the Claude API returns a 400 `invalid_request_error`:
+
+```text wrap
+In order to access this model, your organization or workspace must have data retention enabled.
+```
+
+For Claude Mythos models, the error is a 404 `not_found_error` instead. A 404 can also mean that you don’t have access to the model, so ask your account team to confirm your access before you turn on retention.
+
+To use the model with data retention, call it from a [workspace with 30-day retention enabled](../manage-claude/api-and-data-retention.md#enable-30-day-retention-for-a-workspace). That setting covers the workspace’s requests to every model.
+
+To keep zero data retention, do one of the following:
+
+* Use [Enterprise Frontier Safeguards](../manage-claude/enterprise-frontier-safeguards/overview.md), if your organization qualifies for it.
+* For Claude Opus 5.6, check whether your organization can [become eligible under Legacy ZDR](../manage-claude/api-and-data-retention.md#legacy-zdr-eligibility).
+* Use a model that doesn’t require data retention, such as Claude Opus 5.5.
 
 ### Outbound web identity federation disabled (Claude Platform on AWS)
 
@@ -877,9 +901,9 @@ Request `https://code.claude.com/docs`, which uses P-384, with the same client, 
 
 ## Next steps
 
-**Troubleshooting thinking**
+**Thinking troubleshooting**
 
-Symptom-first fixes for thinking configuration 400 errors, empty thinking blocks, and `max_tokens` stops.
+Fix empty or missing thinking blocks, cut-off answers, lost cache hits, and errors about thinking blocks.
 
 **Rate limits**
 

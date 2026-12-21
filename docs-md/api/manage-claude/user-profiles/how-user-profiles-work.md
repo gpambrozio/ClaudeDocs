@@ -52,9 +52,12 @@ Whether you need user profiles depends on who the requests are for:
 
 | Requests | User profiles |
 | ----- | ----- |
+| For end customers who get [zero data retention (ZDR)](offer-zero-data-retention.md) from you on [certain models](../api-and-data-retention.md#model-specific-data-retention-requirements) | Required |
 | For end customers who use an Anthropic program, such as the Cyber Verification Program, through your platform | Required |
 | For your other end customers | Required if Anthropic has told you that your platform must use user profiles |
 | For your own usage | Not needed |
+
+On [certain models](../api-and-data-retention.md#model-specific-data-retention-requirements), you need terms before you offer end customers ZDR in [promptable offerings](promptable-offerings.md). Ask your account team whether this applies to the models you offer and by what date to set up user profiles. You don’t need the [ZDR terms](offer-zero-data-retention.md) to offer any model with standard data retention.
 
 An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](../user-profiles-verification-portal.md).
 

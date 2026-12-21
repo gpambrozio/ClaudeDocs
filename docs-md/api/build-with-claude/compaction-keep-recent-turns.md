@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -52,7 +54,7 @@ In the following example, the history holds two turns, and the cut keeps the sec
 
 ```json
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 16000,
   "messages": [
     {
@@ -101,7 +103,7 @@ history: list[BetaMessageParam] = []
 for turn, question in enumerate(QUESTIONS, start=1):
     history.append({"role": "user", "content": question})
     response = client.beta.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=8192,
         system=SYSTEM,
         betas=["compact-2026-09-04"],
@@ -117,7 +119,7 @@ for turn, question in enumerate(QUESTIONS, start=1):
         split = -2 * KEEP_TURNS
         older, recent = history[:split], history[split:]
         summary = client.beta.messages.create(
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
             max_tokens=16000,
             system=SYSTEM,
             betas=["compact-2026-09-04"],
@@ -153,7 +155,7 @@ for (const [index, question] of questions.entries()) {
   const turn = index + 1;
   history.push({ role: "user", content: question });
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 8192,
     system: systemPrompt,
     betas: ["compact-2026-09-04"],
@@ -168,7 +170,7 @@ for (const [index, question] of questions.entries()) {
     const older = history.slice(0, -2 * keepTurns);
     const recent = history.slice(-2 * keepTurns);
     const summary = await client.beta.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 16000,
       system: systemPrompt,
       betas: ["compact-2026-09-04"],
@@ -214,7 +216,7 @@ foreach (var (index, question) in questions.Index())
     history.Add(new BetaUserMessageParam { Content = question });
     var response = await client.Beta.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 8192,
         System = SystemPrompt,
         Betas = [AnthropicBeta.Compact2026_09_04],
@@ -234,7 +236,7 @@ foreach (var (index, question) in questions.Index())
         var recent = history[^(2 * KeepTurns)..];
         var summary = await client.Beta.Messages.Create(new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 16000,
             System = SystemPrompt,
             Betas = [AnthropicBeta.Compact2026_09_04],
@@ -282,7 +284,7 @@ for i, question := range questions {
 	turn := i + 1
 	history = append(history, anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(question)))
 	response, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 8192,
 		System:    system,
 		Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
@@ -300,7 +302,7 @@ for i, question := range questions {
 		split := len(history) - 2*keepTurns
 		older, recent := history[:split], history[split:]
 		summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-			Model:     anthropic.ModelClaudeOpus5_5,
+			Model:     anthropic.ModelClaudeOpus5_6,
 			MaxTokens: 16000,
 			System:    system,
 			Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
@@ -350,7 +352,7 @@ void main() {
     for (int turn = 1; turn <= questions.size(); turn++) {
         history.add(BetaMessageParam.ofUser(questions.get(turn - 1)));
         var params = MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(8192)
             .system(SYSTEM)
             .addBeta(AnthropicBeta.COMPACT_2026_09_04)
@@ -365,7 +367,7 @@ void main() {
             // A turn is one user message and one assistant reply, so the kept turns start with a user message.
             var older = history.subList(0, history.size() - 2 * KEEP_TURNS);
             var summaryParams = MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(16000)
                 .system(SYSTEM)
                 .addBeta(AnthropicBeta.COMPACT_2026_09_04)
@@ -413,7 +415,7 @@ foreach ($questions as $index => $question) {
     $turn = $index + 1;
     $history[] = BetaMessageParam::with(role: Role::USER, content: $question);
     $response = $client->beta->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 8192,
         system: SYSTEM,
         betas: [AnthropicBeta::COMPACT_2026_09_04],
@@ -428,7 +430,7 @@ foreach ($questions as $index => $question) {
         $older = array_slice($history, 0, -2 * KEEP_TURNS);
         $recent = array_slice($history, -2 * KEEP_TURNS);
         $summary = $client->beta->messages->create(
-            model: Model::CLAUDE_OPUS_5_5,
+            model: Model::CLAUDE_OPUS_5_6,
             maxTokens: 16000,
             system: SYSTEM,
             betas: [AnthropicBeta::COMPACT_2026_09_04],
@@ -466,7 +468,7 @@ history = []
 questions.each.with_index(1) do |question, turn|
   history << { role: "user", content: question }
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 8192,
     system_: SYSTEM,
     betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
@@ -480,7 +482,7 @@ questions.each.with_index(1) do |question, turn|
     # A turn is one user message and one assistant reply, so the kept turns start with a user message.
     older, recent = history[...-2 * KEEP_TURNS], history.last(2 * KEEP_TURNS)
     summary = client.beta.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 16000,
       system_: SYSTEM,
       betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
@@ -530,7 +532,7 @@ async fn main() -> anthropic::Result<()> {
     ];
 
     let mut params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(8192)
         .messages([])
         .system(SYSTEM)
@@ -587,7 +589,7 @@ Keep-tail compaction is in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
+| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.6](../models/opus-5-6/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 5.6](../models/sonnet-5-6/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
 
 #### [Amazon Bedrock](claude-in-amazon-bedrock.md)
 
@@ -599,19 +601,19 @@ Keep-tail compaction is in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
 
 #### [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md)
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md)
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 
 ### Required beta headers
 

@@ -21,8 +21,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -79,7 +81,7 @@ curl -fsSL https://api.anthropic.com/v1/agents \
   -H "content-type: application/json" \
   -d '{
     "name": "Coding Assistant",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "tools": [
       {
         "type": "agent_toolset_20260401",
@@ -98,7 +100,7 @@ ant apply agent.md
 ```markdown
 ---
 name: Coding Assistant
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     configs:
@@ -110,7 +112,7 @@ tools:
 ```python Python
 agent = client.beta.agents.create(
     name="Coding Assistant",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     tools=[
         {
             "type": "agent_toolset_20260401",
@@ -125,7 +127,7 @@ agent = client.beta.agents.create(
 ```typescript TypeScript
 const agent = await client.beta.agents.create({
   name: "Coding Assistant",
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   tools: [
     {
       type: "agent_toolset_20260401",
@@ -141,7 +143,7 @@ using Anthropic.Models.Beta.Agents;
 var agent = await client.Beta.Agents.Create(new()
 {
     Name = "Coding Assistant",
-    Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+    Model = BetaManagedAgentsModel.ClaudeOpus5_6,
     Tools =
     [
         new BetaManagedAgentsAgentToolset20260401Params
@@ -159,7 +161,7 @@ var agent = await client.Beta.Agents.Create(new()
 agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
 	Name: "Coding Assistant",
 	Model: anthropic.BetaManagedAgentsModelConfigParams{
-		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
 	},
 	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
 		OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{
@@ -181,7 +183,7 @@ import com.anthropic.models.beta.agents.*;
 
 var agent = client.beta().agents().create(AgentCreateParams.builder()
     .name("Coding Assistant")
-    .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+    .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
     .addTool(BetaManagedAgentsAgentToolset20260401Params.builder()
         .addConfig(BetaManagedAgentsWebFetchToolConfigParams.builder()
             .enabled(false)
@@ -197,7 +199,7 @@ use Anthropic\Beta\Agents\BetaManagedAgentsWebFetchToolConfigParams;
 
 $agent = $client->beta->agents->create(
     name: 'Coding Assistant',
-    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     tools: [
         BetaManagedAgentsAgentToolset20260401Params::with(
             configs: [
@@ -211,7 +213,7 @@ $agent = $client->beta->agents->create(
 ```ruby Ruby
 agent = client.beta.agents.create(
   name: "Coding Assistant",
-  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
   tools: [
     {
       type: :agent_toolset_20260401,
@@ -240,7 +242,7 @@ async fn main() -> anthropic::Result<()> {
         .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
     let params = AgentCreateParams::builder()
         .name("Coding Assistant")
-        .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+        .model(BetaManagedAgentsModel::ClaudeOpus5_6)
         .add_tool(toolset)
         .build();
     let agent = client.beta().agents().create(params).await?;
@@ -251,7 +253,7 @@ async fn main() -> anthropic::Result<()> {
 ```hcl Terraform
 resource "anthropic_beta_agent" "coding_assistant" {
   name  = "Coding Assistant"
-  model = { id = "claude-opus-5-5" }
+  model = { id = "claude-opus-5-6" }
   tools = [
     {
       agent_toolset_20260401 = {
@@ -354,7 +356,7 @@ curl -fsSL https://api.anthropic.com/v1/agents \
   -H "content-type: application/json" \
   -d '{
     "name": "Weather Agent",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "tools": [
       {
         "type": "custom",
@@ -379,7 +381,7 @@ ant apply agent.md
 ```markdown
 ---
 name: Weather Agent
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: custom
     name: get_weather
@@ -398,7 +400,7 @@ tools:
 ```python Python
 agent = client.beta.agents.create(
     name="Weather Agent",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     tools=[
         {
             "type": "custom",
@@ -419,7 +421,7 @@ agent = client.beta.agents.create(
 ```typescript TypeScript
 const agent = await client.beta.agents.create({
   name: "Weather Agent",
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   tools: [
     {
       type: "custom",
@@ -442,7 +444,7 @@ using Anthropic.Models.Beta.Agents;
 var agent = await client.Beta.Agents.Create(new()
 {
     Name = "Weather Agent",
-    Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+    Model = BetaManagedAgentsModel.ClaudeOpus5_6,
     Tools =
     [
         new BetaManagedAgentsCustomToolParams
@@ -468,7 +470,7 @@ var agent = await client.Beta.Agents.Create(new()
 agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
 	Name: "Weather Agent",
 	Model: anthropic.BetaManagedAgentsModelConfigParams{
-		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
 	},
 	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
 		OfCustom: &anthropic.BetaManagedAgentsCustomToolParams{
@@ -498,7 +500,7 @@ import java.util.Map;
 
 var agent = client.beta().agents().create(AgentCreateParams.builder()
     .name("Weather Agent")
-    .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+    .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
     .addTool(BetaManagedAgentsCustomToolParams.builder()
         .name("get_weather")
         .description("Get current weather for a location")
@@ -521,7 +523,7 @@ use Anthropic\Beta\Agents\BetaManagedAgentsModel;
 
 $agent = $client->beta->agents->create(
     name: 'Weather Agent',
-    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     tools: [
         BetaManagedAgentsCustomToolParams::with(
             name: 'get_weather',
@@ -538,7 +540,7 @@ $agent = $client->beta->agents->create(
 ```ruby Ruby
 agent = client.beta.agents.create(
   name: "Weather Agent",
-  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
   tools: [
     {
       type: :custom,
@@ -581,7 +583,7 @@ async fn main() -> anthropic::Result<()> {
 
     let params = AgentCreateParams::builder()
         .name("Weather Agent")
-        .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+        .model(BetaManagedAgentsModel::ClaudeOpus5_6)
         .add_tool(tool)
         .build();
     let agent = client.beta().agents().create(params).await?;
@@ -592,7 +594,7 @@ async fn main() -> anthropic::Result<()> {
 ```hcl Terraform
 resource "anthropic_beta_agent" "weather_agent" {
   name  = "Weather Agent"
-  model = { id = "claude-opus-5-5" }
+  model = { id = "claude-opus-5-6" }
   tools = [
     {
       custom = {

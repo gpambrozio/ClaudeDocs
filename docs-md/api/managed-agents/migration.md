@@ -21,8 +21,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -68,7 +70,7 @@ This loop needs more logic than a single shell command. Use the [Anthropic SDK](
 messages = [{"role": "user", "content": task}]
 while True:
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=messages,
         tools=tools,
@@ -97,7 +99,7 @@ while True:
 const messages: Anthropic.MessageParam[] = [{ role: "user", content: task }];
 while (true) {
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages,
     tools
@@ -130,7 +132,7 @@ while (true)
 {
     var response = await client.Messages.Create(new()
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = messages,
         Tools = tools,
@@ -163,7 +165,7 @@ messages := []anthropic.MessageParam{
 }
 for {
 	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages:  messages,
 		Tools:     tools,
@@ -191,7 +193,7 @@ var messages = new ArrayList<MessageParam>();
 messages.add(MessageParam.ofUser(task));
 while (true) {
     var response = client.messages().create(MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024)
         .messages(messages)
         .tools(tools)
@@ -217,7 +219,7 @@ while (true) {
 $messages = [['role' => 'user', 'content' => $task]];
 while (true) {
     $response = $client->messages->create(
-        model: 'claude-opus-5-5',
+        model: 'claude-opus-5-6',
         maxTokens: 1024,
         messages: $messages,
         tools: $tools,
@@ -248,7 +250,7 @@ while (true) {
 messages = [{ role: "user", content: task }]
 loop do
   response = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: messages,
     tools: tools
@@ -274,7 +276,7 @@ end
 
 ```rust Rust
 let mut params = MessageCreateParams::builder()
-    .model(Model::ClaudeOpus5_5)
+    .model(Model::ClaudeOpus5_6)
     .max_tokens(1024)
     .messages([MessageParam::user(task)])
     .tools(tools)
@@ -303,7 +305,7 @@ This workflow needs more logic than a single shell command. Use the [Anthropic S
 ```python Python
 agent = client.beta.agents.create(
     name="Task Runner",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     tools=[{"type": "agent_toolset_20260401"}],
 )
 
@@ -325,7 +327,7 @@ with client.beta.sessions.events.stream(session.id) as stream:
 ```typescript TypeScript
 const agent = await client.beta.agents.create({
   name: "Task Runner",
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   tools: [{ type: "agent_toolset_20260401" }]
 });
 
@@ -356,7 +358,7 @@ for await (const event of stream) {
 var agent = await client.Beta.Agents.Create(new()
 {
     Name = "Task Runner",
-    Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+    Model = BetaManagedAgentsModel.ClaudeOpus5_6,
     Tools = [new BetaManagedAgentsAgentToolset20260401Params()],
 });
 
@@ -396,7 +398,7 @@ await foreach (var streamEvent in stream)
 	agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
 		Name: "Task Runner",
 		Model: anthropic.BetaManagedAgentsModelConfigParams{
-			ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+			ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
 		},
 		Tools: []anthropic.BetaAgentNewParamsToolUnion{{
 			OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{},
@@ -452,7 +454,7 @@ await foreach (var streamEvent in stream)
     var agent = client.beta().agents().create(
         AgentCreateParams.builder()
             .name("Task Runner")
-            .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+            .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
             .addTool(BetaManagedAgentsAgentToolset20260401Params.builder().build())
             .build()
     );
@@ -489,7 +491,7 @@ await foreach (var streamEvent in stream)
 ```php PHP
 $agent = $client->beta->agents->create(
     name: 'Task Runner',
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     tools: [
         BetaManagedAgentsAgentToolset20260401Params::with(),
     ],
@@ -525,7 +527,7 @@ foreach ($stream as $event) {
 ```ruby Ruby
 agent = client.beta.agents.create(
   name: "Task Runner",
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   tools: [{type: "agent_toolset_20260401"}]
 )
 
@@ -547,7 +549,7 @@ end
 ```rust Rust
 let params = AgentCreateParams::builder()
     .name("Task Runner")
-    .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+    .model(BetaManagedAgentsModel::ClaudeOpus5_6)
     .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
     .build();
 let agent = client.beta().agents().create(params).await?;
@@ -613,7 +615,7 @@ async def get_weather(args: dict) -> dict:
     return {"content": [{"type": "text", "text": f"{args['city']}: 18°C, clear"}]}
 
 options = ClaudeAgentOptions(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system_prompt="You are a concise weather assistant.",
     mcp_servers={
         "weather": create_sdk_mcp_server("weather", "1.0", tools=[get_weather])
@@ -642,7 +644,7 @@ const getWeather = tool(
 for await (const message of query({
   prompt: "What's the weather in Tokyo?",
   options: {
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     systemPrompt: "You are a concise weather assistant.",
     mcpServers: {
       weather: createSdkMcpServer({ name: "weather", version: "1.0", tools: [getWeather] })
@@ -666,7 +668,7 @@ client = Anthropic()
 
 agent = client.beta.agents.create(
     name="weather-agent",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system="You are a concise weather assistant.",
     tools=[
         {
@@ -739,7 +741,7 @@ const client = new Anthropic();
 
 const agent = await client.beta.agents.create({
   name: "weather-agent",
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   system: "You are a concise weather assistant.",
   tools: [
     {
@@ -826,7 +828,7 @@ AnthropicClient client = new();
 var agent = await client.Beta.Agents.Create(new()
 {
     Name = "weather-agent",
-    Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+    Model = BetaManagedAgentsModel.ClaudeOpus5_6,
     System = "You are a concise weather assistant.",
     Tools =
     [
@@ -917,7 +919,7 @@ ctx := context.Background()
 agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
 	Name: "weather-agent",
 	Model: anthropic.BetaManagedAgentsModelConfigParams{
-		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
 	},
 	System: anthropic.String("You are a concise weather assistant."),
 	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
@@ -1047,7 +1049,7 @@ var client = AnthropicOkHttpClient.fromEnv();
 
 var agent = client.beta().agents().create(AgentCreateParams.builder()
     .name("weather-agent")
-    .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+    .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
     .system("You are a concise weather assistant.")
     .addTool(BetaManagedAgentsCustomToolParams.builder()
         .name("get_weather")
@@ -1134,7 +1136,7 @@ $client = new Client();
 
 $agent = $client->beta->agents->create(
     name: 'weather-agent',
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     system: 'You are a concise weather assistant.',
     tools: [
         BetaManagedAgentsCustomToolParams::with(
@@ -1219,7 +1221,7 @@ client = Anthropic::Client.new
 
 agent = client.beta.agents.create(
   name: "weather-agent",
-  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
   system_: "You are a concise weather assistant.",
   tools: [
     {
@@ -1325,7 +1327,7 @@ async fn main() -> anthropic::Result<()> {
         .build();
     let params = AgentCreateParams::builder()
         .name("weather-agent")
-        .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+        .model(BetaManagedAgentsModel::ClaudeOpus5_6)
         .system("You are a concise weather assistant.")
         .add_tool(tool)
         .build();
@@ -1414,7 +1416,7 @@ Complete these steps before you update the agent:
 1. **Check your access.** Make sure that your workspace can use the new model, has high enough rate limits for it, and meets any [data retention requirement](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements). Without the required retention, the update can succeed, but sessions report a `session.error` event when they call the model.
 2. **Review your prompts.** Use the [new model’s prompting guide](../build-with-claude/prompt-engineering/claude-prompting-best-practices.md#model-specific-guidance) to draft changes to your agent’s system prompt, its skills, and the messages that you send.
 3. **Handle refusals.** On a `session.status_idle` event, treat the turn as refused if `stop_details` (java, php: `stopDetails`; csharp, go: `StopDetails`) or `stop_reason` (java, php: `stopReason`; csharp, go: `StopReason`) has the type `refusal`. A refusal that gives no details can look like an ordinary end of turn.
-4. **Check your progress updates.** On [some models](../build-with-claude/thinking.md#progress-updates), such as Claude Opus 5.5, longer text that the agent writes between tool calls might not reach your client. You get an `agent.thinking` event, which has no text, instead of an `agent.message` event. If you show these updates to users, prompt the agent to keep each one to a short sentence.
+4. **Check your progress updates.** On [some models](../build-with-claude/thinking/progress-updates.md), such as Claude Opus 5.5, longer text that the agent writes between tool calls might not reach your client. You get an `agent.thinking` event, which has no text, instead of an `agent.message` event. If you show these updates to users, prompt the agent to keep each one to a short sentence.
 5. **Test on a copy of the agent.** Give the copy the new model, your draft prompts, and the settings and advisor that you choose in the next two sections. Run your typical tasks on both agents, and compare the results, cost, and latency.
 
 Claude Managed Agents manages `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), `thinking` (csharp, go: `Thinking`), and the conversation history, so you don’t change those for a new model. For background on how the new model behaves differently, see its [migration guide](../about-claude/models/migration-guide.md).
@@ -1459,7 +1461,7 @@ curl -sS --fail-with-body "https://api.anthropic.com/v1/agents/$AGENT_ID" \
   -d '{
     "version": '"$AGENT_VERSION"',
     "model": {
-      "id": "claude-opus-5-5",
+      "id": "claude-opus-5-6",
       "effort": "medium",
       "inference_geo": "us"
     }
@@ -1474,7 +1476,7 @@ ant apply agent.md
 ---
 name: Task Runner
 model:
-  id: claude-opus-5-5
+  id: claude-opus-5-6
   effort: medium
   inference_geo: us
 tools:
@@ -1491,7 +1493,7 @@ updated_agent = client.beta.agents.update(
     agent.id,
     version=agent.version,
     model={
-        "id": "claude-opus-5-5",
+        "id": "claude-opus-5-6",
         "effort": "medium",
         "inference_geo": "us",
     },
@@ -1504,7 +1506,7 @@ print(updated_agent.model)
 const updatedAgent = await client.beta.agents.update(agent.id, {
   version: agent.version,
   model: {
-    id: "claude-opus-5-5",
+    id: "claude-opus-5-6",
     effort: "medium",
     inference_geo: "us"
   }
@@ -1519,7 +1521,7 @@ var updatedAgent = await client.Beta.Agents.Update(agent.ID, new()
     Version = agent.Version,
     Model = new BetaManagedAgentsModelConfigParams
     {
-        ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+        ID = BetaManagedAgentsModel.ClaudeOpus5_6,
         Effort = BetaManagedAgentsEffortLevel.Medium,
         InferenceGeo = "us",
     },
@@ -1532,7 +1534,7 @@ Console.WriteLine(updatedAgent.Model);
 updatedAgent, err := client.Beta.Agents.Update(ctx, agent.ID, anthropic.BetaAgentUpdateParams{
 	Version: anthropic.Int(agent.Version),
 	Model: anthropic.BetaManagedAgentsModelConfigParams{
-		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
 		Effort: anthropic.BetaManagedAgentsModelConfigParamsEffortUnion{
 			OfBetaManagedAgentsEffortMedium: &anthropic.BetaManagedAgentsEffortMediumParam{},
 		},
@@ -1553,7 +1555,7 @@ var updatedAgent = client.beta().agents().update(
         .version(agent.version())
         .model(
             BetaManagedAgentsModelConfigParams.builder()
-                .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+                .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
                 .effort(
                     BetaManagedAgentsModelConfigParams.Effort.BetaManagedAgentsEffortLevel.MEDIUM
                 )
@@ -1571,7 +1573,7 @@ $updatedAgent = $client->beta->agents->update(
     $agent->id,
     version: $agent->version,
     model: BetaManagedAgentsModelConfigParams::with(
-        id: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+        id: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
         effort: 'medium',
         inferenceGeo: 'us',
     ),
@@ -1585,7 +1587,7 @@ updated_agent = client.beta.agents.update(
   agent.id,
   version: agent.version,
   model: {
-    id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     effort: "medium",
     inference_geo: "us"
   }
@@ -1595,7 +1597,7 @@ puts updated_agent.model
 ```
 
 ```rust Rust
-let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_6)
     .effort(BetaManagedAgentsEffortLevel::Medium)
     .inference_geo("us");
 let params = AgentUpdateParams::new(&agent.id)
@@ -1608,7 +1610,7 @@ println!("{:#?}", updated_agent.model);
 
 ```hcl Terraform
 model = {
-  id            = "claude-opus-5-5"
+  id            = "claude-opus-5-6"
   effort        = { medium = {} }
   inference_geo = "us"
 }

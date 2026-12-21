@@ -129,8 +129,8 @@ go get github.com/anthropics/anthropic-sdk-go/v2/bedrock
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.25.0")
-implementation("com.anthropic:anthropic-java-bedrock:3.25.0")
+implementation("com.anthropic:anthropic-java:3.26.0")
+implementation("com.anthropic:anthropic-java-bedrock:3.26.0")
 ```
 
 **Maven**
@@ -139,12 +139,12 @@ implementation("com.anthropic:anthropic-java-bedrock:3.25.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.25.0</version>
+    <version>3.26.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-bedrock</artifactId>
-    <version>3.25.0</version>
+    <version>3.26.0</version>
 </dependency>
 ```
 
@@ -441,7 +441,7 @@ On `bedrock-mantle`, these features are not available:
 * Server-side tools (code execution, web search, web fetch, advisor)
 * Agent infrastructure ([Agent Skills](../agents-and-tools/agent-skills/overview.md), [MCP connector](../agents-and-tools/mcp-connector.md), programmatic tool calling)
 * API endpoints (Message Batches, Models, Admin, Compliance, Usage and Cost)
-* Server-side fallback (the [`fallbacks` parameter](refusals-and-fallback.md#server-side-fallback); use the [client-side fallback pattern](refusals-and-fallback.md#client-side-fallback) instead)
+* Server-side fallback (the [`fallbacks` parameter](refusals-and-fallback/server-side-fallback.md); use the [client-side fallback](refusals-and-fallback/client-side-fallback.md) pattern instead)
 
 This list doesn’t cover Claude Managed Agents, which has its own endpoint. For what is not available there, see [what differs for Claude Managed Agents on Amazon Bedrock](../managed-agents/amazon-bedrock.md#what-differs-from-the-other-guides).
 

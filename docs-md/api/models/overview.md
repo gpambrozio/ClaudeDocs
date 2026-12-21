@@ -18,31 +18,31 @@ Migration guide
 
 ## Latest models
 
-If you’re unsure which model to use, start with [Claude Opus 5.5](opus-5-5/overview.md) for most workloads. Use [Claude Fable 5.2](fable-5-2/overview.md) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.
+If you’re unsure which model to use, start with [Claude Opus 5.6](opus-5-6/overview.md) for most workloads. Use [Claude Fable 5.2](fable-5-2/overview.md) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use. If your organization uses zero data retention, check the [data retention requirements](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements) before you choose Claude Opus 5.6 or Claude Fable 5.2.
 
-| Feature | Claude Fable 5.2 | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
+| Feature | Claude Fable 5.2 | Claude Opus 5.6 | Claude Sonnet 5.6 | Claude Haiku 5.5 |
 | :---- | :---- | :---- | :---- | :---- |
 | Description | For demanding reasoning and long-horizon agentic work | For long-running agentic coding and knowledge work | The best combination of speed and intelligence | For high-volume, latency-sensitive tasks such as classification, extraction, and routing |
-| Model page | [Claude Fable 5.2](fable-5-2/overview.md) | [Claude Opus 5.5](opus-5-5/overview.md) | [Claude Sonnet 5.5](sonnet-5-5/overview.md) | [Claude Haiku 5.5](haiku-5-5/overview.md) |
+| Model page | [Claude Fable 5.2](fable-5-2/overview.md) | [Claude Opus 5.6](opus-5-6/overview.md) | [Claude Sonnet 5.6](sonnet-5-6/overview.md) | [Claude Haiku 5.5](haiku-5-5/overview.md) |
 | Comparative latency | Moderate | Moderate | Fast | Fastest |
 | [Pricing](../about-claude/pricing.md) | $8 / input MTok, $40 / output MTok | $4 / input MTok, $20 / output MTok | $2 / input MTok, $10 / output MTok | From $0.10 / input MTok, From $0.50 / output MTok |
-| Claude API ID | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
-| [Thinking](../build-with-claude/thinking.md) | Adaptive (always on) | Adaptive (always on) | Adaptive | Adaptive |
-| [Default effort](../build-with-claude/effort.md) | `high` | `medium` | `high` | `medium` |
+| Claude API ID | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
+| [Thinking](../build-with-claude/thinking.md) | Adaptive (always on) | Adaptive (always on) | Adaptive (always on) | Adaptive |
+| [Default effort](../build-with-claude/effort.md) | `high` | `medium` | `medium` | `medium` |
 | [Context window](../build-with-claude/context-windows.md) | 1M tokens | 1M tokens | 1M tokens | 1M tokens |
 | Max output | 128K tokens | 128K tokens | 128K tokens | 128K tokens |
-| Reliable knowledge cutoff | Jun 2026 | Jun 2026 | Jun 2026 | Jun 2026 |
-| Training data cutoff | Jun 2026 | Jun 2026 | Jun 2026 | Jun 2026 |
-| [Retirement](../about-claude/model-deprecations.md) | Not sooner than November 9, 2027 | Not sooner than September 22, 2027 | Not sooner than September 28, 2027 | Not sooner than October 7, 2027 |
-| Claude API alias | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
-| [Amazon Bedrock ID](../build-with-claude/claude-in-amazon-bedrock.md) | `global.anthropic.claude-fable-5-2` | `anthropic.claude-opus-5-5` | `anthropic.claude-sonnet-5-5` | `anthropic.claude-haiku-5-5` |
-| [Claude Models on Google Cloud (Google managed) ID](../build-with-claude/claude-models-on-google-cloud/google-managed.md) | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
-| [Microsoft Foundry ID](../build-with-claude/claude-in-microsoft-foundry.md) | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
-| [Claude Platform on AWS ID](../build-with-claude/claude-platform-on-aws.md) | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
-| [Claude Models on Google Cloud (Anthropic managed) ID](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
+| Reliable knowledge cutoff | Jun 2026 | Oct 2026 | Oct 2026 | Jun 2026 |
+| Training data cutoff | Jun 2026 | Oct 2026 | Oct 2026 | Jun 2026 |
+| [Retirement](../about-claude/model-deprecations.md) | Not sooner than November 9, 2027 | Not sooner than December 21, 2027 | Not sooner than December 21, 2027 | Not sooner than October 7, 2027 |
+| Claude API alias | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
+| [Amazon Bedrock ID](../build-with-claude/claude-in-amazon-bedrock.md) | `global.anthropic.claude-fable-5-2` | `global.anthropic.claude-opus-5-6` | `global.anthropic.claude-sonnet-5-6` | `anthropic.claude-haiku-5-5` |
+| [Claude Models on Google Cloud (Google managed) ID](../build-with-claude/claude-models-on-google-cloud/google-managed.md) | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
+| [Microsoft Foundry ID](../build-with-claude/claude-in-microsoft-foundry.md) | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
+| [Claude Platform on AWS ID](../build-with-claude/claude-platform-on-aws.md) | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
+| [Claude Models on Google Cloud (Anthropic managed) ID](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
 
 * **Comparative latency:** Relative to the current lineup. Actual latency depends on prompt length, output length, and thinking effort.
-* **Pricing:** Base price per million tokens. Batch API requests are 50% off; prompt cache reads cost 10% of the base input price (2.5% on Claude Fable 5.2 and Claude Fable 5.1, 5% on Claude Opus 5.5 and Claude Sonnet 5.5). See Pricing for cache writes, long-context, and per-platform pricing.
+* **Pricing:** Base price per million tokens. Batch API requests are 50% off; prompt cache reads cost 10% of the base input price (2.5% on Claude Fable 5.2 and Claude Fable 5.1, 5% on Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5). See Pricing for cache writes, long-context, and per-platform pricing.
 * **Claude API ID:** Every Claude model ID is a pinned snapshot, including the dateless IDs used from the 4.6 generation on.
 * **Thinking:** Adaptive thinking lets the model decide how much to think, steered by effort. Extended thinking is the manual thinking.type “enabled” + budget\_tokens mode on earlier models; it is deprecated on Claude Opus 4.6 and Claude Sonnet 4.6 and not accepted on later models.
 * **Default effort:** The effort parameter’s default on the Claude API. Set effort explicitly to use a different level.
@@ -67,14 +67,15 @@ Older models might still be available, but where possible, you should default to
 | Model | Capabilities: Context window | Capabilities: Max output | Base tokens: Input | Base tokens: Output |
 | :---- | :---- | :---- | :---- | :---- |
 | [Claude Fable 5.2](fable-5-2/overview.md) | 1M tokens | 128K tokens | $8 / MTok | $40 / MTok |
-| [Claude Opus 5.5](opus-5-5/overview.md) | 1M tokens | 128K tokens | $4 / MTok | $20 / MTok |
-| [Claude Sonnet 5.5](sonnet-5-5/overview.md) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
+| [Claude Opus 5.6](opus-5-6/overview.md) | 1M tokens | 128K tokens | $4 / MTok | $20 / MTok |
+| [Claude Sonnet 5.6](sonnet-5-6/overview.md) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
 | [Claude Haiku 5.5](haiku-5-5/overview.md) | 1M tokens | 128K tokens | From $0.10 / MTok | From $0.50 / MTok |
 | [Claude Mythos 5.2](mythos-5-2/overview.md) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $8 / MTok | $40 / MTok |
 | [Claude Fable 5.1](fable-5-1/overview.md) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
 | [Claude Mythos 5.1](mythos-5-1/overview.md) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
 | [Claude Fable 5](fable-5/overview.md) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
 | [Claude Mythos 5](mythos-5/overview.md) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
+| [Claude Opus 5.5](opus-5-5/overview.md) | 1M tokens | 128K tokens | $4 / MTok | $20 / MTok |
 | [Claude Opus 5](opus-5/overview.md) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
 | [Claude Opus 4.8](opus-4-8/overview.md) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
 | [Claude Opus 4.7](opus-4-7/overview.md) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
@@ -82,6 +83,7 @@ Older models might still be available, but where possible, you should default to
 | [Claude Opus 4.5](opus-4-5/overview.md) | 200K tokens | 64K tokens | $5 / MTok | $25 / MTok |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](../about-claude/model-deprecations.md)) | 200K tokens | 32K tokens | $15 / MTok | $75 / MTok |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](../about-claude/model-deprecations.md)) | 200K tokens | 32K tokens | $15 / MTok | $75 / MTok |
+| [Claude Sonnet 5.5](sonnet-5-5/overview.md) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
 | [Claude Sonnet 5](sonnet-5/overview.md) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
 | [Claude Sonnet 4.6](sonnet-4-6/overview.md) | 1M tokens | 128K tokens | $3 / MTok | $15 / MTok |
 | Claude Sonnet 4.5 ([retired, except on Amazon Bedrock (bedrock-runtime)](../about-claude/model-deprecations.md)) | 200K tokens | 64K tokens | $3 / MTok | $15 / MTok |
@@ -98,9 +100,9 @@ You can query model capabilities and token limits programmatically with the [Mod
 
 Each model in the response also has a [`line`](../api/models.md#model_info.line) field, which names the model line it belongs to. Claude Opus 4.5 and Claude Opus 4.6 both report `opus`. Use `line` to group models, for example, in a model picker. `line` is `null` when a model belongs to no line. Read `line` instead of inferring it from the model’s `id`. Anthropic might add more lines, so don’t treat the set of values as fixed.
 
-Each model’s `capabilities` object includes [`thinking.types.disabled`](../api/models.md#thinking_types.disabled), which reports whether the model accepts `thinking: {type: "disabled"}`, the setting that [turns thinking off](../build-with-claude/thinking.md#turning-thinking-off). `supported` is `false` when the model rejects `"disabled"` with a 400 error, and `true` on a model that doesn’t support thinking. Even when `supported` is `true`, the API can still reject a `"disabled"` request for another reason. One such reason is an [effort](../build-with-claude/effort.md) level that the model doesn’t allow with thinking off.
+Each model’s `capabilities` object includes [`thinking.types.disabled`](../api/models.md#thinking_types.disabled), which reports whether the model accepts `thinking: {type: "disabled"}`, the setting that [turns thinking off](../build-with-claude/thinking/turn-off.md). `supported` is `false` when the model rejects `"disabled"` with a 400 error, and `true` on a model that doesn’t support thinking. Even when `supported` is `true`, the API can still reject a `"disabled"` request for another reason. One such reason is an [effort](../build-with-claude/effort.md) level that the model doesn’t allow with thinking off.
 
-Each model’s `capabilities` object also includes [`thinking.types.between_tools`](../api/models.md#thinking_types.between_tools), which reports whether the model accepts `thinking: {type: "between_tools"}`, the setting that [turns off up-front thinking](../build-with-claude/thinking.md#turning-thinking-off). `supported` is `false` when the model rejects `"between_tools"` with a 400 error. Even when `supported` is `true`, the API can still reject a `"between_tools"` request for another reason, such as an [effort](../build-with-claude/effort.md) level that the model doesn’t allow with `"between_tools"`. For Claude Sonnet 5.5, for example, the Models API reports `thinking.types.between_tools.supported` as `true` and `thinking.types.disabled.supported` as `false`.
+Each model’s `capabilities` object also includes [`thinking.types.between_tools`](../api/models.md#thinking_types.between_tools), which reports whether the model accepts `thinking: {type: "between_tools"}`, the setting that [turns off up-front thinking](../build-with-claude/thinking/turn-off.md). `supported` is `false` when the model rejects `"between_tools"` with a 400 error. Even when `supported` is `true`, the API can still reject a `"between_tools"` request for another reason, such as an [effort](../build-with-claude/effort.md) level that the model doesn’t allow with `"between_tools"`. For Claude Sonnet 5.5, for example, the Models API reports `thinking.types.between_tools.supported` as `true` and `thinking.types.disabled.supported` as `false`.
 
 Each model’s `capabilities` object also includes [`server_tools`](../api/models.md#model_capabilities.server_tools), which reports whether the model accepts the [web search](../agents-and-tools/tool-use/web-search-tool.md) and [code execution](../agents-and-tools/tool-use/code-execution-tool.md) tools. It doesn’t cover other server tools, such as web fetch. `server_tools.web_search.supported` and `server_tools.code_execution.supported` are `true` when the model accepts at least one version of that tool, not necessarily every version. `server_tools.supported` is `true` when the model accepts at least one of the two tools. Even when a tool is supported, your organization’s settings can still cause a request that uses it to fail. For example, an administrator can [disable web search](../agents-and-tools/tool-use/web-search-tool.md#how-to-use-web-search).
 
@@ -117,8 +119,6 @@ The API reference lists the List Models endpoint’s parameters and full respons
 Current Claude models excel at reasoning, coding, multilingual tasks, long-context handling, honesty, and image processing. For general and model-specific prompting guidance, see [Prompting best practices](../build-with-claude/prompt-engineering/claude-prompting-best-practices.md).
 
 Claude’s engaging responses suit applications that need rich, human-like interactions. If you prefer shorter responses, use [prompt engineering](../build-with-claude/prompt-engineering/overview.md) to guide the model toward the length you want.
-
-When migrating from a previous model generation, you might notice larger improvements in overall performance. If you’re on Claude Opus 5 or earlier, see the [Claude Opus 5.5 migration guide](opus-5-5/migration-guide.md).
 
 ## Get started with Claude
 

@@ -6,7 +6,7 @@ url: https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligi
 description: Find out which end customers meet Anthropic's eligibility criteria for zero data retention, from criteria in writing or the eligibility list.
 ---
 
-Before you offer zero data retention (ZDR) to your customers (“end customers”), check which of them are eligible. End customers are eligible if they meet Anthropic’s eligibility criteria. This check applies to [certain models](../api-and-data-retention.md#model-specific-data-retention-requirements). On the models it covers, you must use standard data retention for end customers who aren’t eligible.
+Before you [offer zero data retention (ZDR)](offer-zero-data-retention.md) to your customers (“end customers”), check which of them are eligible. End customers are eligible if they meet Anthropic’s eligibility criteria. This check applies to [certain models](../api-and-data-retention.md#model-specific-data-retention-requirements). On the models it covers, you must use standard data retention for end customers who aren’t eligible.
 
 If Anthropic told you that your end customers apply to Anthropic directly, follow [Let end customers apply for zero data retention](end-customer-applications.md) instead.
 
@@ -19,17 +19,9 @@ Complete the steps on this page before you offer an end customer ZDR on these mo
 You need the following:
 
 * **[Legacy ZDR](../api-and-data-retention.md#zero-data-retention-zdr-scope), if you separate traffic by workspace:** If you don’t have it or aren’t sure, see [If you don’t have Legacy ZDR](check-eligibility.md#without-legacy-zdr).
-
-* **Accepted terms:** You get the list only after your company accepts the **Platform Zero Data Retention terms** in the [Verification Portal](https://portal.anthropic.com/programs/platform-terms). If you don’t see them there, ask your account team.
-
-  * If you accepted ZDR terms earlier or have only [non-promptable offerings](check-eligibility.md#if-your-end-users-cant-prompt-the-model), ask your account team whether you need these terms.
-  * Before you accept, read [Separate eligible traffic](check-eligibility.md#separate-eligible-traffic).
-  * The person who accepts must be an admin of every organization that your company has linked in the portal. They don’t need a role in organizations on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS. On those platforms, open the portal from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console.
-
+* **Accepted terms:** You get the list only after your company accepts the **Platform Zero Data Retention terms**. See [Accept the terms](check-eligibility.md#accept-the-terms).
 * **A list of your end customers:** Include the legal name and primary domain of each company.
-
 * **A user profile for each end customer you mark:** See [Create user profiles and attribute requests](attribute-requests.md).
-
 * **Credentials:** On your own machine, use [CLI sign-in](../../cli-sdks-libraries/cli/authentication.md). For a workload, use a [Workload Identity Federation token](../workload-identity-federation.md#set-up-federation) with the `workspace:developer` scope. The credential needs the [developer role or higher](attribute-requests.md#which-role-a-credential-needs).
 
 To have Claude Code write the code for this check, run `claude update`. Then, run this prompt in the repository that builds your requests. It doesn’t work when Claude Code runs through a cloud platform or a [Claude apps gateway](../../../claude-code/claude-apps-gateway.md) or when telemetry is off. Don’t paste end-customer names or the list into Claude Code.
@@ -39,6 +31,24 @@ Let Claude Code write the code for the eligibility check
 ```text
 /claude-api customer-zdr-eligibility
 ```
+
+### Accept the terms
+
+Accepting the **Platform Zero Data Retention terms** too early can give ZDR to end customers who aren’t eligible. Before you accept, read [Separate eligible traffic](check-eligibility.md#separate-eligible-traffic).
+
+An admin of the organization that creates your user profiles accepts the terms under **Programs** in the Verification Portal. How to open the portal depends on where that organization is:
+
+* **The Claude API:** Sign in to the [Verification Portal](https://portal.anthropic.com/programs/platform-terms) and select the organization. If you use Amazon Bedrock, [start in AWS](offer-zero-data-retention.md#set-up-zdr) instead.
+* **Claude Platform on AWS:** [Sign in to the Claude Console from AWS](../../build-with-claude/claude-platform-on-aws.md#signing-in) with the **Admin** role. Then, on the [Grants or Programs](https://platform.claude.com/settings/grants) page, click **Open Verification Portal**.
+* **Claude Models on Google Cloud (Anthropic managed):** [Open the Claude Console from Google Cloud](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#using-the-claude-console). Then, on the [Grants or Programs](https://platform.claude.com/settings/grants) page, click **Open Verification Portal**.
+
+If you offer ZDR from more than one organization, separate the traffic in all of them before you accept. Accepting in one linked organization can also turn on ZDR in the others. Accept in each unless [your organizations are linked](check-eligibility.md#linked-organizations).
+
+Ask your account team before you continue in these cases:
+
+* You accepted ZDR terms earlier or have only [non-promptable offerings](check-eligibility.md#if-your-end-users-cant-prompt-the-model). You might not need these terms.
+* The portal doesn’t show the terms. On Claude Models on Google Cloud (Google managed), you might first need to [link a project](../user-profiles-verification-portal.md#link-an-aws-account-or-google-cloud-project) for **Customer use**. Ask which project to link and see [Keep ZDR off a Google Cloud project](check-eligibility.md#keep-zdr-off-a-google-cloud-project).
+* The portal offers to link your organization to another one. You can’t undo a link yourself.
 
 ## Check against the criteria
 
@@ -370,7 +380,7 @@ How you separate the groups depends on the platform:
 
 * **The Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed):** Use a separate workspace for each group.
 * **Amazon Bedrock:** Use a separate AWS account for each group, and send your Anthropic account team each group’s account IDs.
-* **Claude Models on Google Cloud (Google managed):** Use a separate Google Cloud project for each group, and send your Anthropic account team each group’s project numbers.
+* **Claude Models on Google Cloud (Google managed):** Use a separate Google Cloud project for each group, and send your Anthropic account team each group’s project numbers, saying which group each one serves.
 * **Microsoft Foundry:** Use a separate Azure subscription for each group, with eligible end customers in one that [has Legacy ZDR](../microsoft-foundry-data-handling.md#legacy-zero-data-retention). Send your Anthropic account team each group’s subscription IDs.
 
 Keep your own usage in a third workspace, account, project, or subscription. If you plan to adopt [Enterprise Frontier Safeguards](../enterprise-frontier-safeguards/overview.md), use a [separate organization](https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console#h_816b6c2559) for your own usage instead, so you move your traffic only once. Plan that organization’s setup with your account team before you create it, because a new organization might start without Legacy ZDR.
@@ -381,7 +391,15 @@ When access is on, it covers every workspace without 30-day retention in the org
 
 On any cloud platform, contact your Anthropic account team before you accept the terms, because they might need to set up access first. Until they confirm that ZDR is on there, don’t rely on it or move eligible traffic to that platform.
 
-On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ZDR can cover the whole account, project, or subscription. It can turn on any time after you accept the terms. If end customers who aren’t eligible already use these models there, move their traffic before you accept, or right away if you already accepted. On Amazon Bedrock, you might also have to opt in at AWS after you accept. Ask your Anthropic account team whether you do.
+On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ZDR can cover the whole account, project, or subscription. It can turn on any time after you accept the terms. If end customers who aren’t eligible already use these models there, move their traffic before you accept or right away if you already accepted. For a model with a later date from Anthropic, you can move that model’s traffic by that date instead. On Amazon Bedrock, you might also have to opt in at AWS after you accept (see [Set up ZDR for your end customers](offer-zero-data-retention.md#set-up-zdr)).
+
+### Keep ZDR off a Google Cloud project
+
+On Claude Models on Google Cloud (Google managed), ZDR can cover every project that’s linked to your company, including projects that you or Anthropic link after you accept the terms. ZDR might also reach models that your terms don’t cover, and a project’s data retention setting in Google Cloud might not prevent it. You can’t undo ZDR there, and your account team might not be able to either.
+
+So, use a new project for requests that shouldn’t get ZDR, such as when end customers who aren’t eligible use the models that your terms cover. Set it up to meet the [30-day data retention requirement](../api-and-data-retention.md#model-specific-data-retention-requirements) of the models that it uses. Ask your Anthropic account team to keep ZDR off that project, and don’t [link it in the Verification Portal](../user-profiles-verification-portal.md#link-an-aws-account-or-google-cloud-project) until they confirm.
+
+Before you accept the terms, you can instead ask your account team to keep ZDR off a linked project that these requests use. The whole project then has to meet the same retention requirement. Wait for their confirmation before you accept.
 
 ### Set up the workspaces
 
@@ -648,6 +666,12 @@ If the update fails, check the status:
 
 To see whether you have Legacy ZDR, check a new workspace’s setting on the [Data retention](https://platform.claude.com/data-controls/retention) page. Without Legacy ZDR, your workspaces have standard data retention, which accepting the terms alone doesn’t change. Ask your account team about getting Legacy ZDR before you separate traffic.
 
+### If your organizations are linked
+
+For organizations that are linked in the portal, accept the terms once in one that’s on the Claude API. That covers every linked organization that isn’t [HIPAA-ready](../api-and-data-retention.md#hipaa-readiness) and is set to [**Customer use**](../enterprise-frontier-safeguards/setup-console.md#accept-the-terms-steps). For an organization on a cloud platform, ask your account team to check that setting.
+
+The person who accepts must be an admin of each linked organization, except those on Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), or Microsoft Foundry.
+
 ### If your end users can’t direct or prompt the model
 
 End users are the people outside your company who use your product or service. If they can’t direct or prompt the model, [classify each offering](promptable-offerings.md#classify-an-offering) in your product. If your account team confirms that you have only non-promptable offerings, you don’t need the Platform Zero Data Retention terms for those offerings. Also, ask your account team how this check applies, how to separate traffic, and how many user profiles you need.
@@ -658,7 +682,7 @@ Anthropic can add companies to the list and remove them, and each change is a ne
 
 Anthropic can also retire a version. If you send a retired version’s ID to mark an end customer, the request returns a `400` error. Match the end customer against the newest version and mark them with that version’s ID.
 
-A new or retired version doesn’t change the marks you already made, so you don’t need to send them again. An end customer who was eligible when you first served them with ZDR stays eligible, even if they come off the list, unless Anthropic tells you otherwise.
+A new or retired version doesn’t change the marks you already made, so you don’t need to send them again. An end customer who was eligible when you first served them with ZDR stays eligible, even if they come off the list, unless Anthropic tells you otherwise. For Claude Opus 5.6, an end customer must be eligible when you first serve them with ZDR on or after February 1, 2027.
 
 To end ZDR for an end customer, stop sending their requests with ZDR. [Remove their mark](check-eligibility.md#remove-a-mark) only if they don’t also [have Enterprise Frontier Safeguards through you](../enterprise-frontier-safeguards/platforms-eligibility-rules.md#customers-with-zdr).
 

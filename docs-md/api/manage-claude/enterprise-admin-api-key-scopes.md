@@ -42,6 +42,10 @@ For the endpoints these scopes cover, see [Classify Claude Enterprise usage and 
 
 The [IP allowlist endpoints](ip-allowlist-api.md) are in beta.
 
+### Admin API Claude Academy enrollments
+
+With the `read:academy` scope, a key can [read Claude Academy enrollments](academy-enrollments.md), including members’ email addresses.
+
 ### Plugins API
 
 * `read:plugins`: Read plugins and their settings, and download plugin files.

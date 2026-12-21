@@ -33,7 +33,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-beta: context-management-2025-06-27" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "Hello, Claude"}
@@ -44,7 +44,7 @@ curl https://api.anthropic.com/v1/messages \
 ```bash CLI
 ant beta:messages create \
   --beta context-management-2025-06-27 \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
@@ -53,7 +53,7 @@ ant beta:messages create \
 client = Anthropic()
 
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
     betas=["context-management-2025-06-27"],
@@ -66,7 +66,7 @@ print(response.content)
 const client = new Anthropic();
 
 const msg = await client.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
   betas: ["context-management-2025-06-27"]
@@ -81,7 +81,7 @@ var client = new AnthropicClient();
 var message = await client.Beta.Messages.Create(
     new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new BetaUserMessageParam { Content = "Hello, Claude" }],
         Betas = ["context-management-2025-06-27"],
@@ -95,7 +95,7 @@ Console.WriteLine(string.Join("\n", message.Content));
 client := anthropic.NewClient()
 
 message, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.BetaMessageParam{
 		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude")),
@@ -113,7 +113,7 @@ fmt.Printf("%+v\n", message.Content)
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(1024)
     .addUserMessage("Hello, Claude")
     .addBeta(AnthropicBeta.CONTEXT_MANAGEMENT_2025_06_27)
@@ -129,7 +129,7 @@ $client = new Client();
 $message = $client->beta->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     betas: ['context-management-2025-06-27'],
 );
 
@@ -140,7 +140,7 @@ echo $message;
 client = Anthropic::Client.new
 
 message = client.beta.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
   betas: ["context-management-2025-06-27"]
@@ -154,7 +154,7 @@ let client = Client::from_env()?;
 
 let question = BetaMessageParam::user("Hello, Claude");
 let params = MessageCreateParams::builder()
-    .model(Model::ClaudeOpus5_5)
+    .model(Model::ClaudeOpus5_6)
     .max_tokens(1024)
     .messages([question])
     .add_beta(AnthropicBeta::ContextManagement2025_06_27)

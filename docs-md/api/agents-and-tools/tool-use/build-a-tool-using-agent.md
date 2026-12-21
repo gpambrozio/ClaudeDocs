@@ -66,7 +66,7 @@ tools = [
 # Send the user's request along with the tool definition. Claude determines
 # whether to call the tool based on the request and the tool description.
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -96,7 +96,7 @@ result = {"event_id": "evt_123", "status": "created"}
 # its tool_use_id must match the ID from the earlier tool_use block. The
 # assistant's previous response is included so Claude has the full history.
 followup = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -168,7 +168,7 @@ const tools: Anthropic.Tool[] = [
 // Send the user's request along with the tool definition. Claude determines
 // whether to call the tool based on the request and the tool description.
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   tools,
   tool_choice: { type: "auto", disable_parallel_tool_use: true },
@@ -199,7 +199,7 @@ const result = { event_id: "evt_123", status: "created" };
 // its tool_use_id must match the ID from the earlier tool_use block. The
 // assistant's previous response is included so Claude has the full history.
 const followup = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   tools,
   tool_choice: { type: "auto", disable_parallel_tool_use: true },
@@ -295,7 +295,7 @@ const string userPrompt =
 // whether to call the tool based on the request and the tool description.
 var response = await client.Messages.Create(new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Tools = tools,
     ToolChoice = toolChoice,
@@ -338,7 +338,7 @@ List<ContentBlockParam> toolResults =
 
 var followup = await client.Messages.Create(new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Tools = tools,
     ToolChoice = toolChoice,
@@ -423,7 +423,7 @@ func main() {
 	// Send the user's request along with the tool definition. Claude determines
 	// whether to call the tool based on the request and the tool description.
 	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-		Model:      anthropic.ModelClaudeOpus5_5,
+		Model:      anthropic.ModelClaudeOpus5_6,
 		MaxTokens:  1024,
 		Tools:      tools,
 		ToolChoice: toolChoice,
@@ -462,7 +462,7 @@ func main() {
 	}
 
 	followup, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-		Model:      anthropic.ModelClaudeOpus5_5,
+		Model:      anthropic.ModelClaudeOpus5_6,
 		MaxTokens:  1024,
 		Tools:      tools,
 		ToolChoice: toolChoice,
@@ -549,7 +549,7 @@ void main() {
     // Send the user's request along with the tool definition. Claude determines
     // whether to call the tool based on the request and the tool description.
     Message response = client.messages().create(MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addTool(calendarTool)
         .toolChoice(toolChoice)
@@ -577,7 +577,7 @@ void main() {
     // its tool_use_id must match the ID from the earlier tool_use block. The
     // assistant's previous response is included so Claude has the full history.
     Message followup = client.messages().create(MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addTool(calendarTool)
         .toolChoice(toolChoice)
@@ -655,7 +655,7 @@ $toolChoice = ToolChoiceAuto::with(disableParallelToolUse: true);
 // Send the user's request along with the tool definition. Claude determines
 // whether to call the tool based on the request and the tool description.
 $response = $client->messages->create(
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     maxTokens: 1024,
     tools: $tools,
     toolChoice: $toolChoice,
@@ -686,7 +686,7 @@ $result = ['event_id' => 'evt_123', 'status' => 'created'];
 // its tool_use_id must match the ID from the earlier tool_use block. The
 // assistant's previous response is included so Claude has the full history.
 $followup = $client->messages->create(
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     maxTokens: 1024,
     tools: $tools,
     toolChoice: $toolChoice,
@@ -767,7 +767,7 @@ tool_choice = {type: "auto", disable_parallel_tool_use: true}
 # Send the user's request along with the tool definition. Claude determines
 # whether to call the tool based on the request and the tool description.
 response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   tools: tools,
   tool_choice: tool_choice,
@@ -792,7 +792,7 @@ result = {event_id: "evt_123", status: "created"}
 # its tool_use_id must match the ID from the earlier tool_use block. The
 # assistant's previous response is included so Claude has the full history.
 followup = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   tools: tools,
   tool_choice: tool_choice,
@@ -877,7 +877,7 @@ async fn main() -> anyhow::Result<()> {
         Monday, March 30, 2026 at 10am.";
     let question = MessageParam::user(prompt);
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .add_tool(create_event)
@@ -995,7 +995,7 @@ messages = [
 ]
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -1023,7 +1023,7 @@ while response.stop_reason == "tool_use":
     )
 
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=tools,
         tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -1085,7 +1085,7 @@ const messages: Anthropic.MessageParam[] = [
 ];
 
 let response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   tools,
   tool_choice: { type: "auto", disable_parallel_tool_use: true },
@@ -1111,7 +1111,7 @@ while (response.stop_reason === "tool_use") {
   });
 
   response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools,
     tool_choice: { type: "auto", disable_parallel_tool_use: true },
@@ -1196,7 +1196,7 @@ List<MessageParam> messages =
 
 var response = await client.Messages.Create(new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Tools = tools,
     ToolChoice = toolChoice,
@@ -1232,7 +1232,7 @@ while (response.StopReason == StopReason.ToolUse)
 
     response = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Tools = tools,
         ToolChoice = toolChoice,
@@ -1313,7 +1313,7 @@ func main() {
 	}
 
 	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-		Model:      anthropic.ModelClaudeOpus5_5,
+		Model:      anthropic.ModelClaudeOpus5_6,
 		MaxTokens:  1024,
 		Tools:      tools,
 		ToolChoice: toolChoice,
@@ -1350,7 +1350,7 @@ func main() {
 		))
 
 		response, err = client.Messages.New(ctx, anthropic.MessageNewParams{
-			Model:      anthropic.ModelClaudeOpus5_5,
+			Model:      anthropic.ModelClaudeOpus5_6,
 			MaxTokens:  1024,
 			Tools:      tools,
 			ToolChoice: toolChoice,
@@ -1437,7 +1437,7 @@ void main() {
         "Schedule a weekly team standup every Monday at 9am for the next 4 weeks, starting Monday, March 30, 2026. Invite the whole team: alice@example.com, bob@example.com, carol@example.com."));
 
     Message response = client.messages().create(MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addTool(calendarTool)
         .toolChoice(toolChoice)
@@ -1462,7 +1462,7 @@ void main() {
                 .build()))));
 
         response = client.messages().create(MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024L)
             .addTool(calendarTool)
             .toolChoice(toolChoice)
@@ -1539,7 +1539,7 @@ $messages = [
 ];
 
 $response = $client->messages->create(
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     maxTokens: 1024,
     tools: $tools,
     toolChoice: $toolChoice,
@@ -1572,7 +1572,7 @@ while ($response->stopReason === 'tool_use') {
     ];
 
     $response = $client->messages->create(
-        model: 'claude-opus-5-5',
+        model: 'claude-opus-5-6',
         maxTokens: 1024,
         tools: $tools,
         toolChoice: $toolChoice,
@@ -1641,7 +1641,7 @@ messages = [
 ]
 
 response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   tools: tools,
   tool_choice: tool_choice,
@@ -1667,7 +1667,7 @@ while response.stop_reason == :tool_use
   }
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: tools,
     tool_choice: tool_choice,
@@ -1745,7 +1745,7 @@ async fn main() -> anyhow::Result<()> {
     let question = MessageParam::user(prompt);
     // Keep the full conversation history in the parameters so each turn sees prior context.
     let mut params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .add_tool(create_event)
@@ -1856,7 +1856,7 @@ messages = [
 ]
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     messages=messages,
@@ -1881,7 +1881,7 @@ while response.stop_reason == "tool_use":
     messages.append({"role": "user", "content": tool_results})
 
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=tools,
         messages=messages,
@@ -1957,7 +1957,7 @@ const messages: Anthropic.MessageParam[] = [
 ];
 
 let response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   tools,
   messages
@@ -1982,7 +1982,7 @@ while (response.stop_reason === "tool_use") {
   messages.push({ role: "user", content: toolResults });
 
   response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools,
     messages
@@ -2079,7 +2079,7 @@ List<MessageParam> messages =
 
 var response = await client.Messages.Create(new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Tools = tools,
     Messages = messages,
@@ -2110,7 +2110,7 @@ while (response.StopReason == StopReason.ToolUse)
 
     response = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Tools = tools,
         Messages = messages,
@@ -2198,7 +2198,7 @@ func main() {
 	}
 
 	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Tools:     tools,
 		Messages:  messages,
@@ -2230,7 +2230,7 @@ func main() {
 		messages = append(messages, anthropic.NewUserMessage(toolResults...))
 
 		response, err = client.Messages.New(ctx, anthropic.MessageNewParams{
-			Model:     anthropic.ModelClaudeOpus5_5,
+			Model:     anthropic.ModelClaudeOpus5_6,
 			MaxTokens: 1024,
 			Tools:     tools,
 			Messages:  messages,
@@ -2325,7 +2325,7 @@ void main() {
         "Check what I have on Monday, March 30, 2026, then schedule a one-hour planning session that day that avoids any conflicts."));
 
     Message response = client.messages().create(MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addTool(calendarTool)
         .addTool(listTool)
@@ -2352,7 +2352,7 @@ void main() {
         messages.add(MessageParam.ofUserOfContentBlockParams(toolResults));
 
         response = client.messages().create(MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024L)
             .addTool(calendarTool)
             .addTool(listTool)
@@ -2441,7 +2441,7 @@ $messages = [
 ];
 
 $response = $client->messages->create(
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     maxTokens: 1024,
     tools: $tools,
     messages: $messages,
@@ -2465,7 +2465,7 @@ while ($response->stopReason === 'tool_use') {
     $messages[] = ['role' => 'user', 'content' => $toolResults];
 
     $response = $client->messages->create(
-        model: 'claude-opus-5-5',
+        model: 'claude-opus-5-6',
         maxTokens: 1024,
         tools: $tools,
         messages: $messages,
@@ -2543,7 +2543,7 @@ messages = [
 ]
 
 response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   tools: tools,
   messages: messages
@@ -2564,7 +2564,7 @@ while response.stop_reason == :tool_use
   messages << {role: "user", content: tool_results}
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: tools,
     messages: messages
@@ -2648,7 +2648,7 @@ async fn main() -> anyhow::Result<()> {
         planning session that day that avoids any conflicts.";
     let question = MessageParam::user(prompt);
     let mut params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .tools([create_event, list_events])
@@ -2761,7 +2761,7 @@ messages = [
 ]
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     messages=messages,
@@ -2795,7 +2795,7 @@ while response.stop_reason == "tool_use":
     messages.append({"role": "user", "content": tool_results})
 
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=tools,
         messages=messages,
@@ -2875,7 +2875,7 @@ const messages: Anthropic.MessageParam[] = [
 ];
 
 let response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   tools,
   messages
@@ -2908,7 +2908,7 @@ while (response.stop_reason === "tool_use") {
   messages.push({ role: "user", content: toolResults });
 
   response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools,
     messages
@@ -3009,7 +3009,7 @@ List<MessageParam> messages =
 
 var response = await client.Messages.Create(new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Tools = tools,
     Messages = messages,
@@ -3049,7 +3049,7 @@ while (response.StopReason == StopReason.ToolUse)
 
     response = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Tools = tools,
         Messages = messages,
@@ -3146,7 +3146,7 @@ func main() {
 	}
 
 	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Tools:     tools,
 		Messages:  messages,
@@ -3181,7 +3181,7 @@ func main() {
 		messages = append(messages, anthropic.NewUserMessage(toolResults...))
 
 		response, err = client.Messages.New(ctx, anthropic.MessageNewParams{
-			Model:     anthropic.ModelClaudeOpus5_5,
+			Model:     anthropic.ModelClaudeOpus5_6,
 			MaxTokens: 1024,
 			Tools:     tools,
 			Messages:  messages,
@@ -3289,7 +3289,7 @@ void main() {
         "Schedule a one-hour all-hands on Monday, March 30, 2026 at 10am with everyone: " + emails));
 
     Message response = client.messages().create(MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addTool(calendarTool)
         .addTool(listTool)
@@ -3318,7 +3318,7 @@ void main() {
         messages.add(MessageParam.ofUserOfContentBlockParams(toolResults));
 
         response = client.messages().create(MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024L)
             .addTool(calendarTool)
             .addTool(listTool)
@@ -3413,7 +3413,7 @@ $messages = [
 ];
 
 $response = $client->messages->create(
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     maxTokens: 1024,
     tools: $tools,
     messages: $messages,
@@ -3445,7 +3445,7 @@ while ($response->stopReason === 'tool_use') {
     $messages[] = ['role' => 'user', 'content' => $toolResults];
 
     $response = $client->messages->create(
-        model: 'claude-opus-5-5',
+        model: 'claude-opus-5-6',
         maxTokens: 1024,
         tools: $tools,
         messages: $messages,
@@ -3527,7 +3527,7 @@ messages = [
 ]
 
 response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   tools: tools,
   messages: messages
@@ -3556,7 +3556,7 @@ while response.stop_reason == :tool_use
   messages << {role: "user", content: tool_results}
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: tools,
     messages: messages
@@ -3647,7 +3647,7 @@ async fn main() -> anthropic::Result<()> {
     );
     let question = MessageParam::user(prompt);
     let mut params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .tools([create_event, list_events])
@@ -3736,7 +3736,7 @@ def list_calendar_events(date: str) -> str:
     )
 
 final_message = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[create_calendar_event, list_calendar_events],
     messages=[
@@ -3802,7 +3802,7 @@ const listCalendarEvents = betaZodTool({
 });
 
 const finalMessage = await client.beta.messages.toolRunner({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   tools: [createCalendarEvent, listCalendarEvents],
   messages: [
@@ -3912,7 +3912,7 @@ var listCalendarEvents = new BetaRunnableTool
 var runner = client.Beta.Messages.ToolRunner(
     new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages =
         [
@@ -4018,7 +4018,7 @@ func main() {
 		[]anthropic.BetaTool{createCalendarEvent, listCalendarEvents},
 		anthropic.BetaToolRunnerParams{
 			BetaMessageNewParams: anthropic.BetaMessageNewParams{
-				Model:     anthropic.ModelClaudeOpus5_5,
+				Model:     anthropic.ModelClaudeOpus5_6,
 				MaxTokens: 1024,
 				Messages: []anthropic.BetaMessageParam{
 					anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -4120,7 +4120,7 @@ void main() {
     BetaToolRunner runner = client.beta()
         .messages()
         .toolRunner(MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .addUserMessage("Check what I have on Monday, March 30, 2026, then schedule a one-hour planning session that day that avoids any conflicts.")
             .addTool(CreateCalendarEvent.class)
@@ -4220,7 +4220,7 @@ $runner = $client->beta->messages->toolRunner(
             'content' => 'Check what I have on Monday, March 30, 2026, then schedule a one-hour planning session that day that avoids any conflicts.',
         ],
     ],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     tools: [$createCalendarEvent, $listCalendarEvents],
 );
 
@@ -4286,7 +4286,7 @@ end
 # The runner calls the API, runs requested tools, and feeds results back
 # until Claude produces a final answer.
 runner = client.beta.messages.tool_runner(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   tools: [CreateCalendarEvent.new, ListCalendarEvents.new],
   messages: [

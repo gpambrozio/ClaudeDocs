@@ -14,8 +14,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -65,7 +67,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="claude-opus-5-5",  # Claude model name
+    model="claude-opus-5-6",  # Claude model name
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Who are you?"},
@@ -88,7 +90,7 @@ const response = await openai.chat.completions.create({
     { role: "system", content: "You are a helpful assistant." },
     { role: "user", content: "Who are you?" }
   ],
-  model: "claude-opus-5-5" // Claude model name
+  model: "claude-opus-5-6" // Claude model name
 });
 
 console.log(response.choices[0].message.content);
@@ -100,7 +102,7 @@ using OpenAI;
 using OpenAI.Chat;
 
 ChatClient chatClient = new(
-    model: "claude-opus-5-5", // Claude model name
+    model: "claude-opus-5-6", // Claude model name
     credential: new ApiKeyCredential(
         Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")), // Your Developer API key
     options: new OpenAIClientOptions()
@@ -134,7 +136,7 @@ func main() {
 	)
 
 	response, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: "claude-opus-5-5", // Claude model name
+		Model: "claude-opus-5-6", // Claude model name
 		Messages: []openai.ChatCompletionMessageParamUnion{
 			openai.SystemMessage("You are a helpful assistant."),
 			openai.UserMessage("Who are you?"),
@@ -161,7 +163,7 @@ void main() {
         .build();
 
     ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-        .model("claude-opus-5-5") // Claude model name
+        .model("claude-opus-5-6") // Claude model name
         .addSystemMessage("You are a helpful assistant.")
         .addUserMessage("Who are you?")
         .build();
@@ -182,7 +184,7 @@ openai = OpenAI::Client.new(
 )
 
 response = openai.chat.completions.create(
-  model: "claude-opus-5-5", # Claude model name
+  model: "claude-opus-5-6", # Claude model name
   messages: [
     {role: "system", content: "You are a helpful assistant."},
     {role: "user", content: "Who are you?"}
@@ -199,8 +201,10 @@ puts response.choices.first.message.content
 Here are the most substantial differences from using OpenAI:
 
 * The Responses API (`POST /v1/responses`) is not supported. Use Chat Completions (`POST /v1/chat/completions`).
-* The `strict` parameter for function calling is ignored, which means the tool use JSON is not guaranteed to follow the supplied schema. For guaranteed schema conformance, use the native [Claude API with structured outputs](../../build-with-claude/structured-outputs.md).
+* The `strict` parameter for function calling is ignored, which means the tool use JSON is not guaranteed to follow the supplied schema. For schema enforcement, use the native [Claude API with structured outputs](../../build-with-claude/structured-outputs.md).
 * `response_format` accepts only `json_schema` with `strict: true`. A request that sets `json_object` or `text` returns a 400 error.
+* On [models later than Claude 5.5](../../build-with-claude/structured-outputs/later-models.md), a request with `response_format` ends with `finish_reason: "length"` if the [output never matches the schema](../../build-with-claude/structured-outputs/output-that-never-matches.md). A response that reaches the token limit ends with the same value. The JSON can be cut short or absent, so discard it and send the request again with a higher `max_tokens` or `max_completion_tokens`. If it ends the same way, stop resending and check that your prompt and your schema ask for the same keys and values.
+* On models later than Claude 5.5, a `response_format` schema can’t have a [keyword that isn’t part of JSON Schema](../../build-with-claude/structured-outputs/later-models.md#schema-keywords), such as a custom `x-order`. Such a request returns a 400 error. `nullable` is the exception: this layer accepts it on strings, numbers, booleans, arrays, and enums. It returns a 400 error on objects, next to `anyOf`, `allOf`, or `$ref`, and inside `allOf`.
 * On Claude 4.7 and later models and Claude Mythos Preview, a `temperature` below 1 or a `top_p` other than `0.99` returns a 400 error. Omit both fields.
 * On [some models](../../agents-and-tools/tool-use/define-tools.md#forcing-tool-use), a `tool_choice` that forces a tool call (`"required"` or a named function) returns a 400 error. Use `"auto"` instead.
 * `reasoning_effort` is ignored. For how thinking works through the compatibility layer, see [Thinking support](openai-sdk.md#thinking-support).
@@ -297,9 +301,9 @@ response = openai.chat.completions.create(
 
 Thinking works differently in the compatibility layer than in the native Claude API:
 
-* The response doesn’t include Claude’s thinking. The native Claude API can return [summarized thinking](../../build-with-claude/thinking.md#summarized-thinking).
+* The response doesn’t include Claude’s thinking. The native Claude API can return [summarized thinking](../../build-with-claude/thinking/reference/blocks.md#summaries).
 * Setting `thinking` to `{"type": "adaptive"}` returns a 400 error.
-* On [models that reject `enabled`](../../build-with-claude/thinking-troubleshooting.md#rejected-configurations) in the native Claude API, the compatibility layer converts `enabled` to adaptive thinking. On those models, `budget_tokens` is required but has no effect.
+* On [models that reject `enabled`](../../build-with-claude/thinking/reference/configuration.md#thinking-types-by-model) in the native Claude API, the compatibility layer converts `enabled` to adaptive thinking. On those models, `budget_tokens` is required but has no effect.
 
 ## Rate limits
 

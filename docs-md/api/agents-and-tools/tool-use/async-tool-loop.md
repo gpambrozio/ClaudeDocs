@@ -1164,7 +1164,7 @@ MAX_IDLE_SECONDS = 1800
 def run_loop() -> None:
     while True:
         response = client.messages.create(
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
             max_tokens=1024,
             tools=tools,
             messages=messages,
@@ -1247,7 +1247,7 @@ const MAX_IDLE_SECONDS = 1800;
 async function runLoop() {
   while (true) {
     const response = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools,
       messages
@@ -1341,7 +1341,7 @@ async Task RunLoop()
         var response = await client.Messages.Create(
             new MessageCreateParams
             {
-                Model = Model.ClaudeOpus5_5,
+                Model = Model.ClaudeOpus5_6,
                 MaxTokens = 1024,
                 Tools = tools,
                 Messages = messages,
@@ -1444,7 +1444,7 @@ const maxIdleSeconds = 1800
 func runLoop(ctx context.Context) error {
 	for {
 		response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-			Model:     anthropic.ModelClaudeOpus5_5,
+			Model:     anthropic.ModelClaudeOpus5_6,
 			MaxTokens: 1024,
 			Tools:     tools,
 			Messages:  messages,
@@ -1545,7 +1545,7 @@ static final long MAX_IDLE_SECONDS = 1800;
 void runLoop() {
     while (true) {
         Message response = client.messages().create(MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .tools(tools)
             .messages(messages)
@@ -1632,7 +1632,7 @@ function runLoop(Client $client, array $tools, BackgroundTests $tests, Conversat
 {
     while (true) {
         $response = $client->messages->create(
-            model: Model::CLAUDE_OPUS_5_5,
+            model: Model::CLAUDE_OPUS_5_6,
             maxTokens: 1024,
             tools: $tools,
             messages: $conversation->messages,
@@ -1719,7 +1719,7 @@ MAX_IDLE_SECONDS = 1800
 def run_loop
   loop do
     response = CLIENT.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: TOOLS,
       messages: @messages
@@ -1801,7 +1801,7 @@ async fn run_loop(
     loop {
         let messages = conversation.messages.clone();
         let params = MessageCreateParams::builder()
-            .model(Model::ClaudeOpus5_5)
+            .model(Model::ClaudeOpus5_6)
             .max_tokens(1024)
             .messages(messages)
             .tools(tools())

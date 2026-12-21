@@ -17,8 +17,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -101,7 +103,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "container": {
       "skills": [
@@ -125,7 +127,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 container:
   skills:
@@ -145,7 +147,7 @@ YAML
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [{"type": "anthropic", "skill_id": "pptx", "version": "latest"}]
@@ -161,7 +163,7 @@ response = client.messages.create(
 const client = new Anthropic();
 
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [
@@ -192,7 +194,7 @@ AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Container = new ContainerParams
     {
@@ -218,7 +220,7 @@ Console.WriteLine(message);
 client := anthropic.NewClient()
 
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfContainers: &anthropic.ContainerParams{
@@ -253,7 +255,7 @@ void main() {
     AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
     MessageCreateParams params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(4096L)
         .container(ContainerParams.builder()
             .addSkill(SkillParams.builder()
@@ -279,7 +281,7 @@ $message = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'Create a presentation about renewable energy']
     ],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     container: [
         'skills' => [
             [
@@ -301,7 +303,7 @@ echo $message;
 client = Anthropic::Client.new
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   container: {
     skills: [
@@ -327,7 +329,7 @@ let client = anthropic::Client::from_env()?;
 
 let skill = SkillParams::anthropic("pptx").version("latest");
 let question = MessageParam::user("Create a presentation about renewable energy");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
     .container(ContainerParams::new().add_skill(skill))
     .add_tool(CodeExecutionTool20250825::new());
 let response = client.messages().create(params).await?;
@@ -357,7 +359,7 @@ client = anthropic.Anthropic()
 
 # Step 1: Use a Skill to create a file
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [{"type": "anthropic", "skill_id": "xlsx", "version": "latest"}]
@@ -400,7 +402,7 @@ const client = new Anthropic();
 
 // Step 1: Use a Skill to create a file
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -443,7 +445,7 @@ AnthropicClient client = new();
 // Step 1: Use a Skill to create a file
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Container = new ContainerParams
     {
@@ -495,7 +497,7 @@ func main() {
 
 	// Step 1: Use a Skill to create a file
 	response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 4096,
 		Container: anthropic.MessageCreateParamsContainerUnion{
 			OfContainers: &anthropic.ContainerParams{
@@ -577,7 +579,7 @@ void main() throws Exception {
 
     // Step 1: Use a Skill to create a file
     MessageCreateParams params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(4096L)
         .container(ContainerParams.builder()
             .addSkill(SkillParams.builder()
@@ -629,7 +631,7 @@ $response = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'Create an Excel file with a simple budget spreadsheet']
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     container: [
         'skills' => [
             ['type' => 'anthropic', 'skillID' => 'xlsx', 'version' => 'latest']
@@ -673,7 +675,7 @@ client = Anthropic::Client.new
 
 # Step 1: Use a Skill to create a file
 response = client.messages.create(
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -721,7 +723,7 @@ let client = anthropic::Client::from_env()?;
 // Step 1: Use a Skill to create a file
 let skill = SkillParams::anthropic("xlsx").version("latest");
 let question = MessageParam::user("Create an Excel file with a simple budget spreadsheet");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
     .container(ContainerParams::new().add_skill(skill))
     .add_tool(CodeExecutionTool20250825::new());
 let response = client.messages().create(params).await?;
@@ -949,7 +951,7 @@ client = anthropic.Anthropic()
 
 # First request creates container
 response1 = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [{"type": "anthropic", "skill_id": "xlsx", "version": "latest"}]
@@ -974,7 +976,7 @@ messages = [
 ]
 
 response2 = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "id": response1.container.id,  # Reuse container
@@ -990,7 +992,7 @@ const client = new Anthropic();
 
 // First request creates container
 const response1 = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -1014,7 +1016,7 @@ const messages: Anthropic.MessageParam[] = [
 ];
 
 const response2 = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     id: response1.container!.id, // Reuse container
@@ -1031,7 +1033,7 @@ AnthropicClient client = new();
 // First request with a Skill
 var parameters1 = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Container = new ContainerParams
     {
@@ -1060,7 +1062,7 @@ var assistantText = string.Join(
 
 var parameters2 = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Container = new ContainerParams
     {
@@ -1092,7 +1094,7 @@ Console.WriteLine(response2);
 client := anthropic.NewClient()
 
 response1, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfContainers: &anthropic.ContainerParams{
@@ -1126,7 +1128,7 @@ for _, block := range response1.Content {
 assistantText := strings.Join(textParts, "\n")
 
 response2, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfContainers: &anthropic.ContainerParams{
@@ -1166,7 +1168,7 @@ void main() {
     AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
     MessageCreateParams params1 = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(4096L)
         .container(ContainerParams.builder()
             .addSkill(SkillParams.builder()
@@ -1182,7 +1184,7 @@ void main() {
     Message response1 = client.messages().create(params1);
 
     MessageCreateParams params2 = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(4096L)
         .container(ContainerParams.builder()
             .id(response1.container().get().id())
@@ -1215,7 +1217,7 @@ $response1 = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'Create a sample sales dataset and analyze it']
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     container: [
         'skills' => [
             ['type' => 'anthropic', 'skillID' => 'xlsx', 'version' => 'latest']
@@ -1239,7 +1241,7 @@ $messages = [
 $response2 = $client->messages->create(
     maxTokens: 4096,
     messages: $messages,
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     container: [
         'id' => $response1->container->id,
         'skills' => [
@@ -1258,7 +1260,7 @@ echo $response2;
 client = Anthropic::Client.new
 
 response1 = client.messages.create(
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -1282,7 +1284,7 @@ messages = [
 ]
 
 response2 = client.messages.create(
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     id: response1.container.id,
@@ -1308,7 +1310,7 @@ async fn main() -> anyhow::Result<()> {
     let skill = SkillParams::anthropic("xlsx").version("latest");
     let container = ContainerParams::new().add_skill(skill);
     let question = MessageParam::user("Create a sample sales dataset and analyze it");
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+    let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
         .container(container.clone())
         .add_tool(CodeExecutionTool20250825::new());
     let response1 = client.messages().create(&params).await?;
@@ -1345,7 +1347,7 @@ messages = [{"role": "user", "content": "Generate and process a large sample dat
 max_retries = 10
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -1367,7 +1369,7 @@ for _ in range(max_retries):
 
     messages.append({"role": "assistant", "content": response.content})
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=4096,
         container={
             "id": response.container.id,
@@ -1392,7 +1394,7 @@ const messages: Anthropic.MessageParam[] = [
 const maxRetries = 10;
 
 let response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [{ type: "custom", skill_id: "skill_01AbCdEfGhIjKlMnOpQrStUv", version: "latest" }]
@@ -1412,7 +1414,7 @@ for (let i = 0; i < maxRetries; i++) {
     content: response.content as Anthropic.ContentBlockParam[]
   });
   response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       id: response.container!.id,
@@ -1444,7 +1446,7 @@ for (var i = 0; i < maxRetries; i++)
 {
     var parameters = new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 4096,
         Container = containerId is null
             ? new ContainerParams
@@ -1501,7 +1503,7 @@ messages := []anthropic.MessageParam{
 maxRetries := 10
 
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfContainers: &anthropic.ContainerParams{
@@ -1531,7 +1533,7 @@ for i := 0; i < maxRetries; i++ {
 	messages = append(messages, response.ToParam())
 
 	response, err = client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 4096,
 		Container: anthropic.MessageCreateParamsContainerUnion{
 			OfContainers: &anthropic.ContainerParams{
@@ -1573,7 +1575,7 @@ void main() {
 
     Message response = client.messages().create(
         MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(4096L)
             .container(ContainerParams.builder()
                 .addSkill(SkillParams.builder()
@@ -1596,7 +1598,7 @@ void main() {
 
         response = client.messages().create(
             MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(4096L)
                 .container(ContainerParams.builder()
                     .id(response.container().get().id())
@@ -1624,7 +1626,7 @@ $maxRetries = 10;
 $response = $client->messages->create(
     maxTokens: 4096,
     messages: $messages,
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     container: [
         'skills' => [
             [
@@ -1647,7 +1649,7 @@ for ($i = 0; $i < $maxRetries; $i++) {
     $response = $client->messages->create(
         maxTokens: 4096,
         messages: $messages,
-        model: 'claude-opus-5-5',
+        model: 'claude-opus-5-6',
         container: [
             'id' => $response->container->id,
             'skills' => [
@@ -1672,7 +1674,7 @@ messages = [
 max_retries = 10
 
 response = client.messages.create(
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [
@@ -1693,7 +1695,7 @@ max_retries.times do
   messages << { role: "assistant", content: response.content }
 
   response = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       id: response.container.id,
@@ -1723,7 +1725,7 @@ let max_retries = 10;
 let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
 let container = ContainerParams::new().add_skill(skill);
 let question = MessageParam::user("Generate and process a large sample dataset");
-let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let mut params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
     .container(container.clone())
     .add_tool(CodeExecutionTool20250825::new());
 let mut response = client.messages().create(&params).await?;
@@ -1752,7 +1754,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "container": {
       "skills": [
@@ -1786,7 +1788,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 container:
   skills:
@@ -1812,7 +1814,7 @@ YAML
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -1836,7 +1838,7 @@ response = client.messages.create(
 const client = new Anthropic();
 
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [
@@ -1877,7 +1879,7 @@ AnthropicClient client = new();
 
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Container = new ContainerParams
     {
@@ -1915,7 +1917,7 @@ Console.WriteLine(message);
 client := anthropic.NewClient()
 
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfContainers: &anthropic.ContainerParams{
@@ -1960,7 +1962,7 @@ void main() {
     AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
     MessageCreateParams params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(4096L)
         .container(ContainerParams.builder()
             .skills(List.of(
@@ -1998,7 +2000,7 @@ $message = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'Analyze sales data and create a presentation']
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     container: [
         'skills' => [
             [
@@ -2030,7 +2032,7 @@ echo $message;
 client = Anthropic::Client.new
 
 message = client.messages.create(
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [
@@ -2070,7 +2072,7 @@ let container = ContainerParams::new().skills([
     SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest"),
 ]);
 let question = MessageParam::user("Analyze sales data and create a presentation");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
     .container(container)
     .add_tool(CodeExecutionTool20250825::new());
 let response = client.messages().create(params).await?;
@@ -2777,7 +2779,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "container": {
       "skills": [{
@@ -2796,7 +2798,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "container": {
       "skills": [{
@@ -2818,7 +2820,7 @@ ant skills:versions create \
 
 # Use a specific version: the ID from the create response
 ant messages create <<YAML
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 container:
   skills:
@@ -2835,7 +2837,7 @@ YAML
 
 # Use latest version
 ant messages create <<YAML
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 container:
   skills:
@@ -2865,7 +2867,7 @@ new_version = client.skills.versions.create(
 
 # Use specific version
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -2882,7 +2884,7 @@ response = client.messages.create(
 
 # Use latest version
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -2910,7 +2912,7 @@ const newVersion = await client.skills.versions.create("skill_01AbCdEfGhIjKlMnOp
 
 // Use specific version
 const specificVersionResponse = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [
@@ -2927,7 +2929,7 @@ const specificVersionResponse = await client.messages.create({
 
 // Use latest version
 const latestVersionResponse = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [
@@ -2972,7 +2974,7 @@ var newVersion = await client.Skills.Versions.Create("skill_01AbCdEfGhIjKlMnOpQr
 // Use specific version
 var specificVersionParams = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Container = new ContainerParams
     {
@@ -2996,7 +2998,7 @@ Console.WriteLine(response);
 // Use latest version
 var latestVersionParams = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Container = new ContainerParams
     {
@@ -3049,7 +3051,7 @@ if err != nil {
 
 // Use specific version
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfContainers: &anthropic.ContainerParams{
@@ -3076,7 +3078,7 @@ fmt.Println(response)
 
 // Use latest version
 latestResponse, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfContainers: &anthropic.ContainerParams{
@@ -3132,7 +3134,7 @@ SkillVersion newVersion = client.skills().versions()
 
 // Use specific version
 MessageCreateParams specificVersionParams = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(4096L)
     .container(ContainerParams.builder()
         .addSkill(SkillParams.builder()
@@ -3150,7 +3152,7 @@ System.out.println(response);
 
 // Use latest version
 MessageCreateParams latestVersionParams = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(4096L)
     .container(ContainerParams.builder()
         .addSkill(SkillParams.builder()
@@ -3194,7 +3196,7 @@ $newVersion = $client->skills->versions->create(
 $response = $client->messages->create(
     maxTokens: 4096,
     messages: [['role' => 'user', 'content' => 'Use updated Skill']],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     container: [
         'skills' => [[
             'type' => 'custom',
@@ -3210,7 +3212,7 @@ echo $response;
 $latestResponse = $client->messages->create(
     maxTokens: 4096,
     messages: [['role' => 'user', 'content' => 'Use latest Skill version']],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     container: [
         'skills' => [[
             'type' => 'custom',
@@ -3245,7 +3247,7 @@ new_version = client.skills.versions.create(
 
 # Use specific version
 response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   container: {
     skills: [{
@@ -3261,7 +3263,7 @@ puts response
 
 # Use latest version
 latest_response = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   container: {
     skills: [{
@@ -3301,7 +3303,7 @@ let new_version = client.skills().versions().create(params).await?;
 // Use specific version
 let skill = SkillParams::custom(skill_id).version(new_version.id);
 let question = MessageParam::user("Use updated Skill");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
     .container(ContainerParams::new().add_skill(skill))
     .add_tool(CodeExecutionTool20250825::new());
 let response = client.messages().create(params).await?;
@@ -3309,7 +3311,7 @@ let response = client.messages().create(params).await?;
 // Use latest version
 let skill = SkillParams::custom(skill_id).version("latest");
 let question = MessageParam::user("Use latest Skill version");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
     .container(ContainerParams::new().add_skill(skill))
     .add_tool(CodeExecutionTool20250825::new());
 let response = client.messages().create(params).await?;
@@ -3484,7 +3486,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "container": {
       "skills": [
@@ -3513,7 +3515,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ```bash CLI
 ant messages create <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 container:
   skills:
@@ -3540,7 +3542,7 @@ dcf_skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv"
 
 # Use with Excel to create financial model
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -3567,7 +3569,7 @@ const dcfSkillId = "skill_01AbCdEfGhIjKlMnOpQrStUv";
 
 // Use with Excel to create financial model
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [
@@ -3595,7 +3597,7 @@ var dcfSkillId = "skill_01AbCdEfGhIjKlMnOpQrStUv";
 // Use with Excel to create financial model
 var parameters = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Container = new ContainerParams
     {
@@ -3631,7 +3633,7 @@ dcfSkillID := "skill_01AbCdEfGhIjKlMnOpQrStUv"
 
 // Use with Excel to create financial model
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfContainers: &anthropic.ContainerParams{
@@ -3675,7 +3677,7 @@ void main() {
 
     // Use with Excel Skill to create financial model
     MessageCreateParams params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(4096L)
         .container(ContainerParams.builder()
             .skills(List.of(
@@ -3712,7 +3714,7 @@ $message = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'Build a DCF valuation model for a SaaS company']
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     container: [
         'skills' => [
             ['type' => 'anthropic', 'skillID' => 'xlsx', 'version' => 'latest'],
@@ -3734,7 +3736,7 @@ dcf_skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv"
 
 # Use with Excel to create financial model
 response = client.messages.create(
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [
@@ -3762,7 +3764,7 @@ let container = ContainerParams::new().skills([
     SkillParams::custom(dcf_skill_id).version("latest"),
 ]);
 let question = MessageParam::user("Build a DCF valuation model for a SaaS company");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
     .container(container)
     .add_tool(CodeExecutionTool20250825::new());
 let response = client.messages().create(params).await?;
@@ -3825,7 +3827,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "container": {
       "skills": [{
@@ -3842,7 +3844,7 @@ curl https://api.anthropic.com/v1/messages \
 ```bash CLI
 # Pin to specific versions for stability
 ant messages create <<YAML
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 container:
   skills:
@@ -3973,7 +3975,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "container": {
       "skills": [{
@@ -3990,7 +3992,7 @@ curl https://api.anthropic.com/v1/messages \
 ```bash CLI
 # Use latest for active development
 ant messages create <<YAML
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 container:
   skills:
@@ -4122,7 +4124,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "container": {
       "skills": [
@@ -4139,7 +4141,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "container": {
       "skills": [
@@ -4155,7 +4157,7 @@ curl https://api.anthropic.com/v1/messages \
 ```bash CLI
 # Skills render into the system prompt in a fixed, cache-friendly order
 ant messages create <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 container:
   skills:
@@ -4172,7 +4174,7 @@ YAML
 
 # Changing the Skills list ([xlsx] versus [xlsx, pptx]) changes the prefix: a cache miss, whereas an identical list is a cache hit
 ant messages create <<'YAML'
-model: claude-opus-5-5
+model: claude-opus-5-6
 max_tokens: 4096
 container:
   skills:
@@ -4196,7 +4198,7 @@ client = anthropic.Anthropic()
 
 # Skills render into the system prompt in a fixed, cache-friendly order
 response1 = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [{"type": "anthropic", "skill_id": "xlsx", "version": "latest"}]
@@ -4207,7 +4209,7 @@ response1 = client.messages.create(
 
 # Changing the Skills list ([xlsx] versus [xlsx, pptx]) changes the prefix: a cache miss, whereas an identical list is a cache hit
 response2 = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -4229,7 +4231,7 @@ const client = new Anthropic();
 
 // Skills render into the system prompt in a fixed, cache-friendly order
 const response1 = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -4240,7 +4242,7 @@ const response1 = await client.messages.create({
 
 // Changing the Skills list ([xlsx] versus [xlsx, pptx]) changes the prefix: a cache miss, whereas an identical list is a cache hit
 const response2 = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 4096,
   container: {
     skills: [
@@ -4259,7 +4261,7 @@ AnthropicClient client = new();
 // Skills render into the system prompt in a fixed, cache-friendly order
 var parameters1 = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Container = new ContainerParams
     {
@@ -4283,7 +4285,7 @@ Console.WriteLine(response1);
 // Changing the Skills list ([xlsx] versus [xlsx, pptx]) changes the prefix: a cache miss, whereas an identical list is a cache hit
 var parameters2 = new MessageCreateParams
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 4096,
     Container = new ContainerParams
     {
@@ -4316,7 +4318,7 @@ client := anthropic.NewClient()
 
 // Skills render into the system prompt in a fixed, cache-friendly order
 response1, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfContainers: &anthropic.ContainerParams{
@@ -4343,7 +4345,7 @@ fmt.Println(response1)
 
 // Changing the Skills list ([xlsx] versus [xlsx, pptx]) changes the prefix: a cache miss, whereas an identical list is a cache hit
 response2, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfContainers: &anthropic.ContainerParams{
@@ -4384,7 +4386,7 @@ void main() {
 
     // Skills render into the system prompt in a fixed, cache-friendly order
     MessageCreateParams params1 = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(4096L)
         .container(ContainerParams.builder()
             .skills(List.of(
@@ -4404,7 +4406,7 @@ void main() {
 
     // Changing the Skills list ([xlsx] versus [xlsx, pptx]) changes the prefix: a cache miss, whereas an identical list is a cache hit
     MessageCreateParams params2 = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(4096L)
         .container(ContainerParams.builder()
             .skills(List.of(
@@ -4438,7 +4440,7 @@ $response1 = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'Analyze sales data']
     ],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     container: [
         'skills' => [
             ['type' => 'anthropic', 'skillID' => 'xlsx', 'version' => 'latest']
@@ -4456,7 +4458,7 @@ $response2 = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'Create a presentation']
     ],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     container: [
         'skills' => [
             ['type' => 'anthropic', 'skillID' => 'xlsx', 'version' => 'latest'],
@@ -4475,7 +4477,7 @@ client = Anthropic::Client.new
 
 # Skills render into the system prompt in a fixed, cache-friendly order
 response1 = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   container: {
     skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -4487,7 +4489,7 @@ puts response1
 
 # Changing the Skills list ([xlsx] versus [xlsx, pptx]) changes the prefix: a cache miss, whereas an identical list is a cache hit
 response2 = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 4096,
   container: {
     skills: [
@@ -4507,7 +4509,7 @@ let client = anthropic::Client::from_env()?;
 // Skills render into the system prompt in a fixed, cache-friendly order
 let xlsx = SkillParams::anthropic("xlsx").version("latest");
 let question = MessageParam::user("Analyze sales data");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
     .container(ContainerParams::new().skills([xlsx.clone()]))
     .add_tool(CodeExecutionTool20250825::new());
 let response1 = client.messages().create(params).await?;
@@ -4516,7 +4518,7 @@ let response1 = client.messages().create(params).await?;
 // whereas an identical list is a cache hit
 let pptx = SkillParams::anthropic("pptx").version("latest");
 let question = MessageParam::user("Create a presentation");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
     .container(ContainerParams::new().skills([xlsx, pptx]))
     .add_tool(CodeExecutionTool20250825::new());
 let response2 = client.messages().create(params).await?;
@@ -4537,7 +4539,7 @@ client = anthropic.Anthropic()
 
 try:
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=4096,
         container={
             "skills": [
@@ -4564,7 +4566,7 @@ const client = new Anthropic();
 
 try {
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [
@@ -4594,7 +4596,7 @@ try
 {
     var parameters = new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 4096,
         Container = new ContainerParams
         {
@@ -4625,7 +4627,7 @@ catch (AnthropicBadRequestException e) when (e.Message.Contains("skill"))
 client := anthropic.NewClient()
 
 response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 4096,
 	Container: anthropic.MessageCreateParamsContainerUnion{
 		OfContainers: &anthropic.ContainerParams{
@@ -4670,7 +4672,7 @@ void main() {
 
     try {
         MessageCreateParams params = MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(4096L)
             .container(ContainerParams.builder()
                 .addSkill(SkillParams.builder()
@@ -4706,7 +4708,7 @@ try {
         messages: [
             ['role' => 'user', 'content' => 'Process data']
         ],
-        model: 'claude-opus-5-5',
+        model: 'claude-opus-5-6',
         container: [
             'skills' => [
                 [
@@ -4735,7 +4737,7 @@ client = Anthropic::Client.new
 
 begin
   response = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [
@@ -4771,7 +4773,7 @@ let client = anthropic::Client::from_env()?;
 
 let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
 let question = MessageParam::user("Process data");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
     .container(ContainerParams::new().add_skill(skill))
     .add_tool(CodeExecutionTool20250825::new());
 

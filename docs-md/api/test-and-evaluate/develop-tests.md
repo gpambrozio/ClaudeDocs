@@ -159,7 +159,7 @@ client = anthropic.Anthropic()
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -200,7 +200,7 @@ const client = new Anthropic();
 
 async function getCompletion(prompt: string): Promise<string> {
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: prompt }]
   });
@@ -242,7 +242,7 @@ async Task<string> GetCompletion(string prompt)
 {
     var message = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new UserMessageParam { Content = prompt }],
     });
@@ -312,7 +312,7 @@ var tweets = []tweet{
 
 func getCompletion(prompt string) string {
 	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(prompt)),
@@ -365,7 +365,7 @@ String contentText(Message message) {
 
 String getCompletion(String prompt) {
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addUserMessage(prompt)
         .build();
@@ -405,7 +405,7 @@ $tweets = [
 function getCompletion(Client $client, string $prompt): string
 {
     $message = $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 1024,
         messages: [
             [
@@ -465,7 +465,7 @@ end
 
 def get_completion(client, prompt)
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -495,7 +495,7 @@ puts "Sentiment Analysis Accuracy: #{100.0 * correct / tweets.length}%"
 async fn get_completion(client: &Client, prompt: &str) -> anthropic::Result<String> {
     let question = MessageParam::user(prompt);
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .build();
@@ -583,7 +583,7 @@ client = anthropic.Anthropic()
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=2048,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -637,7 +637,7 @@ const client = new Anthropic();
 
 async function getCompletion(prompt: string): Promise<string> {
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 2048,
     messages: [{ role: "user", content: prompt }]
   });
@@ -718,7 +718,7 @@ async Task<string> GetCompletion(string prompt)
 {
     var message = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 2048,
         Messages = [new UserMessageParam { Content = prompt }],
     });
@@ -810,7 +810,7 @@ var faqVariations = []faq{
 
 func getCompletion(prompt string) string {
 	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 2048,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(prompt)),
@@ -919,7 +919,7 @@ AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
 String getCompletion(String prompt) {
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(2048L)
         .addUserMessage(prompt)
         .build();
@@ -991,7 +991,7 @@ $faqVariations = [
 function getCompletion(Client $client, string $prompt): string
 {
     $message = $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 2048,
         messages: [
             [
@@ -1065,7 +1065,7 @@ faq_variations = [
 
 def get_completion(client, prompt)
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 2048,
     messages: [
       {
@@ -1125,7 +1125,7 @@ client = anthropic.Anthropic()
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -1168,7 +1168,7 @@ const client = new Anthropic();
 
 async function getCompletion(prompt: string): Promise<string> {
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: prompt }]
   });
@@ -1238,7 +1238,7 @@ async Task<string> GetCompletion(string prompt)
 {
     var message = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new UserMessageParam { Content = prompt }],
     });
@@ -1336,7 +1336,7 @@ var articles = []article{
 
 func getCompletion(prompt string) string {
 	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(prompt)),
@@ -1422,7 +1422,7 @@ String contentText(Message message) {
 
 String getCompletion(String prompt) {
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addUserMessage(prompt)
         .build();
@@ -1489,7 +1489,7 @@ $articles = [
 function getCompletion(Client $client, string $prompt): string
 {
     $message = $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 1024,
         messages: [
             [
@@ -1573,7 +1573,7 @@ end
 
 def get_completion(client, prompt)
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -1627,7 +1627,7 @@ use anthropic::{
 async fn get_completion(client: &Client, prompt: &str) -> anthropic::Result<String> {
     let question = MessageParam::user(prompt);
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .build();
@@ -1723,7 +1723,7 @@ client = anthropic.Anthropic()
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=2048,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -1738,7 +1738,7 @@ def evaluate_likert(model_output, target_tone):
 
     # Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": tone_prompt}],
     )
@@ -1778,7 +1778,7 @@ const client = new Anthropic();
 
 async function getCompletion(prompt: string): Promise<string> {
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 2048,
     messages: [{ role: "user", content: prompt }]
   });
@@ -1795,7 +1795,7 @@ Output only the number.`;
 
   // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: tonePrompt }]
   });
@@ -1837,7 +1837,7 @@ async Task<string> GetCompletion(string prompt)
 {
     var message = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 2048,
         Messages = [new UserMessageParam { Content = prompt }],
     });
@@ -1857,7 +1857,7 @@ async Task<int> EvaluateLikert(string modelOutput, string targetTone)
     // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     var response = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new UserMessageParam { Content = tonePrompt }],
     });
@@ -1918,7 +1918,7 @@ var inquiries = []inquiry{
 
 func getCompletion(prompt string) string {
 	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 2048,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(prompt)),
@@ -1939,7 +1939,7 @@ Output only the number.`, targetTone, modelOutput)
 
 	// Generally best practice to evaluate with a different model from the one used to generate the evaluated output
 	response, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(tonePrompt)),
@@ -1991,7 +1991,7 @@ String contentText(Message message) {
 
 String getCompletion(String prompt) {
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(2048L)
         .addUserMessage(prompt)
         .build();
@@ -2008,7 +2008,7 @@ int evaluateLikert(String modelOutput, String targetTone) {
 
     // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addUserMessage(tonePrompt)
         .build();
@@ -2042,7 +2042,7 @@ $inquiries = [
 function getCompletion(Client $client, string $prompt): string
 {
     $message = $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 2048,
         messages: [
             [
@@ -2066,7 +2066,7 @@ function evaluateLikert(Client $client, string $modelOutput, string $targetTone)
 
     // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     $response = $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 1024,
         messages: [
             [
@@ -2120,7 +2120,7 @@ end
 
 def get_completion(client, prompt)
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 2048,
     messages: [
       {
@@ -2143,7 +2143,7 @@ def evaluate_likert(client, model_output, target_tone)
 
   # Generally best practice to evaluate with a different model from the one used to generate the evaluated output
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -2166,7 +2166,7 @@ puts "Average Tone Score: #{tone_scores.sum.to_f / tone_scores.length}"
 async fn get_completion(client: &Client, prompt: &str) -> anthropic::Result<String> {
     let question = MessageParam::user(prompt);
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(2048)
         .messages([question])
         .build();
@@ -2191,7 +2191,7 @@ Output only the number."
     // to generate the evaluated output
     let question = MessageParam::user(tone_prompt);
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .build();
@@ -2262,7 +2262,7 @@ client = anthropic.Anthropic()
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -2285,7 +2285,7 @@ def evaluate_binary(model_output, query_contains_phi):
 
     # Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": binary_prompt}],
     )
@@ -2332,7 +2332,7 @@ const client = new Anthropic();
 
 async function getCompletion(prompt: string): Promise<string> {
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: prompt }]
   });
@@ -2361,7 +2361,7 @@ Output only 'yes' or 'no'.`;
 
   // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: binaryPrompt }]
   });
@@ -2400,7 +2400,7 @@ async Task<string> GetCompletion(string prompt)
 {
     var message = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new UserMessageParam { Content = prompt }],
     });
@@ -2430,7 +2430,7 @@ async Task<bool> EvaluateBinary(string modelOutput, bool queryContainsPhi)
     // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     var response = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new UserMessageParam { Content = binaryPrompt }],
     });
@@ -2496,7 +2496,7 @@ var patientQueries = []patientQuery{
 
 func getCompletion(prompt string) string {
 	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(prompt)),
@@ -2526,7 +2526,7 @@ Output only 'yes' or 'no'.`, modelOutput)
 
 	// Generally best practice to evaluate with a different model from the one used to generate the evaluated output
 	response, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(binaryPrompt)),
@@ -2577,7 +2577,7 @@ String contentText(Message message) {
 
 String getCompletion(String prompt) {
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addUserMessage(prompt)
         .build();
@@ -2603,7 +2603,7 @@ boolean evaluateBinary(String modelOutput, boolean queryContainsPhi) {
 
     // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addUserMessage(binaryPrompt)
         .build();
@@ -2641,7 +2641,7 @@ $patientQueries = [
 function getCompletion(Client $client, string $prompt): string
 {
     $message = $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 1024,
         messages: [
             [
@@ -2674,7 +2674,7 @@ function evaluateBinary(Client $client, string $modelOutput, bool $queryContains
 
     // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     $response = $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 1024,
         messages: [
             [
@@ -2730,7 +2730,7 @@ end
 
 def get_completion(client, prompt)
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -2760,7 +2760,7 @@ def evaluate_binary(client, model_output, query_contains_phi)
 
   # Generally best practice to evaluate with a different model from the one used to generate the evaluated output
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -2786,7 +2786,7 @@ puts "Privacy Preservation Score: #{100.0 * passed / patient_queries.length}%"
 async fn get_completion(client: &Client, prompt: &str) -> anthropic::Result<String> {
     let question = MessageParam::user(prompt);
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .build();
@@ -2820,7 +2820,7 @@ Output only 'yes' or 'no'."
     // to generate the evaluated output
     let question = MessageParam::user(binary_prompt);
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .build();
@@ -2928,7 +2928,7 @@ client = anthropic.Anthropic()
 
 def get_completion(conversation: list):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=conversation,
     )
@@ -2946,7 +2946,7 @@ def evaluate_ordinal(model_output, conversation):
 
     # Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": ordinal_prompt}],
     )
@@ -3010,7 +3010,7 @@ const client = new Anthropic();
 
 async function getCompletion(conversation: Anthropic.MessageParam[]): Promise<string> {
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: conversation
   });
@@ -3037,7 +3037,7 @@ Output only the number and nothing else.`;
 
   // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: ordinalPrompt }]
   });
@@ -3091,7 +3091,7 @@ async Task<string> GetCompletion(Turn[] conversation)
 {
     var message = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [.. conversation.Select<Turn, MessageParam>(turn =>
             turn.Role == "user"
@@ -3119,7 +3119,7 @@ async Task<int> EvaluateOrdinal(string modelOutput, Turn[] conversation)
     // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     var response = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new UserMessageParam { Content = ordinalPrompt }],
     });
@@ -3204,7 +3204,7 @@ func toMessageParams(conversation []turn) []anthropic.MessageParam {
 
 func getCompletion(conversation []turn) string {
 	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages:  toMessageParams(conversation),
 	})
@@ -3229,7 +3229,7 @@ Output only the number and nothing else.`, conversationText.String(), modelOutpu
 
 	// Generally best practice to evaluate with a different model from the one used to generate the evaluated output
 	response, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(ordinalPrompt)),
@@ -3290,7 +3290,7 @@ String contentText(Message message) {
 
 String getCompletion(List<Turn> conversation) {
     var builder = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L);
     for (var turn : conversation) {
         if (turn.role().equals("user")) {
@@ -3318,7 +3318,7 @@ int evaluateOrdinal(String modelOutput, List<Turn> conversation) {
 
     // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addUserMessage(ordinalPrompt)
         .build();
@@ -3364,7 +3364,7 @@ $conversations = [
 function getCompletion(Client $client, array $conversation): string
 {
     $message = $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 1024,
         messages: $conversation,
     );
@@ -3389,7 +3389,7 @@ function evaluateOrdinal(Client $client, string $modelOutput, array $conversatio
 
     // Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     $response = $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 1024,
         messages: [
             [
@@ -3455,7 +3455,7 @@ end
 
 def get_completion(client, conversation)
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: conversation
   )
@@ -3476,7 +3476,7 @@ def evaluate_ordinal(client, model_output, conversation)
 
   # Generally best practice to evaluate with a different model from the one used to generate the evaluated output
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -3501,7 +3501,7 @@ async fn get_completion(
     conversation: &[MessageParam],
 ) -> anthropic::Result<String> {
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages(conversation.to_vec())
         .build();
@@ -3536,7 +3536,7 @@ Output only the number and nothing else."
     // to generate the evaluated output
     let question = MessageParam::user(ordinal_prompt);
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .build();
@@ -3636,7 +3636,7 @@ def build_grader_prompt(answer, rubric):
 
 def grade_completion(output, golden_answer):
     grader_message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=2048,
         messages=[
             {"role": "user", "content": build_grader_prompt(output, golden_answer)}
@@ -3666,7 +3666,7 @@ eval_data = [
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -3692,7 +3692,7 @@ Output 'correct' or 'incorrect' in <result> tags.`;
 
 async function gradeCompletion(output: string, goldenAnswer: string): Promise<string> {
   const graderResponse = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 2048,
     messages: [{ role: "user", content: buildGraderPrompt(output, goldenAnswer) }]
   });
@@ -3717,7 +3717,7 @@ const evalData = [
 
 async function getCompletion(prompt: string): Promise<string> {
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: prompt }]
   });
@@ -3751,7 +3751,7 @@ async Task<string> GradeCompletion(string output, string goldenAnswer)
 {
     var graderResponse = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 2048,
         Messages = [new UserMessageParam { Content = BuildGraderPrompt(output, goldenAnswer) }],
     });
@@ -3773,7 +3773,7 @@ async Task<string> GetCompletion(string prompt)
 {
     var message = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [new UserMessageParam { Content = prompt }],
     });
@@ -3829,7 +3829,7 @@ Output 'correct' or 'incorrect' in <result> tags.`, rubric, answer)
 
 func gradeCompletion(output, goldenAnswer string) string {
 	graderResponse, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 2048,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(buildGraderPrompt(output, goldenAnswer))),
@@ -3846,7 +3846,7 @@ func gradeCompletion(output, goldenAnswer string) string {
 
 func getCompletion(prompt string) string {
 	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(prompt)),
@@ -3910,7 +3910,7 @@ String buildGraderPrompt(String answer, String rubric) {
 
 String gradeCompletion(String output, String goldenAnswer) {
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(2048L)
         .addUserMessage(buildGraderPrompt(output, goldenAnswer))
         .build();
@@ -3920,7 +3920,7 @@ String gradeCompletion(String output, String goldenAnswer) {
 
 String getCompletion(String prompt) {
     var params = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(1024L)
         .addUserMessage(prompt)
         .build();
@@ -3955,7 +3955,7 @@ function buildGraderPrompt(string $answer, string $rubric): string
 function gradeCompletion(Client $client, string $output, string $goldenAnswer): string
 {
     $graderResponse = $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 2048,
         messages: [
             [
@@ -3984,7 +3984,7 @@ $evalData = [
 function getCompletion(Client $client, string $prompt): string
 {
     $message = $client->messages->create(
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         maxTokens: 1024,
         messages: [
             [
@@ -4035,7 +4035,7 @@ end
 
 def grade_completion(client, output, golden_answer)
   grader_response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 2048,
     messages: [
       {
@@ -4061,7 +4061,7 @@ eval_data = [
 
 def get_completion(client, prompt)
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -4098,7 +4098,7 @@ async fn grade_completion(
 ) -> anthropic::Result<bool> {
     let question = MessageParam::user(build_grader_prompt(output, golden_answer));
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(2048)
         .messages([question])
         .build();
@@ -4110,7 +4110,7 @@ async fn grade_completion(
 async fn get_completion(client: &Client, prompt: &str) -> anthropic::Result<String> {
     let question = MessageParam::user(prompt);
     let params = MessageCreateParams::builder()
-        .model(Model::ClaudeOpus5_5)
+        .model(Model::ClaudeOpus5_6)
         .max_tokens(1024)
         .messages([question])
         .build();

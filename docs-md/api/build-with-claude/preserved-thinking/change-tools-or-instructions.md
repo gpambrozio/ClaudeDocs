@@ -11,7 +11,9 @@ featureMetadata:
     - claude-mythos-5-2
     - claude-fable-5-1
     - claude-mythos-5-1
+    - claude-opus-5-6
     - claude-opus-5-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:
@@ -30,7 +32,7 @@ On [models with preserved thinking](prefix-checks.md#outcomes), changing the sys
 
 ## Send assistant turns back exactly
 
-Send back the whole `content` array of each response, in order, including thinking blocks whose text is empty. A block with empty text is complete, because its `signature` holds the reasoning, encrypted. A turn that holds a [`fallback` block](../refusals-and-fallback.md#continuing-the-conversation) has its own rule.
+Send back the whole `content` array of each response, in order, including thinking blocks whose text is empty. A block with empty text is complete, because its `signature` holds the reasoning, encrypted. A turn that holds a [`fallback` block](../refusals-and-fallback/server-side-fallback/responses.md#send-the-turn-back) has its own rule.
 
 [Serializers, filters, and stream parsers](change-tools-or-instructions.md#append-assistant-turns-exactly-as-returned-details) can break this.
 
@@ -55,6 +57,8 @@ These cases have their own guidance:
 
 * **A reminder for one turn:** [Send a system message that clears itself](change-tools-or-instructions.md#per-turn-reminders).
 * **Words your user types during a tool loop:** [Add them to the user message](change-tools-or-instructions.md#user-words).
+* **A decision or handoff note after tool results on Claude Opus 5.6:** [Start with a line that introduces it](../mid-conversation-system-messages.md#placement-after-tool-results), or the model might ignore it.
+* **A question that asks Claude Sonnet 5.6 for only a number:** [Put your instruction before the question](../mid-conversation-system-messages.md#number-only-questions) in the user message, or the model might miscalculate.
 
 ## Text that other people can edit
 
@@ -130,7 +134,7 @@ After an injected result, later turns might already have acted on it. Check the 
 
 Claude loses the reasoning you leave out. Leave out the oldest blocks, the newest, or all of them, but none in between. Each block records the one it was produced after, so a gap makes the blocks after it invalid. Thinking blocks with no other block between them in a turn are checked together, so leave out all of them or none. Once a block is out, keep it out.
 
-While a tool call is open, [send that turn’s thinking back](../thinking.md#preserving-thinking-blocks), so that Claude finishes the round with its reasoning.
+While a tool call is open, [send that turn’s thinking back](../thinking/reference/blocks.md#send-thinking-blocks-back), so that Claude finishes the round with its reasoning.
 
 ### Your instructions in a tool loop
 

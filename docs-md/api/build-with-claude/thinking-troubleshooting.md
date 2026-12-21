@@ -1,246 +1,230 @@
 # Thinking Troubleshooting
 
 ---
-title: Troubleshooting thinking
+title: Thinking troubleshooting
 url: https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting
-description: "Diagnose and fix thinking failures: configuration 400 errors, empty or missing thinking blocks, max_tokens stops, and cache misses."
+description: Fix empty or missing thinking blocks, cut-off answers, lost cache hits, and errors about thinking blocks.
+featureMetadata:
+  status: stable
+  zdr:
+    eligibility: eligible
+    note: Restrictions apply to [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements).
+  supportedModels:
+    - claude-fable-5-2
+    - claude-mythos-5-2
+    - claude-fable-5-1
+    - claude-mythos-5-1
+    - claude-fable-5
+    - claude-mythos-5
+    - claude-mythos-preview
+    - claude-opus-5-6
+    - claude-opus-5-5
+    - claude-opus-5
+    - claude-sonnet-5-6
+    - claude-sonnet-5-5
+    - claude-sonnet-5
+    - claude-haiku-5-5
+    - claude-haiku-4-5-20251001
+    - claude-opus-4-8
+    - claude-opus-4-7
+    - claude-opus-4-6
+    - claude-sonnet-4-6
+    - claude-opus-4-5-20251101
+  supportedPlatforms:
+    Claude API: stable
+    Amazon Bedrock: stable
+    Amazon Bedrock (bedrock-runtime): stable
+    Claude Platform on AWS: stable
+    Claude Models on Google Cloud (Anthropic managed): stable
+    Claude Models on Google Cloud (Google managed): stable
+    Microsoft Foundry: stable
 ---
 
-To learn how zero data retention (ZDR) applies to this feature, see [API and data retention](../manage-claude/api-and-data-retention.md).
+## The thinking field is empty
 
-This page covers failures when configuring thinking or round-tripping thinking blocks (sending returned thinking blocks back in later requests). The first section maps each model to its supported thinking configurations and the ones it rejects. Each later section starts from a symptom you observe, so you can match an error message or unexpected response directly to its cause and fix. To learn how thinking works, see the [Thinking](thinking.md) overview.
+Set `display` to `"summarized"` in `thinking`. Many models default to `"omitted"`, which returns thinking blocks with a signature and no text. [Display defaults by model](thinking/reference/configuration.md#display-defaults-by-model), in Thinking configuration, lists them. With `"titles"`, only streaming requests get [thinking titles](thinking/titles.md), and not every block gets one.
 
-## Thinking support, defaults, and rejected configurations by model
+With `"summarized"`, Claude Opus 5.6 and Claude Sonnet 5.6 can still [return an empty block](thinking/reference/blocks.md#missing-summary), even in a response that ends normally. Check the stop reason to see whether [a refusal](refusals-and-fallback.md) or [the output limit](thinking-troubleshooting.md#stopped-at-max-tokens) cut the reasoning off.
 
-Most thinking configuration errors are a mismatch between the `thinking.type` value in the request and what the model supports. On most models, thinking runs as `thinking: {type: "adaptive"}`, and many have it on by default. Some earlier models instead use [extended thinking](extended-thinking.md), a legacy manual mode configured as `thinking: {type: "enabled", budget_tokens: N}`.
+An empty block is still valid if it has a signature. Send it back like any other block.
 
-Extended thinking (`thinking.type: "enabled"` with `budget_tokens`) is deprecated on the Claude 4.6 models (requests using it still succeed). Claude 4.7 and later models do not support it and reject requests that use it, returning a 400 error. On Claude 4.5 and earlier models that support thinking, extended thinking is the only available thinking mode. Claude Mythos Preview supports both modes. Where both modes are available, use [adaptive thinking](thinking.md) instead.
+## Thinking text arrives late in a stream
 
-The table lists each model’s thinking types, its default, and the `thinking.type` values it rejects with a 400 error. Every model except Claude Sonnet 5.5 also rejects `"between_tools"`. For what each accepted value does, see [Configuring thinking](thinking.md#configuring-thinking).
+Keep the stream open. On Claude Opus 5.6 and Claude Sonnet 5.6, [each summary arrives after the reasoning ends](thinking/reference/blocks.md#summaries-that-dont-stream), and no request setting changes that. To show progress while Claude thinks, stream an [estimated token count](thinking/reference/blocks.md#showing-progress), which is in beta. To show what Claude is working on, request [thinking titles](thinking/titles.md), also in beta, in place of summaries.
 
-| Model | Thinking types | Default | Rejected with 400 |
-| ----- | ----- | ----- | ----- |
-| Claude Fable 5.2 | Adaptive only | Always on | `"enabled"`, `"disabled"` |
-| Claude Mythos 5.2 | Adaptive only | Always on | `"enabled"`, `"disabled"` |
-| Claude Fable 5.1 | Adaptive only | Always on | `"enabled"`, `"disabled"` |
-| Claude Mythos 5.1 | Adaptive only | Always on | `"enabled"`, `"disabled"` |
-| Claude Fable 5 | Adaptive only | Always on | `"enabled"`, `"disabled"` |
-| Claude Mythos 5 | Adaptive only | Always on | `"enabled"`, `"disabled"` |
-| Claude Mythos Preview | Adaptive, extended | Always on | `"disabled"` |
-| Claude Opus 5.5 | Adaptive only | Always on | `"enabled"`, `"disabled"` |
-| Claude Opus 5 | Adaptive only | On | `"enabled"`, `"disabled"`<sup>2</sup> |
-| Claude Opus 4.8 | Adaptive only | Off | `"enabled"` |
-| Claude Opus 4.7 | Adaptive only | Off | `"enabled"` |
-| Claude Sonnet 5.5 | Adaptive, `between_tools`<sup>2</sup> | On | `"enabled"`, `"disabled"` |
-| Claude Sonnet 5 | Adaptive only | On | `"enabled"` |
-| Claude Haiku 5.5 | Adaptive only | On | `"enabled"`, `"disabled"`<sup>2</sup> |
-| Claude Opus 4.6 | Adaptive, extended (deprecated)<sup>1</sup> | Off | None |
-| Claude Sonnet 4.6 | Adaptive, extended (deprecated)<sup>1</sup> | Off | None |
-| Claude Opus 4.5 | Extended only | Off | `"adaptive"` |
-| Claude Haiku 4.5 | Extended only | Off | `"adaptive"` |
-| Claude Sonnet 4.5 | Extended only | Off | `"adaptive"` |
+## A stream times out while Claude thinks
 
-*<sup>1</sup> `enabled` and `budget_tokens` still work on these models but are deprecated; use adaptive thinking instead.*\
-*<sup>2</sup> The model accepts this value only at [effort](effort.md) `high` or below. While thinking is off, [a per-message effort change](thinking-troubleshooting.md#error-effort-cannot-change) can return a 400 error.*
+Reset your client’s or proxy’s timer on every event, or raise its timeout. [Avoid timeouts while Claude thinks](thinking/reference/blocks.md#avoiding-timeouts), in Thinking blocks, has the steps.
 
-You can’t turn thinking off on models marked “Always on.” To turn it off on models marked “On,” send `thinking: {type: "disabled"}`. The exception is Claude Sonnet 5.5, which takes `thinking: {type: "between_tools"}` to turn off up-front thinking (the thinking before a response).
+## Code fails on the first content block
 
-Claude Opus 4.1 supports extended thinking only. See [Model deprecations](../about-claude/model-deprecations.md) for its availability.
+Pick blocks by `type` and read the answer from `text` blocks. A response that includes thinking starts with a `thinking` block, so `content[0]` has no `text` field.
 
-## A 400 error says `"thinking.type.enabled"` is not supported
+## Some responses have no thinking block
 
-The request fails with a 400 error whose message reads:
+Raise [effort](effort.md) if those requests needed more reasoning. Check these causes, the most likely first:
 
-```text wrap
-"thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
-```
+* **Claude didn’t need to think:** With [adaptive thinking](thinking/adaptive.md), Claude skips thinking on requests that it can answer directly. No effort level guarantees a block.
+* **The model doesn’t think by default:** On some models, thinking is off until you set `thinking`. [Thinking types by model](thinking/reference/configuration.md#thinking-types-by-model), in Thinking configuration, shows which.
+* **You forced a tool call:** With `tool_choice` set to `any` or a named tool, the response starts with the call. Use `auto` and say in the prompt when to call the tool.
+* **The setting changed during a tool loop:** The API can drop thinking for that request, with no error. Change the setting between turns. [Changes during a turn](thinking/reference/tool-use.md#changes-during-a-turn), in Thinking with tool use, has the rule.
 
-This occurs because the model you requested doesn’t support extended thinking (see the [per-model configuration table](thinking-troubleshooting.md#rejected-configurations)).
+## The agent goes quiet between tool calls
 
-Switch the request to `thinking: {type: "adaptive"}` and steer thinking depth with `effort` instead of `budget_tokens`. [Migrating to adaptive thinking](extended-thinking.md#migrating-to-adaptive-thinking) walks through the conversion.
+Show [progress updates](thinking/progress-updates.md). On the models that write them, notes between tool calls come back as thinking blocks, which are empty by default.
 
-## A 400 error after sending `thinking: {type: "disabled"}`
+## Costs went up after a model switch
 
-The error message and the fix depend on the model.
+Lower effort and compare `usage.output_tokens_details.thinking_tokens` before and after. Claude 5 and later models think by default, and thinking is billed as output. Code from a model where thinking is off by default pays for thinking on these models.
 
-**[Models with thinking always on](thinking-troubleshooting.md#rejected-configurations)**, such as Claude Opus 5.5, return this message:
+## The response stops before the answer is done
 
-```text wrap
-"thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
-```
+Raise `max_tokens` if the request needed the reasoning, or lower effort if it didn’t. A `stop_reason` of `max_tokens` means that thinking and text together reached the limit. A limit that fits an answer alone is often too small once Claude thinks about a hard request.
 
-Omit the `thinking` (csharp, go: `Thinking`) field. To reduce cost or latency, lower the [effort](effort.md) level. If your goal is to hide the thinking text, these models already [omit it by default](thinking.md#controlling-thinking-display).
+## The SDK refuses a large `max_tokens` value
 
-Claude Mythos Preview takes the same fix, but its message reads:
+Stream the request and collect the final message with the SDK’s helper. The SDK can refuse a request that could run longer than 10 minutes without streaming. [Long requests](thinking/reference/configuration.md#long-requests) has the threshold for each SDK.
 
-```text wrap
-"thinking.type.disabled" is not supported for this model. Thinking defaults to adaptive mode when not specified; use "thinking.type.enabled" with "budget_tokens" for extended thinking.
-```
+## Cache hits drop after a settings change
 
-**Claude Sonnet 5.5** returns this message at every effort level:
+Keep `thinking.type` and the top-level effort the same for the whole conversation. Both are part of the prompt that’s cached, so a change can make cached content stop matching. To change effort partway and keep the cache, use [per-message effort](effort-per-message.md).
+
+## Output tokens are higher than the visible text
+
+Read `usage.output_tokens_details.thinking_tokens` to see the share that went to thinking. Output tokens count the full thinking, and the response shows a summary or nothing. [Thinking pricing](thinking/pricing.md#how-usage-is-counted) has an example.
+
+## Claude refuses to write its reasoning in the answer
+
+Read the thinking summary instead of asking for the reasoning in the response text. Claude can refuse such a request, with `reasoning_extraction` as the `stop_details.category`. [Refusal categories](refusals-and-fallback/reference/categories.md) says which models do and what to ask for.
+
+## Errors
+
+Errors about `"enabled"` are in [Extended thinking troubleshooting](extended-thinking/troubleshooting.md), and errors about `"disabled"` and `"between_tools"` are in [Turn off thinking troubleshooting](thinking/turn-off/troubleshooting.md). For an error that includes `The block is bound to a different conversation`, see [Fix a thinking block bound to a different conversation](preserved-thinking/fix-bound-to-a-different-conversation.md).
+
+One cause of that error is an [async tool call](../agents-and-tools/tool-use/async-tools.md) that was running during [compaction at a token threshold](compaction-threshold.md) and that you later edited or removed. Leave the call and its latest result as they are in `messages` (csharp, go: `Messages`), and send later results in new blocks. [Preserved thinking](../agents-and-tools/tool-use/async-tools-with-other-features.md#preserved-thinking), in Async tools with other features, has the rule.
+
+These errors are 400 `invalid_request_error` responses.
+
+### Thinking blocks were modified
 
 ```text wrap
-To turn thinking off on this model, send "thinking": {"type": "between_tools"} instead of {"type": "disabled"}. The model does not think before responding. The short updates it writes between tool calls come back as thinking blocks.
+messages.{i}.content.{j}: `thinking` or `redacted_thinking` blocks in the latest assistant message cannot be modified. These blocks must remain as they were in the original response.
 ```
 
-To turn off up-front thinking, send `thinking: {type: "between_tools"}` at effort `high` or below.
+A thinking block was edited, reordered, or dropped from a run of blocks. It can be in any assistant turn, although the message says `latest`. Send each assistant turn back exactly as it came, with `redacted_thinking` blocks too.
 
-**Claude Opus 5 and Claude Haiku 5.5** return [a message about the effort level](thinking-troubleshooting.md#error-effort-thinking-disabled) at `xhigh` or `max`. Lower the effort to `high` or below, or send `thinking: {type: "adaptive"}`.
-
-## A 400 error says `"thinking.type.between_tools"` is not supported
-
-The request fails with a 400 error whose message starts with:
+### Invalid signature
 
 ```text wrap
-"thinking.type.between_tools" is not supported for this model.
+messages.{i}.content.{j}: Invalid `signature` in `thinking` block
 ```
 
-Omit the `thinking` (csharp, go: `Thinking`) field or send a [value that your model accepts](thinking.md#configuring-thinking). Only Claude Sonnet 5.5 accepts `"between_tools"`.
+The signature was cut short, changed, or sent empty. Store the whole signature. When you stream, build the message with the SDK’s helper so that the `signature_delta` event is kept.
 
-## A 400 error says an effort level is not supported when thinking is disabled
-
-The request fails with a 400 error whose message names the effort level you sent:
+### Missing signature
 
 ```text wrap
-output_config.effort 'xhigh' is not supported when thinking is disabled on this model. Use effort 'high' or below, or enable thinking.
+messages.{i}.content.{j}.thinking.signature: Field required
 ```
 
-Lower the [effort](effort.md) to `high` or below. That limit applies when you turn thinking off with `"disabled"` on Claude Opus 5 and Claude Haiku 5.5, or with `"between_tools"` on Claude Sonnet 5.5.
+The block was rebuilt without its signature. Send back the block from the response. A thinking block can’t be written by hand.
 
-To run at `xhigh` or `max`, use adaptive thinking: omit the `thinking` (csharp, go: `Thinking`) field or send `thinking: {type: "adaptive"}`. That’s what the error means by “enable thinking.” Don’t send `"enabled"`, which these models reject.
-
-## A 400 error says effort cannot change when thinking is disabled
-
-A request that sets [per-message effort](effort-per-message.md) fails with a 400 error like this one:
+### Thinking block in a user message
 
 ```text wrap
-messages.N: output_config.effort 'low' differs from the 'high' in effect before it; effort cannot change when thinking is disabled on this model. Use effort 'high', or enable thinking.
+messages.{i}.content: thinking blocks may only be in `assistant` messages
 ```
 
-Remove the per-message effort at position `N` in `messages`, or set it to the level in effect. [Some models can’t change effort mid-conversation](effort-per-message.md#errors) while `thinking.type` is `"disabled"` or `"between_tools"`.
+A thinking block is in a `user` message. Move the block back to the assistant message that it came from.
 
-To vary effort for each turn, use adaptive thinking: omit the `thinking` (csharp, go: `Thinking`) field or send `thinking: {type: "adaptive"}`. That’s what the error means by “enable thinking.”
+### Cache breakpoint on a thinking block
 
-## A 400 error says adaptive thinking is not supported
+```text wrap
+messages.{i}.content.{j}.thinking.cache_control: Extra inputs are not permitted
+```
 
-The request fails with a 400 error whose message reads:
+A thinking block has a cache breakpoint. Put `cache_control` on a later block. The thinking before it is cached with it.
+
+### Request ends with thinking
+
+```text wrap
+messages.{i}: The final block in an assistant message cannot be `thinking`.
+```
+
+The request ends with an assistant message whose last block is thinking, often from a response that was cut off. Add a `user` message after it or remove the cut-off message and send the request again with a higher `max_tokens`.
+
+### Adaptive thinking not supported
 
 ```text wrap
 adaptive thinking is not supported on this model
 ```
 
-This occurs because the model supports only extended thinking (see the [per-model configuration table](thinking-troubleshooting.md#rejected-configurations)).
+The model has only extended thinking, which is deprecated. Move to a model that has adaptive thinking or use [extended thinking](extended-thinking.md) until you do.
 
-Use `thinking: {type: "enabled", budget_tokens: N}` instead. See [Extended thinking](extended-thinking.md) for the configuration. To get adaptive thinking, [migrate to a more recent model](../about-claude/models/migration-guide.md).
-
-## A 400 error says thinking blocks cannot be modified
-
-A request that returns tool results fails with a 400 `invalid_request_error` whose message contains:
+### Budget with adaptive thinking
 
 ```text wrap
-`thinking` or `redacted_thinking` blocks in the latest assistant message cannot be modified
+thinking.adaptive.budget_tokens: Extra inputs are not permitted
 ```
 
-In multi-turn and tool-use conversations, you send previous assistant messages back to the API, including their `thinking` and `redacted_thinking` blocks. The API verifies their signatures.
+Adaptive thinking takes no token budget. Remove `budget_tokens` and set [effort](effort.md).
 
-This error can mean that thinking blocks in the request don’t match what the API returned. The mismatch can be in any assistant turn, although the error message says “latest.”
-
-Echo the assistant turn back verbatim, thinking blocks included. See [Preserving thinking blocks](thinking.md#preserving-thinking-blocks) for the rules, and the worked round trip in [Thinking in tool and multi-turn workflows](thinking-tool-workflows.md#two-turn-tool-use-round-trip) for correct code in every SDK.
-
-## A 400 error says a thinking block signature is invalid
-
-A request that replays thinking blocks to a [model with preserved thinking](preserved-thinking/prefix-checks.md#outcomes) can fail with a 400 `invalid_request_error` whose message starts with:
+### Display value not accepted
 
 ```text wrap
-messages.{i}.content.{j}: Invalid `signature` in `thinking` block. The block is bound to a different conversation. Remove the block, or set `thinking.block_binding.prefix_mismatch_behavior` to "drop_block".
+thinking.{type}.display: Input should be 'summarized', 'omitted'
 ```
 
-The block failed the [prefix check](preserved-thinking/prefix-checks.md#prefix-check): the `system` prompt, `tools`, or messages before it changed between requests. The error repeats as long as your stored history holds the change, even after you fix your code. To continue the conversation, do one of the following:
+The `display` value is unknown, or it’s `"updates"` and the request lacks the beta. Send a listed value, or the `thinking-display-updates-2026-08-18` beta for [progress updates](thinking/progress-updates.md). The value `"titles"` needs the `thinking-display-titles-2026-12-01` beta for [thinking titles](thinking/titles.md).
 
-* **Have the API drop the invalid thinking.** On the retry and every later request, send the `thinking-binding-controls-2026-08-01` beta header and set `thinking.block_binding.prefix_mismatch_behavior` to `"drop_block"`. This requires `thinking: {type: "adaptive"}`, so use the next option to keep thinking off.
-* **Remove the invalid thinking yourself.** Strip the block that the error names and every `thinking` and `redacted_thinking` block after it, and leave them out of later requests. With some histories, you need to [strip all thinking blocks](preserved-thinking/fix-bound-to-a-different-conversation.md#remove-by-hand).
+## Debugging tips
 
-Then, fix the cause so that new conversations don’t hit the error. The rest of the error message can [name what changed](preserved-thinking/fix-bound-to-a-different-conversation.md#prefix-mismatch-error-details). Causes include the following:
+* **See whether Claude thought:** Look for `thinking` blocks in `content` and read `usage.output_tokens_details.thinking_tokens`.
+* **Read the reasoning:** Send the request again with `display` set to `"summarized"` to see where Claude misread the prompt.
+* **Check the model:** Read `capabilities.thinking.types` from the [Models API](../models/overview.md#using-the-models-api) to see which values it accepts.
+* **Ask for help:** Send support the `request-id` header of the response and the whole error message.
 
-* An edited, reordered, or removed turn
-* A per-turn reminder that was injected and later removed
-* A rebuilt `system` prompt or `tools` array
-* Client-side compaction that kept recent turns and their thinking verbatim
-* An [async tool call](../agents-and-tools/tool-use/async-tools.md) running during [compaction at a token threshold](compaction-threshold.md) and later edited or removed (see [Preserved thinking](../agents-and-tools/tool-use/async-tools-with-other-features.md#preserved-thinking) in Async tools with other features)
-
-For such a call, the error comes from your edit or removal and not from the compaction. After a summary, Claude still receives both a call that was running at that point and its latest result. Leave the call and that result as they are in `messages`. Send the call’s later results in new blocks.
-
-To avoid these changes, keep the history append-only. Pass earlier turns back exactly as sent and received, and add instructions with a [mid-conversation system message](mid-conversation-system-messages.md) instead of editing `system` or `tools`. To trim the history, use server-side [context editing](context-editing.md) or [compaction at a token threshold](compaction-threshold.md), which never cause this error. If you use [on-demand compaction](compaction-on-demand.md), the turns you keep must meet the [conditions for kept thinking](compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid).
-
-Two similar problems aren’t prefix check failures:
-
-* **A damaged signature:** If the error message stops after ``Invalid `signature` in `thinking` block``, the signature was truncated, altered, or sent back empty. Send the signature back exactly as received. The `"drop_block"` setting doesn’t clear this error.
-* **A block that the model can’t read:** After a [model switch](preserved-thinking.md#switching-models), the API drops such a block without an error.
-
-## The thinking field is empty in the response
-
-The response contains `thinking` blocks, but their `thinking` field is an empty string and only the `signature` field is populated.
-
-This is expected on Claude 4.7 and later models and Claude Mythos Preview, where [`display` defaults to `"omitted"`](thinking.md#controlling-thinking-display). To receive text, set `display` (ruby: `display_`; csharp, go: `Display`) in your thinking configuration to one of these values:
-
-* `"summarized"` returns a summary of Claude’s reasoning.
-* `"updates"` is in beta and returns only the [progress updates](thinking.md#progress-updates) that some models write between tool calls.
-
-A block whose `thinking` (csharp, go: `Thinking`) field is empty is still complete: the signature holds the reasoning. When you [send the turn back](preserved-thinking/change-tools-or-instructions.md#append-assistant-turns-exactly-as-returned), include the block like any other.
-
-## No thinking block appears on some turns
-
-Some responses contain no `thinking` block at all, even though thinking is configured.
-
-This is normal with adaptive thinking: Claude skips thinking when it determines that it can answer directly. For more thinking, raise the effort level or [steer with prompting](thinking-steering-and-cost.md#tuning-thinking-behavior).
-
-On models that accept it, [forced tool use](../agents-and-tools/tool-use/define-tools.md#forcing-tool-use) (a tool choice of `any` or `tool`) also skips thinking. To let Claude think first, use `tool_choice: {"type": "auto"}` and say in the prompt when to use the tool.
-
-## Tool calls or XML tags appear in the text output
-
-A response occasionally writes a tool call into its text instead of emitting a `tool_use` block, or includes `<thinking>` or other internal XML tags in its visible text. A leaked tool call never runs, and in agentic loops the leaked text stays in the conversation history, so later turns are affected as well.
-
-This occurs on Claude Opus 5 when thinking is disabled, most commonly on tool-heavy workloads such as search. System-prompt rules instructing the model not to think or not to reason increase the tag leakage.
-
-Re-enable thinking (the default) and use lower `effort` levels to control token cost instead. If your integration must keep thinking disabled, apply the prompting mitigations in [Running with thinking disabled](prompt-engineering/prompting-claude-opus-5.md#running-with-thinking-disabled).
-
-## The response stops with `stop_reason: "max_tokens"`
-
-The response ends with `stop_reason: "max_tokens"`, often with a truncated or missing text block.
-
-This occurs because thinking tokens count toward `max_tokens`, so a long thinking pass can consume the budget before the text response completes.
-
-Raise `max_tokens` to leave room for both thinking and text, or lower `effort` so Claude spends less on thinking; see [Cost control](thinking-steering-and-cost.md#cost-control) and [Thinking and the context window](thinking.md#thinking-and-the-context-window).
-
-## Cache hits drop after changing thinking settings
-
-`cache_read_input_tokens` falls to zero on requests that previously hit the cache.
-
-This occurs because the thinking configuration and the effort level (or its default) are part of the cached prompt prefix, so changing any of them starts a new prefix. Switching thinking modes and changing `budget_tokens` invalidate message cache breakpoints, and changing the effort value can. They can invalidate tool and system-prompt breakpoints too, depending on where the model renders the configuration.
-
-Keep the thinking configuration and effort level constant across requests that share a conversation; setting a parameter explicitly to its default is equivalent to omitting it and does not invalidate. See [Thinking and prompt caching](thinking.md#thinking-and-prompt-caching).
-
-## Setting effort does not change thinking
-
-You change `effort` but thinking frequency or depth stays the same.
-
-This occurs because effort is the primary thinking lever only in adaptive mode. On extended-thinking-only models, thinking depth is set by `budget_tokens` instead.
-
-Adjust `budget_tokens` on those models, or check which mode your model runs in; see [Thinking and effort](thinking.md#thinking-and-effort). On Claude Opus 4.5, the one extended-thinking-only model that supports effort, effort composes with the budget; see [Budget rules and tuning](extended-thinking.md#budget-rules-and-tuning).
-
-## Next steps
+## More on thinking
 
 **Thinking**
 
-The overview: what thinking is, how to configure it, and how it interacts with tools, caching, and streaming.
+Let Claude reason through a problem before it answers, and choose how much of that reasoning you see.
 
-**Errors**
+**Pricing**
 
-The full error reference, including the thinking configuration 400s with their exact server messages.
+How thinking tokens are billed, where the response reports them, and how to limit what thinking costs.
 
-**Migrating to adaptive thinking**
+**FAQ**
 
-Convert `budget_tokens` requests to adaptive thinking with effort.
+Short answers about what thinking shows, what it costs, and what to store and send back.
+
+## Reference
+
+**Thinking configuration**
+
+The `thinking` field, what each model does with each value, display defaults, and the limits that apply with thinking.
+
+**Thinking blocks**
+
+The thinking and redacted thinking blocks in a response, their summaries and signatures, how they stream, and how to send them back.
+
+**Thinking with tool use**
+
+How thinking works in a tool loop, with the blocks to send back, changes during a turn, tool choice, and where thinking appears.
+
+**Thinking context and caching**
+
+Which earlier thinking blocks each model keeps, how thinking counts against the context window, and what invalidates the prompt cache.
+
+## Examples
+
+**Streaming thinking summaries**
+
+Show a summary of Claude’s thinking as it arrives, and then the answer.
+
+**Build an agent that thinks across tool calls**
+
+Build a small inventory agent that reasons between tool calls and keeps its reasoning from one turn to the next.
 
 ---
 

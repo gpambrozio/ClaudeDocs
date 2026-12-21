@@ -34,7 +34,7 @@ Review the [baseline settings](migration-guide.md#baseline-settings), and then g
 
 * **Fable:** Migrate [from Claude Fable 5.1](migration-guide.md#migrating-from-claude-fable-5-1-to-claude-fable-5-2) or [from Claude Fable 5](migration-guide.md#migrating-from-claude-fable-5-to-claude-fable-5-2).
 * **Mythos:** Migrate [from Claude Mythos 5.1](migration-guide.md#migrating-from-claude-mythos-5-1-to-claude-mythos-5-2) or [from Claude Mythos 5](migration-guide.md#migrating-from-claude-mythos-5-to-claude-mythos-5-2).
-* **Opus:** Migrate [from Claude Opus 5.5](migration-guide.md#migrating-from-claude-opus-5-5-to-claude-fable-5-2), [from Claude Opus 5](migration-guide.md#migrating-from-claude-opus-5-to-claude-fable-5-2), or [from Claude Opus 4.8 or earlier](migration-guide.md#migrating-from-claude-opus-4-8-to-claude-fable-5-2).
+* **Opus:** Migrate [from Claude Opus 5.6](migration-guide.md#migrating-from-claude-opus-5-6-to-claude-fable-5-2), [from Claude Opus 5.5](migration-guide.md#migrating-from-claude-opus-5-5-to-claude-fable-5-2), [from Claude Opus 5](migration-guide.md#migrating-from-claude-opus-5-to-claude-fable-5-2), or [from Claude Opus 4.8 or earlier](migration-guide.md#migrating-from-claude-opus-4-8-to-claude-fable-5-2).
 
 For an overview of the release, see [What’s new in Claude Fable 5.2](whats-new-fable-5-2.md). For behavioral differences and model-specific prompting patterns, see [Prompting Claude Fable 5.2](../../build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md).
 
@@ -47,7 +47,7 @@ Requests to `claude-fable-5-2` and `claude-mythos-5-2` follow the same rules:
 * **Thinking:** [Adaptive thinking](../../build-with-claude/thinking.md) is always on, unchanged from Claude Fable 5.1. The model determines when and how much to think, and the [effort](../../build-with-claude/effort.md) parameter controls how deeply. Both `thinking: {type: "disabled"}` and manual extended thinking (`thinking: {type: "enabled", budget_tokens: N}`) return a 400 error.
 * **Effort:** All five [effort](../../build-with-claude/effort.md) levels are supported, and the default is `high`, unchanged from Claude Fable 5.1. See [Recommended effort levels for Claude Fable 5.2](../../build-with-claude/effort.md#recommended-effort-levels-for-claude-fable-5-2).
 * **Prefill:** Prefilling the assistant message returns a 400 error, unchanged from Claude Fable 5.1. Use system prompt instructions instead.
-* **Sampling parameters:** Omit `temperature`, `top_p`, and `top_k`, as on Claude Fable 5.1. See [Sampling parameters](../../build-with-claude/thinking.md#sampling-parameters) for the values that return a 400 error.
+* **Sampling parameters:** Omit `temperature`, `top_p`, and `top_k`, as on Claude Fable 5.1. See [Sampling parameters](../../build-with-claude/thinking/reference/configuration.md#sampling-parameters) for the values that return a 400 error.
 * **Tool choice:** `{type: "auto"}` (the default) and `{type: "none"}` are supported. Forcing a tool call with `{type: "any"}` or `{type: "tool", name: "..."}` returns a 400 error, unchanged from Claude Fable 5.1.
 * **Structured outputs:** In an organization with [customer-managed encryption keys](../../manage-claude/cmek.md) (CMEK), [structured outputs](../../build-with-claude/structured-outputs.md) aren’t available for either model, as for Claude Fable 5.1. That covers both strict tool use and JSON outputs. If your requests set `strict: true` or `output_config.format` there, remove them and validate the output in your code.
 
@@ -71,7 +71,7 @@ The two models differ in availability and rate limits:
 
 ## Migrating to Claude Fable 5.2 from Claude Fable 5.1
 
-Migration is mostly drop-in. The API surface, always-on adaptive thinking, the forced tool choice restriction, and the data retention requirement all match Claude Fable 5.1. Claude Fable 5.2 can also return the `"cryptanalysis"` [refusal category](../../build-with-claude/refusals-and-fallback.md#refusal-response). Claude Fable 5.2 costs less: $8 USD per million input tokens and $40 USD per million output tokens, compared with $10 USD and $50 USD on Claude Fable 5.1. Four changes can break your code. Failing the [prefix check](../../build-with-claude/preserved-thinking/prefix-checks.md#prefix-check), which catches edits to earlier turns, returns a 400 error (see [Thinking block bound to a different conversation](../../api/errors.md#thinking-block-conversation-mismatch)). Claude Fable 5.1 can’t read Claude Fable 5.2’s thinking blocks. The earlier computer use tool, `computer_20251124`, returns a 400 error on every platform except Amazon Bedrock. With the advisor tool, a Claude Fable 5.2 executor accepts only Claude Fable 5.2 or Claude Mythos 5.2 as its advisor.
+Migration is mostly drop-in. The API surface, always-on adaptive thinking, the forced tool choice restriction, and the data retention requirement all match Claude Fable 5.1. Claude Fable 5.2 can also return the `"cryptanalysis"` [refusal category](../../build-with-claude/refusals-and-fallback/reference/categories.md). Claude Fable 5.2 costs less: $8 USD per million input tokens and $40 USD per million output tokens, compared with $10 USD and $50 USD on Claude Fable 5.1. Four changes can break your code. Failing the [prefix check](../../build-with-claude/preserved-thinking/prefix-checks.md#prefix-check), which catches edits to earlier turns, returns a 400 error (see [Thinking block bound to a different conversation](../../api/errors.md#thinking-block-conversation-mismatch)). Claude Fable 5.1 can’t read Claude Fable 5.2’s thinking blocks. The earlier computer use tool, `computer_20251124`, returns a 400 error on every platform except Amazon Bedrock. With the advisor tool, a Claude Fable 5.2 executor accepts only Claude Fable 5.2 or Claude Mythos 5.2 as its advisor.
 
 ### Update your model name
 
@@ -170,6 +170,17 @@ model = "claude-mythos-5-2"  # After
 * Re-run your effort sweep, and re-baseline cost and latency.
 * Check the system prompts, skills, and other instructions you carry over against [Review prompts and harnesses designed for earlier models](../../build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md#review-instructions-written-for-earlier-models).
 
+## Migrating to Claude Fable 5.2 from Claude Opus 5.6
+
+Most of the steps for Claude Opus 5.5 apply to Claude Opus 5.6, which has the same prices, rate limits, and default effort. First, plan for the steps that differ:
+
+* **Model switches:** Claude Fable 5.2 can’t read Claude Opus 5.6’s thinking blocks, so the API drops them without an error. If a conversation needs its earlier reasoning, finish it on Claude Opus 5.6. A switch from Claude Fable 5.2 to Claude Opus 5.6 keeps the reasoning.
+* **Fallback models:** If you name `claude-opus-5-5` as a fallback model, replace it with one of Claude Fable 5.2’s [permitted fallback targets](../../build-with-claude/refusals-and-fallback/reference/fallback-models.md#permitted-fallback-models).
+* **Structured outputs:** Check your requests against Claude Fable 5.2’s lower [schema complexity limits](../../build-with-claude/structured-outputs/schema-rules.md#schema-complexity-limits), such as 20 strict tools instead of 256. A request over a limit returns a 400 error.
+* **Prefix checks:** If your code passes the [prefix check](../../build-with-claude/preserved-thinking/prefix-checks.md#prefix-check) on Claude Opus 5.6, you don’t need to test it again. Claude Fable 5.2 checks for the same edits to earlier turns.
+
+Then, work through [Migrating to Claude Fable 5.2 from Claude Opus 5.5](migration-guide.md#migrating-from-claude-opus-5-5-to-claude-fable-5-2) with `claude-opus-5-6` as the model ID you replace. If you use fast mode, check [Availability of fast mode](../../build-with-claude/fast-mode.md#feature-availability) for each model’s platforms.
+
 ## Migrating to Claude Fable 5.2 from Claude Opus 5.5
 
 Claude Fable 5.2 uses the same Messages API and tool use patterns as [Claude Opus 5.5](../opus-5-5/overview.md). Both models always think adaptively and return a 400 error for forced tool choice, so those parts of your requests carry over. The following differences apply when you move traffic, or a fallback path, onto Claude Fable 5.2.
@@ -189,7 +200,7 @@ model = "claude-fable-5-2"  # After
 
 3. **Claude Opus 5.5 can’t read Claude Fable 5.2’s thinking blocks:** A conversation that moves from Claude Fable 5.2 to Claude Opus 5.5 keeps its text and tool calls, but the turns after the switch run without Claude Fable 5.2’s reasoning. The API drops those blocks before the model receives them, the request succeeds, and the dropped blocks aren’t billed. Expect higher cost and latency on the first turn after the switch. In the other direction, Claude Fable 5.2 reads Claude Opus 5.5’s thinking blocks, so a conversation that moves from `claude-opus-5-5` onto `claude-fable-5-2` keeps its earlier reasoning.
 
-4. **Safety classifiers and fallback:** Claude Fable 5.2 runs safety classifiers that cover all of Claude Fable 5.1’s `stop_details` categories. It can also return `"cryptanalysis"`. Handle every category in the [refusal category table](../../build-with-claude/refusals-and-fallback.md#refusal-response), not only the ones you’ve seen from Claude Opus 5.5. To re-run declined requests on another model, set `fallbacks: "default"`, which retries on the model Anthropic recommends for that category, or build your own retry. That parameter is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed), and needs the `server-side-fallback-2026-07-01` beta header. For Claude Fable 5.2’s permitted fallback targets, see [Fallback credit](../../build-with-claude/fallback-credit.md#where-it-works). With `fallbacks: "default"`, the API doesn’t retry `"reasoning_extraction"` declines and returns them to you. The fallback model doesn’t receive Claude Fable 5.2’s thinking blocks. See [Refusals and fallback](../../build-with-claude/refusals-and-fallback.md).
+4. **Safety classifiers and fallback:** Claude Fable 5.2 runs safety classifiers that cover all of Claude Fable 5.1’s `stop_details` categories. It can also return `"cryptanalysis"`. Handle every category in the [refusal category table](../../build-with-claude/refusals-and-fallback/reference/categories.md), not only the ones you’ve seen from Claude Opus 5.5. To re-run declined requests on another model, set `fallbacks: "default"`, which retries on the model Anthropic recommends for that category, or build your own retry. That parameter is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed), and needs the `server-side-fallback-2026-07-01` beta header. For Claude Fable 5.2’s permitted fallback targets, see [Permitted fallback models](../../build-with-claude/refusals-and-fallback/reference/fallback-models.md#permitted-fallback-models). With `fallbacks: "default"`, the API doesn’t retry `"reasoning_extraction"` declines and returns them to you. The fallback model doesn’t receive Claude Fable 5.2’s thinking blocks. See [Refusals and fallback](../../build-with-claude/refusals-and-fallback.md).
 
 5. **Pricing:** Claude Fable 5.2 costs $8 USD per million input tokens and $40 USD per million output tokens, compared with $4 USD and $20 USD for Claude Opus 5.5. Prompt cache reads are $0.20 USD per million tokens on both models. See [Pricing](../../about-claude/pricing.md).
 
@@ -228,7 +239,7 @@ model = "claude-fable-5-2"  # After
 
 ## Migrating to Claude Fable 5.2 from Claude Fable 5
 
-The API surface, context window and output limits, tokenizer, and always-on adaptive thinking all match Claude Fable 5. Claude Fable 5.2 can also return the `"cryptanalysis"` [refusal category](../../build-with-claude/refusals-and-fallback.md#refusal-response). Some of the following changes also apply when you move from Claude Mythos 5 to Claude Mythos 5.2. For which ones, see [Migrating to Claude Mythos 5.2 from Claude Mythos 5](migration-guide.md#migrating-from-claude-mythos-5-to-claude-mythos-5-2).
+The API surface, context window and output limits, tokenizer, and always-on adaptive thinking all match Claude Fable 5. Claude Fable 5.2 can also return the `"cryptanalysis"` [refusal category](../../build-with-claude/refusals-and-fallback/reference/categories.md). Some of the following changes also apply when you move from Claude Mythos 5 to Claude Mythos 5.2. For which ones, see [Migrating to Claude Mythos 5.2 from Claude Mythos 5](migration-guide.md#migrating-from-claude-mythos-5-to-claude-mythos-5-2).
 
 ### Update your model name
 
@@ -341,11 +352,11 @@ model = "claude-fable-5-2"  # After
 
    In the other direction, Claude Opus 5 can’t read Claude Fable 5.2’s blocks. A conversation that moves from Claude Fable 5.2 to Claude Opus 5 runs the turns after the switch without Claude Fable 5.2’s reasoning. The API drops those blocks before the model receives them, the request succeeds, and the dropped blocks aren’t billed. See [Switch models and back](../../build-with-claude/preserved-thinking.md#switching-models).
 
-5. **Text between tool calls is returned in thinking blocks:** On Claude Opus 5, text the model writes between tool calls comes back as `text` blocks. On Claude Fable 5.2, that narration comes back as progress-update `thinking` blocks, at most one before each tool call. If your interface renders that narration, set `thinking.display` to `"updates"`, which is in beta, to receive the progress updates as text while reasoning stays hidden, or to `"summarized"` to receive both. Then render the non-empty `thinking` blocks between `tool_use` blocks. See [Progress updates between tool calls](../../build-with-claude/thinking.md#progress-updates).
+5. **Text between tool calls is returned in thinking blocks:** On Claude Opus 5, text the model writes between tool calls comes back as `text` blocks. On Claude Fable 5.2, that narration comes back as progress-update `thinking` blocks, at most one before each tool call. If your interface renders that narration, set `thinking.display` to `"updates"`, which is in beta, to receive the progress updates as text while reasoning stays hidden, or to `"summarized"` to receive both. Then render the non-empty `thinking` blocks between `tool_use` blocks. See [Progress updates](../../build-with-claude/thinking/progress-updates.md).
 
 6. **Use the computer use toolset instead of `computer_20251124`:** Claude Opus 5 accepts the earlier `computer_20251124` tool with its beta header. Claude Fable 5.2 returns a 400 error for it on every platform except Amazon Bedrock. See [Use the computer use toolset instead of `computer_20251124`](migration-guide.md#fable-5-2-computer-use).
 
-7. **Safety classifiers and fallback:** Claude Fable 5.2’s safety classifiers cover a broader set of `stop_details` categories than Claude Opus 5’s classifiers. Expect additional `stop_details.category` values, such as `"bio"`. Handle every category in the [refusal category table](../../build-with-claude/refusals-and-fallback.md#refusal-response). To re-run declined requests on another model, set `fallbacks: "default"` or build your own retry. That parameter is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed), and needs the `server-side-fallback-2026-07-01` beta header. For the permitted fallback targets, see [Fallback credit](../../build-with-claude/fallback-credit.md#where-it-works).
+7. **Safety classifiers and fallback:** Claude Fable 5.2’s safety classifiers cover a broader set of `stop_details` categories than Claude Opus 5’s classifiers. Expect additional `stop_details.category` values, such as `"bio"`. Handle every category in the [refusal category table](../../build-with-claude/refusals-and-fallback/reference/categories.md). To re-run declined requests on another model, set `fallbacks: "default"` or build your own retry. That parameter is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed), and needs the `server-side-fallback-2026-07-01` beta header. For the permitted fallback targets, see [Permitted fallback models](../../build-with-claude/refusals-and-fallback/reference/fallback-models.md#permitted-fallback-models).
 
 8. **Pricing:** Claude Fable 5.2 costs $8 USD per million input tokens and $40 USD per million output tokens, compared with $5 USD and $25 USD for Claude Opus 5. Prompt cache reads are $0.20 USD per million tokens, compared with $0.50 USD. See [Pricing](../../about-claude/pricing.md).
 
@@ -373,7 +384,7 @@ model = "claude-fable-5-2"  # After
 * Update the model ID from `claude-opus-5` to `claude-fable-5-2`.
 * Check your [rate limits](../../api/rate-limits.md#rate-limits) before you move production traffic. Claude Fable 5.2’s rate limit is separate from Claude Opus 5’s, with lower token limits at each tier.
 * Remove any `thinking: {type: "disabled"}` configuration. Control token spend with lower effort levels, revisit `max_tokens`, and select content blocks by `type`.
-* Pass `thinking` blocks back unchanged on every turn, including empty ones. In a tool-use loop, send them back with the tool results. See [Preserving thinking blocks](../../build-with-claude/thinking.md#preserving-thinking-blocks).
+* Pass `thinking` blocks back unchanged on every turn, including empty ones. In a tool-use loop, send them back with the tool results. See [Send thinking blocks back](../../build-with-claude/thinking/reference/blocks.md#send-thinking-blocks-back).
 * Replace forced `tool_choice` (`any` or `tool`) with `auto` plus an explicit instruction and `strict: true` tools, or with JSON outputs. In an organization with [customer-managed encryption keys](../../manage-claude/cmek.md), strict tool use and JSON outputs aren’t available for Claude Fable 5.2. There, keep `auto` and the instruction, and validate the tool input in your code.
 * If your code builds the `messages` array itself, run the test in [Editing earlier turns invalidates thinking blocks](migration-guide.md#fable-5-2-edited-history) against `claude-fable-5-2`, fix every `prefix_binding_mismatch` entry, and keep the history append-only.
 * If you use computer use through `computer_20251124` anywhere except Amazon Bedrock, Claude Fable 5.2 returns a 400 error for that tool. Declare `computer_toolset_20260801` instead and update your agent loop for the toolset.
@@ -417,7 +428,37 @@ The rest of this section covers what else changes when you move from Claude Opus
 
    Leave `speed` out of any request that you still send to Claude Opus 4.8, such as a retry.
 
-If your code is on Claude Opus 4.7 or earlier, also apply part of the Claude Opus 5.5 guide’s migration checklist. Start at the group [Claude Opus 4.7 or earlier](../opus-5-5/migration-guide.md#migration-checklist-from-claude-opus-47) and apply each group after it in turn, up to and including the one that names your model. These groups cover request changes made before Claude Opus 4.8, such as removed sampling parameters and beta headers. Apply that checklist’s fast mode item only if [Availability of fast mode](../../build-with-claude/fast-mode.md#feature-availability) lists the model you move to. In an organization with [customer-managed encryption keys](../../manage-claude/cmek.md), structured outputs aren’t available for Claude Fable 5.2, so don’t apply the `output_config.format` item there. Remove `output_format` from your requests instead, and validate the JSON in your code.
+### Extra steps for Claude Opus 4.7 or earlier
+
+To prepare your code for Claude Fable 5.2, apply every group that includes your current model:
+
+* **Claude Opus 4.7 or earlier:**
+
+  * Remove any context-window beta header.
+  * If your code rebuilds the history to update instructions, send a [mid-conversation system message](../../build-with-claude/mid-conversation-system-messages.md) instead.
+
+* **Claude Opus 4.6 or earlier:**
+
+  * Remove `temperature`, `top_p`, and `top_k`.
+  * Remove `thinking: {type: "enabled", budget_tokens: N}`, and [choose an effort level](../../build-with-claude/effort.md#recommended-effort-levels-for-claude-fable-5-2) instead.
+  * [Recount your prompts](../../build-with-claude/token-counting.md), because the same text can take more tokens. Then, revisit `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) and any compaction triggers.
+  * If you send images, budget for their [higher resolution and token cost](../../build-with-claude/vision.md#evaluate-image-size). Update any code that [rescales coordinates](../../build-with-claude/vision-coordinates.md#rescale-coordinates-when-you-cannot-pre-resize).
+
+* **Claude Opus 4.5 or earlier:**
+
+  * Replace assistant prefills with system prompt instructions.
+  * Parse tool input with a standard JSON parser.
+  * Replace `output_format` with `output_config.format` (ruby: `output_config.format_`; java, php: `outputConfig.format`; csharp, go: `OutputConfig.Format`). If your organization uses [customer-managed encryption keys](../../manage-claude/cmek.md), send neither, and validate the JSON in your code.
+  * Remove the `effort-2025-11-24` and `interleaved-thinking-2025-05-14` beta headers.
+  * Remove the `fine-grained-tool-streaming-2025-05-14` beta header, and [turn on fine-grained streaming](../../agents-and-tools/tool-use/fine-grained-tool-streaming.md#how-to-use-fine-grained-tool-streaming) for each user-defined tool that needs it.
+
+* **Claude Opus 4.1 or earlier:**
+
+  * Move to the latest versions of the [text editor](../../agents-and-tools/tool-use/text-editor-tool.md), [code execution](../../agents-and-tools/tool-use/code-execution-tool.md#upgrade-to-latest-tool-version), and [computer use](../../agents-and-tools/tool-use/computer-use-tool.md) tools. Name the text editor `str_replace_based_edit_tool`, and remove any code that uses its `undo_edit` command.
+  * Handle the `refusal` and `model_context_window_exceeded` [stop reasons](../../build-with-claude/handling-stop-reasons.md).
+  * If your code matches a tool call’s string parameters exactly, allow for trailing newlines.
+  * Remove the `token-efficient-tools-2025-02-19` and `output-128k-2025-02-19` beta headers.
+  * Review your prompts against [Prompting best practices](../../build-with-claude/prompt-engineering/claude-prompting-best-practices.md).
 
 ### Migration checklist
 
@@ -429,7 +470,7 @@ If your code is on Claude Opus 4.7 or earlier, also apply part of the Claude Opu
 * If you use the advisor tool and your code reads the advice text, remove that dependency: the advice arrives as an encrypted `advisor_redacted_result` block.
 * If your requests set `speed: "fast"`, remove `speed`. To use fast mode on Claude Fable 5.2 instead, follow the fast mode item under [What changes from Claude Opus 5](migration-guide.md#what-changes-from-claude-opus-5).
 * Run a fresh effort sweep on your own evals rather than carrying over a setting tuned for Claude Opus 4.8.
-* On Claude Opus 4.7 or earlier, also apply the Claude Opus 5.5 guide’s checklist groups for your model. Leave out the fast mode item unless [Availability of fast mode](../../build-with-claude/fast-mode.md#feature-availability) lists the model you move to. In an organization with [customer-managed encryption keys](../../manage-claude/cmek.md), also leave out the `output_config.format` item and remove `output_format` from your requests.
+* On Claude Opus 4.7 or earlier, also follow the [extra steps for those models](migration-guide.md#extra-steps-from-claude-opus-4-7).
 
 ---
 

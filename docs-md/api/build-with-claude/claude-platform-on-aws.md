@@ -20,6 +20,8 @@ Anthropic uses AWS infrastructure to process your API requests, run model infere
 
 Claude Platform on AWS follows the same data retention policy as the first-party Claude API. Zero Data Retention (ZDR) is available on request. Contact your Anthropic account representative to enable it for your organization.
 
+A ZDR arrangement might not apply to every model. [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements), including Claude Opus 5.6, require 30-day data retention unless your organization qualifies to use them under ZDR. Ask your account representative whether you qualify. If you don’t qualify, keep workloads that need ZDR on a model without this requirement, or see the [other ways to use a Covered Model](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements).
+
 ## Claude Platform on AWS versus Amazon Bedrock
 
 Both offerings let you use Claude through AWS, but they differ in architecture, API surface, and feature availability.
@@ -301,8 +303,8 @@ go get github.com/anthropics/anthropic-sdk-go/v2/aws
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.25.0")
-implementation("com.anthropic:anthropic-java-aws:3.25.0")
+implementation("com.anthropic:anthropic-java:3.26.0")
+implementation("com.anthropic:anthropic-java-aws:3.26.0")
 ```
 
 **Maven**
@@ -311,12 +313,12 @@ implementation("com.anthropic:anthropic-java-aws:3.25.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.25.0</version>
+    <version>3.26.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-aws</artifactId>
-    <version>3.25.0</version>
+    <version>3.26.0</version>
 </dependency>
 ```
 
@@ -350,12 +352,14 @@ The following models are available on Claude Platform on AWS:
 | Claude Fable 5.2 | `claude-fable-5-2` |
 | Claude Fable 5.1 | `claude-fable-5-1` |
 | Claude Fable 5 | `claude-fable-5` |
+| Claude Opus 5.6 | `claude-opus-5-6` |
 | Claude Opus 5.5 | `claude-opus-5-5` |
 | Claude Opus 5 | `claude-opus-5` |
 | Claude Opus 4.8 | `claude-opus-4-8` |
 | Claude Opus 4.7 | `claude-opus-4-7` |
 | Claude Opus 4.6 | `claude-opus-4-6` |
 | Claude Opus 4.5 ([deprecated](../about-claude/model-deprecations.md)) | `claude-opus-4-5` |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
@@ -378,7 +382,7 @@ Let Claude Code migrate your code to a newer model
 
 Claude Platform on AWS uses the same API endpoints as the first-party Claude API. The differences are the base URL, the authentication method, and the `anthropic-workspace-id` header, which identifies the [workspace](claude-platform-on-aws.md#workspaces) a request targets. The header is required on inference and resource requests, such as calls to the Messages API, Models API, Files API, and Claude Managed Agents endpoints. Requests to the [Admin API](../manage-claude/admin-api.md) don’t require it.
 
-Before running these examples, complete the steps in [Before making API calls](claude-platform-on-aws.md#before-making-api-calls).
+Before running these examples, complete the steps in [Before making API calls](claude-platform-on-aws.md#before-making-api-calls). If you have a Zero Data Retention (ZDR) arrangement, [check that it applies to Claude Opus 5.6](claude-platform-on-aws.md#data-retention) before you call that model.
 
 ```bash cURL
 # Replace us-west-2 with your AWS region in both the URL and --aws-sigv4
@@ -391,7 +395,7 @@ curl "https://aws-external-anthropic.us-west-2.api.aws/v1/messages" \
   -H "anthropic-version: 2026-10-21" \
   -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "Hello!"}
@@ -408,7 +412,7 @@ export ANTHROPIC_API_KEY="YOUR_AWS_API_KEY"
 ant messages create \
   --base-url https://aws-external-anthropic.us-west-2.api.aws \
   --workspace-id "$ANTHROPIC_AWS_WORKSPACE_ID" \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello!"}'
 ```
@@ -419,7 +423,7 @@ from anthropic import AnthropicAWS
 client = AnthropicAWS()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 )
@@ -432,7 +436,7 @@ import AnthropicAws from "@anthropic-ai/aws-sdk";
 const client = new AnthropicAws();
 
 const message = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello!" }]
 });
@@ -448,7 +452,7 @@ var client = new AnthropicAwsClient();
 
 var message = await client.Messages.Create(new()
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello!" }]
 });
@@ -463,7 +467,7 @@ if err != nil {
 }
 
 message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-	Model:     anthropic.ModelClaudeOpus5_5,
+	Model:     anthropic.ModelClaudeOpus5_6,
 	MaxTokens: 1024,
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -491,7 +495,7 @@ void main() {
 
     Message message = client.messages().create(
         MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .addUserMessage("Hello!")
             .build()
@@ -508,7 +512,7 @@ use Anthropic\Messages\Model;
 $client = new Client();
 
 $message = $client->messages->create(
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello!']],
 );
@@ -522,7 +526,7 @@ require "anthropic"
 client = Anthropic::AWSClient.new
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello!" }]
 )
@@ -539,7 +543,7 @@ use anthropic::{
 let client = aws::Client::from_env()?;
 
 let question = MessageParam::user("Hello!");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
 let message = client.messages().create(params).await?;
 println!("{message:#?}");
 ```
@@ -659,7 +663,7 @@ curl "https://aws-external-anthropic.us-west-2.api.aws/v1/messages" \
   -H "anthropic-version: 2026-10-21" \
   -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "inference_geo": "us",
     "messages": [
@@ -677,7 +681,7 @@ export ANTHROPIC_API_KEY="YOUR_AWS_API_KEY"
 ant messages create \
   --base-url https://aws-external-anthropic.us-west-2.api.aws \
   --workspace-id "$ANTHROPIC_AWS_WORKSPACE_ID" \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --inference-geo us \
   --message '{role: user, content: "Hello!"}'
@@ -688,7 +692,7 @@ from anthropic import AnthropicAWS
 
 client = AnthropicAWS()
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     inference_geo="us",
     messages=[{"role": "user", "content": "Hello!"}],
@@ -700,7 +704,7 @@ print(message)
 import AnthropicAws from "@anthropic-ai/aws-sdk";
 const client = new AnthropicAws();
 const message = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   inference_geo: "us",
   messages: [{ role: "user", content: "Hello!" }]
@@ -717,7 +721,7 @@ var client = new AnthropicAwsClient();
 
 var message = await client.Messages.Create(new()
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     InferenceGeo = "us",
     Messages = [new UserMessageParam { Content = "Hello!" }]
@@ -733,7 +737,7 @@ if err != nil {
 }
 
 message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-	Model:        anthropic.ModelClaudeOpus5_5,
+	Model:        anthropic.ModelClaudeOpus5_6,
 	MaxTokens:    1024,
 	InferenceGeo: anthropic.String("us"),
 	Messages: []anthropic.MessageParam{
@@ -762,7 +766,7 @@ void main() {
 
     Message message = client.messages().create(
         MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .inferenceGeo("us")
             .addUserMessage("Hello!")
@@ -780,7 +784,7 @@ use Anthropic\Messages\Model;
 $client = new Client();
 
 $message = $client->messages->create(
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     maxTokens: 1024,
     inferenceGeo: 'us',
     messages: [['role' => 'user', 'content' => 'Hello!']],
@@ -795,7 +799,7 @@ require "anthropic"
 client = Anthropic::AWSClient.new
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   inference_geo: "us",
   messages: [{ role: "user", content: "Hello!" }]
@@ -814,7 +818,7 @@ let client = aws::Client::from_env()?;
 
 let question = MessageParam::user("Hello!");
 let params =
-    MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).inference_geo("us");
+    MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024).inference_geo("us");
 let message = client.messages().create(params).await?;
 println!("{message:#?}");
 ```
@@ -991,7 +995,7 @@ curl -i "https://aws-external-anthropic.us-west-2.api.aws/v1/messages" \
   -H "anthropic-version: 2026-10-21" \
   -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "Hello!"}
@@ -1010,7 +1014,7 @@ export ANTHROPIC_API_KEY="YOUR_AWS_API_KEY"
 ant --debug messages create \
   --base-url https://aws-external-anthropic.us-west-2.api.aws \
   --workspace-id "$ANTHROPIC_AWS_WORKSPACE_ID" \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello!"}'
 ```
@@ -1021,7 +1025,7 @@ from anthropic import AnthropicAWS
 client = AnthropicAWS()
 
 response = client.messages.with_raw_response.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 )
@@ -1040,7 +1044,7 @@ const client = new AnthropicAws();
 
 const { data: message, response } = await client.messages
   .create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }]
   })
@@ -1060,7 +1064,7 @@ var client = new AnthropicAwsClient();
 
 using var response = await client.WithRawResponse.Messages.Create(new()
 {
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello!" }]
 });
@@ -1080,7 +1084,7 @@ var response *http.Response
 message, err := client.Messages.New(
 	context.Background(),
 	anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -1113,7 +1117,7 @@ void main() {
 
     HttpResponseFor<Message> response = client.messages().withRawResponse().create(
         MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .addUserMessage("Hello!")
             .build()
@@ -1132,7 +1136,7 @@ use Anthropic\Messages\Model;
 $client = new Client();
 
 $response = $client->messages->raw->create([
-    'model' => Model::CLAUDE_OPUS_5_5,
+    'model' => Model::CLAUDE_OPUS_5_6,
     'maxTokens' => 1024,
     'messages' => [['role' => 'user', 'content' => 'Hello!']],
 ]);
@@ -1160,7 +1164,7 @@ read_request_ids = lambda do |request, call_next|
 end
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello!" }],
   request_options: { middleware: [read_request_ids] }
@@ -1180,7 +1184,7 @@ use anthropic::{
 let client = aws::Client::from_env()?;
 
 let question = MessageParam::user("Hello!");
-let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
 let response = client.messages().create(params).with_response().await?;
 
 let headers = response.headers();
@@ -1238,12 +1242,14 @@ If you’re on Claude in Amazon Bedrock, the request body format is already the 
 
 Before your first request, [enable outbound web identity federation](claude-platform-on-aws.md#enable-outbound-web-identity-federation) once for each AWS account that hasn’t used Claude Platform on AWS. Without it, every request fails with a federation error. Bedrock doesn’t require this step.
 
-**Zero Data Retention (ZDR) is opt-in on Claude Platform on AWS.** Before migrating production workloads that depend on data-retention guarantees, confirm that ZDR is enabled for your organization.
+**Zero Data Retention (ZDR) is opt-in on Claude Platform on AWS.** Before migrating production workloads that depend on data-retention guarantees, confirm that ZDR is enabled for your organization and [applies to the models you use](claude-platform-on-aws.md#data-retention).
 
 The two platforms handle your data differently:
 
 * **Bedrock:** AWS is the data processor and Anthropic does not retain inference inputs or outputs. Anthropic’s ZDR program does not apply there.
 * **Claude Platform on AWS:** Anthropic processes inference data as an independent data processor. ZDR follows the first-party Claude API policy: it is available on request through your Anthropic account representative.
+
+The data retention requirement for Covered Models applies on both platforms. To learn where each platform keeps that data, see [Model-specific data retention requirements](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements).
 
 ### Commercial considerations
 

@@ -8977,7 +8977,7 @@ Learn more about the Message Batches API in our [user guide](../../../../build-w
 
                 - `ReasoningExtraction("reasoning_extraction")`
 
-                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking-steering-and-cost.md).
+                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking/adaptive.md).
 
                 - `GeneralHarms("general_harms")`
 
@@ -9168,7 +9168,7 @@ Learn more about the Message Batches API in our [user guide](../../../../build-w
 
             - `ReasoningExtraction("reasoning_extraction")`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking-steering-and-cost.md).
+              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking/adaptive.md).
 
             - `GeneralHarms("general_harms")`
 
@@ -13145,7 +13145,7 @@ await foreach (
 
                 - `ReasoningExtraction("reasoning_extraction")`
 
-                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking-steering-and-cost.md).
+                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking/adaptive.md).
 
                 - `GeneralHarms("general_harms")`
 
@@ -13336,7 +13336,7 @@ await foreach (
 
             - `ReasoningExtraction("reasoning_extraction")`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking-steering-and-cost.md).
+              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking/adaptive.md).
 
             - `GeneralHarms("general_harms")`
 
@@ -17065,7 +17065,7 @@ await foreach (
 
               - `ReasoningExtraction("reasoning_extraction")`
 
-                The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking-steering-and-cost.md).
+                The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking/adaptive.md).
 
               - `GeneralHarms("general_harms")`
 
@@ -17256,7 +17256,7 @@ await foreach (
 
           - `ReasoningExtraction("reasoning_extraction")`
 
-            The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking-steering-and-cost.md).
+            The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking/adaptive.md).
 
           - `GeneralHarms("general_harms")`
 
@@ -20947,7 +20947,7 @@ await foreach (
 
             - `ReasoningExtraction("reasoning_extraction")`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking-steering-and-cost.md).
+              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking/adaptive.md).
 
             - `GeneralHarms("general_harms")`
 
@@ -21138,7 +21138,7 @@ await foreach (
 
         - `ReasoningExtraction("reasoning_extraction")`
 
-          The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking-steering-and-cost.md).
+          The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../../../../build-with-claude/thinking/adaptive.md).
 
         - `GeneralHarms("general_harms")`
 

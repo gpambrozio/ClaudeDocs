@@ -78,8 +78,8 @@ go get github.com/Azure/azure-sdk-for-go/sdk/azidentity
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.25.0")
-implementation("com.anthropic:anthropic-java-foundry:3.25.0")
+implementation("com.anthropic:anthropic-java:3.26.0")
+implementation("com.anthropic:anthropic-java-foundry:3.26.0")
 ```
 
 **Maven**
@@ -88,12 +88,12 @@ implementation("com.anthropic:anthropic-java-foundry:3.25.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.25.0</version>
+    <version>3.26.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-foundry</artifactId>
-    <version>3.25.0</version>
+    <version>3.26.0</version>
 </dependency>
 ```
 
@@ -141,11 +141,13 @@ To restrict network access, you can [add your resource to a private network](htt
 
 After creating your resource, deploy a Claude model to make it available for API calls.
 
+Before you deploy Claude Opus 5.6 for this page’s examples, check its [data retention requirement](claude-in-microsoft-foundry.md#models-that-require-data-retention). That model is [hosted on Anthropic](claude-in-microsoft-foundry.md#hosting-options) only. If you need Azure hosting or a US Data Zone deployment, choose a [model hosted on Azure](claude-in-microsoft-foundry.md#api-model-ids-and-deployments).
+
 To deploy a model in the new Foundry portal (the **New Foundry** toggle is on), follow these steps:
 
 1. Sign in to the Foundry portal. From the portal homepage, select **Discover** in the upper-right navigation, then **Models** in the left pane to open the model catalog.
 
-2. Search for and select a Claude model (for example, `claude-opus-5-5`). Each model appears once in the catalog regardless of how many hosting options it supports.
+2. Search for and select a Claude model (for example, `claude-opus-5-6`). Each model appears once in the catalog regardless of how many hosting options it supports.
 
 3. On the model card, select **Deploy**, then **Custom settings** to open the deployment settings pane. If you select **Default settings** instead, the deployment is automatically configured as Hosted on Azure for models available in both hosting options.
 
@@ -194,7 +196,7 @@ curl https://{resource}.services.ai.azure.com/anthropic/v1/messages \
   -H "api-key: YOUR_AZURE_API_KEY" \
   -H "anthropic-version: 2026-10-21" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "Hello!"}
@@ -208,7 +210,7 @@ export ANTHROPIC_API_KEY="YOUR_AZURE_API_KEY"
 
 ant messages create \
   --base-url https://example-resource.services.ai.azure.com/anthropic \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello!"}'
 ```
@@ -223,7 +225,7 @@ client = AnthropicFoundry(
 )
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 )
@@ -239,7 +241,7 @@ const client = new AnthropicFoundry({
 });
 
 const message = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello!" }]
 });
@@ -261,7 +263,7 @@ var client = new AnthropicFoundryClient(
 
 var response = await client.Messages.Create(new MessageCreateParams
 {
-    Model = "claude-opus-5-5",
+    Model = "claude-opus-5-6",
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello!" }],
 });
@@ -295,7 +297,7 @@ func main() {
 	}
 
 	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     "claude-opus-5-5",
+		Model:     "claude-opus-5-6",
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -321,7 +323,7 @@ void main() {
         .build();
 
     MessageCreateParams params = MessageCreateParams.builder()
-        .model("claude-opus-5-5")
+        .model("claude-opus-5-6")
         .maxTokens(1024)
         .addUserMessage("Hello!")
         .build();
@@ -345,7 +347,7 @@ $message = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'Hello!']
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
 );
 echo array_find($message->content, fn ($block) => $block->type === 'text')->text;
 ```
@@ -359,7 +361,7 @@ client = Anthropic::FoundryClient.new(
 )
 
 message = client.messages.create(
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello!"}]
 )
@@ -379,7 +381,7 @@ let client = foundry::ClientBuilder::from_env()
     .build()?;
 
 let question = MessageParam::user("Hello!");
-let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024);
+let params = MessageCreateParams::new("claude-opus-5-6", [question], 1024);
 let message = client.messages().create(params).await?;
 println!("{}", message.text());
 ```
@@ -403,7 +405,7 @@ curl https://{resource}.services.ai.azure.com/anthropic/v1/messages \
   -H "Authorization: Bearer $(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)" \
   -H "anthropic-version: 2026-10-21" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "Hello!"}
@@ -418,7 +420,7 @@ env -u ANTHROPIC_API_KEY \
   ANTHROPIC_AUTH_TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)" \
   ant messages create \
     --base-url https://{resource}.services.ai.azure.com/anthropic \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello!"}'
 ```
@@ -440,7 +442,7 @@ client = AnthropicFoundry(
 
 # Make request
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 )
@@ -463,7 +465,7 @@ const client = new AnthropicFoundry({
 
 // Make request
 const message = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello!" }]
 });
@@ -484,7 +486,7 @@ var client = new AnthropicFoundryClient(
 
 var response = await client.Messages.Create(new MessageCreateParams
 {
-    Model = "claude-opus-5-5",
+    Model = "claude-opus-5-6",
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello!" }],
 });
@@ -531,7 +533,7 @@ func main() {
 	}
 
 	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-		Model:     "claude-opus-5-5",
+		Model:     "claude-opus-5-6",
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -567,7 +569,7 @@ void main() {
         .build();
 
     MessageCreateParams params = MessageCreateParams.builder()
-        .model("claude-opus-5-5")
+        .model("claude-opus-5-6")
         .maxTokens(1024)
         .addUserMessage("Hello!")
         .build();
@@ -596,7 +598,7 @@ $message = $client->messages->create(
     messages: [
         ['role' => 'user', 'content' => 'Hello!']
     ],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
 );
 echo array_find($message->content, fn ($block) => $block->type === 'text')->text;
 ```
@@ -617,7 +619,7 @@ client = Anthropic::FoundryClient.new(
 )
 
 message = client.messages.create(
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello!"}]
 )
@@ -650,7 +652,7 @@ async fn main() -> anyhow::Result<()> {
         .build()?;
 
     let question = MessageParam::user("Hello!");
-    let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024);
+    let params = MessageCreateParams::new("claude-opus-5-6", [question], 1024);
     let message = client.messages().create(params).await?;
     println!("{}", message.text());
     Ok(())
@@ -680,7 +682,7 @@ On Microsoft Foundry, all [available models](claude-in-microsoft-foundry.md#api-
 * Compliance API
 * Models API
 * Message Batches API
-* Server-side fallback (the [`fallbacks` parameter](refusals-and-fallback.md#server-side-fallback); use the [client-side fallback pattern](refusals-and-fallback.md#client-side-fallback) instead)
+* Server-side fallback (the [`fallbacks` parameter](refusals-and-fallback/server-side-fallback.md); use the [client-side fallback](refusals-and-fallback/client-side-fallback.md) pattern instead)
 * [Signing in with Claude](../manage-claude/oauth-apps/sign-in-with-claude.md) (create your app in an organization on the first-party Claude API instead)
 * User profile endpoints (`/v1/user_profiles`; [create profiles on the Claude API](../manage-claude/user-profiles.md#before-you-begin) instead)
 
@@ -707,6 +709,12 @@ You can request two data handling arrangements under either [hosting option](cla
 
 For the requirements and whom to ask, see [Data handling on Claude in Microsoft Foundry](../manage-claude/microsoft-foundry-data-handling.md).
 
+### Models that require data retention
+
+[Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements), including Claude Opus 5.6, require 30-day data retention unless you qualify to use them with zero data retention. If you need zero data retention, ask your account team whether you qualify.
+
+To use these models from an Azure subscription that has Legacy ZDR, see [Legacy zero data retention on Foundry](../manage-claude/microsoft-foundry-data-handling.md#legacy-zero-data-retention).
+
 ## API responses
 
 API responses from Claude in Microsoft Foundry follow the standard [Claude API response format](../api/messages/create.md), including the `usage` object.
@@ -727,12 +735,14 @@ The following Claude models are available through Foundry:
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |  | ✓ |
 | Claude Fable 5 | `claude-fable-5` |  | ✓ |
 | Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |  | ✓ |
+| Claude Opus 5.6 | `claude-opus-5-6` |  | ✓ |
 | Claude Opus 5.5 | `claude-opus-5-5` | ✓ | ✓ |
 | Claude Opus 5 | `claude-opus-5` | ✓ | ✓ |
 | Claude Opus 4.8 | `claude-opus-4-8` | ✓ | ✓ |
 | Claude Opus 4.7 | `claude-opus-4-7` |  | ✓ |
 | Claude Opus 4.6 | `claude-opus-4-6` |  | ✓ |
 | Claude Opus 4.5 ([deprecated](../about-claude/model-deprecations.md)) | `claude-opus-4-5` |  | ✓ |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` | ✓ | ✓ |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | ✓ | ✓ |
 | Claude Sonnet 5 | `claude-sonnet-5` | ✓ | ✓ |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |  | ✓ |
@@ -807,7 +817,7 @@ Foundry does not include Anthropic’s standard rate limit headers (`anthropic-r
 
 **Error:** `Model not found` or `Deployment not found`
 
-* **Solution:** Check that you’ve [deployed the model](claude-in-microsoft-foundry.md#creating-foundry-deployments) and that `model` (csharp, go: `Model`) is your deployment name. The default name is the model ID (for example, `claude-opus-5-5`).
+* **Solution:** Check that you’ve [deployed the model](claude-in-microsoft-foundry.md#creating-foundry-deployments) and that `model` (csharp, go: `Model`) is your deployment name. The default name is the model ID (for example, `claude-opus-5-6`).
 * **Solution:** Check that the model or deployment is available in your Azure region.
 
 **Error:** `Invalid model parameter`

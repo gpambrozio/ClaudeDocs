@@ -42,8 +42,8 @@ This approach allows for quick iteration and lower development costs, and is oft
 
 For complex tasks where intelligence matters most, start with a highly capable model, then optimize for efficiency:
 
-1. Implement with Claude Opus 5.5.
-2. Optimize your prompts with the guidance in [Prompting Claude Opus 5.5](../../build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md).
+1. Implement with Claude Opus 5.6.
+2. Optimize your prompts with the guidance in [Prompting Claude Opus 5.6](../../build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md).
 3. Evaluate if performance meets your requirements.
 4. As you refine your workflow, try a lower [effort](../../build-with-claude/effort.md) level or a more efficient model.
 5. If your evals at `xhigh` or `max` effort still fall short on demanding reasoning or long-horizon agentic work, move to [Claude Fable 5.2](../../models/fable-5-2/overview.md).
@@ -58,23 +58,23 @@ This approach is best for:
 
 The following models suit this approach:
 
-* **Claude Opus 5.5** (`claude-opus-5-5`) is built for long-running agentic coding and knowledge work.
+* **Claude Opus 5.6** (`claude-opus-5-6`) is built for long-running agentic coding and knowledge work.
 * **Claude Fable 5.2** (`claude-fable-5-2`) is Anthropic’s most capable model open to all customers. It’s built for demanding reasoning and long-horizon agentic work.
 * **Claude Mythos 5.2** (`claude-mythos-5-2`) has the same capabilities as Claude Fable 5.2. It’s available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
 All three models have [adaptive thinking](../../build-with-claude/thinking.md) always on. For their context windows, output limits, and prices, see the [All models](../../models/overview.md#all-models) table.
 
-Before you move existing code to one of these models, check [Migration guides](migration-guide.md) for its breaking changes.
+Before you move existing code to one of these models, check [Migration guides](migration-guide.md) for its breaking changes. If your organization has a zero data retention (ZDR) arrangement, check the model’s [data retention requirements](../../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements) before you use it.
 
 ## Model selection matrix
 
-Most workloads start with Claude Opus 5.5.
+Most workloads start with Claude Opus 5.6.
 
 | When you need... | Consider starting with... | Example use cases |
 | ----- | ----- | ----- |
 | The highest available capability | Claude Fable 5.2 | Agent sessions that run for hours, multistep deep research, analysis carried through to a finished document, spreadsheet, or deck |
-| Complex agentic coding and enterprise work | Claude Opus 5.5 | Multihour autonomous coding agents, large-scale refactoring, complex systems engineering, vision-heavy workflows, computer use |
-| Speed and capability for well-scoped coding, agent, and enterprise workloads | Claude Sonnet 5.5 | Bug fixes, targeted code generation, data analysis, content creation, visual understanding, agentic tool use |
+| Complex agentic coding and enterprise work | Claude Opus 5.6 | Multihour autonomous coding agents, large-scale refactoring, complex systems engineering, vision-heavy workflows, computer use |
+| Speed and capability for well-scoped coding, agent, and enterprise workloads | Claude Sonnet 5.6 | Bug fixes, targeted code generation, data analysis, content creation, visual understanding, agentic tool use |
 | The lowest latency and price | Claude Haiku 5.5 | Real-time applications, high-volume intelligent processing, cost-sensitive deployments needing strong reasoning, subagent tasks |
 
 ***
@@ -109,13 +109,13 @@ See detailed specifications and pricing for the latest Claude models
 
 The latest Fable model: breaking changes, feature support, and pricing
 
-**What’s new in Claude Opus 5.5**
+**What’s new in Claude Opus 5.6**
 
-The latest Opus model: breaking changes, new features, and behavior differences
+The latest Opus model: breaking changes, behavior differences, and feature support
 
-**What’s new in Claude Sonnet 5.5**
+**What’s new in Claude Sonnet 5.6**
 
-The latest Sonnet model: breaking changes, new features, and behavior differences
+The latest Sonnet model: breaking changes, behavior differences, and feature support
 
 **What’s new in Claude Haiku 5.5**
 

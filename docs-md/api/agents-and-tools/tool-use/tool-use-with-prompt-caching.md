@@ -54,6 +54,8 @@ You can start a conversation with a small set of always-loaded tools (cached), l
 
 `defer_loading` also acts independently of grammar construction for [strict mode](strict-tool-use.md). The grammar builds from the full list of tools regardless of which tools are deferred, so prompt caching and grammar caching are both preserved when tools load dynamically.
 
+What this section says about the grammar describes Claude 5.5 and earlier models. For later models, see [When a call doesn’t match](strict-tool-use.md#when-a-call-does-not-match) in Strict tool use.
+
 ## What invalidates your cache
 
 The cache follows a prefix hierarchy (`tools` → `system` → `messages`), so a change at one level invalidates that level and everything after it:
@@ -65,8 +67,8 @@ The cache follows a prefix hierarchy (`tools` → `system` → `messages`), so a
 | Changing `tool_choice` | Messages cache |
 | Changing `disable_parallel_tool_use` | Messages cache |
 | Toggling images present/absent | Messages cache |
-| Changing thinking parameters | Messages cache always; tool and system caches too on models that render the thinking configuration ahead of them (see [Thinking and prompt caching](../../build-with-claude/thinking.md#thinking-and-prompt-caching)) |
-| Changing `output_config.effort` | Can invalidate the messages cache, and on some models the tool and system caches too (see [Thinking and prompt caching](../../build-with-claude/thinking.md#thinking-and-prompt-caching)); sending the default explicitly equals omitting it |
+| Changing thinking parameters | Messages cache always; tool and system caches too on models that render the thinking configuration ahead of them (see [Thinking context and caching](../../build-with-claude/thinking/reference/context-and-caching.md#prompt-caching)) |
+| Changing `output_config.effort` | Can invalidate the messages cache, and on some models the tool and system caches too (see [Thinking context and caching](../../build-with-claude/thinking/reference/context-and-caching.md#prompt-caching)); sending the default explicitly equals omitting it |
 
 If you need to vary `tool_choice` mid-conversation, consider placing cache breakpoints before the variation point.
 
