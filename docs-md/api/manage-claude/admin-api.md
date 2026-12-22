@@ -267,7 +267,7 @@ println!("name: {}", organization.name);
 
 ## How the Admin API works
 
-Authenticate with any credential from [Authentication](admin-api.md#authentication), then manage the following resources:
+Authenticate with any credential from [Admin API authentication](admin-api.md#authentication), then manage the following resources:
 
 * Organization members and their roles
 * Organization invites
@@ -2034,7 +2034,7 @@ Read the rate limits configured for your organization and its workspaces, and se
 
 ## Compliance API
 
-Retrieve audit and activity data for your organization with the [Compliance API](compliance-api.md). Admin API keys can read only the Activity Feed. The exception is the [Safety Cases API](enterprise-frontier-safeguards/safety-cases-api.md#get-access): an Admin API key that you create while that API is available to your organization also reaches it. Through that API, the key can read flagged messages and respond to Safety Cases. For full access, see [Set up the Compliance API](compliance-api-access.md).
+Retrieve audit and activity data for your organization with the [Compliance API](compliance-api.md). A Console Admin API key reaches only part of that API. To compare the key types, see [Which key do you need?](compliance-api-access.md#which-key-do-you-need) on the Compliance API setup page.
 
 ## Organization webhooks
 
@@ -2042,7 +2042,7 @@ Register webhook endpoints for events about enforcement actions on your organiza
 
 ## Cloud platforms
 
-On the following cloud platforms, send requests to the platform’s base URL. Use the platform’s credentials instead of the ones under [Authentication](admin-api.md#authentication).
+On the following cloud platforms, send requests to the platform’s base URL. Use the platform’s credentials instead of the ones under [Admin API authentication](admin-api.md#authentication).
 
 On [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), only these Admin API endpoints are available:
 
@@ -2075,7 +2075,7 @@ On [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/clau
 
 **What permissions are needed to use the Admin API?**
 
-In a Claude Console organization, you need the admin organization role to create a Console Admin API key or to sign in with the `org:admin` scope. For every credential the Admin API accepts and how roles apply to each one, see the [Authentication](admin-api.md#authentication) section. A Claude Enterprise organization uses an Enterprise Admin API key instead. See the [Admin API keys and tokens](admin-api-keys.md) page.
+In a Claude Console organization, you need the admin organization role to create a Console Admin API key or sign in with the `org:admin` scope. For every credential the Admin API accepts and how roles apply to each one, see the [Admin API authentication](admin-api.md#authentication) section. A Claude Enterprise organization uses an Enterprise Admin API key instead. See the [Admin API keys and tokens](admin-api-keys.md) page.
 
 **Can the Admin API create API keys?**
 

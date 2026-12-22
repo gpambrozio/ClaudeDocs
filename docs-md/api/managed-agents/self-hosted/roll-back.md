@@ -25,7 +25,9 @@ You can’t reverse an upgrade’s migration, so how you roll back depends on wh
 
 If you aren’t sure, try a redeploy. An old release that refuses the database leaves it unchanged, so you can still restore.
 
-If you redeploy 0.16.x or earlier, sessions that the new release served can fail or end and can lose their `/workspace` files.
+If you redeploy 0.16.x or earlier, sessions that the new release served can [fail or end after the rollback](troubleshooting.md#sessions-fail-after-rollback) and can lose their `/workspace` files.
+
+If your sandboxes run on Google Kubernetes Engine (GKE), return to 0.16.x or earlier only if the cluster is still on GKE 1.35. That applies whichever method you use.
 
 Releases 0.18.0 and earlier refuse the database after either of these events:
 
@@ -59,6 +61,11 @@ The old files can give back access that you took away later, so repeat these cha
 * **Replaced credentials:** Update each credential that you replaced during or after the upgrade.
 * **Egress gateway:** If you turned it on after the upgrade, turn it on here too. Otherwise, sandboxes get their earlier network access back.
 
+A session that has outgrown the old release’s limits ends permanently at its next turn, so also carry over these limits:
+
+* **Server memory:** Repeat any memory limit that your server has now. Set it in `server.resources.limits.memory` (Kubernetes) or on the server’s service in the old `docker-compose.yml` (Docker Compose).
+* **Session size:** If you raised `limits.max_event_read_bytes` or `limits.max_model_request_bytes`, copy the value. Skip this for 0.16.x or earlier, which doesn’t start with either setting.
+
 Releases 0.18.0 and earlier can also need changes outside those files:
 
 * **Access limits:** They ignore an environment’s own list of hosts and any changes to what a role may do. Enforce those limits in your firewall or identity provider.
@@ -86,6 +93,7 @@ Write down any `CMA_SANDBOX_WORKSPACE_KEEP` value in the new `.env`. Then, set `
 If you’ve used any of these features on 0.20.0, make the following changes while that release is still running:
 
 * **Advisors:** Remove the [session advisor](../multiagent-orchestration.md#give-the-session-an-advisor) from each agent that has one. The old release can’t start sessions for those agents.
+* **Long Claude Haiku 4.5 sessions:** Before you return to 0.16.x or earlier, finish any task that you need from these sessions. On those releases, one with more than 200,000 tokens of history ends permanently at its next turn.
 * **The `multiagent_20261001` type:** Change the agent’s `multiagent` type to `coordinator`, or the old release refuses its sessions or drops its subagents. If the agent has no subagents, remove `multiagent` instead.
 * **Async tools:** Let each session that uses async tools finish and then archive it. Its turns can fail on the old release.
 * **Files API:** Stop giving agents work, let sessions finish, and [download the outputs](files.md#download-outputs) that you need, because the old release can’t serve them. Then, have clients stop sending the `self-hosted-files-2026-12-09` beta, which the old release can refuse.
@@ -96,7 +104,7 @@ You can leave [scheduled deployments](scheduled-deployments.md) as they are, but
 
 Plan for an outage. Stop your clients and let running sessions finish if they can. Then, stop any workers that you started yourself.
 
-If the old release is 0.16.x or earlier, [copy the files that you need](restore-a-backup.md#copy-files) now, because sessions can lose them when it starts.
+If the old release is 0.16.x or earlier, [copy the files that you need](restore-a-backup.md#copy-files) now, because sessions can lose them when it starts. You can [recover the files only on Docker Compose](roll-back.md#files-missing).
 
 **Kubernetes**
 
@@ -195,7 +203,9 @@ While idle cleanup is off, idle sessions keep their files, so watch your disk sp
 * **You run 0.17.x or earlier:** Wait until you upgrade again.
 * **You recently restored a backup:** Wait until your usual idle limit, such as 7 days, has passed since the restore.
 
-When neither applies, put your limit back:
+Days with cleanup off count as idle time. Within minutes of applying the limit, you can lose the `/workspace` files of every session that’s past it.
+
+When neither case applies, [copy the files that you want to keep](restore-a-backup.md#copy-files). Then, put your limit back:
 
 **Kubernetes**
 
@@ -214,6 +224,14 @@ Then, change the limit and apply it:
 1. In the running release’s `.env`, set `CMA_SANDBOX_WORKSPACE_KEEP` to the value that you wrote down. If you added the line, delete it instead.
 2. Wait until no session is running, because the next command stops running sandboxes.
 3. In that release’s Compose directory, run `docker compose up --build -d`.
+
+## Recover files on Docker Compose
+
+Releases 0.16.x and earlier don’t mount session volumes. Earlier files are missing from `/workspace`, and new ones last only until the sandbox stops. The volumes are still on disk, so you can [copy the files](restore-a-backup.md#copy-files).
+
+Before you upgrade again, copy the volumes of sessions that were archived, deleted, or lost in a restore. The upgrade deletes those volumes, even with idle cleanup off.
+
+For other sessions, upgrading again returns the files to `/workspace` as they were before the rollback.
 
 ## Next steps
 

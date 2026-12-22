@@ -329,6 +329,7 @@ In Managed Agents, a refusal ends the agent’s turn, and the session goes idle.
 * **Rate limits:** A refused request counts against your [rate limits](../api/rate-limits.md), whether or not it’s billed.
 * **Earlier reasoning:** A fallback model usually can’t read the first model’s [thinking](thinking.md). [Fallback models](refusals-and-fallback/reference/fallback-models.md#thinking-blocks) says what to send.
 * **Other declines:** An answer that declines in ordinary text doesn’t trigger fallback. [Kinds of decline](refusals-and-fallback/reference/responses.md#kinds-of-decline) compares them.
+* **AI research:** A refusal with the category `frontier_llm` means that the request might involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category. [Refusal categories](refusals-and-fallback/reference/categories.md) says how to handle it.
 * **Math research:** Claude Opus 5.6 and Claude Sonnet 5.6 can refuse research in math and theoretical computer science. [Math research refusals](refusals-and-fallback/reference/categories.md#math-research-refusals) has the areas.
 * **Schemas:** A request with a schema can get a refusal with no fallback attempt. [Structured outputs and strict tool use](refusals-and-fallback/server-side-fallback/responses.md#structured-outputs-and-strict-tool-use) lists the cases.
 

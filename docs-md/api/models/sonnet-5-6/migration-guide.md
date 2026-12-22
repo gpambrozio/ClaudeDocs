@@ -65,7 +65,7 @@ The new ID is fixed, with no date suffix or separate alias. Check that the rest 
 * **Frameworks and gateways:** If yours adapts requests by model ID, use a release that recognizes the new one. Otherwise, it might send settings that the model rejects.
 * **Amazon Bedrock endpoints:** The ID is for `bedrock-runtime` (the `InvokeModel` and `Converse` APIs). If you call `bedrock-mantle` and its [supported models](../../build-with-claude/claude-in-amazon-bedrock.md#supported-models) don’t include Claude Sonnet 5.6, call `bedrock-runtime` instead. Before you change endpoints, check [support for the features you use](../../build-with-claude/claude-on-amazon-bedrock-legacy.md#feature-support), such as token counting.
 * **Amazon Bedrock regions:** The `global` prefix lets AWS route your requests worldwide. To keep them in one geography, you need that geography’s prefix. Before you switch, [check which prefixes Claude Sonnet 5.6 takes](../../build-with-claude/claude-on-amazon-bedrock-legacy.md#api-model-ids), because it might not take yours.
-* **Microsoft Foundry:** Deploy the model with **Custom settings**, and choose its [hosting option](../../build-with-claude/claude-in-microsoft-foundry.md#hosting-options), which determines where your prompts are processed. The default, Hosted on Azure, [doesn’t support some features](../../build-with-claude/claude-in-microsoft-foundry.md#additional-features-not-supported-when-hosted-on-azure) and isn’t available to every Azure subscription.
+* **Microsoft Foundry:** Deploy the model with **Custom settings**, and choose its [hosting option](../../build-with-claude/claude-in-microsoft-foundry.md#hosting-options), which determines where your prompts are processed. The default, **Hosted on Azure**, [doesn’t support some features](../../build-with-claude/claude-in-microsoft-foundry.md#additional-features-not-supported-when-hosted-on-azure) and isn’t available to every Azure subscription.
 
 ## Request requirements
 
@@ -1389,7 +1389,7 @@ Replace each prefill according to what it was for:
 
 ### Structured outputs can stop without matching your schema
 
-With [structured outputs](../../build-with-claude/structured-outputs.md) or [strict tool use](../../agents-and-tools/tool-use/strict-tool-use.md), Claude Sonnet 5.6 can [fail to match your schema](whats-new-sonnet-5-6.md#schema-checks). You then get a 200 response with the `schema_enforcement_failed` stop reason, and the output is missing or unfinished. Amazon Bedrock instead reports the failure as a 400 error or, on a stream, an `error` event.
+With [structured outputs](../../build-with-claude/structured-outputs.md) or [strict tool use](../../agents-and-tools/tool-use/strict-tool-use.md), Claude Sonnet 5.6 can [fail to match your schema](whats-new-sonnet-5-6.md#schema-checks). You then get a 200 response with the `schema_enforcement_failed` stop reason, and the output is missing or unfinished. Amazon Bedrock instead reports the failure as a 400 error, or as an `error` event if you stream the response.
 
 Discard the [invalid output](../../build-with-claude/structured-outputs/output-that-never-matches.md), and retry a limited number of times. A retry rarely helps when your source text lacks a value that the schema requires.
 
@@ -1423,7 +1423,7 @@ The deprecated `output_format` parameter returns a 400 error without the `struct
 
 ### Computer use requires the toolset
 
-Claude Sonnet 5.6 supports [computer use](../../agents-and-tools/tool-use/computer-use-tool.md) through the `computer_toolset_20260801` toolset, and returns a 400 error for every earlier tool version. This [affects code on Amazon Bedrock](whats-new-sonnet-5-6.md#computer-use-toolset), where your current model accepts `computer_20251124`.
+Claude Sonnet 5.6 supports [computer use](../../agents-and-tools/tool-use/computer-use-tool.md) through the `computer_toolset_20260801` toolset and returns a 400 error for every earlier tool version. This [affects code on Amazon Bedrock](whats-new-sonnet-5-6.md#computer-use-toolset), where your current model accepts `computer_20251124`.
 
 To move from an earlier version, follow these steps:
 
@@ -1530,7 +1530,7 @@ If you name your own fallback models or redeem a [fallback credit](../../build-w
 
 Some kinds of work need extra care:
 
-* **Life sciences:** The model has a [broader biology safeguard](whats-new-sonnet-5-6.md#biology-safeguards) than Claude Sonnet 5.5. If your organization’s work gets `"bio"` refusals, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Life sciences:** The model has a [broader biology safeguard](whats-new-sonnet-5-6.md#biology-safeguards) than Claude Sonnet 5.5. If your organization’s work gets `"bio"` refusals on the Claude API, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **Security:** If legitimate security work gets `"cyber"` refusals, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet). The program doesn’t lift cryptography refusals.
 * **Cryptography and math research:** Claude Sonnet 5.6 can refuse [research in cryptography, math, and theoretical computer science](../../build-with-claude/refusals-and-fallback/reference/categories.md#math-research-refusals) that might indirectly help break deployed cryptography. This includes some benign research that seems unrelated to cryptography. These refusals have the `"cryptanalysis"` category, so default fallback retries them on Claude Sonnet 5.5.
 

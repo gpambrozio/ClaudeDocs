@@ -150,6 +150,8 @@ holds at most two non-archived certificates.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 ### Body parameters
@@ -400,6 +402,8 @@ Archived certificates are excluded unless `include_archived` is set.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 ### Returns
@@ -618,6 +622,8 @@ Retrieve a single certificate registered on a tunnel by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 ### Returns
@@ -830,6 +836,8 @@ certificate is added.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

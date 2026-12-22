@@ -23,11 +23,19 @@ Create Agent
 
   Model identifier. Accepts the [model string](../../../models/overview.md#latest-models-comparison), e.g. `claude-opus-5-5`, or a `model_config` object for additional configuration control
 
-  - `type BetaManagedAgentsModel = Union[Literal["claude-fable-5-2", "claude-haiku-5-5", "claude-sonnet-5-5", 13 more], str]`
+  - `type BetaManagedAgentsModel = Union[Literal["claude-opus-5-6", "claude-sonnet-5-6", "claude-fable-5-2", 15 more], str]`
 
     The model that will power your agent.
 
     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+    - `"claude-opus-5-6"`
+
+      Powerful intelligence for coding, knowledge work, and long-running agents
+
+    - `"claude-sonnet-5-6"`
+
+      Efficient model for coding and agents
 
     - `"claude-fable-5-2"`
 
@@ -1097,6 +1105,8 @@ Create Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: Optional[str]` (header parameter)
@@ -1168,6 +1178,14 @@ Create Agent
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 
@@ -2141,6 +2159,8 @@ List Agents
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: Optional[str]` (header parameter)
@@ -2212,6 +2232,14 @@ List Agents
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 
@@ -3168,6 +3196,8 @@ Get Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: Optional[str]` (header parameter)
@@ -3239,6 +3269,14 @@ Get Agent
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 
@@ -4125,11 +4163,19 @@ Update Agent
 
   Model identifier. Accepts the [model string](../../../models/overview.md#latest-models-comparison), e.g. `claude-opus-5-5`, or a `model_config` object for additional configuration control. Omit to preserve. Cannot be cleared.
 
-  - `type BetaManagedAgentsModel = Union[Literal["claude-fable-5-2", "claude-haiku-5-5", "claude-sonnet-5-5", 13 more], str]`
+  - `type BetaManagedAgentsModel = Union[Literal["claude-opus-5-6", "claude-sonnet-5-6", "claude-fable-5-2", 15 more], str]`
 
     The model that will power your agent.
 
     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+    - `"claude-opus-5-6"`
+
+      Powerful intelligence for coding, knowledge work, and long-running agents
+
+    - `"claude-sonnet-5-6"`
+
+      Efficient model for coding and agents
 
     - `"claude-fable-5-2"`
 
@@ -5155,6 +5201,8 @@ Update Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: Optional[str]` (header parameter)
@@ -5226,6 +5274,14 @@ Update Agent
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 
@@ -6173,6 +6229,8 @@ Archive Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: Optional[str]` (header parameter)
@@ -6244,6 +6302,14 @@ Archive Agent
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 
@@ -7139,6 +7205,14 @@ print(beta_managed_agents_agent.id)
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 
@@ -10492,11 +10566,19 @@ print(beta_managed_agents_agent.id)
 
 ### Beta Managed Agents Model
 
-- `type BetaManagedAgentsModel = Union[Literal["claude-fable-5-2", "claude-haiku-5-5", "claude-sonnet-5-5", 13 more], str]`
+- `type BetaManagedAgentsModel = Union[Literal["claude-opus-5-6", "claude-sonnet-5-6", "claude-fable-5-2", 15 more], str]`
 
   The model that will power your agent.
 
   See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+  - `"claude-opus-5-6"`
+
+    Powerful intelligence for coding, knowledge work, and long-running agents
+
+  - `"claude-sonnet-5-6"`
+
+    Efficient model for coding and agents
 
   - `"claude-fable-5-2"`
 
@@ -10575,6 +10657,14 @@ print(beta_managed_agents_agent.id)
     The model that will power your agent.
 
     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+    - `"claude-opus-5-6"`
+
+      Powerful intelligence for coding, knowledge work, and long-running agents
+
+    - `"claude-sonnet-5-6"`
+
+      Efficient model for coding and agents
 
     - `"claude-fable-5-2"`
 
@@ -10699,6 +10789,14 @@ print(beta_managed_agents_agent.id)
     The model that will power your agent.
 
     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+    - `"claude-opus-5-6"`
+
+      Powerful intelligence for coding, knowledge work, and long-running agents
+
+    - `"claude-sonnet-5-6"`
+
+      Efficient model for coding and agents
 
     - `"claude-fable-5-2"`
 
@@ -11911,6 +12009,14 @@ print(beta_managed_agents_agent.id)
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 
@@ -13664,6 +13770,8 @@ List Agent Versions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: Optional[str]` (header parameter)
@@ -13735,6 +13843,14 @@ List Agent Versions
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 

@@ -209,6 +209,8 @@ List Memory Versions
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"thinking-display-titles-2026-12-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: optional String` (header parameter)
@@ -544,6 +546,8 @@ Retrieve a Memory Version
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"thinking-display-titles-2026-12-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: optional String` (header parameter)
@@ -862,6 +866,8 @@ Redact a Memory Version
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 

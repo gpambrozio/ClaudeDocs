@@ -8,9 +8,7 @@ description: "Claude Opus 5.5 reference: lifecycle status, model IDs on every pl
 
 **Legacy.** Released September 22, 2026.
 
-For long-running agentic coding and knowledge work
-
-Although Claude Opus 5.5 is still available, you should consider migrating to Claude Opus 5.6. [See Claude Opus 5.6](../opus-5-6/overview.md) · [Migrate to Claude Opus 5.6](../opus-5-6/migration-guide.md)
+Although Claude Opus 5.5 is still available, you should consider migrating to Claude Opus 5.6. [See Claude Opus 5.6](../opus-5-6/overview.md) · [Migrate to Claude Opus 5.6](../opus-5-6/migration-guide.md#migrating-from-claude-opus-5-5)
 
 Model ID: `claude-opus-5-5`
 
@@ -18,11 +16,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $4 / MTok
 
 [Announcement](https://www.anthropic.com/claude-opus-5-5)
 
-## Overview
-
-Claude Opus 5.5 is built for long-running agentic coding and knowledge work. Typical uses include multihour autonomous coding agents, large-scale refactoring, complex systems engineering, vision-heavy workflows, and computer use.
-
-## How it compares
+## How it compares to the current lineup
 
 | Model | Context | Max output | Price / MTok | Thinking | Default effort | Knowledge cutoff |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -108,14 +102,6 @@ The current Opus model: overview, specs, and resources.
 **Prompting Claude Opus 5.5**
 
 Behavioral differences and prompting patterns specific to Claude Opus 5.5.
-
-**Effort**
-
-The control for thinking depth, latency, and cost. Choose a level for each workload.
-
-**Adaptive thinking**
-
-How adaptive thinking works, and how to steer it with effort and prompts.
 
 **Fast mode**
 

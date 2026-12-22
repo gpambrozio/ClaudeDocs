@@ -8,7 +8,7 @@ description: Programmatic access to your organization's Claude activity, chats, 
 
 The Compliance API gives Claude Enterprise and Claude Console customers programmatic access to their organization’s Activity Feed. For Claude Enterprise organizations, it also covers the directory of users, roles, and groups across every linked organization; the effective settings in force for each organization; the underlying chats, files, and projects in claude.ai organizations; and sessions in Cowork, Claude Code, Claude Science, Claude for Microsoft 365, the Claude add-ins for Google Docs, Google Sheets, and Google Slides, Claude in Chrome, Claude Tag, and the new projects experience. Security, legal, and compliance teams use it to audit activity, retrieve or delete content, and feed events into downstream tooling.
 
-Two key types unlock the Compliance API. A **Compliance Access Key** (created in claude.ai) reaches every endpoint but parts of the Safety Cases API, and an **Admin API key** (created in Claude Console) reaches the Activity Feed. An Admin API key that you create while the [Safety Cases API](enterprise-frontier-safeguards/safety-cases-api.md#get-access) is available to your organization also reaches that API. See [Which key do you need?](compliance-api-access.md#which-key-do-you-need) for the full key-type comparison.
+What you can reach depends on your credential. To compare the key types, see [Which key do you need?](compliance-api-access.md#which-key-do-you-need) on the Compliance API setup page.
 
 The following call returns the most recent activity event in your organization. Any key with the `read:compliance_activities` scope can make it. To create a key and grant it that scope, see [Set up the Compliance API](compliance-api-access.md).
 
@@ -57,10 +57,12 @@ Every endpoint lives under `/v1/compliance/*` and takes the `anthropic-version` 
 * **Claude Models on Google Cloud (Anthropic managed) organizations:** You don’t create these keys. To read the Activity Feed or call the [Safety Cases API](enterprise-frontier-safeguards/safety-cases-api.md#get-access), use the platform’s credentials and its base URL without the workspace. See [Making requests on Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#making-requests).
 * **Claude Platform on AWS organizations:** You don’t create these keys. To read the Activity Feed or call the [Safety Cases API](enterprise-frontier-safeguards/safety-cases-api.md#get-access), use the platform’s base URL and credentials. See [Making requests on Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md#making-requests).
 
-A key’s type and scopes determine what it reaches:
+A credential’s type and scopes determine what it reaches:
 
 * The Activity Feed (`GET /v1/compliance/activities`) is available to any key that carries the `read:compliance_activities` scope. For filters, pagination, and the full `Activity` object, see [Query the Activity Feed](compliance-activity-feed.md).
-* The remaining endpoints require a Compliance Access Key carrying the relevant scope. The exception is the [Safety Cases API](enterprise-frontier-safeguards/safety-cases-api.md#get-access). A Console Admin API key that you create while that API is available to your organization also reaches it.
+* The Safety Case endpoints accept some Compliance Access Keys and Console Admin API keys. See [Get access to the Safety Cases API](enterprise-frontier-safeguards/safety-cases-api.md#get-access).
+* To [read a flagged message](enterprise-frontier-safeguards/safety-cases-api.md#read-a-message), use an OAuth access token instead of a key.
+* The remaining endpoints require a Compliance Access Key carrying the relevant scope.
 
 A Claude Enterprise tenant has one parent organization (the top-level container that centralizes identity) with linked organizations of two kinds: claude.ai organizations, where users chat and store content, and Claude Console organizations, where users manage Claude API workloads. For a key that covers the parent organization, the directory endpoints (organizations, users, roles, and groups) return data from every linked organization of either kind. The content endpoints (chats, files, projects, project attachments, and sessions) serve Claude Enterprise data only:
 

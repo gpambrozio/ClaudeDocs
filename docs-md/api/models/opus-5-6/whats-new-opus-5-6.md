@@ -31,7 +31,7 @@ To update your code, follow the [Claude Opus 5.6 migration guide](migration-guid
 
 ### 30-day data retention is required, except for eligible organizations
 
-Claude Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention (ZDR). On the Claude API, a request that doesn’t meet this requirement returns a 400 error. Claude Opus 5.5 has no such requirement.
+Claude Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention (ZDR). On the Claude API, a request that doesn’t meet this requirement returns a 400 error. On Claude Models on Google Cloud (Google managed), such a request returns a 403 error until you [turn on data sharing](../../build-with-claude/claude-models-on-google-cloud/google-managed.md#data-sharing). Claude Opus 5.5 has no such requirement.
 
 If you use [Legacy ZDR](../../manage-claude/api-and-data-retention.md#zero-data-retention-zdr-scope) or a cloud platform, [check whether you need to turn on retention](migration-guide.md#data-retention) before you switch.
 
@@ -97,7 +97,7 @@ Claude Opus 5.6 can build 3D scenes, simulations, and animated explainers by wri
 
 ## Feature support
 
-Reasoning carries over from more models. Claude Opus 5.6 reads thinking blocks from Claude Sonnet 5.6, Claude Fable 5.2, and Claude Mythos 5.2. Claude Opus 5.5 can’t read those blocks. A conversation that moves to Claude Opus 5.6 from one of these models or from Claude Opus 5.5 [keeps its reasoning](migration-guide.md#switching-models).
+Claude Opus 5.6 reads thinking blocks from Claude Sonnet 5.6, Claude Fable 5.2, and Claude Mythos 5.2. Claude Opus 5.5 can’t read those blocks. A conversation that moves to Claude Opus 5.6 from one of these models or from Claude Opus 5.5 [keeps its reasoning](migration-guide.md#switching-models).
 
 Claude Opus 5.6 has higher [schema complexity limits](../../build-with-claude/structured-outputs/schema-rules.md#explicit-limits). A request can have 256 strict tools, compared with 20 on Claude Opus 5.5.
 
@@ -107,7 +107,7 @@ With `display: "titles"`, Claude Opus 5.6 can stream short titles that say what 
 
 When a safety classifier declines a request, you get a normal response with `stop_reason: "refusal"`. The response can also name a [refusal category](../../build-with-claude/refusals-and-fallback/reference/categories.md). Expect these differences from Claude Opus 5.5:
 
-* **Biology:** Claude Opus 5.6 might decline some biology requests that Claude Opus 5.5 answers. These refusals have the `"bio"` category, which beneficial life sciences work can also trigger. If they block your organization’s work, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Biology:** Claude Opus 5.6 might decline some biology requests that Claude Opus 5.5 answers. These refusals have the `"bio"` category, which beneficial life sciences work can also trigger. If they block your organization’s work on the Claude API, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **LLM development:** The `"frontier_llm"` refusal category covers requests that might involve work that could speed up frontier AI development. Within this category, Claude Opus 5.6 declines more requests than Claude Opus 5.5 does about [specific aspects of LLM development](../../build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md#safeguard-refusals), such as pretraining research.
 * **Cryptography and math research:** Both models can refuse research aimed at breaking widely used cryptography. Claude Opus 5.6 is more likely than Claude Opus 5.5 to refuse research that might indirectly help break such cryptography. That research spans [cryptography, math, and theoretical computer science](../../build-with-claude/refusals-and-fallback/reference/categories.md#math-research-refusals), including some benign work that seems unrelated. All these refusals have the `"cryptanalysis"` category.
 * **Disputed refusals:** If your application tells Claude Opus 5.6 about a refusal and continues, the model might say that the refusal looks mistaken. To reduce such remarks, [describe the refusal with the suggested wording](../../build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md#after-a-classifier-stop).

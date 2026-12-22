@@ -18,7 +18,7 @@ Migration guide
 
 ## Latest models
 
-If you’re unsure which model to use, start with [Claude Opus 5.6](opus-5-6/overview.md) for most workloads. Use [Claude Fable 5.2](fable-5-2/overview.md) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use. If your organization uses zero data retention, check the [data retention requirements](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements) before you choose Claude Opus 5.6 or Claude Fable 5.2.
+If you’re unsure which model to use, start with [Claude Opus 5.6](opus-5-6/overview.md) for most workloads. Use [Claude Fable 5.2](fable-5-2/overview.md) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, and tool use. If your organization uses zero data retention, check the [data retention requirements](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements) before you choose Claude Opus 5.6 or Claude Fable 5.2.
 
 | Feature | Claude Fable 5.2 | Claude Opus 5.6 | Claude Sonnet 5.6 | Claude Haiku 5.5 |
 | :---- | :---- | :---- | :---- | :---- |
@@ -62,7 +62,7 @@ Once you’ve picked a model, [learn how to make your first API call](../get-sta
 
 ## All models
 
-Older models might still be available, but where possible, you should default to the [latest models](overview.md#latest-models-comparison). To move to a newer model, see the [migration guides](../about-claude/models/migration-guide.md). For retirement dates, see [model deprecations](../about-claude/model-deprecations.md).
+Older models might still be available, but where possible, you should default to the [latest models](overview.md#latest-models-comparison). To move to a newer model, see [Migration guides](../about-claude/models/migration-guide.md). For retirement dates, see [Model deprecations](../about-claude/model-deprecations.md).
 
 | Model | Capabilities: Context window | Capabilities: Max output | Base tokens: Input | Base tokens: Output |
 | :---- | :---- | :---- | :---- | :---- |

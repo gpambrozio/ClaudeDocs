@@ -14,7 +14,7 @@ You need:
 
 * **Platform:** Claude Platform. For other platforms, start from [EFS availability](platforms.md#availability).
 * **Approved user profile:** You [onboarded the customer](platforms-onboard.md), and Anthropic approved their user profile.
-* **Setup:** [Anthropic’s setup](platforms-set-up.md#anthropic-setup), including customer-managed keys if you register a customer’s key.
+* **Access:** You [checked your organization’s access](platforms-set-up.md#anthropic-setup) to EFS and, if you register a customer’s key, to customer-managed keys.
 * **Role:** Organization Admin.
 * **Bucket details:** From your customer, a new bucket name, its region, and their AWS account ID Google Cloud project number and project ID.
 
@@ -324,7 +324,7 @@ Follow **Add key** under **Encryption keys** on the [Data retention](https://pla
 
 ## 4. Create the linked workspace
 
-[What EFS changes and the rule on protected health information](platforms-set-up.md#set-up-key-and-bucket) apply here too. Keep three more things in mind:
+Before you create the workspace, read [what EFS changes and the rule against protected health information](platforms-set-up.md#set-up-key-and-bucket). One change is that [Access Transparency](platforms-workspace-rules.md#when-it-turns-on) turns on permanently for the workspace. Keep three more things in mind:
 
 * You can’t change or remove the workspace’s customer. Never reuse the workspace and its user profile for another customer, or the new customer’s safety data goes to the first customer’s bucket and key.
 * The bucket [is tied to your Anthropic organization](external-storage.md#before-you-begin) [is tied to your organization](external-storage.md#gcs-use-your-bucket-in-a-workspace) from its first successful attach.

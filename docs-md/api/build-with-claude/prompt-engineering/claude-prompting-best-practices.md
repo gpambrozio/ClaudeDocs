@@ -585,7 +585,7 @@ answer quality - typically for problems that require multistep reasoning. When i
 doubt, respond directly.
 ```
 
-Depending on the model, effort can be the better control. On Claude Fable 5.2, [lower the effort level](prompting-claude-fable-5-2.md#calibrate-effort) instead of adding this prompt. In Anthropic’s testing, an instruction to answer directly without deliberating didn’t stop that model from thinking at `medium` effort and above. On Claude Sonnet 5.6, try `low` effort first. To reduce thinking further, add the [prompt tested on that model](prompting-claude-sonnet-5-6.md#migrate-from-thinking-off).
+Depending on the model, effort can be the better control. On Claude Fable 5.2, [lower the effort level](prompting-claude-fable-5-2.md#calibrate-effort) instead of adding this prompt. In Anthropic’s testing, an instruction to answer directly without deliberating didn’t stop that model from thinking at `medium` effort and above. On Claude Sonnet 5.6, try `low` effort first. To reduce thinking further, add the [prompt tested on that model](prompting-claude-sonnet-5-6.md#reduce-thinking).
 
 #### Prompt for better reasoning
 

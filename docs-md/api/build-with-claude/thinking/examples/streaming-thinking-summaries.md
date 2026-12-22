@@ -40,7 +40,7 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-[Thinking](../../thinking.md) lets Claude work through a problem before it answers, which can leave a chat window empty for a while. Stream a summary of the thinking to show people how Claude reached the answer.
+Stream a summary of Claude’s [thinking](../../thinking.md) to show people how it reached the answer.
 
 ## Print thinking and text as they arrive
 

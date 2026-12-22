@@ -29,6 +29,9 @@ featureMetadata:
   supportedPlatforms:
     Claude API: beta
     Amazon Bedrock: beta
+    Amazon Bedrock (bedrock-runtime):
+      availability: beta
+      note: Available through the InvokeModel API. Send the beta in the request body, as the `bedrock-runtime` page's [Send a beta through InvokeModel](claude-on-amazon-bedrock-legacy.md#send-a-beta-through-invoke-model) section shows.
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Google managed): beta
     Microsoft Foundry: beta
@@ -680,6 +683,14 @@ Background compaction is in beta on select models.
 | API | Status | Models |
 | ----- | ----- | ----- |
 | [Messages API](working-with-messages.md) | Beta | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+
+#### [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+1. Available through the InvokeModel API. Send the beta in the request body, as the `bedrock-runtime` page’s [Send a beta through InvokeModel](claude-on-amazon-bedrock-legacy.md#send-a-beta-through-invoke-model) section shows.
 
 #### [Claude Platform on AWS](claude-platform-on-aws.md)
 

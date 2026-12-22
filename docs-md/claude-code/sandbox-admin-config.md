@@ -141,6 +141,7 @@ Developers can add entries to the following keys, on top of your managed entries
 
 * `excludedCommands`
 * [`filesystem.allowWrite`](settings-reference.md#sandbox-filesystem-allowwrite)
+* [`filesystem.ask`](settings-reference.md#sandbox-filesystem-ask)
 * [`network.allowUnixSockets`](settings-reference.md#sandbox-network-allowunixsockets)
 * [`network.allowMachLookup`](settings-reference.md#sandbox-network-allowmachlookup)
 * [`ignoreViolations`](settings-reference.md#sandbox-ignoreviolations)

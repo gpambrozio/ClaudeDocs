@@ -14,7 +14,7 @@ Let Claude Code update your prompts for you
 
 Run your existing prompts first. Then, add text from this guide only where you see the behavior it describes. [Prompting best practices](claude-prompting-best-practices.md) has the techniques that aren’t specific to one model. For benchmarks and safety evaluations, see the announcement and system card, which the [Claude Sonnet 5.6](../../models/sonnet-5-6/overview.md) model page links.
 
-Some requests that work on Claude Sonnet 5.5 return a 400 error on Claude Sonnet 5.6. Before you switch, read about the changes to [turning thinking off](../../models/sonnet-5-6/migration-guide.md#turn-off-up-front-thinking) and [editing earlier turns](../../models/sonnet-5-6/migration-guide.md#keep-earlier-turns-unchanged). Also read about the changes to [structured outputs](../../models/sonnet-5-6/migration-guide.md#schema-checks). Your application might also show nothing during thinking, because [thinking summaries don’t stream](../thinking/reference/blocks.md#summaries-that-dont-stream).
+Some requests that work on Claude Sonnet 5.5 return a 400 error on Claude Sonnet 5.6. Before you switch, read about the changes to [turning thinking off](../../models/sonnet-5-6/migration-guide.md#turn-off-up-front-thinking) and [editing earlier turns](../../models/sonnet-5-6/migration-guide.md#keep-earlier-turns-unchanged). Also read about the changes to [structured outputs](../../models/sonnet-5-6/migration-guide.md#schema-checks).
 
 ## Where to start
 
@@ -22,6 +22,7 @@ Some requests that work on Claude Sonnet 5.5 return a 400 error on Claude Sonnet
 | ----- | ----- |
 | You’re unsure which effort level to use, or responses come back empty. | [Calibrate effort](prompting-claude-sonnet-5-6.md#calibrate-effort) |
 | Your integration runs with thinking off, or you need faster replies. | [Migrate from thinking off](prompting-claude-sonnet-5-6.md#migrate-from-thinking-off) |
+| Your application shows nothing while the model thinks. | [Summaries that don’t stream](../thinking/reference/blocks.md#summaries-that-dont-stream) |
 | The model asks too many questions or makes changes that nobody asked for. | [Limit questions and unrequested changes](prompting-claude-sonnet-5-6.md#questions-and-changes) |
 | A research agent searches for too long or stops too early. | [Limit long web research](prompting-claude-sonnet-5-6.md#long-web-research) |
 | The model pauses between computer use actions. | [Reduce pauses in computer use](prompting-claude-sonnet-5-6.md#computer-use) |

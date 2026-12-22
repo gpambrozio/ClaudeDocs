@@ -54,7 +54,7 @@ Select your model under **Migrating from** to see its changes and its [migration
 
 ## Update the model ID
 
-Replace your model ID, such as `claude-opus-5-5` `claude-opus-5` `claude-opus-4-8` `claude-opus-4-7` `claude-opus-4-6` `claude-opus-4-5` `claude-opus-4-1` `claude-sonnet-5-5` `claude-sonnet-5``claude-sonnet-5-6`, with the Claude Opus 5.6 ID for your platform:
+Replace your model ID, such as `claude-opus-5-5` `claude-opus-5` `claude-opus-4-8` `claude-opus-4-7` `claude-opus-4-6` `claude-opus-4-5` `claude-opus-4-1` `claude-sonnet-5-5` `claude-sonnet-5` `claude-sonnet-5-6`, with the Claude Opus 5.6 ID for your platform:
 
 | Platform | Claude Opus 5.6 |
 | ----- | ----- |
@@ -71,7 +71,7 @@ Replace your model ID, such as `claude-opus-5-5` `claude-opus-5` `claude-opus-4-
 * **Frameworks and gateways:** If yours adapts requests by model ID, check that your release recognizes this one. Otherwise, it might reject the ID or send settings that Claude Opus 5.6 rejects.
 * **Amazon Bedrock endpoints:** The ID in the table is for `bedrock-runtime` (the `InvokeModel` and `Converse` APIs). If you call `bedrock-mantle`, check its [supported models](../../build-with-claude/claude-in-amazon-bedrock.md#supported-models). If Claude Opus 5.6 isn’t listed, call `bedrock-runtime` instead. Before you change endpoints, check [support for the features you use](../../build-with-claude/claude-on-amazon-bedrock-legacy.md#feature-support), such as token counting.
 * **Amazon Bedrock regions:** The `global` prefix lets AWS route your requests worldwide. To keep them in one geography, you need that geography’s prefix. Before you switch, [check which prefixes Claude Opus 5.6 takes](../../build-with-claude/claude-on-amazon-bedrock-legacy.md#api-model-ids), because it might not take yours.
-* **Microsoft Foundry:** Create a Claude Opus 5.6 deployment, and send its name as the model ID. The model is [hosted only on Anthropic](../../build-with-claude/claude-in-microsoft-foundry.md#hosting-options). If your current deployment is hosted on Azure, the switch changes where your prompts are processed.If your current deployment is hosted on Azure, the switch changes where your prompts are processed.
+* **Microsoft Foundry:** Create a Claude Opus 5.6 deployment, and send its name as the model ID. The model is [hosted only on Anthropic](../../build-with-claude/claude-in-microsoft-foundry.md#hosting-options). If your current deployment is hosted on Azure, the switch changes where your prompts are processed.
 
 * **Claude Models on Google Cloud (Google managed):** Regional endpoints don’t serve Claude Opus 5.6, so use a [global or multi-region endpoint](../../build-with-claude/claude-models-on-google-cloud/google-managed.md#global-multi-region-and-regional-endpoints).
 
@@ -304,6 +304,8 @@ On the Claude API, a request that doesn’t meet the requirement returns a 400 e
 If your Legacy ZDR arrangement doesn’t cover Claude Opus 5.6, [enable 30-day retention for a workspace](../../manage-claude/api-and-data-retention.md#enable-30-day-retention-for-a-workspace) and call the model from there. The setting applies to the whole workspace, so keep any workload that needs Legacy ZDR in another workspace, on a model that doesn’t require retention.
 
 The requirement also applies on cloud platforms, where you [might need to turn on data retention](../../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements). On Amazon Bedrock, retention that your account already turned on for another model can also apply to this one. Before you switch, read about [data retention on Amazon Bedrock](../../build-with-claude/claude-on-amazon-bedrock-legacy.md#data-retention), including who can use the model in AWS GovCloud (US).
+
+On Claude Models on Google Cloud (Google managed), requests return a 403 error until you [turn on data sharing](../../build-with-claude/claude-models-on-google-cloud/google-managed.md#data-sharing). Projects approved to use the model with ZDR are exempt.
 
 ### Thinking can’t be disabled
 
@@ -922,7 +924,7 @@ Render each `text` block and each non-empty `thinking` block in order. Use the s
 
 ### Editing earlier turns returns an error by default
 
-On Claude Opus 5.6, [conversations need to be append-only](whats-new-opus-5-6.md#editing-earlier-turns). When you send a thinking block back, the API checks that the `system` (ruby: `system_`; csharp, go: `System`) prompt, `tools` (csharp, go: `Tools`), and messages before it haven’t changed. By default, a request that fails this [prefix check](../../build-with-claude/preserved-thinking/prefix-checks.md#prefix-check) returns a [“bound to a different conversation” 400 error](../../api/errors.md#thinking-block-conversation-mismatch). On your current model, the same request [might return no error](../../build-with-claude/preserved-thinking/prefix-checks.md#possible-400-error). The check doesn’t run on your current model.Your current model has the same rule. Keep earlier turns unchanged when a conversation switches models, too.
+On Claude Opus 5.6, [conversations need to be append-only](whats-new-opus-5-6.md#editing-earlier-turns). When you send a thinking block back, the API checks that the `system` (ruby: `system_`; csharp, go: `System`) prompt, `tools` (csharp, go: `Tools`), and messages before it haven’t changed. By default, a request that fails this [prefix check](../../build-with-claude/preserved-thinking/prefix-checks.md#prefix-check) returns a [“bound to a different conversation” 400 error](../../api/errors.md#thinking-block-conversation-mismatch). On your current model, the same request [might return no error](../../build-with-claude/preserved-thinking/prefix-checks.md#possible-400-error). The check doesn’t run on your current model. Your current model has the same rule. Keep earlier turns unchanged when a conversation switches models, too.
 
 If a product such as the Claude Agent SDK manages your history, find out [whether the check affects you](../../build-with-claude/preserved-thinking/prefix-checks.md#who-is-affected).
 
@@ -945,7 +947,7 @@ A [Message Batches item](../../build-with-claude/preserved-thinking/fix-bound-to
 
 #### If you can’t avoid an edit
 
-A running conversation might already have an edit or need one that this guide asks for, such as a changed tool definition. The check also covers thinking blocks from before the switch. An edit can fail the check only if the conversation already has blocks from a [model with preserved thinking](../../build-with-claude/preserved-thinking/prefix-checks.md#outcomes), such as Claude Opus 5.6.The check also covers thinking blocks from before the switch. If the check would fail, either finish the conversation on your current model without this guide’s changes, or have the API drop the failing blocks.
+A running conversation might already have an edit or need one that this guide asks for, such as a changed tool definition. The check also covers thinking blocks from before the switch. An edit can fail the check only if the conversation already has blocks from a [model with preserved thinking](../../build-with-claude/preserved-thinking/prefix-checks.md#outcomes), such as Claude Opus 5.6. If the check would fail, either finish the conversation on your current model without this guide’s changes, or have the API drop the failing blocks.
 
 To drop them, change each of the conversation’s remaining requests. Send the header `anthropic-beta: thinking-binding-controls-2026-08-01`, and add `block_binding` to the `thinking` field, next to any `display` setting:
 
@@ -1317,7 +1319,7 @@ With [structured outputs](../../build-with-claude/structured-outputs.md) or [str
 Move to the [latest version of your SDK](../../cli-sdks-libraries/overview.md#latest-versions), and update the code that reads responses:
 
 * **Check the stop reason first:** Use a JSON output only at `end_turn`, and run tool calls only at `tool_use`.
-* **Handle `schema_enforcement_failed`:** This stop reason comes with a 200 status. Discard the [invalid output](../../build-with-claude/structured-outputs/output-that-never-matches.md), and retry a limited number of times. Amazon Bedrock instead reports the failure as a 400 error or, on a stream, an `error` event.
+* **Handle `schema_enforcement_failed`:** This stop reason comes with a 200 status. Discard the [invalid output](../../build-with-claude/structured-outputs/output-that-never-matches.md), and retry a limited number of times. Amazon Bedrock instead reports the failure as a 400 error, or as an `error` event if you stream the response.
 * **Read a JSON output from the last `text` block:** An earlier block can hold unfinished JSON.
 * **Read values by key:** Optional fields, and all fields of a strict tool’s input, can come in any order.
 * **Catch parse errors:** In Python and TypeScript, `client.messages.parse()` can raise a JSON error.
@@ -1734,7 +1736,7 @@ To check any other name, send a test request. If it fails, the 400 error gives t
 
 ### Fast mode requests can return an error
 
-If [fast mode](../../build-with-claude/fast-mode.md) isn’t available for your Claude Opus 5.6 request, [`speed: "fast"` returns an error](whats-new-opus-5-6.md#fast-mode). Before you switch, [check where fast mode is available](../../build-with-claude/fast-mode.md#feature-availability). Claude Opus 5.6 has it on Claude Models on Google Cloud (Google managed).
+If [fast mode](../../build-with-claude/fast-mode.md) isn’t available for your Claude Opus 5.6 request, [`speed: "fast"` returns an error](whats-new-opus-5-6.md#fast-mode). Before you switch, [check where fast mode is available](../../build-with-claude/fast-mode.md#feature-availability). Claude Opus 5.6 has it on Claude Models on Google Cloud (Anthropic managed) and Claude Models on Google Cloud (Google managed).
 
 Where it isn’t available, use Claude Opus 5.5 or move the request to standard speed:
 
@@ -1977,9 +1979,9 @@ You can retry a refused request on another model. Claude Opus 5.6’s permitted 
 
 In LLM development and in [cryptography and math research](../../build-with-claude/refusals-and-fallback/reference/categories.md#math-research-refusals), Claude Opus 5.6 can decline more requests than Claude Opus 5.5. It might also decline some biology requests that Claude Opus 5.5 answers. Claude Opus 5.6’s classifiers cover more categories than Claude Opus 5’s. Claude Opus 5.6 can decline more biology requests than Claude Sonnet 5.5. Plan for [safeguard refusals](../../build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md#safeguard-refusals) if you work in these areas:
 
-* **Biology research:** Refusals have the `bio` category. If they affect your organization’s life sciences work, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Biology research:** Refusals have the `bio` category. If they affect your organization’s life sciences work on the Claude API, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **LLM development:** Refusals have the `frontier_llm` category. For background, see Anthropic’s [post on AI research safeguards](https://www.anthropic.com/news/expanding-safeguards-ai-research).
-* **Cryptography research and related math:** Refusals have the `cryptanalysis` category.
+* **Cryptography and math research:** Refusals have the `cryptanalysis` category.
 * **Cybersecurity:** If legitimate security work gets `cyber` refusals, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet). The program doesn’t lift cryptography refusals.
 
 ## Recommended changes
@@ -2034,8 +2036,6 @@ To migrate to Claude Opus 5.6, make these changes:
 * [Use a global or multi-region endpoint](migration-guide.md#use-the-claude-opus-5-6-model-id) if you call the model through Claude Models on Google Cloud (Google managed).
 
 * [Use a supported advisor](migration-guide.md#request-requirements) with the advisor tool, and expect encrypted advice.
-
-* [Replace any Sonnet model](migration-guide.md#request-requirements) that you name as an advisor or a fallback.
 
 * [Replace any Sonnet model](migration-guide.md#request-requirements) that you name as an advisor or a fallback.
 

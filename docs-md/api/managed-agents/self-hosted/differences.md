@@ -57,6 +57,10 @@ Check the code that sends events and monitors sessions for these differences:
 * **List requests can time out under load:** Your server holds the request for up to 60 seconds and then returns a `529` error. Retry after the time in the `retry-after-ms` header. To reduce the load, request smaller pages or send fewer requests at once.
 * **Forwarded session metadata can’t change:** If your server forwards metadata keys to get [short-lived gateway tokens](configuration-reference.md#short-lived-gateway-tokens), set those keys when you create the session. An update that adds, changes, or removes one returns a `400` error.
 
+### Session budgets
+
+[Session budgets](../budgets.md) use your server’s prices, which default to Anthropic’s list prices as of your release. To count running time or to use a budget with your own model ID, [set your own prices](configuration-reference.md#prices).
+
 ### Messages and tool results
 
 Images, documents, and long tool results have these limits:

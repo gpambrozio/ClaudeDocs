@@ -53,8 +53,6 @@ For complete API specifications, see the [Messages API reference](../api/message
 
 ## Basic request and response
 
-The `temperature`, `top_p`, and `top_k` sampling parameters are not supported on Claude 4.7 and later models and Claude Mythos Preview, or on any model starting with [API version `2026-10-21`](../api/migration-2026-10-21.md#sampling-parameters). Setting them to a non-default value returns a 400 error, and starting with `2026-10-21` any value does. Omit them from request payloads and use prompting to guide the model’s behavior instead. See the [breaking changes in the migration guide](../models/opus-5-6/migration-guide.md#opus-46-breaking-changes).
-
 ```bash cURL
 curl https://api.anthropic.com/v1/messages \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
@@ -196,6 +194,8 @@ println!("{message:#?}");
 ```
 
 Refusal responses (`stop_reason: "refusal"`) also include a `stop_details` object identifying the policy category that triggered the refusal, on every model. See [Refusal responses](refusals-and-fallback/reference/responses.md) for the field reference and [Refusals and fallback](refusals-and-fallback.md#what-to-do) for example handling code.
+
+Omit `temperature`, `top_p`, and `top_k`, and use prompting to guide Claude instead. Starting with [API version `2026-10-21`](../api/migration-2026-10-21.md#sampling-parameters), sending any of them returns a 400 error on every model. On earlier versions, Claude 4.7 and later models and Claude Mythos Preview [can return a 400 error](thinking/reference/configuration.md#sampling-parameters).
 
 ## Multiple conversational turns
 

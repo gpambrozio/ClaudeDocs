@@ -1135,6 +1135,10 @@ Learn more about the Message Batches API in our [user guide](../../../build-with
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
       - `"claude-sonnet-5-6"`
 
         Efficient model for coding and agents

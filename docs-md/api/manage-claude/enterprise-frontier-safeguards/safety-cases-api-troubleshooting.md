@@ -33,7 +33,23 @@ Find `error.details.error_code` in the following list, fix the cause, and try ag
 
 If the error continues, [contact your Anthropic account team](flagged-cases.md#get-help).
 
+## A message read returns a 401 error
+
+Your credential is invalid, expired, or revoked, so get a new one.
+
+That credential is an [access token for flagged messages](safety-cases-api.md#read-a-message). Unset `ANTHROPIC_AUTH_TOKEN` if it holds an old token.
+
+## A message read returns a 403 error
+
+Check your setup against each step in [Get access](safety-cases-api.md#get-access).
+
+Send an [access token for flagged messages](safety-cases-api.md#read-a-message). It needs the `flagged_messages:read` scope, and its user or service account needs the admin role. Unset `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` if they hold other credentials.
+
+If your organization has an [IP allowlist](../ip-allowlist.md), send the request from an address on it.
+
 ## Every message read returns a 404 error
+
+Send an [access token for flagged messages](safety-cases-api.md#read-a-message). A Developer API key returns this error. Unset `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` if they hold other credentials.
 
 Check your requests against the [limits on message reads](safety-cases-api.md#read-limits), and try again later. If the errors continue, [contact your Anthropic account team](flagged-cases.md#get-help) about these possible causes:
 
@@ -47,7 +63,8 @@ Check the request against the [limits on message reads](safety-cases-api.md#read
 The possible causes of a lasting error include these:
 
 * The message has expired or is no longer flagged.
-* You sent the message with a [user profile](../user-profiles.md), and your key can’t read such messages.
+* None of your Safety Cases lists the message.
+* You sent the message with a [user profile](../user-profiles.md), and your credential can’t read such messages.
 * The `anthropic-user-profile-id` header doesn’t match the message.
 
 * The message has expired or is no longer flagged.

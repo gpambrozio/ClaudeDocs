@@ -3030,6 +3030,10 @@ Learn more about the Message Batches API in our [user guide](../../../../../buil
 
                               See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                              - `const ModelClaudeOpus5_6 Model = "claude-opus-5-6"`
+
+                                Powerful intelligence for coding, knowledge work, and long-running agents
+
                               - `const ModelClaudeSonnet5_6 Model = "claude-sonnet-5-6"`
 
                                 Efficient model for coding and agents
@@ -3891,6 +3895,8 @@ Learn more about the Message Batches API in our [user guide](../../../../../buil
 
                 - `const BetaThinkingConfigEnabledDisplayUpdates BetaThinkingConfigEnabledDisplay = "updates"`
 
+                - `const BetaThinkingConfigEnabledDisplayTitles BetaThinkingConfigEnabledDisplay = "titles"`
+
             - `type BetaThinkingConfigDisabledParam`
 
               - `Type Disabled`
@@ -3916,6 +3922,8 @@ Learn more about the Message Batches API in our [user guide](../../../../../buil
                 - `const BetaThinkingConfigAdaptiveDisplayOmitted BetaThinkingConfigAdaptiveDisplay = "omitted"`
 
                 - `const BetaThinkingConfigAdaptiveDisplayUpdates BetaThinkingConfigAdaptiveDisplay = "updates"`
+
+                - `const BetaThinkingConfigAdaptiveDisplayTitles BetaThinkingConfigAdaptiveDisplay = "titles"`
 
         - `Default`
 
@@ -4380,6 +4388,8 @@ Learn more about the Message Batches API in our [user guide](../../../../../buil
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
 

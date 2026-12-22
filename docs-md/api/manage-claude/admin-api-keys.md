@@ -30,7 +30,7 @@ An Admin API key can’t call Claude. The Claude Console calls a Developer API k
 
 ## Claude Console organizations
 
-An individual Console account can’t create an Admin API key. To use the Admin API, set up an organization, as the Admin API page’s [Availability](admin-api.md#availability) section describes. In an organization, use one of two credentials to manage the whole organization:
+An individual Console account can’t create an Admin API key. To use the Admin API, set up an organization, as the Admin API page’s [Admin API availability](admin-api.md#availability) section describes. In an organization, use one of two credentials to manage the whole organization:
 
 * **A Console Admin API key** fits either an automated job with no [identity provider](authentication.md#workload-identity-federation) or a tool that takes only a key. The key is a stored secret that belongs to the organization, not to a person. See [Create a key for a Claude Console organization](admin-api-keys.md#create-a-key-for-a-claude-console-organization).
 * **A token with the `org:admin` scope** fits either a person at a terminal or an automated job whose platform has an identity provider. The token is short-lived and acts as a person or a service account. With only this scope, it can’t call Claude. See [Get an access token with the `org:admin` scope](admin-api-keys.md#get-a-token-with-the-org-admin-scope).
@@ -53,7 +53,7 @@ Sign in to the Claude Console and go to the [Admin keys](https://platform.claude
 
 **Create the key**
 
-A key that you create while the [Safety Cases API](enterprise-frontier-safeguards/safety-cases-api.md#get-access) is available to your organization can also read that organization’s flagged messages and respond to its Safety Cases. You can’t leave this access out, so limit who can create and hold a key.
+A key that you create while the [Safety Cases API](enterprise-frontier-safeguards/safety-cases-api.md#get-access) is available to your organization can also read and respond to that organization’s Safety Cases. You can’t leave this access out, so limit who can create and hold a key.
 
 Click **Create admin key**, name the key, select a [key expiration](api-keys.md#key-expiration), and click **Add**.
 
@@ -73,10 +73,9 @@ A Console Admin API key manages the Claude Console organization it was created i
 | [Rate Limits API](rate-limits-api.md) | Read your organization’s rate limits and set workspace limits |
 | [Claude Code Analytics API](claude-code-analytics-api.md) | Report on Claude Code productivity |
 | [Compliance API Activity Feed](compliance-activity-feed.md) | Read organization-wide activity events |
+| [Safety Cases API](enterprise-frontier-safeguards/safety-cases-api.md#get-access) | Read and respond to Safety Cases if you create the key while that API is available |
 
 A Console Admin API key can also read and replace the IP allowlist through endpoints that are in beta. See [Manage the IP allowlist with the Admin API](ip-allowlist-api.md).
-
-A key that you create while the [Safety Cases API](enterprise-frontier-safeguards/safety-cases-api.md#get-access) is available to your organization also reaches that API.
 
 ## Get an access token with the `org:admin` scope
 
