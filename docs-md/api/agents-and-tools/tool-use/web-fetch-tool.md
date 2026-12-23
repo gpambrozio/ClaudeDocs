@@ -69,6 +69,8 @@ If data exfiltration is a concern, consider:
 * Using the `allowed_domains` parameter to restrict to known safe domains
 * Using the `url_sources` parameter to stop client-side tool results from counting as a source (see [URL sources](web-fetch-tool.md#url-sources))
 
+With [Resumable Messages](../../build-with-claude/resumption.md), which are in beta, a turn that you resume with a resumption token can exceed [`max_uses`](web-fetch-tool.md#max-uses).
+
 For model support, see the [Tool reference](tool-reference.md).
 
 ## How web fetch works
@@ -500,6 +502,8 @@ Later tool versions add two more optional parameters: `use_cache` requires `web_
 The `max_uses` parameter limits the number of web fetches in a single turn. Failed fetches count against the limit. If Claude calls web fetch directly more times than allowed, the `web_fetch_tool_result` is an error with the `max_uses_exceeded` error code. If Claude calls web fetch from code execution more times than allowed, the code execution run ends with an error. There is no default limit.
 
 A turn can span several requests. A request continues a turn when it resumes after [`pause_turn`](server-tools.md#the-server-side-loop-and-pause-turn) or when its last message contains only `tool_result` blocks. Fetches from earlier requests in that turn count against the limit, unless Claude ran them from code execution through [dynamic filtering](web-fetch-tool.md#dynamic-filtering).
+
+If you resume a turn with a resumption token, `max_uses` applies to each request, not to the whole turn. The turn can then make more than `max_uses` calls. For Resumable Messages, which are in beta, see [Controlling spend](../../build-with-claude/resumption-pricing.md#controlling-spend) in Resumable Messages pricing.
 
 ### Domain filtering
 

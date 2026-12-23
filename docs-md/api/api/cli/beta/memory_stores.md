@@ -237,6 +237,22 @@ ant beta:memory-stores create \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores create \
+  --name x
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores create \
+  --name x
+```
+
 ## List Memory Stores
 
 `$ ant beta:memory-stores list`
@@ -479,6 +495,20 @@ ant beta:memory-stores list
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores list
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores list
+```
+
 ## Retrieve a Memory Store
 
 `$ ant beta:memory-stores retrieve`
@@ -687,6 +717,22 @@ ant beta:memory-stores retrieve \
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores retrieve \
+  --memory-store-id memory_store_id
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores retrieve \
+  --memory-store-id memory_store_id
 ```
 
 ## Update a Memory Store
@@ -921,6 +967,22 @@ ant beta:memory-stores update \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores update \
+  --memory-store-id memory_store_id
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores update \
+  --memory-store-id memory_store_id
+```
+
 ## Delete a Memory Store
 
 `$ ant beta:memory-stores delete`
@@ -1085,6 +1147,22 @@ ant beta:memory-stores delete \
   "id": "id",
   "type": "memory_store_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores delete \
+  --memory-store-id memory_store_id
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores delete \
+  --memory-store-id memory_store_id
 ```
 
 ## Archive a Memory Store
@@ -1297,6 +1375,22 @@ ant beta:memory-stores archive \
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores archive \
+  --memory-store-id memory_store_id
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores archive \
+  --memory-store-id memory_store_id
 ```
 
 ## Domain types
@@ -1619,6 +1713,26 @@ ant beta:memory-stores:memories create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories create \
+  --memory-store-id memory_store_id \
+  --content content \
+  --path /P
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories create \
+  --memory-store-id memory_store_id \
+  --content content \
+  --path /P
+```
+
 ### List Memories
 
 `$ ant beta:memory-stores:memories list`
@@ -1912,6 +2026,22 @@ ant beta:memory-stores:memories list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories list \
+  --memory-store-id memory_store_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories list \
+  --memory-store-id memory_store_id
+```
+
 ### Retrieve a Memory
 
 `$ ant beta:memory-stores:memories retrieve`
@@ -2153,6 +2283,24 @@ ant beta:memory-stores:memories retrieve \
   "updated_at": "2019-12-27T18:11:19.117Z",
   "content": "content"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories retrieve \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories retrieve \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
 ```
 
 ### Update a Memory
@@ -2424,6 +2572,24 @@ ant beta:memory-stores:memories update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories update \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories update \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
+```
+
 ### Delete a Memory
 
 `$ ant beta:memory-stores:memories delete`
@@ -2601,6 +2767,24 @@ ant beta:memory-stores:memories delete \
   "id": "id",
   "type": "memory_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories delete \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories delete \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
 ```
 
 ## Memory Stores › Memory Versions
@@ -2991,6 +3175,22 @@ ant beta:memory-stores:memory-versions list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions list \
+  --memory-store-id memory_store_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions list \
+  --memory-store-id memory_store_id
+```
+
 ### Retrieve a Memory Version
 
 `$ ant beta:memory-stores:memory-versions retrieve`
@@ -3317,6 +3517,24 @@ ant beta:memory-stores:memory-versions retrieve \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions retrieve \
+  --memory-store-id memory_store_id \
+  --memory-version-id memory_version_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions retrieve \
+  --memory-store-id memory_store_id \
+  --memory-version-id memory_version_id
+```
+
 ### Redact a Memory Version
 
 `$ ant beta:memory-stores:memory-versions redact`
@@ -3627,6 +3845,24 @@ ant beta:memory-stores:memory-versions redact \
     "type": "session_actor"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions redact \
+  --memory-store-id memory_store_id \
+  --memory-version-id memory_version_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions redact \
+  --memory-store-id memory_store_id \
+  --memory-version-id memory_version_id
 ```
 
 ---

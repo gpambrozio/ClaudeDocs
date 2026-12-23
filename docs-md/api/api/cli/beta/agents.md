@@ -2059,6 +2059,24 @@ ant beta:agents create \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents create \
+  --model '{id: claude-opus-5-5}' \
+  --name 'My First Agent'
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents create \
+  --model '{id: claude-opus-5-5}' \
+  --name 'My First Agent'
+```
+
 ## List Agents
 
 `$ ant beta:agents list`
@@ -3106,6 +3124,20 @@ ant beta:agents list
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents list
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents list
+```
+
 ## Get Agent
 
 `$ ant beta:agents retrieve`
@@ -4123,6 +4155,22 @@ ant beta:agents retrieve \
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents retrieve \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents retrieve \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
 ```
 
 ## Update Agent
@@ -6184,6 +6232,22 @@ ant beta:agents update \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents update \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents update \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
+```
+
 ## Archive Agent
 
 `$ ant beta:agents archive`
@@ -7195,6 +7259,22 @@ ant beta:agents archive \
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents archive \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents archive \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
 ```
 
 ## Domain types
@@ -14643,6 +14723,22 @@ ant beta:agents:versions list \
   ],
   "next_page": "next_page"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents:versions list \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents:versions list \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
 ```
 
 ---

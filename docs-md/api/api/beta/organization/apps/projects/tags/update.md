@@ -155,6 +155,8 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `tags: map[string]`

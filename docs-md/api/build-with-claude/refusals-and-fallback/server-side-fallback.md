@@ -489,6 +489,7 @@ Send the assistant turn back with its `fallback` block in place. Keep the beta a
 * **Latency:** After a refusal before any output, the time to first byte includes the declined attempt.
 * **Changed settings:** A fallback model that lacks your effort level, thinking type, or fast mode uses its own default, with no error.
 * **Conflicts:** A request can’t combine `fallbacks` with [batch processing](../batch-processing.md), a [fallback credit](../fallback-credit.md) token, or the client-side fallback middleware.
+* **Resumable Messages:** With [Resumable Messages](../resumption.md) turned on, the fallback model starts the interrupted text again. No fallback runs on a request that resumes after `max_tokens` or the server timeout.
 
 ## More on server-side fallback
 

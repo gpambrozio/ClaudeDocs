@@ -1145,6 +1145,72 @@ public final class Main {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentCreateParams;
+import com.anthropic.models.beta.sessions.BetaManagedAgentsAgentParams;
+import com.anthropic.models.beta.sessions.events.BetaManagedAgentsUserMessageEventParams;
+import java.util.List;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        DeploymentCreateParams params = DeploymentCreateParams.builder()
+            .agent(BetaManagedAgentsAgentParams.of("agent_011CZkYpogX7uDKUyvBTophP"))
+            .environmentId("env_011CZkZ9X2dpNyB7HsEFoRfW")
+            .addUserMessageInitialEvent(List.of(BetaManagedAgentsUserMessageEventParams.Content.ofText("Compile yesterday's orders into report.md.")))
+            .name("Daily order report")
+            .build();
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().create(params);
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentCreateParams;
+import com.anthropic.models.beta.sessions.BetaManagedAgentsAgentParams;
+import com.anthropic.models.beta.sessions.events.BetaManagedAgentsUserMessageEventParams;
+import java.util.List;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        DeploymentCreateParams params = DeploymentCreateParams.builder()
+            .agent(BetaManagedAgentsAgentParams.of("agent_011CZkYpogX7uDKUyvBTophP"))
+            .environmentId("env_011CZkZ9X2dpNyB7HsEFoRfW")
+            .addUserMessageInitialEvent(List.of(BetaManagedAgentsUserMessageEventParams.Content.ofText("Compile yesterday's orders into report.md.")))
+            .name("Daily order report")
+            .build();
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().create(params);
+    }
+}
+```
+
 ## List Deployments
 
 `DeploymentListPage beta().deployments().list(params = DeploymentListParams.none(), requestOptions = RequestOptions.none())`
@@ -1935,6 +2001,54 @@ public final class Main {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.deployments.DeploymentListPage;
+import com.anthropic.models.beta.deployments.DeploymentListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        DeploymentListPage page = client.beta().deployments().list();
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.deployments.DeploymentListPage;
+import com.anthropic.models.beta.deployments.DeploymentListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        DeploymentListPage page = client.beta().deployments().list();
+    }
+}
+```
+
 ## Get Deployment
 
 `BetaManagedAgentsDeployment beta().deployments().retrieve(params = DeploymentRetrieveParams.none(), requestOptions = RequestOptions.none())`
@@ -2687,6 +2801,54 @@ public final class Main {
     },
     "type": "limit"
   }
+}
+```
+
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().retrieve("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().retrieve("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
 }
 ```
 
@@ -3823,6 +3985,54 @@ public final class Main {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentUpdateParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().update("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentUpdateParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().update("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
+}
+```
+
 ## Archive Deployment
 
 `BetaManagedAgentsDeployment beta().deployments().archive(params = DeploymentArchiveParams.none(), requestOptions = RequestOptions.none())`
@@ -4578,6 +4788,54 @@ public final class Main {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentArchiveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().archive("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentArchiveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().archive("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
+}
+```
+
 ## Run Deployment Now
 
 `BetaManagedAgentsDeploymentRun beta().deployments().run(params = DeploymentRunParams.none(), requestOptions = RequestOptions.none())`
@@ -4983,6 +5241,54 @@ public final class Main {
     "type": "schedule"
   },
   "type": "deployment_run"
+}
+```
+
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.deploymentruns.BetaManagedAgentsDeploymentRun;
+import com.anthropic.models.beta.deployments.DeploymentRunParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeploymentRun betaManagedAgentsDeploymentRun = client.beta().deployments().run("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.deploymentruns.BetaManagedAgentsDeploymentRun;
+import com.anthropic.models.beta.deployments.DeploymentRunParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeploymentRun betaManagedAgentsDeploymentRun = client.beta().deployments().run("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
 }
 ```
 
@@ -5741,6 +6047,54 @@ public final class Main {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentPauseParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().pause("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentPauseParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().pause("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
+}
+```
+
 ## Unpause Deployment
 
 `BetaManagedAgentsDeployment beta().deployments().unpause(params = DeploymentUnpauseParams.none(), requestOptions = RequestOptions.none())`
@@ -6493,6 +6847,54 @@ public final class Main {
     },
     "type": "limit"
   }
+}
+```
+
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentUnpauseParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().unpause("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.deployments.BetaManagedAgentsDeployment;
+import com.anthropic.models.beta.deployments.DeploymentUnpauseParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        BetaManagedAgentsDeployment betaManagedAgentsDeployment = client.beta().deployments().unpause("depl_011CZkZcDH3vPqd7xnEfwTai");
+    }
 }
 ```
 

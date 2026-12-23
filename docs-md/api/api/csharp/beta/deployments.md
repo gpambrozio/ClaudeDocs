@@ -1145,6 +1145,74 @@ Console.WriteLine(betaManagedAgentsDeployment);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+using Anthropic.Models.Beta.Sessions;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentCreateParams parameters = new()
+{
+    Agent = new BetaManagedAgentsAgentParams()
+    {
+        ID = "agent_011CZkYpogX7uDKUyvBTophP",
+        Version = 0,
+    },
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    InitialEvents =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
+        ),
+    ],
+    Name = "Daily order report",
+};
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+using Anthropic.Models.Beta.Sessions;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentCreateParams parameters = new()
+{
+    Agent = new BetaManagedAgentsAgentParams()
+    {
+        ID = "agent_011CZkYpogX7uDKUyvBTophP",
+        Version = 0,
+    },
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    InitialEvents =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
+        ),
+    ],
+    Name = "Daily order report",
+};
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
 ## List Deployments
 
 `DeploymentListPage Beta.Deployments.List(parameters, cancellationToken = default)`
@@ -1929,6 +1997,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentListParams parameters = new();
+
+var page = await client.Beta.Deployments.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentListParams parameters = new();
+
+var page = await client.Beta.Deployments.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Get Deployment
 
 `BetaManagedAgentsDeployment Beta.Deployments.Retrieve(parameters, cancellationToken = default)`
@@ -2674,6 +2780,40 @@ Console.WriteLine(betaManagedAgentsDeployment);
     "type": "limit"
   }
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentRetrieveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentRetrieveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
 ```
 
 ## Update Deployment
@@ -3801,6 +3941,40 @@ Console.WriteLine(betaManagedAgentsDeployment);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentUpdateParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentUpdateParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
 ## Archive Deployment
 
 `BetaManagedAgentsDeployment Beta.Deployments.Archive(parameters, cancellationToken = default)`
@@ -4548,6 +4722,40 @@ Console.WriteLine(betaManagedAgentsDeployment);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentArchiveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentArchiveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
 ## Run Deployment Now
 
 `BetaManagedAgentsDeploymentRun Beta.Deployments.Run(parameters, cancellationToken = default)`
@@ -4946,6 +5154,40 @@ Console.WriteLine(betaManagedAgentsDeploymentRun);
   },
   "type": "deployment_run"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentRunParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeploymentRun = await client.Beta.Deployments.Run(parameters);
+
+Console.WriteLine(betaManagedAgentsDeploymentRun);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentRunParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeploymentRun = await client.Beta.Deployments.Run(parameters);
+
+Console.WriteLine(betaManagedAgentsDeploymentRun);
 ```
 
 ## Pause Deployment
@@ -5695,6 +5937,40 @@ Console.WriteLine(betaManagedAgentsDeployment);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentPauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Pause(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentPauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Pause(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
 ## Unpause Deployment
 
 `BetaManagedAgentsDeployment Beta.Deployments.Unpause(parameters, cancellationToken = default)`
@@ -6440,6 +6716,40 @@ Console.WriteLine(betaManagedAgentsDeployment);
     "type": "limit"
   }
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentUnpauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Unpause(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentUnpauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Unpause(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
 ```
 
 ## Domain types

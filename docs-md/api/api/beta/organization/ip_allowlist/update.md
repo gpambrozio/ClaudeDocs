@@ -151,6 +151,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `ip_ranges: array of string`

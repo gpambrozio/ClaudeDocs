@@ -641,6 +641,7 @@ puts "\nServed by #{response.model}"
 * **Fast mode:** A retry keeps `speed: "fast"` and can fail on a model that lacks it. [Fallback with fast mode](reference/fast-mode.md#client-side-fallback) shows how to remove it.
 * **Conflicts:** A request that sets `fallbacks` raises an error, so send it from a client with no middleware.
 * **Message threads:** A retry fails on a request that continues a thread, which the [tool runner](../../agents-and-tools/tool-use/tool-runner.md) uses by default. [Message threads](client-side-fallback/reference.md#message-threads) in Client-side fallback reference has the fix.
+* **Resumable Messages:** The middleware can’t be combined with `resumption` turned on or with the automatic resume that [SDK helpers](../resumption-special-cases.md#sdk-helpers) describes.
 
 ## More on client-side fallback
 

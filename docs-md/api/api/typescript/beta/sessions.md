@@ -35,6 +35,42 @@ const betaManagedAgentsSession = await client.beta.sessions.create({
 console.log(betaManagedAgentsSession.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSession = await client.beta.sessions.create({
+  agent: "agent_011CZkYpogX7uDKUyvBTophP",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    { type: "user.message", content: [{ type: "text", text: "Where is my order #1234?" }] }
+  ]
+});
+
+console.log(betaManagedAgentsSession.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsSession = await client.beta.sessions.create({
+  agent: "agent_011CZkYpogX7uDKUyvBTophP",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    { type: "user.message", content: [{ type: "text", text: "Where is my order #1234?" }] }
+  ]
+});
+
+console.log(betaManagedAgentsSession.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -1273,6 +1309,32 @@ for await (const betaManagedAgentsSession of client.beta.sessions.list()) {
 }
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSession of client.beta.sessions.list()) {
+  console.log(betaManagedAgentsSession.id);
+}
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSession of client.beta.sessions.list()) {
+  console.log(betaManagedAgentsSession.id);
+}
+```
+
 ### Example response (200)
 
 ```json
@@ -1474,6 +1536,34 @@ const betaManagedAgentsSession = await client.beta.sessions.retrieve(
 console.log(betaManagedAgentsSession.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSession = await client.beta.sessions.retrieve(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsSession = await client.beta.sessions.retrieve(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -1631,6 +1721,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsSession = await client.beta.sessions.update(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  {}
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSession = await client.beta.sessions.update(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  {}
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsSession = await client.beta.sessions.update(
   "sesn_011CZkZAtmR3yMPDzynEDxu7",
@@ -1827,6 +1947,34 @@ const betaManagedAgentsDeletedSession = await client.beta.sessions.delete(
 console.log(betaManagedAgentsDeletedSession.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeletedSession = await client.beta.sessions.delete(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsDeletedSession.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeletedSession = await client.beta.sessions.delete(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsDeletedSession.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -1873,6 +2021,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsSession = await client.beta.sessions.archive(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSession = await client.beta.sessions.archive(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsSession = await client.beta.sessions.archive(
   "sesn_011CZkZAtmR3yMPDzynEDxu7"
@@ -2040,6 +2216,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionEvent of client.beta.sessions.events.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionEvent);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionEvent of client.beta.sessions.events.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionEvent);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaManagedAgentsSessionEvent of client.beta.sessions.events.list(
@@ -3170,6 +3376,44 @@ const betaManagedAgentsSendSessionEvents = await client.beta.sessions.events.sen
 console.log(betaManagedAgentsSendSessionEvents.data);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSendSessionEvents = await client.beta.sessions.events.send(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  {
+    events: [
+      { content: [{ text: "Where is my order #1234?", type: "text" }], type: "user.message" }
+    ]
+  }
+);
+
+console.log(betaManagedAgentsSendSessionEvents.data);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsSendSessionEvents = await client.beta.sessions.events.send(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  {
+    events: [
+      { content: [{ text: "Where is my order #1234?", type: "text" }], type: "user.message" }
+    ]
+  }
+);
+
+console.log(betaManagedAgentsSendSessionEvents.data);
+```
+
 #### Example response (200)
 
 ```json
@@ -3289,6 +3533,32 @@ for await (const betaManagedAgentsStreamSessionEvents of stream) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const stream = await client.beta.sessions.events.stream("sesn_011CZkZAtmR3yMPDzynEDxu7");
+for await (const betaManagedAgentsStreamSessionEvents of stream) {
+  console.log(betaManagedAgentsStreamSessionEvents);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const stream = await client.beta.sessions.events.stream("sesn_011CZkZAtmR3yMPDzynEDxu7");
+for await (const betaManagedAgentsStreamSessionEvents of stream) {
+  console.log(betaManagedAgentsStreamSessionEvents);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -3396,6 +3666,36 @@ const betaManagedAgentsFileResource = await client.beta.sessions.resources.add(
 console.log(betaManagedAgentsFileResource.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsFileResource = await client.beta.sessions.resources.add(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  { file_id: "file_011CNha8iCJcU1wXNR6q4V8w", type: "file" }
+);
+
+console.log(betaManagedAgentsFileResource.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsFileResource = await client.beta.sessions.resources.add(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  { file_id: "file_011CNha8iCJcU1wXNR6q4V8w", type: "file" }
+);
+
+console.log(betaManagedAgentsFileResource.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -3441,6 +3741,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionResource of client.beta.sessions.resources.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionResource);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionResource of client.beta.sessions.resources.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionResource);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaManagedAgentsSessionResource of client.beta.sessions.resources.list(
@@ -3520,6 +3850,36 @@ const resource = await client.beta.sessions.resources.retrieve(
 console.log(resource);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const resource = await client.beta.sessions.resources.retrieve(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(resource);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const resource = await client.beta.sessions.resources.retrieve(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(resource);
+```
+
 #### Example response (200)
 
 ```json
@@ -3572,6 +3932,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const resource = await client.beta.sessions.resources.update(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7", authorization_token: "ghp_exampletoken" }
+);
+
+console.log(resource);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const resource = await client.beta.sessions.resources.update(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7", authorization_token: "ghp_exampletoken" }
+);
+
+console.log(resource);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const resource = await client.beta.sessions.resources.update(
   "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
@@ -3644,6 +4034,36 @@ const betaManagedAgentsDeleteSessionResource = await client.beta.sessions.resour
 console.log(betaManagedAgentsDeleteSessionResource.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeleteSessionResource = await client.beta.sessions.resources.delete(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsDeleteSessionResource.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeleteSessionResource = await client.beta.sessions.resources.delete(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsDeleteSessionResource.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -3697,6 +4117,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionThread of client.beta.sessions.threads.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionThread.id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionThread of client.beta.sessions.threads.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionThread.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaManagedAgentsSessionThread of client.beta.sessions.threads.list(
@@ -3904,6 +4354,36 @@ const betaManagedAgentsSessionThread = await client.beta.sessions.threads.retrie
 console.log(betaManagedAgentsSessionThread.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSessionThread = await client.beta.sessions.threads.retrieve(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsSessionThread.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsSessionThread = await client.beta.sessions.threads.retrieve(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsSessionThread.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -4004,6 +4484,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsSessionThread = await client.beta.sessions.threads.archive(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsSessionThread.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSessionThread = await client.beta.sessions.threads.archive(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsSessionThread.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsSessionThread = await client.beta.sessions.threads.archive(
   "sthr_011CZkZVWa6oJjw1rgXZpnBt",
@@ -4125,6 +4635,38 @@ for await (const betaManagedAgentsSessionEvent of client.beta.sessions.threads.e
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionEvent of client.beta.sessions.threads.events.list(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+)) {
+  console.log(betaManagedAgentsSessionEvent);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionEvent of client.beta.sessions.threads.events.list(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+)) {
+  console.log(betaManagedAgentsSessionEvent);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -4187,6 +4729,38 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const stream = await client.beta.sessions.threads.events.stream(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+for await (const betaManagedAgentsStreamSessionThreadEvents of stream) {
+  console.log(betaManagedAgentsStreamSessionThreadEvents);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const stream = await client.beta.sessions.threads.events.stream(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+for await (const betaManagedAgentsStreamSessionThreadEvents of stream) {
+  console.log(betaManagedAgentsStreamSessionThreadEvents);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const stream = await client.beta.sessions.threads.events.stream(
   "sthr_011CZkZVWa6oJjw1rgXZpnBt",

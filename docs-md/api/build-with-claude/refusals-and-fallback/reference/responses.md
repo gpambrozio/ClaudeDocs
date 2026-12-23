@@ -46,6 +46,8 @@ A refusal is a 200 response with `stop_reason: "refusal"`.
 * `fallback_credit_token` and `fallback_has_prefill_claim` are present with one of the [fallback credit betas](../../fallback-credit/redemption.md#betas).
 * `recommended_model` is present only on requests that set `fallbacks`. It’s a hint, and the request might not be valid for that model.
 
+With [Resumable Messages](../../resumption.md) turned on, every response has `stop_details`, and its `type` repeats `stop_reason`. [Resumable Messages responses and streams](../../resumption-responses.md#stop-reasons) has the fields.
+
 ## When a refusal arrives
 
 | Arrives | `content` | What to do with it |

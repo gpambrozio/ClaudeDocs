@@ -113,7 +113,7 @@ url: https://platform.claude.com/docs/en/api/$shared
 
 ### Error Details
 
-- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 189 more`
+- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 201 more`
 
   - `AvailableToolsLimitExceededErrorDetails object`
 
@@ -1473,17 +1473,11 @@ url: https://platform.claude.com/docs/en/api/$shared
 
       The identifier of the channel the request set up, starting with `slch_`.
 
-  - `BetaBundleAttachmentNotSupportedErrorDetails object`
+  - `BetaBundleLimitExceededErrorDetails object`
 
-    The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+    The organization has reached the limit on Bundles.
 
-    - `error_code: "bundle_attachment_not_supported"`
-
-  - `BetaBundleOnCallErrorDetails object`
-
-    This Bundle is managed in claude.ai and can't be changed through the API.
-
-    - `error_code: "bundle_on_call"`
+    - `error_code: "bundle_limit_exceeded"`
 
   - `BetaCMEKNotRuledOutErrorDetails object`
 
@@ -1496,6 +1490,24 @@ url: https://platform.claude.com/docs/en/api/$shared
     The request is not supported for an organization that uses customer-managed encryption keys.
 
     - `error_code: "cmek_operation_unsupported"`
+
+  - `BetaRemoteSessionsNotEnabledErrorDetails object`
+
+    Remote sessions are not enabled for the organization.
+
+    - `error_code: "remote_sessions_not_enabled"`
+
+  - `BetaBundleAttachmentNotSupportedErrorDetails object`
+
+    The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+    - `error_code: "bundle_attachment_not_supported"`
+
+  - `BetaBundleOnCallErrorDetails object`
+
+    This Bundle is managed in claude.ai and can't be changed through the API.
+
+    - `error_code: "bundle_on_call"`
 
   - `BetaPluginLimitExceededErrorDetails object`
 
@@ -1512,12 +1524,6 @@ url: https://platform.claude.com/docs/en/api/$shared
     - `plugin_ids: array of string`
 
       Each identifier of the request that names no Plugin available to the organization, in the order sent.
-
-  - `BetaRemoteSessionsNotEnabledErrorDetails object`
-
-    Remote sessions are not enabled for the organization.
-
-    - `error_code: "remote_sessions_not_enabled"`
 
   - `BetaRepositoryLimitExceededErrorDetails object`
 
@@ -1564,6 +1570,84 @@ url: https://platform.claude.com/docs/en/api/$shared
     - `repositories: array of string`
 
       Each such entry as sent, in the order sent.
+
+  - `BetaCredentialAuthRequiredErrorDetails object`
+
+    The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+    - `error_code: "credential_auth_required"`
+
+  - `BetaCredentialHostNotAllowedErrorDetails object`
+
+    The request includes a host that no credential may reach.
+
+    - `error_code: "credential_host_not_allowed"`
+
+  - `BetaCredentialHostRestrictedErrorDetails object`
+
+    The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+    - `error_code: "credential_host_restricted"`
+
+  - `BetaCredentialLimitExceededErrorDetails object`
+
+    The Bundle holds as many credentials as it can. Only a create returns this.
+
+    - `error_code: "credential_limit_exceeded"`
+
+  - `BetaCredentialAlreadyExistsErrorDetails object`
+
+    Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+    - `credential_id: string`
+
+      That credential's identifier, starting with `apc_`.
+
+    - `error_code: "credential_already_exists"`
+
+  - `BetaCredentialHostInUseErrorDetails object`
+
+    `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+    - `credential_id: string`
+
+      That credential's identifier, starting with `apc_`.
+
+    - `error_code: "credential_host_in_use"`
+
+  - `BetaCredentialReadOnlyErrorDetails object`
+
+    The credential is read-only: it is changed in claude.ai.
+
+    - `error_code: "credential_read_only"`
+
+  - `BetaClaudeTagCredentialsNotEnabledErrorDetails object`
+
+    Bundle Credentials are not enabled for the organization. An organization owner can delete the credential in claude.ai.
+
+    - `error_code: "claude_tag_credentials_not_enabled"`
+
+  - `BetaDomainLimitExceededErrorDetails object`
+
+    The Bundle holds as many Bundle Domains as it can. Only a create returns this.
+
+    - `error_code: "domain_limit_exceeded"`
+
+  - `BetaDomainAlreadyExistsErrorDetails object`
+
+    Another Bundle Domain of the Bundle has the same `match` and `action`.
+
+    - `domain_id: string`
+
+      That Bundle Domain's identifier, starting with `apr_`.
+
+    - `error_code: "domain_already_exists"`
+
+  - `BetaDomainReadOnlyErrorDetails object`
+
+    The Bundle Domain is read-only.
+
+    - `error_code: "domain_read_only"`
 
 ### Error Object
 

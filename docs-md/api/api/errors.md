@@ -14,8 +14,6 @@ The API follows a predictable HTTP error code format:
 
 * 400 - `invalid_request_error`: There’s an issue with the format or content of your request. The API might also use this error type for other 4XX status codes not listed in this section. The API also returns a 400 when usage reaches an organization or workspace [spend limit you set](rate-limits.md#setting-your-own-spend-limit). Limits on the [Claude Code workspace](../manage-claude/workspaces.md#claude-code-workspace) are the exception: they can return a 429 instead. If the message names a problem with your request, look for it in [Common validation errors](errors.md#common-validation-errors).
 
-  On [models later than Claude 5.5](../build-with-claude/structured-outputs/later-models.md), output that never matches your schema usually returns a 200 with `stop_reason: "schema_enforcement_failed"`. Some requests return an error instead. See [Where the result differs](../build-with-claude/structured-outputs/output-that-never-matches.md#where-the-result-differs).
-
 * 401 - `authentication_error`: There’s an issue with your credential (for example, an API key that’s malformed, revoked, or expired; see [Key expiration](../manage-claude/api-keys.md#key-expiration)). On Claude Platform on AWS, this can also indicate a problem with your AWS credentials or SigV4 signature. For the credentials you can send, see [Authentication](../manage-claude/authentication.md). To create a key, see [Get your Claude API key](../get-api-key.md).
 
   On Claude Models on Google Cloud (Anthropic managed), a 401 can mean a problem with your [Google Cloud credentials](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#authentication).
@@ -25,6 +23,8 @@ The API follows a predictable HTTP error code format:
 * 402 - `billing_error`: There’s an issue with your billing or payment information. Check your payment details in the [Claude Console](https://platform.claude.com), or in AWS Marketplace if you’re using Claude Platform on AWS.
 
 * 403 - `permission_error`: Your API key does not have permission to use the specified resource. Check your organization’s access and workspace settings in the [Claude Console](https://platform.claude.com).
+
+  In Claude Code and the Claude Agent SDK, continuing a conversation from another organization can cause a 403. For the fix, see [A 403 error for a conversation from another organization](../build-with-claude/preserved-thinking.md#another-organization-403).
 
   On Claude Models on Google Cloud (Anthropic managed), Google Cloud checks each request before forwarding it to Anthropic. To fix a 403, do the following:
 
@@ -42,7 +42,7 @@ The API follows a predictable HTTP error code format:
 
   To tell the spend cap from a rate limit in code, check the [error code](errors.md#error-codes).
 
-  On models later than Claude 5.5, a 429 can have the error code `schema_compilation_rate_limit_exceeded`. It means that your organization used up its share of the time to compile JSON output schemas. Retry later, or send fewer different schemas. See [Schema compilation](../build-with-claude/structured-outputs/later-models.md#schema-compilation) in Structured outputs on later models.
+  A 429 can also have the error code `schema_compilation_rate_limit_exceeded`. It means that your organization used up its share of the time to compile JSON output schemas. Retry later, or send fewer different schemas. See [Schema compilation](../build-with-claude/structured-outputs/schema-rules.md#schema-compilation) in Structured outputs schema rules.
 
 * 500 - `api_error`: An unexpected error has occurred internal to Anthropic’s systems. Don’t retry if the response’s `x-should-retry` header is `false` (see [Retries](errors.md#retries)). If the error persists, contact support with the [request ID](errors.md#request-id). If the error type is `timeout_error` instead, see the 504 entry.
 
@@ -52,7 +52,7 @@ The API follows a predictable HTTP error code format:
 
   A 529 error can occur when the API experiences high traffic across all users.
 
-  On models later than Claude 5.5, a 529 can also mean that the API can’t compile your JSON output schema right now. Retry later. See [Schema compilation](../build-with-claude/structured-outputs/later-models.md#schema-compilation) in Structured outputs on later models.
+  A 529 can also mean that the API can’t compile your JSON output schema right now. Retry later. See [Schema compilation](../build-with-claude/structured-outputs/schema-rules.md#schema-compilation) in Structured outputs schema rules.
 
 When receiving a [streaming](../build-with-claude/streaming.md) response over server-sent events (SSE), an error can occur after the API returns a 200 response. In that case, error handling doesn’t follow these standard mechanisms. See [Error events](../build-with-claude/streaming.md#error-events) for the shape of mid-stream errors.
 
@@ -715,6 +715,8 @@ println!("{}", message.text());
 ```
 
 See [Get the final message without handling events](../build-with-claude/streaming.md#get-the-final-message-without-handling-events) for more details.
+
+If a request can reach the server’s time limit, you can enable Resumable Messages, which are in beta. A request that reaches the limit then ends in a 200 response with `stop_reason: "server_timeout"` instead of a `timeout_error`. To enable them, see [Resumable Messages](../build-with-claude/resumption.md). For the limit and the exceptions, see [Server timeout](../build-with-claude/resumption-requests.md#server-timeout).
 
 ## Common validation errors
 

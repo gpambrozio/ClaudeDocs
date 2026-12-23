@@ -148,6 +148,8 @@ To check a model in code, read [`capabilities.thinking.types`](../../../models/o
 | Claude Haiku 5.5 | 128K | 300K |
 | Claude Haiku 4.5 | 64K | Not available |
 
+With [Resumable Messages](../../resumption.md) turned on, an unfinished `thinking` block is left out of `content`, has no signature, and can’t be sent back. Only the token continues it.
+
 ## Long requests
 
 Expect longer response times when Claude thinks. A request with more than about 32,000 tokens of thinking can hit timeouts and connection limits, so use [batch processing](../../batch-processing.md) for it. The SDK can also refuse a large `max_tokens` value without streaming, although the API has no such rule. The following table has the threshold for each SDK, and [Long requests](../../../api/errors.md#long-requests) shows how to get one complete message from a stream.

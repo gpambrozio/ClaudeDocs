@@ -90,6 +90,30 @@ print(deleted_message_batch.id)
 }
 ```
 
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+deleted_message_batch = client.messages.batches.delete(
+    message_batch_id="message_batch_id",
+)
+print(deleted_message_batch.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+deleted_message_batch = client.messages.batches.delete(
+    message_batch_id="message_batch_id",
+)
+print(deleted_message_batch.id)
+```
+
 ---
 
 *Copyright © Anthropic. All rights reserved.*

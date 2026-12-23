@@ -51,21 +51,15 @@ Use structured outputs when you:
 * Generate structured reports or [format API responses](structured-outputs/format-api-responses.md)
 * Get invalid JSON, missing fields, inconsistent types, or other schema violations, even with careful prompting
 
-If invalid tool inputs break your application, use [strict tool use](../agents-and-tools/tool-use/strict-tool-use.md) (`strict: true`) to guarantee schema validation on tool names and inputs. You can use JSON outputs and strict tool use independently or [together in the same request](structured-outputs/combine-with-strict-tool-use.md).
+If invalid tool inputs break your application, use [strict tool use](../agents-and-tools/tool-use/strict-tool-use.md) (`strict: true`) to guarantee schema validation on tool names and inputs. You can use JSON outputs and strict tool use independently or together in the same request. With both, Claude might call the tool first (a `tool_use` block) or respond with the JSON (a `text` block), so check each block’s type.
+
+If you use Claude 5.5 or an earlier model, see [Structured outputs on Claude 5.5 and earlier](structured-outputs/earlier-models.md).
 
 ## How structured outputs work
 
 To pull a name and an email address out of a sales email, you describe those two fields, and Claude’s answer is JSON with those fields. You describe the structure as a JSON schema or as a type in your language, and send it with the request. Claude returns JSON that follows your schema in the response’s text content block.
 
-On Claude 5.5 and earlier models, structured outputs guarantee schema-compliant responses:
-
-* **Always valid:** No JSON parsing errors
-* **Type safe:** Guaranteed field types and required fields
-* **Reliable:** No retries needed for schema violations
-
-On models later than Claude 5.5, output might never match your schema, and streaming, schema rules, and billing differ. See [Structured outputs on later models](structured-outputs/later-models.md).
-
-For the cases where a response doesn’t match your schema, see [Troubleshooting structured outputs](structured-outputs/troubleshooting.md).
+In rare cases, a response might not match your schema. On models later than Claude 5.5, a stop reason can tell you when. To learn more, see [Troubleshooting structured outputs](structured-outputs/troubleshooting.md#schema-enforcement-failed).
 
 The response schema applies only to Claude’s direct output, not to tool calls, tool results, or [thinking](thinking.md). Claude can think freely and still produce structured output in the final response.
 
@@ -523,11 +517,29 @@ List every key of an object in your schema, because a map, dictionary, or record
 
 ## Considerations
 
-* **Invalid output:** Parse JSON output only when the stop reason is `end_turn`. A refusal or the `max_tokens` limit can end a response that doesn’t match your schema. On models later than Claude 5.5, the output might also [never match your schema](structured-outputs/output-that-never-matches.md). On Claude 5.5 and earlier models, an `enum` or `const` value can also come back with [different capitalization](structured-outputs/troubleshooting.md#enum-value-casing), with no error.
+* **Stop reasons:** Check the [stop reason](handling-stop-reasons.md) before you parse. A refusal or the token limit can end a response early.
+* **Unenforced values:** The API doesn’t enforce [string lengths](structured-outputs/schema-rules.md#unsupported-features) or [some nonstandard keywords](structured-outputs/schema-rules.md#schema-keywords). Check these values in your code. The same applies to strict tool inputs.
+* **Server tools:** With [server tools](../agents-and-tools/tool-use/server-tools.md), read the JSON from the last `text` block. An earlier block can hold JSON or text that Claude wrote around a tool call, such as a web search. The Python and TypeScript parse helpers read the first `text` block, so call `client.messages.create()` for these requests.
 * **Schema support:** Structured outputs support standard JSON Schema, subject to the [JSON Schema limitations](structured-outputs/schema-rules.md#json-schema-limitations) and [complexity limits](structured-outputs/schema-rules.md#schema-complexity-limits).
-* **Latency:** The first request with a schema takes longer because of [grammar compilation](structured-outputs/schema-rules.md#grammar-compilation-and-caching). Models later than Claude 5.5 [compile schemas differently](structured-outputs/later-models.md#schema-compilation).
+* **Latency:** The API [compiles a JSON output schema](structured-outputs/schema-rules.md#schema-compilation) before Claude runs, which can add latency for a large schema.
 * **Token costs:** Claude automatically receives an additional system prompt that explains the output format. It raises your input token count slightly, and costs tokens like any other system prompt. For token rates, see [Pricing](../about-claude/pricing.md).
+* **Billing:** You might be billed in the [rare case when Claude isn’t able to match your schema](structured-outputs/troubleshooting.md#schema-enforcement-failed).
 * **Prompt caching:** Changing `output_config.format` invalidates any [prompt cache](prompt-caching.md) for that conversation thread.
+
+## Streaming structured outputs
+
+Structured outputs stream in pieces whose size might change. During a long pause, the API sends [`ping` events](streaming.md#ping-events). They can be 30 seconds apart, so set idle timeouts higher than that.
+
+* **JSON outputs** arrive one key and value at a time. After its first 200 bytes, a long string value usually arrives word by word.
+* **Strict tool inputs** can arrive all at once at the end of the call or one parameter at a time. See [Streaming strict tool calls](../agents-and-tools/tool-use/strict-tool-use.md#streaming-strict-tool-calls).
+
+In JSON outputs, the following values can arrive all at once:
+
+* A list of strings or numbers
+* A string with `enum`, `const`, `format`, or `pattern`
+* Any long string on Claude Models on Google Cloud (Google managed) or Amazon Bedrock
+
+Check the stop reason in the `message_delta` event before you use the output.
 
 ## Feature compatibility
 
@@ -535,11 +547,11 @@ Structured outputs work with these features:
 
 * **[Batch processing](batch-processing.md):** Process structured outputs at scale with a 50 percent discount
 * **[Token counting](token-counting.md):** Count tokens without compiling the schema
-* **[Streaming](streaming.md):** Stream structured outputs (in [larger pieces](structured-outputs/later-models.md#streaming-structured-outputs) on models later than Claude 5.5)
+* **[Streaming](streaming.md):** Receive structured outputs in pieces (see [Streaming structured outputs](structured-outputs.md#streaming-structured-outputs))
 
 JSON outputs are incompatible with these features:
 
-* **[Citations](citations.md):** Citations require interleaving citation blocks with text, which conflicts with strict JSON schema constraints. The API returns a 400 error if citations are enabled with `output_config.format`. To extract structured data with a citation for each value, see [Get structured data with citations](citations.md#get-structured-data-with-citations).
+* **[Citations](citations.md):** Citations require interleaving citation blocks with text, which conflicts with strict JSON schema constraints. The API returns a 400 error if you enable citations with `output_config.format`. With web search, the request succeeds, but the JSON carries no citations. To extract structured data with a citation for each value, see [Get structured data with citations](citations.md#get-structured-data-with-citations).
 * **Message prefilling:** You can’t prefill Claude’s response in a request that uses JSON outputs.
 
 ## Migrate from the beta
@@ -597,13 +609,9 @@ Sort content into categories.
 
 Generate API-ready responses.
 
-**Combining JSON outputs and strict tool use**
-
-Get valid tool calls and a structured answer in one request.
-
 **Structured outputs schema rules**
 
-Supported JSON Schema features, property order, complexity limits, and caching.
+Supported JSON Schema features, property order, complexity limits, and schema compilation.
 
 **Structured outputs SDK helpers**
 
@@ -611,7 +619,7 @@ How the SDKs transform schemas, and the Java, PHP, and Ruby options.
 
 **Troubleshooting structured outputs**
 
-Fix schema errors and output that doesn’t match your schema.
+Fix cut-off JSON, schema errors, and unexpected values.
 
 **Tool use with Claude**
 

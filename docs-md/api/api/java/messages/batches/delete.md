@@ -94,6 +94,54 @@ public final class Main {
 }
 ```
 
+## Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.messages.batches.BatchDeleteParams;
+import com.anthropic.models.messages.batches.DeletedMessageBatch;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        DeletedMessageBatch deletedMessageBatch = client.messages().batches().delete("message_batch_id");
+    }
+}
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.messages.batches.BatchDeleteParams;
+import com.anthropic.models.messages.batches.DeletedMessageBatch;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        DeletedMessageBatch deletedMessageBatch = client.messages().batches().delete("message_batch_id");
+    }
+}
+```
+
 ---
 
 *Copyright © Anthropic. All rights reserved.*

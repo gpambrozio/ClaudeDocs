@@ -277,6 +277,42 @@ print(beta_file_metadata.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_file_metadata = client.beta.files.upload(
+    file=b"Example data",
+)
+print(beta_file_metadata.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_file_metadata = client.beta.files.upload(
+    file=b"Example data",
+)
+print(beta_file_metadata.id)
+```
+
+### Example (Microsoft Foundry)
+
+```python
+from anthropic import AnthropicFoundry
+
+client = AnthropicFoundry()
+beta_file_metadata = client.beta.files.upload(
+    file=b"Example data",
+)
+print(beta_file_metadata.id)
+```
+
 ## List Files
 
 `beta.files.list(**kwargs) -> SyncPageCursor[BetaFileMetadata]`
@@ -555,6 +591,39 @@ print(page.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.files.list()
+page = page.data[0]
+print(page.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.files.list()
+page = page.data[0]
+print(page.id)
+```
+
+### Example (Microsoft Foundry)
+
+```python
+from anthropic import AnthropicFoundry
+
+client = AnthropicFoundry()
+page = client.beta.files.list()
+page = page.data[0]
+print(page.id)
+```
+
 ## Download File
 
 `beta.files.download(file_id, **kwargs) -> BinaryResponseContent`
@@ -736,6 +805,48 @@ client = Anthropic(
         "ANTHROPIC_API_KEY"
     ),  # This is the default and can be omitted
 )
+response = client.beta.files.download(
+    file_id="file_id",
+)
+print(response)
+content = response.read()
+print(content)
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+response = client.beta.files.download(
+    file_id="file_id",
+)
+print(response)
+content = response.read()
+print(content)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+response = client.beta.files.download(
+    file_id="file_id",
+)
+print(response)
+content = response.read()
+print(content)
+```
+
+### Example (Microsoft Foundry)
+
+```python
+from anthropic import AnthropicFoundry
+
+client = AnthropicFoundry()
 response = client.beta.files.download(
     file_id="file_id",
 )
@@ -1002,6 +1113,42 @@ print(beta_file_metadata.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_file_metadata = client.beta.files.retrieve_metadata(
+    file_id="file_id",
+)
+print(beta_file_metadata.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_file_metadata = client.beta.files.retrieve_metadata(
+    file_id="file_id",
+)
+print(beta_file_metadata.id)
+```
+
+### Example (Microsoft Foundry)
+
+```python
+from anthropic import AnthropicFoundry
+
+client = AnthropicFoundry()
+beta_file_metadata = client.beta.files.retrieve_metadata(
+    file_id="file_id",
+)
+print(beta_file_metadata.id)
+```
+
 ## Delete File
 
 `beta.files.delete(file_id, **kwargs) -> BetaDeletedFile`
@@ -1200,6 +1347,42 @@ print(beta_deleted_file.id)
   "id": "file_011CNha8iCJcU1wXNR6q4V8w",
   "type": "file_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_deleted_file = client.beta.files.delete(
+    file_id="file_id",
+)
+print(beta_deleted_file.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_deleted_file = client.beta.files.delete(
+    file_id="file_id",
+)
+print(beta_deleted_file.id)
+```
+
+### Example (Microsoft Foundry)
+
+```python
+from anthropic import AnthropicFoundry
+
+client = AnthropicFoundry()
+beta_deleted_file = client.beta.files.delete(
+    file_id="file_id",
+)
+print(beta_deleted_file.id)
 ```
 
 ## Domain types

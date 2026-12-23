@@ -239,6 +239,8 @@ See the [User profiles guide](../../../../manage-claude/user-profiles.md#create-
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -583,6 +585,30 @@ puts(beta_user_profile)
   "type": "user_profile",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.create
+
+puts(beta_user_profile)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.create
+
+puts(beta_user_profile)
 ```
 
 ---

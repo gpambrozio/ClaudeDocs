@@ -166,6 +166,60 @@ var_dump($page);
 }
 ```
 
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\UserProfiles\BetaUserProfileEnforcementStatus;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->userProfiles->list(
+  enforcementStatus: [BetaUserProfileEnforcementStatus::UNRESTRICTED],
+  limit: 0,
+  order: 'asc',
+  orderBy: 'created_at',
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\UserProfiles\BetaUserProfileEnforcementStatus;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->userProfiles->list(
+  enforcementStatus: [BetaUserProfileEnforcementStatus::UNRESTRICTED],
+  limit: 0,
+  order: 'asc',
+  orderBy: 'created_at',
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
 ---
 
 *Copyright © Anthropic. All rights reserved.*

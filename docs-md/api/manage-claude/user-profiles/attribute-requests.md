@@ -403,6 +403,7 @@ Here’s how the API handles the ID:
 
 * **No ID:** The request isn’t attributed to any end customer.
 * **A malformed or unrecognized ID:** The Claude API rejects the request with a `400`. See [If a request returns a `400`](attribute-requests.md#if-a-request-returns-a-400).
+* **A mid-conversation switch to or from a `passthrough` ID:** The conversation can lose its earlier thinking blocks. See [If the ID changes during a conversation](attribute-requests.md#if-the-id-changes-during-a-conversation).
 
 To bill a user profile’s requests to that customer’s own Claude organization, see [Linked billing](../oauth-apps/linked-billing.md).
 
@@ -440,6 +441,16 @@ Once a workspace has a user profile attached, every inference request through it
 To [delete the user profile](manage-profiles.md#delete-a-profile), you first have to archive the workspace, and archiving can’t be undone. See [If the user profile is attached to a workspace](manage-profiles.md#if-the-user-profile-is-attached-to-a-workspace).
 
 You attach a user profile by setting `user_profile_id` in [Create Workspace](../../api/organization/workspaces/create.md) or [Update Workspace](../../api/organization/workspaces/update.md).
+
+### If the ID changes during a conversation
+
+Send the same `passthrough` user profile ID on every request in a conversation. A switch between that ID and any other ID, or no ID, has these effects:
+
+* **Thinking blocks:** The API can drop earlier blocks, as it does [blocks from another account](../../build-with-claude/preserved-thinking.md#account-bound-thinking). Claude then answers without that reasoning.
+* **Token counting:** The count can leave out those blocks, so send the ID when you count tokens too.
+* **Message threads:** If you use a [message thread](../../build-with-claude/message-threads.md), a request to continue it returns a `404` error. The SDK thread helper then [replays the conversation in a new thread](../../build-with-claude/message-threads.md#recover).
+
+When you first start sending an end customer’s `passthrough` ID, expect these effects in their conversations already in progress. Send the ID anyway.
 
 ### If a request returns a `400`
 

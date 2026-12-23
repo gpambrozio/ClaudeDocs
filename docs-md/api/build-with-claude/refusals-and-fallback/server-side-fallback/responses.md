@@ -23,6 +23,8 @@ featureMetadata:
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
 
+If the request enables Resumable Messages, different rules decide which blocks stay in `content`. See [Server-side fallback rules](../../resumption-refusals.md#server-side-fallback) in Refusals and fallback with Resumable Messages.
+
 ## Which model answered
 
 The top-level `model` names the model that produced the returned message. A `fallback_message` entry in `usage.iterations` is the signal that a fallback model ran.
@@ -117,17 +119,17 @@ With [structured outputs](../../structured-outputs.md) or [strict tool use](../.
 These cases apply with or without streaming:
 
 * The refusal comes after output that didn’t match your schema. If that output was a tool call, the refusal carries no [fallback credit](../../fallback-credit.md) token. If it was JSON output, redeeming the token can return a 400 error. If it does and no server tool ran, send the request without the token. If a server tool ran, return the error to your caller, because a retry runs and bills the tool again.
-* The requested model accepts your schema, but the API can’t enforce it on the fallback model. For example, the schema has a [keyword that isn’t part of JSON Schema](../../structured-outputs/later-models.md#schema-keywords), or the request is over that model’s [schema limits](../../structured-outputs/schema-rules.md#explicit-limits). The API doesn’t reject such a request up front.
+* The requested model accepts your schema, but the API can’t enforce it on the fallback model. For example, the schema has a [keyword that isn’t part of JSON Schema](../../structured-outputs/schema-rules.md#schema-keywords). Or the request is over that model’s schema limits, which are [stricter on Claude 5.5 and earlier models](../../structured-outputs/earlier-models.md#complexity-limits). The API doesn’t reject such a request up front.
 
 These cases apply only on a stream:
 
 * The refusal cuts off a strict tool call.
 * The stream has already delivered text, and the request has a JSON output format.
 
-If the request has a schema and the requested model is a Claude 5.5 or earlier model, these rules also apply:
+If the request has a schema and the requested model is a [Claude 5.5 or earlier model](../../structured-outputs/earlier-models.md), these rules also apply:
 
-* The request falls back to a model later than Claude 5.5 only if you list that model in `fallbacks`. That attempt follows that model’s rules, so it can stop with [`schema_enforcement_failed`](../../structured-outputs/output-that-never-matches.md).
-* With `fallbacks: "default"`, the API skips [models later than Claude 5.5](../../structured-outputs/later-models.md), so the refusal can stand.
+* The request falls back to a model later than Claude 5.5 only if you list that model in `fallbacks`. That attempt follows that model’s rules, so in rare cases it stops with [`schema_enforcement_failed`](../../structured-outputs/troubleshooting.md#schema-enforcement-failed).
+* With `fallbacks: "default"`, the API skips models later than Claude 5.5, so the refusal can stand.
 * If you list a model later than Claude 5.5 and the request has a strict server tool other than code execution, the API returns a 400 error.
 
 ## When no fallback runs

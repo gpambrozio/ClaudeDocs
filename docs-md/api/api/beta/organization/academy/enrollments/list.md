@@ -203,6 +203,8 @@ This endpoint is available to Claude Enterprise organizations only. It is not av
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `data: array of BetaAcademyEnrollment`

@@ -553,6 +553,8 @@ Create Deployment
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -1172,6 +1174,44 @@ puts(beta_managed_agents_deployment)
     "type": "limit"
   }
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.create(
+  agent: {id: "agent_011CZkYpogX7uDKUyvBTophP", type: :agent},
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    {content: [{text: "Compile yesterday's orders into report.md.", type: :text}], type: :"user.message"}
+  ],
+  name: "Daily order report"
+)
+
+puts(beta_managed_agents_deployment)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.create(
+  agent: {id: "agent_011CZkYpogX7uDKUyvBTophP", type: :agent},
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    {content: [{text: "Compile yesterday's orders into report.md.", type: :text}], type: :"user.message"}
+  ],
+  name: "Daily order report"
+)
+
+puts(beta_managed_agents_deployment)
 ```
 
 ---

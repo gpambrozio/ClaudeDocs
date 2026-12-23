@@ -4599,6 +4599,58 @@ print(beta_message_batch.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_message_batch = client.beta.messages.batches.create(
+    requests=[
+        {
+            "custom_id": "my-custom-id-1",
+            "params": {
+                "max_tokens": 1024,
+                "messages": [
+                    {
+                        "content": "Hello, world",
+                        "role": "user",
+                    }
+                ],
+                "model": "claude-opus-5-5",
+            },
+        }
+    ],
+)
+print(beta_message_batch.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_message_batch = client.beta.messages.batches.create(
+    requests=[
+        {
+            "custom_id": "my-custom-id-1",
+            "params": {
+                "max_tokens": 1024,
+                "messages": [
+                    {
+                        "content": "Hello, world",
+                        "role": "user",
+                    }
+                ],
+                "model": "claude-opus-5-5",
+            },
+        }
+    ],
+)
+print(beta_message_batch.id)
+```
+
 ## Retrieve a Message Batch
 
 `beta.messages.batches.retrieve(message_batch_id, **kwargs) -> BetaMessageBatch`
@@ -4899,6 +4951,30 @@ print(beta_message_batch.id)
   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results",
   "type": "message_batch"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_message_batch = client.beta.messages.batches.retrieve(
+    message_batch_id="message_batch_id",
+)
+print(beta_message_batch.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_message_batch = client.beta.messages.batches.retrieve(
+    message_batch_id="message_batch_id",
+)
+print(beta_message_batch.id)
 ```
 
 ## List Message Batches
@@ -5221,6 +5297,28 @@ print(page.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.messages.batches.list()
+page = page.data[0]
+print(page.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.messages.batches.list()
+page = page.data[0]
+print(page.id)
+```
+
 ## Cancel a Message Batch
 
 `beta.messages.batches.cancel(message_batch_id, **kwargs) -> BetaMessageBatch`
@@ -5525,6 +5623,30 @@ print(beta_message_batch.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_message_batch = client.beta.messages.batches.cancel(
+    message_batch_id="message_batch_id",
+)
+print(beta_message_batch.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_message_batch = client.beta.messages.batches.cancel(
+    message_batch_id="message_batch_id",
+)
+print(beta_message_batch.id)
+```
+
 ## Delete a Message Batch
 
 `beta.messages.batches.delete(message_batch_id, **kwargs) -> BetaDeletedMessageBatch`
@@ -5726,6 +5848,30 @@ print(beta_deleted_message_batch.id)
   "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_deleted_message_batch = client.beta.messages.batches.delete(
+    message_batch_id="message_batch_id",
+)
+print(beta_deleted_message_batch.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_deleted_message_batch = client.beta.messages.batches.delete(
+    message_batch_id="message_batch_id",
+)
+print(beta_deleted_message_batch.id)
 ```
 
 ## Retrieve Message Batch results
@@ -10002,6 +10148,30 @@ client = Anthropic(
         "ANTHROPIC_API_KEY"
     ),  # This is the default and can be omitted
 )
+for batch in client.beta.messages.batches.results(
+    message_batch_id="message_batch_id",
+):
+    print(batch)
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+for batch in client.beta.messages.batches.results(
+    message_batch_id="message_batch_id",
+):
+    print(batch)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
 for batch in client.beta.messages.batches.results(
     message_batch_id="message_batch_id",
 ):

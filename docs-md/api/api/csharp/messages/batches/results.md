@@ -1250,6 +1250,46 @@ await foreach (
 }
 ```
 
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+await foreach (
+    var messageBatchIndividualResponse in client.Messages.Batches.ResultsStreaming(parameters)
+)
+{
+    Console.WriteLine(messageBatchIndividualResponse);
+}
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+await foreach (
+    var messageBatchIndividualResponse in client.Messages.Batches.ResultsStreaming(parameters)
+)
+{
+    Console.WriteLine(messageBatchIndividualResponse);
+}
+```
+
 ---
 
 *Copyright © Anthropic. All rights reserved.*

@@ -29,6 +29,34 @@ const betaManagedAgentsVault = await client.beta.vaults.create({
 console.log(betaManagedAgentsVault.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsVault = await client.beta.vaults.create({
+  display_name: "Example vault"
+});
+
+console.log(betaManagedAgentsVault.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsVault = await client.beta.vaults.create({
+  display_name: "Example vault"
+});
+
+console.log(betaManagedAgentsVault.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -110,6 +138,32 @@ for await (const betaManagedAgentsVault of client.beta.vaults.list()) {
 }
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsVault of client.beta.vaults.list()) {
+  console.log(betaManagedAgentsVault.id);
+}
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsVault of client.beta.vaults.list()) {
+  console.log(betaManagedAgentsVault.id);
+}
+```
+
 ### Example response (200)
 
 ```json
@@ -162,6 +216,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsVault = await client.beta.vaults.retrieve(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsVault = await client.beta.vaults.retrieve(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsVault = await client.beta.vaults.retrieve(
   "vlt_011CZkZDLs7fYzm1hXNPeRjv"
@@ -223,6 +305,36 @@ const betaManagedAgentsVault = await client.beta.vaults.update(
 console.log(betaManagedAgentsVault.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsVault = await client.beta.vaults.update(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  {}
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsVault = await client.beta.vaults.update(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  {}
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -271,6 +383,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsDeletedVault = await client.beta.vaults.delete(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsDeletedVault.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeletedVault = await client.beta.vaults.delete(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsDeletedVault.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsDeletedVault = await client.beta.vaults.delete(
   "vlt_011CZkZDLs7fYzm1hXNPeRjv"
@@ -341,6 +481,34 @@ const betaManagedAgentsVault = await client.beta.vaults.archive(
 console.log(betaManagedAgentsVault.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsVault = await client.beta.vaults.archive(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsVault = await client.beta.vaults.archive(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -387,6 +555,48 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.create(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  {
+    auth: {
+      token: "bearer_exampletoken",
+      mcp_server_url: "https://example-server.modelcontextprotocol.io/sse",
+      type: "static_bearer"
+    }
+  }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.create(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  {
+    auth: {
+      token: "bearer_exampletoken",
+      mcp_server_url: "https://example-server.modelcontextprotocol.io/sse",
+      type: "static_bearer"
+    }
+  }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsCredential = await client.beta.vaults.credentials.create(
   "vlt_011CZkZDLs7fYzm1hXNPeRjv",
@@ -659,6 +869,36 @@ for await (const betaManagedAgentsCredential of client.beta.vaults.credentials.l
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsCredential of client.beta.vaults.credentials.list(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)) {
+  console.log(betaManagedAgentsCredential.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsCredential of client.beta.vaults.credentials.list(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)) {
+  console.log(betaManagedAgentsCredential.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -728,6 +968,36 @@ const betaManagedAgentsCredential = await client.beta.vaults.credentials.retriev
 console.log(betaManagedAgentsCredential.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.retrieve(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.retrieve(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -779,6 +1049,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.update(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.update(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsCredential = await client.beta.vaults.credentials.update(
   "vcrd_011CZkZEMt8gZan2iYPQfSkw",
@@ -916,6 +1216,36 @@ const betaManagedAgentsDeletedCredential = await client.beta.vaults.credentials.
 console.log(betaManagedAgentsDeletedCredential.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeletedCredential = await client.beta.vaults.credentials.delete(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsDeletedCredential.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeletedCredential = await client.beta.vaults.credentials.delete(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsDeletedCredential.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -981,6 +1311,36 @@ const betaManagedAgentsCredential = await client.beta.vaults.credentials.archive
 console.log(betaManagedAgentsCredential.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.archive(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.archive(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -1032,6 +1392,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsCredentialValidation =
+  await client.beta.vaults.credentials.mcpOAuthValidate("vcrd_011CZkZEMt8gZan2iYPQfSkw", {
+    vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+  });
+
+console.log(betaManagedAgentsCredentialValidation.credential_id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsCredentialValidation =
+  await client.beta.vaults.credentials.mcpOAuthValidate("vcrd_011CZkZEMt8gZan2iYPQfSkw", {
+    vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+  });
+
+console.log(betaManagedAgentsCredentialValidation.credential_id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsCredentialValidation =
   await client.beta.vaults.credentials.mcpOAuthValidate("vcrd_011CZkZEMt8gZan2iYPQfSkw", {

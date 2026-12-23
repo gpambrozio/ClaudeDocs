@@ -55,6 +55,7 @@ Amazon Bedrock and Claude Models on Google Cloud (Google managed) return a 400 e
 * The request read tokens from the cache or produced output that another model can continue.
 * The request isn’t part of a batch.
 * The refusal doesn’t come after a tool call that didn’t match your schema, as [Structured outputs and strict tool use](../refusals-and-fallback/server-side-fallback/responses.md#structured-outputs-and-strict-tool-use) describes.
+* The request doesn’t turn on `resumption`. With it, [resume on another model](../resumption-refusals.md#retry-on-another-model).
 
 In a stream, both fields arrive in the final `message_delta`. A token from partial output alone lets the retry continue and credits nothing. A retry that’s refused too can return a new token.
 

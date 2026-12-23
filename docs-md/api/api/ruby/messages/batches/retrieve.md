@@ -172,6 +172,30 @@ puts(message_batch)
 }
 ```
 
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+message_batch = anthropic.messages.batches.retrieve("message_batch_id")
+
+puts(message_batch)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+message_batch = anthropic.messages.batches.retrieve("message_batch_id")
+
+puts(message_batch)
+```
+
 ---
 
 *Copyright © Anthropic. All rights reserved.*

@@ -4585,6 +4585,52 @@ puts(beta_message_batch)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.create(
+  requests: [
+    {
+      custom_id: "my-custom-id-1",
+      params: {
+        max_tokens: 1024,
+        messages: [{content: "Hello, world", role: :user}],
+        model: Anthropic::Model::CLAUDE_OPUS_5_5
+      }
+    }
+  ]
+)
+
+puts(beta_message_batch)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.create(
+  requests: [
+    {
+      custom_id: "my-custom-id-1",
+      params: {
+        max_tokens: 1024,
+        messages: [{content: "Hello, world", role: :user}],
+        model: Anthropic::Model::CLAUDE_OPUS_5_5
+      }
+    }
+  ]
+)
+
+puts(beta_message_batch)
+```
+
 ## Retrieve a Message Batch
 
 `beta.messages.batches.retrieve(message_batch_id, **kwargs) -> BetaMessageBatch`
@@ -4868,6 +4914,30 @@ puts(beta_message_batch)
   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results",
   "type": "message_batch"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.retrieve("message_batch_id")
+
+puts(beta_message_batch)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.retrieve("message_batch_id")
+
+puts(beta_message_batch)
 ```
 
 ## List Message Batches
@@ -5174,6 +5244,30 @@ puts(page)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.messages.batches.list
+
+puts(page)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.messages.batches.list
+
+puts(page)
+```
+
 ## Cancel a Message Batch
 
 `beta.messages.batches.cancel(message_batch_id, **kwargs) -> BetaMessageBatch`
@@ -5461,6 +5555,30 @@ puts(beta_message_batch)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.cancel("message_batch_id")
+
+puts(beta_message_batch)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.cancel("message_batch_id")
+
+puts(beta_message_batch)
+```
+
 ## Delete a Message Batch
 
 `beta.messages.batches.delete(message_batch_id, **kwargs) -> BetaDeletedMessageBatch`
@@ -5655,6 +5773,30 @@ puts(beta_deleted_message_batch)
   "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_message_batch = anthropic.beta.messages.batches.delete("message_batch_id")
+
+puts(beta_deleted_message_batch)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_deleted_message_batch = anthropic.beta.messages.batches.delete("message_batch_id")
+
+puts(beta_deleted_message_batch)
 ```
 
 ## Retrieve Message Batch results
@@ -9730,6 +9872,34 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+stream = anthropic.beta.messages.batches.results_streaming("message_batch_id")
+
+stream.each do |batch|
+  puts(batch)
+end
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+stream = anthropic.beta.messages.batches.results_streaming("message_batch_id")
+
+stream.each do |batch|
+  puts(batch)
+end
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
 
 stream = anthropic.beta.messages.batches.results_streaming("message_batch_id")
 

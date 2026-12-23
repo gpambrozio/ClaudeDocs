@@ -60,10 +60,6 @@ A [server tool](server-tools.md) is still waiting to run when its `server_tool_u
 
 For the full steps, see [When a server tool is still waiting](../../build-with-claude/handling-stop-reasons.md#when-a-server-tool-is-still-waiting) and the [`pause_turn` stop reason](../../build-with-claude/handling-stop-reasons.md#pause-turn).
 
-## The response stops with `schema_enforcement_failed`
-
-Only [models later than Claude 5.5](../../build-with-claude/structured-outputs/later-models.md) return this stop reason. It means that the output didn’t match your [strict tools](strict-tool-use.md#when-a-call-does-not-match) or your JSON output format. Discard the response, and don’t run its tool calls. For the next steps, see [Handling output that never matches a schema](../../build-with-claude/structured-outputs/output-that-never-matches.md).
-
 ## Error: thinking blocks cannot be modified
 
 If a request fails with a 400 `invalid_request_error` whose message contains `` `thinking` or `redacted_thinking` blocks in the latest assistant message cannot be modified `` when continuing a conversation after a tool call, your application is altering the assistant’s thinking blocks before sending them back. Send the entire assistant message back unchanged, then append your `tool_result`.

@@ -150,6 +150,8 @@ issuer cannot be changed), or recreate them against another issuer.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaFederationIssuer object`

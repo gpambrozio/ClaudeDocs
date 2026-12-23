@@ -189,6 +189,30 @@ print(message_batch.id)
 }
 ```
 
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+message_batch = client.messages.batches.retrieve(
+    message_batch_id="message_batch_id",
+)
+print(message_batch.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+message_batch = client.messages.batches.retrieve(
+    message_batch_id="message_batch_id",
+)
+print(message_batch.id)
+```
+
 ---
 
 *Copyright © Anthropic. All rights reserved.*

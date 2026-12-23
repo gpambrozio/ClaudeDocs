@@ -515,6 +515,8 @@ Update Deployment
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -1128,6 +1130,40 @@ Console.WriteLine(betaManagedAgentsDeployment);
     "type": "limit"
   }
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentUpdateParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentUpdateParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
 ```
 
 ---

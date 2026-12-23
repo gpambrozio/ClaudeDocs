@@ -581,6 +581,20 @@ ant beta:user-profiles create
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles create
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles create
+```
+
 ## List User Profiles
 
 `$ ant beta:user-profiles list`
@@ -1098,6 +1112,20 @@ ant beta:user-profiles list
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles list
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles list
+```
+
 ## Get User Profile
 
 `$ ant beta:user-profiles retrieve`
@@ -1569,6 +1597,22 @@ ant beta:user-profiles retrieve \
   "type": "user_profile",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles retrieve \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles retrieve \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
 ```
 
 ## Update User Profile
@@ -2148,6 +2192,22 @@ ant beta:user-profiles update \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles update \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles update \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
+```
+
 ## Delete User Profile
 
 `$ ant beta:user-profiles delete`
@@ -2319,6 +2379,22 @@ ant beta:user-profiles delete \
   "type": "user_profile_deleted",
   "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles delete \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles delete \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
 ```
 
 ## Create Enrollment URL
@@ -2494,6 +2570,22 @@ ant beta:user-profiles create-enrollment-url \
   "type": "enrollment_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles create-enrollment-url \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles create-enrollment-url \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
 ```
 
 ## Domain types
@@ -3616,6 +3708,15 @@ ant beta:user-profiles:action-urls create \
 }
 ```
 
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:action-urls create \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9 \
+  --action '{type: enroll_end_user}'
+```
+
 ## User Profiles › Eligibility Lists
 
 ### List Eligibility Lists
@@ -3849,6 +3950,22 @@ ant beta:user-profiles:eligibility-lists list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:eligibility-lists list \
+  --policy policy
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:eligibility-lists list \
+  --policy policy
+```
+
 ### Get Eligibility List
 
 `$ ant beta:user-profiles:eligibility-lists retrieve`
@@ -4059,6 +4176,22 @@ ant beta:user-profiles:eligibility-lists retrieve \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:eligibility-lists retrieve \
+  --eligibility-list-id elst_011CZkZEw1jJdr7oATSiWoB2
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:eligibility-lists retrieve \
+  --eligibility-list-id elst_011CZkZEw1jJdr7oATSiWoB2
+```
+
 ### Download Eligibility List
 
 `$ ant beta:user-profiles:eligibility-lists download`
@@ -4220,6 +4353,22 @@ Each code below is the value of `error.details.error_code` in the response body.
 #### Example
 
 ```bash
+ant beta:user-profiles:eligibility-lists download \
+  --eligibility-list-id elst_011CZkZEw1jJdr7oATSiWoB2
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:eligibility-lists download \
+  --eligibility-list-id elst_011CZkZEw1jJdr7oATSiWoB2
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
 ant beta:user-profiles:eligibility-lists download \
   --eligibility-list-id elst_011CZkZEw1jJdr7oATSiWoB2
 ```

@@ -91,6 +91,8 @@ Almost any request you can make to the Messages API can be included in a batch. 
 * Extended thinking
 * Most beta features
 
+Resumable Messages, which are in beta, aren’t available in batch requests. See [Message Batches](resumption-special-cases.md#message-batches) in Resumable Messages with other features.
+
 Because each request in the batch is processed independently, you can mix different types of requests within a single batch.
 
 A small number of Messages API parameters are **not** supported in batch requests. Including any of these returns a validation error:
@@ -102,6 +104,7 @@ A small number of Messages API parameters are **not** supported in batch request
 | `fallbacks` ([Server-side fallback](refusals-and-fallback/server-side-fallback.md)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Retrying refused batch requests](refusals-and-fallback/examples/retrying-refused-batch-requests.md). |
 | `max_tokens: 0` | See [Batch limitations](batch-processing.md#batch-limitations). |
 | `status` on a `tool_result` block and the `wait_20261101` tool ([Async tools](../agents-and-tools/tool-use/async-tools.md)) | Async tools aren’t available in batch requests. |
+| `server_timeout_minutes` ([Server timeout](resumption-requests.md#server-timeout), beta) | A batch request can’t set its own server timeout. |
 
 Because batches can take longer than 5 minutes to process, consider using the [1-hour cache duration](prompt-caching.md#1-hour-cache-duration) with prompt caching for better cache hit rates when processing batches with shared context.
 
@@ -786,7 +789,7 @@ Once batch processing has ended, each Messages request in the batch has a result
 | `canceled` | User canceled the batch before this request could be sent to the model. You aren’t billed for these requests. |
 | `expired` | Batch reached its 24-hour expiration before this request could be sent to the model. You aren’t billed for these requests. |
 
-On [models later than Claude 5.5](structured-outputs/later-models.md), a request whose [output never matches its schema](structured-outputs/output-that-never-matches.md) has the result type `succeeded`, with `stop_reason: "schema_enforcement_failed"`. Check the stop reason before you use a result. You’re billed for the request. You can send it again, but it can fail the same way.
+If you use [structured outputs](structured-outputs.md), check the stop reason before you use a `succeeded` result. In rare cases, the result might not match your schema. On models later than Claude 5.5, a stop reason can tell you when. To learn more, see [Troubleshooting structured outputs](structured-outputs/troubleshooting.md#schema-enforcement-failed).
 
 The batch’s `request_counts` object counts the requests still processing and the requests with each result type.
 
@@ -1990,7 +1993,7 @@ See [Supported models](batch-processing.md#supported-models) for the list of sup
 
 **Can I use the Message Batches API with other API features?**
 
-Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, and `max_tokens: 0`) are not supported. [Async tools](../agents-and-tools/tool-use/async-tools.md) aren’t available either. See [What can be batched](batch-processing.md#what-can-be-batched) for the full list.
+Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, `server_timeout_minutes`, and `max_tokens: 0`) are not supported. [Async tools](../agents-and-tools/tool-use/async-tools.md) aren’t available either. See [What can be batched](batch-processing.md#what-can-be-batched) for the full list.
 
 **How does the Message Batches API affect pricing?**
 

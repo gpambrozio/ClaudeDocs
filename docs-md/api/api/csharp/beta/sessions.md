@@ -2682,6 +2682,48 @@ Console.WriteLine(betaManagedAgentsSession);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionCreateParams parameters = new()
+{
+    Agent = "agent_011CZkYpogX7uDKUyvBTophP",
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+};
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionCreateParams parameters = new()
+{
+    Agent = "agent_011CZkYpogX7uDKUyvBTophP",
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+};
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
 ## List Sessions
 
 `SessionListPage Beta.Sessions.List(parameters, cancellationToken = default)`
@@ -4233,6 +4275,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionListParams parameters = new();
+
+var page = await client.Beta.Sessions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionListParams parameters = new();
+
+var page = await client.Beta.Sessions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Get Session
 
 `BetaManagedAgentsSession Beta.Sessions.Retrieve(parameters, cancellationToken = default)`
@@ -5692,6 +5772,40 @@ Console.WriteLine(betaManagedAgentsSession);
   ],
   "deployment_id": "deployment_id"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionRetrieveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionRetrieveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
 ```
 
 ## Update Session
@@ -7177,6 +7291,40 @@ Console.WriteLine(betaManagedAgentsSession);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionUpdateParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionUpdateParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
 ## Delete Session
 
 `BetaManagedAgentsDeletedSession Beta.Sessions.Delete(parameters, cancellationToken = default)`
@@ -7343,6 +7491,40 @@ Console.WriteLine(betaManagedAgentsDeletedSession);
   "id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
   "type": "session_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionDeleteParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsDeletedSession = await client.Beta.Sessions.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedSession);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionDeleteParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsDeletedSession = await client.Beta.Sessions.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedSession);
 ```
 
 ## Archive Session
@@ -8804,6 +8986,40 @@ Console.WriteLine(betaManagedAgentsSession);
   ],
   "deployment_id": "deployment_id"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionArchiveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionArchiveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
 ```
 
 ## Domain types
@@ -22899,6 +23115,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Events.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Events.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Send Events
 
 `BetaManagedAgentsSendSessionEvents Beta.Sessions.Events.Send(parameters, cancellationToken = default)`
@@ -23883,6 +24137,58 @@ Console.WriteLine(betaManagedAgentsSendSessionEvents);
     }
   ]
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventSendParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    Events =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
+        ),
+    ],
+};
+
+var betaManagedAgentsSendSessionEvents = await client.Beta.Sessions.Events.Send(parameters);
+
+Console.WriteLine(betaManagedAgentsSendSessionEvents);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventSendParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    Events =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
+        ),
+    ],
+};
+
+var betaManagedAgentsSendSessionEvents = await client.Beta.Sessions.Events.Send(parameters);
+
+Console.WriteLine(betaManagedAgentsSendSessionEvents);
 ```
 
 ### Stream Events
@@ -27303,6 +27609,50 @@ await foreach (
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventStreamParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+await foreach (
+    var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaManagedAgentsStreamSessionEvents);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventStreamParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+await foreach (
+    var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaManagedAgentsStreamSessionEvents);
+}
+```
+
 ## Sessions › Resources
 
 ### Add Session Resource
@@ -27509,6 +27859,52 @@ Console.WriteLine(betaManagedAgentsFileResource);
   "type": "file",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Text.Json;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ResourceAddParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+    Type = JsonSerializer.SerializeToElement("file"),
+};
+
+var betaManagedAgentsFileResource = await client.Beta.Sessions.Resources.Add(parameters);
+
+Console.WriteLine(betaManagedAgentsFileResource);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Text.Json;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ResourceAddParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+    Type = JsonSerializer.SerializeToElement("file"),
+};
+
+var betaManagedAgentsFileResource = await client.Beta.Sessions.Resources.Add(parameters);
+
+Console.WriteLine(betaManagedAgentsFileResource);
 ```
 
 ### List Session Resources
@@ -27810,6 +28206,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ResourceListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Resources.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ResourceListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Resources.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Session Resource
 
 `ResourceRetrieveResponse Beta.Sessions.Resources.Retrieve(parameters, cancellationToken = default)`
@@ -28090,6 +28524,48 @@ Console.WriteLine(resource);
     "type": "branch"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ResourceRetrieveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+};
+
+var resource = await client.Beta.Sessions.Resources.Retrieve(parameters);
+
+Console.WriteLine(resource);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ResourceRetrieveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+};
+
+var resource = await client.Beta.Sessions.Resources.Retrieve(parameters);
+
+Console.WriteLine(resource);
 ```
 
 ### Update Session Resource
@@ -28381,6 +28857,50 @@ Console.WriteLine(resource);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ResourceUpdateParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    AuthorizationToken = "ghp_exampletoken",
+};
+
+var resource = await client.Beta.Sessions.Resources.Update(parameters);
+
+Console.WriteLine(resource);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ResourceUpdateParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    AuthorizationToken = "ghp_exampletoken",
+};
+
+var resource = await client.Beta.Sessions.Resources.Update(parameters);
+
+Console.WriteLine(resource);
+```
+
 ### Delete Session Resource
 
 `BetaManagedAgentsDeleteSessionResource Beta.Sessions.Resources.Delete(parameters, cancellationToken = default)`
@@ -28562,6 +29082,52 @@ Console.WriteLine(betaManagedAgentsDeleteSessionResource);
   "session_resource_id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
   "type": "session_resource_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ResourceDeleteParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+};
+
+var betaManagedAgentsDeleteSessionResource = await client.Beta.Sessions.Resources.Delete(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsDeleteSessionResource);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ResourceDeleteParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+};
+
+var betaManagedAgentsDeleteSessionResource = await client.Beta.Sessions.Resources.Delete(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsDeleteSessionResource);
 ```
 
 ## Sessions › Threads
@@ -29678,6 +30244,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ThreadListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Threads.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ThreadListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Threads.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Session Thread
 
 `BetaManagedAgentsSessionThread Beta.Sessions.Threads.Retrieve(parameters, cancellationToken = default)`
@@ -30765,6 +31369,48 @@ Console.WriteLine(betaManagedAgentsSessionThread);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ThreadRetrieveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var betaManagedAgentsSessionThread = await client.Beta.Sessions.Threads.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsSessionThread);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ThreadRetrieveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var betaManagedAgentsSessionThread = await client.Beta.Sessions.Threads.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsSessionThread);
+```
+
 ### Archive Session Thread
 
 `BetaManagedAgentsSessionThread Beta.Sessions.Threads.Archive(parameters, cancellationToken = default)`
@@ -31850,6 +32496,48 @@ Console.WriteLine(betaManagedAgentsSessionThread);
   },
   "workflow_run_id": null
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ThreadArchiveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var betaManagedAgentsSessionThread = await client.Beta.Sessions.Threads.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsSessionThread);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ThreadArchiveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var betaManagedAgentsSessionThread = await client.Beta.Sessions.Threads.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsSessionThread);
 ```
 
 ## Sessions › Threads › Events
@@ -35236,6 +35924,52 @@ await foreach (var item in page.Paginate())
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
+}
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventListParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var page = await client.Beta.Sessions.Threads.Events.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventListParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var page = await client.Beta.Sessions.Threads.Events.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
 }
 ```
 
@@ -38660,6 +39394,58 @@ await foreach (
   ],
   "type": "user.message",
   "processed_at": "2026-03-15T10:00:00Z"
+}
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventStreamParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+await foreach (
+    var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaManagedAgentsStreamSessionThreadEvents);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventStreamParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+await foreach (
+    var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaManagedAgentsStreamSessionThreadEvents);
 }
 ```
 

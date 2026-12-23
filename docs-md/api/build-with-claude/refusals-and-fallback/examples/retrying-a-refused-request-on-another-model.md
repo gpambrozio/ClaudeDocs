@@ -270,6 +270,7 @@ claude-sonnet-5-5 end_turn
 ## What you’ll notice
 
 * **The last refusal stands:** When every model declines, the loop ends with `refusal`, and your app shows its own message.
+* **Resumable Messages:** If the refused request turns them on, follow [Refusals and fallback with Resumable Messages](../../resumption-refusals.md) instead.
 * **Settings must fit the second model:** It validates the request as usual. [Settings to change in your own retry](../reference/fallback-models.md#settings-to-change-in-your-own-retry) lists what to check.
 * **The cache starts cold:** The retry writes the prompt to the second model’s cache. On models that return a token, redeem [fallback credit](../../fallback-credit.md) to avoid that cost.
 

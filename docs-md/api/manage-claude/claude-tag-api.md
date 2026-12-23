@@ -29,7 +29,7 @@ Some [tasks stay in claude.ai](claude-tag-api/rules-and-limits.md#stays-in-claud
 
 Claude Tag settings exist at three levels: your organization’s Slack defaults in claude.ai, each workspace, and each channel. Each setting has its own [inheritance rule](claude-tag-api/setting-values.md#inheritance). For example, a channel can turn Claude on while its workspace keeps Claude off. A channel’s instructions add to its workspace’s.
 
-A [Claude Tag Bundle](claude-tag-api/bundles.md) is a named set of access to your tools. The Claude Tag API attaches it to a channel or workspace. The API also changes the Bundle’s instructions, [GitHub repositories](claude-tag-bundle-repositories.md), and [loaded plugins](claude-tag-bundle-plugins.md).
+A [Claude Tag Bundle](claude-tag-api/bundles.md) is a named set of access to your tools. The Claude Tag API attaches it to a channel or workspace. The API also changes the Bundle’s instructions, [GitHub repositories](claude-tag-bundle-repositories.md), [loaded plugins](claude-tag-bundle-plugins.md), [service credentials](claude-tag-api/credentials.md), and [allowed or blocked domains](claude-tag-api/domains.md).
 
 ```mermaid
 flowchart LR
@@ -449,6 +449,14 @@ Look up scopes, IDs, pagination, and rate limits
 **Claude Tag Bundle rules and limits**
 
 Look up why the API accepts or refuses a Bundle change
+
+**Claude Tag credential fields and rules**
+
+Look up credential endpoints, types, and limits
+
+**Claude Tag domain fields and rules**
+
+Look up domain endpoints, match fields, and limits
 
 **Claude Tag Activity Feed events**
 

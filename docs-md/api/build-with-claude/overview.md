@@ -107,6 +107,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | ↳ [Keep-tail compaction](compaction-keep-recent-turns.md) | On-demand compaction that summarizes the older turns and keeps the last few turns word for word after the summary. |
 | ↳ [Tool runner compaction helper](compaction-on-demand.md#compact-in-a-loop) | A method on the SDK tool runner that sends the compaction request for you once the current turn and its tool calls finish. |
 | [OpenAI SDK compatibility](../cli-sdks-libraries/libraries/openai-sdk.md) | A compatibility layer that lets you call the Claude API with the OpenAI SDK, meant for testing and comparing models. |
+| [Resumable Messages](resumption.md) | Continues a long response from where it stopped, with a resumption token. |
 | [Strict tool use](../agents-and-tools/tool-use/strict-tool-use.md) | Makes Claude’s tool inputs follow the tool’s JSON Schema. |
 | [Text editor tool](../agents-and-tools/tool-use/text-editor-tool.md) | Lets Claude view, create, and edit text files with an Anthropic-defined tool. |
 | [Typed structured output helpers](structured-outputs.md#usage) | SDK helpers that build the JSON schema from a type in your code and parse Claude’s response into that type. |

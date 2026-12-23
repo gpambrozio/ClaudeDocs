@@ -46,7 +46,7 @@ No endpoint reads or changes the mode, so an owner checks it or turns it off the
 
 Read-only mode has two limits to plan for:
 
-* **People can still widen Claude’s access:** Read-only mode allows some [Bundle changes](read-only-mode-rules.md#bundle-changes). To catch some of them, have your pipeline compare each Bundle’s repositories and plugins with what it set.
+* **People can still widen Claude’s access:** Read-only mode allows some [Bundle changes](read-only-mode-rules.md#bundle-changes). To catch some of them, have your pipeline compare each Bundle’s repositories, plugins, credentials, and domains with what it set.
 * **Some refused changes have no endpoint:** For [changes that the API can’t make either](read-only-mode-rules.md#needs-mode-off), such as disconnecting a workspace, an owner must turn read-only mode off. It refuses nothing until an owner turns it back on.
 
 ## Reference

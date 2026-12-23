@@ -1047,6 +1047,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents.Versions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VersionListParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var page = await client.Beta.Agents.Versions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents.Versions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VersionListParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var page = await client.Beta.Agents.Versions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ---
 
 *Copyright © Anthropic. All rights reserved.*

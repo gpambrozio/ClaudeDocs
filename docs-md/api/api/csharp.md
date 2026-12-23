@@ -1227,6 +1227,8 @@ url: https://platform.claude.com/docs/en/api/csharp
 
       - [List Bundles](/docs/en/api/csharp/beta/organization/claude_tag/bundles/list.md)
 
+      - [Create Bundle](/docs/en/api/csharp/beta/organization/claude_tag/bundles/create.md)
+
       - [Get Bundle](/docs/en/api/csharp/beta/organization/claude_tag/bundles/retrieve.md)
 
       - [Update Bundle](/docs/en/api/csharp/beta/organization/claude_tag/bundles/update.md)
@@ -1242,6 +1244,30 @@ url: https://platform.claude.com/docs/en/api/csharp
         - [Get Bundle Repositories](/docs/en/api/csharp/beta/organization/claude_tag/bundles/repositories/retrieve.md)
 
         - [Update Bundle Repositories](/docs/en/api/csharp/beta/organization/claude_tag/bundles/repositories/update.md)
+
+      - [Credentials](/docs/en/api/csharp/beta/organization/claude_tag/bundles/credentials.md)
+
+        - [List Bundle Credentials](/docs/en/api/csharp/beta/organization/claude_tag/bundles/credentials/list.md)
+
+        - [Create Bundle Credential](/docs/en/api/csharp/beta/organization/claude_tag/bundles/credentials/create.md)
+
+        - [Get Bundle Credential](/docs/en/api/csharp/beta/organization/claude_tag/bundles/credentials/retrieve.md)
+
+        - [Update Bundle Credential](/docs/en/api/csharp/beta/organization/claude_tag/bundles/credentials/update.md)
+
+        - [Delete Bundle Credential](/docs/en/api/csharp/beta/organization/claude_tag/bundles/credentials/delete.md)
+
+      - [Domains](/docs/en/api/csharp/beta/organization/claude_tag/bundles/domains.md)
+
+        - [List Bundle Domains](/docs/en/api/csharp/beta/organization/claude_tag/bundles/domains/list.md)
+
+        - [Create Bundle Domain](/docs/en/api/csharp/beta/organization/claude_tag/bundles/domains/create.md)
+
+        - [Get Bundle Domain](/docs/en/api/csharp/beta/organization/claude_tag/bundles/domains/retrieve.md)
+
+        - [Update Bundle Domain](/docs/en/api/csharp/beta/organization/claude_tag/bundles/domains/update.md)
+
+        - [Delete Bundle Domain](/docs/en/api/csharp/beta/organization/claude_tag/bundles/domains/delete.md)
 
       - [Targets](/docs/en/api/csharp/beta/organization/claude_tag/bundles/targets.md)
 

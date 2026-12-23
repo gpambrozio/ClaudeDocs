@@ -860,7 +860,7 @@ In Managed Agents, thinking is always on, and an agent has no `thinking` field. 
 ## Considerations
 
 * **Cost:** You pay for all thinking as output tokens, whether or not you see it. [Thinking pricing](thinking/pricing.md) shows how to measure and limit it.
-* **Cut-off answers:** Long thinking can use all of `max_tokens` before the answer starts. Raise the limit or lower effort.
+* **Cut-off answers:** Long thinking can use all of `max_tokens` before the answer starts. Raise the limit or lower effort. [Resumable Messages](resumption.md) lets Claude continue the same reasoning in another request.
 * **Context:** Earlier thinking blocks stay in the conversation and count as input. [Thinking block clearing](context-editing.md#thinking-block-clearing) frees that space.
 * **Caching:** Changing the thinking type between requests makes cached messages miss. [Thinking context and caching](thinking/reference/context-and-caching.md) lists what each change invalidates.
 * **Edited history:** Changing the system prompt, tools, or earlier messages can make later thinking blocks invalid. [Preserved thinking](preserved-thinking.md) says which edits are safe.

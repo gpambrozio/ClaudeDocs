@@ -142,6 +142,13 @@ If the file `~/sandbox-probe` appears, delete it. Then type `/sandbox` to check 
 
 To turn sandboxing off for the project you're in, run `/sandbox` and select the **No sandbox** option on the **Mode** tab.
 
+The **No sandbox** option can be missing when both of these are true:
+
+* Your administrator turned on the [`allowManagedDomainsOnly`](sandbox-admin-config.md#repository-settings-under-an-admin-required-sandbox) setting
+* You turned sandboxing on in your user settings file, `~/.claude/settings.json`
+
+To bring the option back, remove the `sandbox.enabled` key from your user settings file. Sandboxing then also turns off in other projects that rely on that file.
+
 ## Change what sandboxed commands can reach
 
 A sandboxed command can fail when the program it runs needs a folder or host outside the ones the sandbox allows by [default](https://code.claude.com/docs/en/sandbox-reference.md#filesystem-isolation). A host is a website or server.
@@ -214,7 +221,7 @@ To block Claude's Read tool too, add a [`Read` deny rule](permissions.md#read-an
 
 ## Control what runs outside the sandbox
 
-Some commands run outside the sandbox, with no sandbox limits, such as commands you exclude.
+Some commands can run outside the sandbox, with no sandbox limits, such as commands you exclude.
 
 ### Run a program outside the sandbox
 

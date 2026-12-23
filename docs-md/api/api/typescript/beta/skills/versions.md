@@ -29,6 +29,51 @@ const betaSkillVersion = await client.beta.skills.versions.create("skill_id", {
 console.log(betaSkillVersion.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import fs from "fs";
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSkillVersion = await client.beta.skills.versions.create("skill_id", {
+  files: [fs.createReadStream("path/to/file")]
+});
+
+console.log(betaSkillVersion.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import fs from "fs";
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSkillVersion = await client.beta.skills.versions.create("skill_id", {
+  files: [fs.createReadStream("path/to/file")]
+});
+
+console.log(betaSkillVersion.id);
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import fs from "fs";
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const betaSkillVersion = await client.beta.skills.versions.create("skill_id", {
+  files: [fs.createReadStream("path/to/file")]
+});
+
+console.log(betaSkillVersion.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -133,6 +178,45 @@ for await (const betaSkillVersion of client.beta.skills.versions.list("skill_id"
 }
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaSkillVersion of client.beta.skills.versions.list("skill_id")) {
+  console.log(betaSkillVersion.id);
+}
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaSkillVersion of client.beta.skills.versions.list("skill_id")) {
+  console.log(betaSkillVersion.id);
+}
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+// Automatically fetches more pages as needed.
+for await (const betaSkillVersion of client.beta.skills.versions.list("skill_id")) {
+  console.log(betaSkillVersion.id);
+}
+```
+
 ### Example response (200)
 
 ```json
@@ -207,6 +291,57 @@ const content = await response.blob();
 console.log(content);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const response = await client.beta.skills.versions.download("version", {
+  skill_id: "skill_id"
+});
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const response = await client.beta.skills.versions.download("version", {
+  skill_id: "skill_id"
+});
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const response = await client.beta.skills.versions.download("version", {
+  skill_id: "skill_id"
+});
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
 ### Parameters
 
 ```ts
@@ -236,6 +371,48 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSkillVersion = await client.beta.skills.versions.retrieve("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaSkillVersion.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSkillVersion = await client.beta.skills.versions.retrieve("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaSkillVersion.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSkillVersion = await client.beta.skills.versions.retrieve("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaSkillVersion.id);
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
 
 const betaSkillVersion = await client.beta.skills.versions.retrieve("version", {
   skill_id: "skill_id"
@@ -298,6 +475,48 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaDeletedSkillVersion = await client.beta.skills.versions.delete("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaDeletedSkillVersion.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedSkillVersion = await client.beta.skills.versions.delete("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaDeletedSkillVersion.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaDeletedSkillVersion = await client.beta.skills.versions.delete("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaDeletedSkillVersion.id);
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
 
 const betaDeletedSkillVersion = await client.beta.skills.versions.delete("version", {
   skill_id: "skill_id"

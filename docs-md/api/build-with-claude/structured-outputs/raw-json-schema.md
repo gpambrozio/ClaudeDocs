@@ -44,7 +44,7 @@ featureMetadata:
 
 ## Pass the schema in the request
 
-Set `additionalProperties` to `false` on every object, and remove any [unsupported features](schema-rules.md#unsupported-features), which return a 400 error. On models later than Claude 5.5, also remove [keywords that aren’t part of JSON Schema](later-models.md#schema-keywords), such as OpenAPI’s `nullable`. Then, pass the schema in `output_config.format`:
+Set `additionalProperties` to `false` on every object, and remove any [unsupported features](schema-rules.md#unsupported-features), which return a 400 error. Also remove [keywords that aren’t part of JSON Schema](schema-rules.md#schema-keywords), such as OpenAPI’s `nullable`. Then, pass the schema in `output_config.format`:
 
 **cURL**
 
@@ -570,7 +570,7 @@ To move [constraints not supported by the API](schema-rules.md#json-schema-limit
 
 **Structured outputs schema rules**
 
-Supported JSON Schema features, property order, complexity limits, and caching.
+Supported JSON Schema features, property order, complexity limits, and schema compilation.
 
 **Structured outputs SDK helpers**
 

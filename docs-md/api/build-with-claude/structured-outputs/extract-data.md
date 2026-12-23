@@ -529,11 +529,11 @@ async fn main() -> anthropic::Result<()> {
 
 **Structured outputs schema rules**
 
-Supported JSON Schema features, property order, complexity limits, and caching.
+Supported JSON Schema features, property order, complexity limits, and schema compilation.
 
 **Troubleshooting structured outputs**
 
-Fix schema errors and output that doesn’t match your schema.
+Fix cut-off JSON, schema errors, and unexpected values.
 
 ---
 

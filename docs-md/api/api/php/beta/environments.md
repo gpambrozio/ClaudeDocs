@@ -188,6 +188,92 @@ var_dump($betaEnvironment);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaEnvironment = $client->beta->environments->create(
+  name: 'python-data-analysis',
+  config: [
+    'type' => 'cloud',
+    'networking' => [
+      'type' => 'limited',
+      'allowMCPServers' => true,
+      'allowPackageManagers' => true,
+      'allowedHosts' => ['api.example.com'],
+    ],
+    'packages' => [
+      'apt' => ['string'],
+      'cargo' => ['string'],
+      'gem' => ['string'],
+      'go' => ['string'],
+      'npm' => ['string'],
+      'pip' => ['pandas', 'numpy'],
+      'type' => 'packages',
+    ],
+  ],
+  description: 'Python environment with data-analysis packages.',
+  metadata: ['foo' => 'string'],
+  scope: 'organization',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironment);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaEnvironment = $client->beta->environments->create(
+  name: 'python-data-analysis',
+  config: [
+    'type' => 'cloud',
+    'networking' => [
+      'type' => 'limited',
+      'allowMCPServers' => true,
+      'allowPackageManagers' => true,
+      'allowedHosts' => ['api.example.com'],
+    ],
+    'packages' => [
+      'apt' => ['string'],
+      'cargo' => ['string'],
+      'gem' => ['string'],
+      'go' => ['string'],
+      'npm' => ['string'],
+      'pip' => ['pandas', 'numpy'],
+      'type' => 'packages',
+    ],
+  ],
+  description: 'Python environment with data-analysis packages.',
+  metadata: ['foo' => 'string'],
+  scope: 'organization',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironment);
+```
+
 ## List Environments
 
 `$client->beta->environments->list(?bool includeArchived, ?int limit, ?string page, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<BetaEnvironment>`
@@ -347,6 +433,54 @@ var_dump($page);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->environments->list(
+  includeArchived: true,
+  limit: 1,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->environments->list(
+  includeArchived: true,
+  limit: 1,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
 ## Get Environment
 
 `$client->beta->environments->retrieve(string environmentID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaEnvironment`
@@ -483,6 +617,50 @@ var_dump($betaEnvironment);
   "updated_at": "2026-03-15T10:00:00Z",
   "scope": "organization"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaEnvironment = $client->beta->environments->retrieve(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironment);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaEnvironment = $client->beta->environments->retrieve(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironment);
 ```
 
 ## Update Environment
@@ -677,6 +855,94 @@ var_dump($betaEnvironment);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaEnvironment = $client->beta->environments->update(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  config: [
+    'type' => 'cloud',
+    'networking' => [
+      'type' => 'limited',
+      'allowMCPServers' => true,
+      'allowPackageManagers' => true,
+      'allowedHosts' => ['api.example.com'],
+    ],
+    'packages' => [
+      'apt' => ['string'],
+      'cargo' => ['string'],
+      'gem' => ['string'],
+      'go' => ['string'],
+      'npm' => ['string'],
+      'pip' => ['pandas', 'numpy'],
+      'type' => 'packages',
+    ],
+  ],
+  description: 'Python environment with data-analysis packages.',
+  metadata: ['foo' => 'string'],
+  name: 'x',
+  scope: 'organization',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironment);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaEnvironment = $client->beta->environments->update(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  config: [
+    'type' => 'cloud',
+    'networking' => [
+      'type' => 'limited',
+      'allowMCPServers' => true,
+      'allowPackageManagers' => true,
+      'allowedHosts' => ['api.example.com'],
+    ],
+    'packages' => [
+      'apt' => ['string'],
+      'cargo' => ['string'],
+      'gem' => ['string'],
+      'go' => ['string'],
+      'npm' => ['string'],
+      'pip' => ['pandas', 'numpy'],
+      'type' => 'packages',
+    ],
+  ],
+  description: 'Python environment with data-analysis packages.',
+  metadata: ['foo' => 'string'],
+  name: 'x',
+  scope: 'organization',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironment);
+```
+
 ## Delete Environment
 
 `$client->beta->environments->delete(string environmentID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaEnvironmentDeleteResponse`
@@ -758,6 +1024,50 @@ var_dump($betaEnvironmentDeleteResponse);
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
   "type": "environment_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaEnvironmentDeleteResponse = $client->beta->environments->delete(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironmentDeleteResponse);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaEnvironmentDeleteResponse = $client->beta->environments->delete(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironmentDeleteResponse);
 ```
 
 ## Archive Environment
@@ -896,6 +1206,50 @@ var_dump($betaEnvironment);
   "updated_at": "2026-03-15T10:00:00Z",
   "scope": "organization"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaEnvironment = $client->beta->environments->archive(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironment);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaEnvironment = $client->beta->environments->archive(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironment);
 ```
 
 ## Domain types
@@ -1387,6 +1741,52 @@ var_dump($betaSelfHostedWork);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->retrieve(
+  'work_id',
+  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSelfHostedWork);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->retrieve(
+  'work_id',
+  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSelfHostedWork);
+```
+
 ### Poll for Work
 
 `$client->beta->environments->work->poll(string environmentID, ?int blockMs, ?int reclaimOlderThanMs, ?list<AnthropicBeta> betas, ?string anthropicWorkerID): SelfHostedWork`
@@ -1521,6 +1921,54 @@ var_dump($betaSelfHostedWork);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->poll(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  blockMs: 1,
+  reclaimOlderThanMs: 1,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  anthropicWorkerID: 'Anthropic-Worker-ID',
+);
+
+var_dump($betaSelfHostedWork);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->poll(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  blockMs: 1,
+  reclaimOlderThanMs: 1,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  anthropicWorkerID: 'Anthropic-Worker-ID',
+);
+
+var_dump($betaSelfHostedWork);
+```
+
 ### Acknowledge Work
 
 `$client->beta->environments->work->ack(string workID, string environmentID, ?list<AnthropicBeta> betas): SelfHostedWork`
@@ -1643,6 +2091,50 @@ var_dump($betaSelfHostedWork);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->ack(
+  'work_id',
+  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaSelfHostedWork);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->ack(
+  'work_id',
+  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaSelfHostedWork);
+```
+
 ### Record Heartbeat
 
 `$client->beta->environments->work->heartbeat(string workID, string environmentID, ?int desiredTTLSeconds, ?string expectedLastHeartbeat, ?list<AnthropicBeta> betas): SelfHostedWorkHeartbeatResponse`
@@ -1741,6 +2233,64 @@ var_dump($betaSelfHostedWorkHeartbeatResponse);
   "ttl_seconds": 0,
   "type": "work_heartbeat"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaSelfHostedWorkHeartbeatResponse = $client
+  ->beta
+  ->environments
+  ->work
+  ->heartbeat(
+    'work_id',
+    environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+    desiredTTLSeconds: 0,
+    expectedLastHeartbeat: 'expected_last_heartbeat',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
+
+var_dump($betaSelfHostedWorkHeartbeatResponse);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaSelfHostedWorkHeartbeatResponse = $client
+  ->beta
+  ->environments
+  ->work
+  ->heartbeat(
+    'work_id',
+    environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+    desiredTTLSeconds: 0,
+    expectedLastHeartbeat: 'expected_last_heartbeat',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
+
+var_dump($betaSelfHostedWorkHeartbeatResponse);
 ```
 
 ### Stop Work
@@ -1889,6 +2439,54 @@ var_dump($betaSelfHostedWork);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->stop(
+  'work_id',
+  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  force: true,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSelfHostedWork);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->stop(
+  'work_id',
+  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  force: true,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSelfHostedWork);
+```
+
 ### List Work Items
 
 `$client->beta->environments->work->list(string environmentID, ?int limit, ?string page, ?list<AnthropicBeta> betas): PageCursor<SelfHostedWork>`
@@ -2023,6 +2621,52 @@ var_dump($page);
   ],
   "next_page": "next_page"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->environments->work->list(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  limit: 1,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->environments->work->list(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  limit: 1,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
 ```
 
 ### Update Work Item
@@ -2175,6 +2819,54 @@ var_dump($betaSelfHostedWork);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->update(
+  'work_id',
+  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  metadata: ['foo' => 'string'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSelfHostedWork);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->update(
+  'work_id',
+  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  metadata: ['foo' => 'string'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSelfHostedWork);
+```
+
 ### Get Queue Statistics
 
 `$client->beta->environments->work->stats(string environmentID, ?list<AnthropicBeta> betas, ?string workspaceID): SelfHostedWorkQueueStats`
@@ -2264,6 +2956,50 @@ var_dump($betaSelfHostedWorkQueueStats);
   "type": "work_queue_stats",
   "workers_polling": 0
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaSelfHostedWorkQueueStats = $client->beta->environments->work->stats(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSelfHostedWorkQueueStats);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaSelfHostedWorkQueueStats = $client->beta->environments->work->stats(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSelfHostedWorkQueueStats);
 ```
 
 ---

@@ -1248,6 +1248,34 @@ stream.each do |batch|
 end
 ```
 
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+stream = anthropic.messages.batches.results_streaming("message_batch_id")
+
+stream.each do |batch|
+  puts(batch)
+end
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+stream = anthropic.messages.batches.results_streaming("message_batch_id")
+
+stream.each do |batch|
+  puts(batch)
+end
+```
+
 ---
 
 *Copyright © Anthropic. All rights reserved.*

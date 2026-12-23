@@ -19,7 +19,7 @@ These changes can break code written for Claude Sonnet 5.5:
 * [Thinking can’t be disabled](whats-new-sonnet-5-6.md#thinking-cant-be-disabled)
 * [Responses can start with thinking blocks](whats-new-sonnet-5-6.md#responses-can-start-with-thinking-blocks)
 * [Editing earlier turns returns an error by default](whats-new-sonnet-5-6.md#editing-earlier-turns)
-* [Structured outputs can stop without matching your schema](whats-new-sonnet-5-6.md#schema-checks)
+* [Structured outputs have a new stop reason for rare schema mismatches](whats-new-sonnet-5-6.md#schema-checks)
 * [Most nonstandard schema keywords return an error](whats-new-sonnet-5-6.md#schema-keywords)
 * [Computer use requires the toolset](whats-new-sonnet-5-6.md#computer-use-toolset)
 * [The advisor tool accepts fewer advisors](whats-new-sonnet-5-6.md#advisor-tool)
@@ -52,9 +52,9 @@ When you send a thinking block back, the API checks that the system prompt, tool
 
 The same request might succeed on Claude Sonnet 5.5, so [check whether your code edits earlier turns](migration-guide.md#keep-earlier-turns-unchanged) before you switch. If another fix on this page changes your tools, apply it in new conversations.
 
-### Structured outputs can stop without matching your schema
+### Structured outputs have a new stop reason for rare schema mismatches
 
-With [structured outputs](../../build-with-claude/structured-outputs.md) or [strict tool use](../../agents-and-tools/tool-use/strict-tool-use.md), Claude Sonnet 5.6 can fail to produce output that matches your schema. The response then ends with the `schema_enforcement_failed` stop reason. Amazon Bedrock returns an error instead.
+A response that doesn’t match your schema can have the stop reason `schema_enforcement_failed`, which Claude Sonnet 5.5 doesn’t return. Amazon Bedrock returns an error instead. This applies to [structured outputs](../../build-with-claude/structured-outputs.md) and [strict tool use](../../agents-and-tools/tool-use/strict-tool-use.md). To learn more, see [Troubleshooting structured outputs](../../build-with-claude/structured-outputs/troubleshooting.md#schema-enforcement-failed).
 
 Before you parse JSON or run a strict tool call, [check the stop reason and handle failures](migration-guide.md#schema-checks).
 

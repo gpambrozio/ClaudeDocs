@@ -4389,6 +4389,97 @@ var message = await client.Messages.Create(parameters);
 Console.WriteLine(message);
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var message = await client.Messages.Create(parameters);
+
+Console.WriteLine(message);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var message = await client.Messages.Create(parameters);
+
+Console.WriteLine(message);
+```
+
+### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var message = await client.Messages.Create(parameters);
+
+Console.WriteLine(message);
+```
+
+### Example (Google Cloud, Google managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Vertex;
+
+var client = new AnthropicVertexClient(new AnthropicVertexCredentials("global", "MY_PROJECT_ID"));
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var message = await client.Messages.Create(parameters);
+
+Console.WriteLine(message);
+```
+
 ## Count tokens in a Message
 
 `MessageTokensCount Messages.CountTokens(parameters, cancellationToken = default)`
@@ -7347,6 +7438,93 @@ MessageCountTokensParams parameters = new()
 {
     Messages = [new UserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
+};
+
+var messageTokensCount = await client.Messages.CountTokens(parameters);
+
+Console.WriteLine(messageTokensCount);
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var messageTokensCount = await client.Messages.CountTokens(parameters);
+
+Console.WriteLine(messageTokensCount);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var messageTokensCount = await client.Messages.CountTokens(parameters);
+
+Console.WriteLine(messageTokensCount);
+```
+
+### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var messageTokensCount = await client.Messages.CountTokens(parameters);
+
+Console.WriteLine(messageTokensCount);
+```
+
+### Example (Google Cloud, Google managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Vertex;
+
+var client = new AnthropicVertexClient(new AnthropicVertexCredentials("global", "MY_PROJECT_ID"));
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
 };
 
 var messageTokensCount = await client.Messages.CountTokens(parameters);
@@ -42359,6 +42537,290 @@ Console.WriteLine(messageBatch);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using Anthropic.Models.Messages.Batches;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchCreateParams parameters = new()
+{
+    Requests =
+    [
+        new()
+        {
+            CustomID = "my-custom-id-1",
+            Params = new()
+            {
+                MaxTokens = 1024,
+                Messages = [new Messages::UserMessageParam("Hello, world")],
+                Model = Messages::Model.ClaudeOpus5_5,
+                CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                Container = new Messages::ContainerParams()
+                {
+                    ID = "id",
+                    Skills =
+                    [
+                        new()
+                        {
+                            SkillID = "pdf",
+                            Type = Messages::SkillParamsType.Anthropic,
+                            Version = "latest",
+                        },
+                    ],
+                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
+                InferenceGeo = "inference_geo",
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
+                OutputConfig = new()
+                {
+                    Effort = Messages::Effort.Low,
+                    Format = new()
+                    {
+                        Schema = new Dictionary<string, JsonElement>()
+                        {
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                        },
+                    },
+                },
+                ServiceTier = ServiceTier.Auto,
+                Speed = Speed.Standard,
+                StopSequences = ["string"],
+                Stream = false,
+                System = new(
+                    [
+                        new Messages::TextBlockParam()
+                        {
+                            Text = "Today's date is 2024-06-01.",
+                            CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                            Citations =
+                            [
+                                new Messages::CitationCharLocationParam()
+                                {
+                                    CitedText = "The grass is green. The sky is blue.",
+                                    DocumentIndex = 0,
+                                    DocumentTitle = "x",
+                                    EndCharIndex = 0,
+                                    StartCharIndex = 0,
+                                },
+                            ],
+                        },
+                    ]
+                ),
+                Thinking = new Messages::ThinkingConfigAdaptive()
+                {
+                    Display = Messages::Display.Summarized,
+                },
+                ToolChoice = new Messages::ToolChoiceAuto() { DisableParallelToolUse = true },
+                Tools =
+                [
+                    new Messages::Tool()
+                    {
+                        InputSchema = new()
+                        {
+                            Properties = new Dictionary<string, JsonElement>()
+                            {
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                            },
+                            Required = ["location"],
+                        },
+                        Name = "name",
+                        AllowedCallers = [Messages::ToolAllowedCaller.Direct],
+                        CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                        DeferLoading = true,
+                        Description = "Get the current weather in a given location",
+                        EagerInputStreaming = true,
+                        InputExamples =
+                        [
+                            new Dictionary<string, JsonElement>()
+                            {
+                                { "foo", JsonSerializer.SerializeToElement("bar") },
+                            },
+                        ],
+                        Strict = true,
+                        Type = Messages::Type.Custom,
+                    },
+                ],
+            },
+        },
+    ],
+};
+
+var messageBatch = await client.Messages.Batches.Create(parameters);
+
+Console.WriteLine(messageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using Anthropic.Models.Messages.Batches;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchCreateParams parameters = new()
+{
+    Requests =
+    [
+        new()
+        {
+            CustomID = "my-custom-id-1",
+            Params = new()
+            {
+                MaxTokens = 1024,
+                Messages = [new Messages::UserMessageParam("Hello, world")],
+                Model = Messages::Model.ClaudeOpus5_5,
+                CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                Container = new Messages::ContainerParams()
+                {
+                    ID = "id",
+                    Skills =
+                    [
+                        new()
+                        {
+                            SkillID = "pdf",
+                            Type = Messages::SkillParamsType.Anthropic,
+                            Version = "latest",
+                        },
+                    ],
+                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
+                InferenceGeo = "inference_geo",
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
+                OutputConfig = new()
+                {
+                    Effort = Messages::Effort.Low,
+                    Format = new()
+                    {
+                        Schema = new Dictionary<string, JsonElement>()
+                        {
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                        },
+                    },
+                },
+                ServiceTier = ServiceTier.Auto,
+                Speed = Speed.Standard,
+                StopSequences = ["string"],
+                Stream = false,
+                System = new(
+                    [
+                        new Messages::TextBlockParam()
+                        {
+                            Text = "Today's date is 2024-06-01.",
+                            CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                            Citations =
+                            [
+                                new Messages::CitationCharLocationParam()
+                                {
+                                    CitedText = "The grass is green. The sky is blue.",
+                                    DocumentIndex = 0,
+                                    DocumentTitle = "x",
+                                    EndCharIndex = 0,
+                                    StartCharIndex = 0,
+                                },
+                            ],
+                        },
+                    ]
+                ),
+                Thinking = new Messages::ThinkingConfigAdaptive()
+                {
+                    Display = Messages::Display.Summarized,
+                },
+                ToolChoice = new Messages::ToolChoiceAuto() { DisableParallelToolUse = true },
+                Tools =
+                [
+                    new Messages::Tool()
+                    {
+                        InputSchema = new()
+                        {
+                            Properties = new Dictionary<string, JsonElement>()
+                            {
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                            },
+                            Required = ["location"],
+                        },
+                        Name = "name",
+                        AllowedCallers = [Messages::ToolAllowedCaller.Direct],
+                        CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                        DeferLoading = true,
+                        Description = "Get the current weather in a given location",
+                        EagerInputStreaming = true,
+                        InputExamples =
+                        [
+                            new Dictionary<string, JsonElement>()
+                            {
+                                { "foo", JsonSerializer.SerializeToElement("bar") },
+                            },
+                        ],
+                        Strict = true,
+                        Type = Messages::Type.Custom,
+                    },
+                ],
+            },
+        },
+    ],
+};
+
+var messageBatch = await client.Messages.Batches.Create(parameters);
+
+Console.WriteLine(messageBatch);
+```
+
 ### Retrieve a Message Batch
 
 `MessageBatch Messages.Batches.Retrieve(parameters, cancellationToken = default)`
@@ -42527,6 +42989,40 @@ Console.WriteLine(messageBatch);
   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results",
   "type": "message_batch"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchRetrieveParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var messageBatch = await client.Messages.Batches.Retrieve(parameters);
+
+Console.WriteLine(messageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchRetrieveParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var messageBatch = await client.Messages.Batches.Retrieve(parameters);
+
+Console.WriteLine(messageBatch);
 ```
 
 ### List Message Batches
@@ -42720,6 +43216,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchListParams parameters = new();
+
+var page = await client.Messages.Batches.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchListParams parameters = new();
+
+var page = await client.Messages.Batches.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Cancel a Message Batch
 
 `MessageBatch Messages.Batches.Cancel(parameters, cancellationToken = default)`
@@ -42892,6 +43426,40 @@ Console.WriteLine(messageBatch);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchCancelParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var messageBatch = await client.Messages.Batches.Cancel(parameters);
+
+Console.WriteLine(messageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchCancelParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var messageBatch = await client.Messages.Batches.Cancel(parameters);
+
+Console.WriteLine(messageBatch);
+```
+
 ### Delete a Message Batch
 
 `DeletedMessageBatch Messages.Batches.Delete(parameters, cancellationToken = default)`
@@ -42971,6 +43539,40 @@ Console.WriteLine(deletedMessageBatch);
   "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchDeleteParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var deletedMessageBatch = await client.Messages.Batches.Delete(parameters);
+
+Console.WriteLine(deletedMessageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchDeleteParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var deletedMessageBatch = await client.Messages.Batches.Delete(parameters);
+
+Console.WriteLine(deletedMessageBatch);
 ```
 
 ### Retrieve Message Batch results
@@ -44207,6 +44809,46 @@ Any method can also return the general [HTTP errors](../errors.md).
 ```csharp
 using System;
 using Anthropic.Models.Messages.Batches;
+
+BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+await foreach (
+    var messageBatchIndividualResponse in client.Messages.Batches.ResultsStreaming(parameters)
+)
+{
+    Console.WriteLine(messageBatchIndividualResponse);
+}
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+await foreach (
+    var messageBatchIndividualResponse in client.Messages.Batches.ResultsStreaming(parameters)
+)
+{
+    Console.WriteLine(messageBatchIndividualResponse);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
 
 BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
 

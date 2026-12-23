@@ -52,7 +52,7 @@ Use fallback credit when you:
 * Cache long conversations or system prompts
 * Want the second model to continue an answer instead of starting over
 
-Use [server-side fallback](refusals-and-fallback/server-side-fallback.md) or [client-side fallback](refusals-and-fallback/client-side-fallback.md) when you don’t need custom logic. Both apply the credit for you.
+Use [server-side fallback](refusals-and-fallback/server-side-fallback.md) or [client-side fallback](refusals-and-fallback/client-side-fallback.md) when you don’t need custom logic. Both apply the credit for you. [Resume on another model](resumption-refusals.md#retry-on-another-model) when your requests use Resumable Messages. Its token gives the same credit.
 
 Fallback credit is available only on the Messages API. With Managed Agents, handle the refused turn as [Refusals and fallback](refusals-and-fallback.md#managed-agents) describes.
 
@@ -138,8 +138,7 @@ MessageCreateParams request = new()
 };
 
 var response = await client.Beta.Messages.Create(request);
-if (response.StopReason == BetaStopReason.Refusal
-    && response.StopDetails is { } details)
+if (response.StopDetails is { } stop && stop.TryPickRefusal(out var details))
 {
     var retry = request with { Model = Model.ClaudeOpus4_8 };
     if (details.FallbackCreditToken is string token)
@@ -197,7 +196,7 @@ MessageCreateParams request = MessageCreateParams.builder()
     .build();
 
 BetaMessage response = client.beta().messages().create(request);
-if (response.stopDetails().orElse(null)
+if (response.stopDetails().flatMap(BetaStopDetails::refusal).orElse(null)
         instanceof BetaRefusalStopDetails details) {
     MessageCreateParams.Builder retry = request.toBuilder()
         .model(Model.CLAUDE_OPUS_4_8);
@@ -387,8 +386,7 @@ static BetaMessageParam Continuation(BetaMessage refused)
 }
 
 var response = await client.Beta.Messages.Create(request);
-if (response.StopReason == BetaStopReason.Refusal
-    && response.StopDetails is { } details)
+if (response.StopDetails is { } stop && stop.TryPickRefusal(out var details))
 {
     var retry = request with { Model = Model.ClaudeOpus4_8 };
     if (details.FallbackCreditToken is string token)
@@ -489,7 +487,7 @@ void main() {
         .build();
 
     BetaMessage response = client.beta().messages().create(request);
-    if (response.stopDetails().orElse(null)
+    if (response.stopDetails().flatMap(BetaStopDetails::refusal).orElse(null)
             instanceof BetaRefusalStopDetails details) {
         MessageCreateParams.Builder retry = request.toBuilder()
             .model(Model.CLAUDE_OPUS_4_8);
@@ -649,6 +647,7 @@ A token that fails returns a 400 error by default. To get the answer at the norm
 * **Server tools:** After server tools have run, the token works only when you continue the response. A retry without it runs and bills those tools again.
 * **Cost:** The credit covers only what was read from the cache. [Fallback credit pricing](fallback-credit/pricing.md) has the details.
 * **Conflicts:** The retry can’t set `fallbacks`, and [batch processing](batch-processing.md) neither returns nor redeems tokens.
+* **Resumable Messages:** A request that turns on `resumption` can’t send `fallback_credit_token`, and its refusals return `null` in `fallback_credit_token` and `fallback_has_prefill_claim`.
 
 ## More on fallback credit
 

@@ -159,6 +159,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `data: array of BetaFederationIssuer`

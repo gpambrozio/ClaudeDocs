@@ -244,6 +244,30 @@ puts(beta_managed_agents_memory_store)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.create(name: "x")
+
+puts(beta_managed_agents_memory_store)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.create(name: "x")
+
+puts(beta_managed_agents_memory_store)
+```
+
 ## List Memory Stores
 
 `beta.memory_stores.list(**kwargs) -> PageCursor<BetaManagedAgentsMemoryStore>`
@@ -486,6 +510,30 @@ puts(page)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.memory_stores.list
+
+puts(page)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.memory_stores.list
+
+puts(page)
+```
+
 ## Retrieve a Memory Store
 
 `beta.memory_stores.retrieve(memory_store_id, **kwargs) -> BetaManagedAgentsMemoryStore`
@@ -701,6 +749,30 @@ puts(beta_managed_agents_memory_store)
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.retrieve("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.retrieve("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
 ```
 
 ## Update a Memory Store
@@ -942,6 +1014,30 @@ puts(beta_managed_agents_memory_store)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.update("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.update("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
+```
+
 ## Delete a Memory Store
 
 `beta.memory_stores.delete(memory_store_id, **kwargs) -> BetaManagedAgentsDeletedMemoryStore`
@@ -1113,6 +1209,30 @@ puts(beta_managed_agents_deleted_memory_store)
   "id": "id",
   "type": "memory_store_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deleted_memory_store = anthropic.beta.memory_stores.delete("memory_store_id")
+
+puts(beta_managed_agents_deleted_memory_store)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deleted_memory_store = anthropic.beta.memory_stores.delete("memory_store_id")
+
+puts(beta_managed_agents_deleted_memory_store)
 ```
 
 ## Archive a Memory Store
@@ -1332,6 +1452,30 @@ puts(beta_managed_agents_memory_store)
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.archive("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.archive("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
 ```
 
 ## Domain types
@@ -1663,6 +1807,38 @@ puts(beta_managed_agents_memory)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.create(
+  "memory_store_id",
+  content: "content",
+  path: "/P"
+)
+
+puts(beta_managed_agents_memory)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.create(
+  "memory_store_id",
+  content: "content",
+  path: "/P"
+)
+
+puts(beta_managed_agents_memory)
+```
+
 ### List Memories
 
 `beta.memory_stores.memories.list(memory_store_id, **kwargs) -> PageCursor<BetaManagedAgentsMemoryListItem>`
@@ -1955,6 +2131,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.memory_stores.memories.list("memory_store_id")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.memory_stores.memories.list("memory_store_id")
+
+puts(page)
+```
+
 ### Retrieve a Memory
 
 `beta.memory_stores.memories.retrieve(memory_id, **kwargs) -> BetaManagedAgentsMemory`
@@ -2205,6 +2405,36 @@ puts(beta_managed_agents_memory)
   "updated_at": "2019-12-27T18:11:19.117Z",
   "content": "content"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.retrieve(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.retrieve(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory)
 ```
 
 ### Update a Memory
@@ -2485,6 +2715,36 @@ puts(beta_managed_agents_memory)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.update(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.update(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory)
+```
+
 ### Delete a Memory
 
 `beta.memory_stores.memories.delete(memory_id, **kwargs) -> BetaManagedAgentsDeletedMemory`
@@ -2671,6 +2931,36 @@ puts(beta_managed_agents_deleted_memory)
   "id": "id",
   "type": "memory_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deleted_memory = anthropic.beta.memory_stores.memories.delete(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_deleted_memory)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deleted_memory = anthropic.beta.memory_stores.memories.delete(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_deleted_memory)
 ```
 
 ## Memory Stores › Memory Versions
@@ -3066,6 +3356,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.memory_stores.memory_versions.list("memory_store_id")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.memory_stores.memory_versions.list("memory_store_id")
+
+puts(page)
+```
+
 ### Retrieve a Memory Version
 
 `beta.memory_stores.memory_versions.retrieve(memory_version_id, **kwargs) -> BetaManagedAgentsMemoryVersion`
@@ -3401,6 +3715,36 @@ puts(beta_managed_agents_memory_version)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_version = anthropic.beta.memory_stores.memory_versions.retrieve(
+  "memory_version_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory_version)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_version = anthropic.beta.memory_stores.memory_versions.retrieve(
+  "memory_version_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory_version)
+```
+
 ### Redact a Memory Version
 
 `beta.memory_stores.memory_versions.redact(memory_version_id, **kwargs) -> BetaManagedAgentsMemoryVersion`
@@ -3720,6 +4064,36 @@ puts(beta_managed_agents_memory_version)
     "type": "session_actor"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_version = anthropic.beta.memory_stores.memory_versions.redact(
+  "memory_version_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory_version)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_version = anthropic.beta.memory_stores.memory_versions.redact(
+  "memory_version_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory_version)
 ```
 
 ---

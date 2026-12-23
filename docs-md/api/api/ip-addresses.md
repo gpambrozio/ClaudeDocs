@@ -19,6 +19,8 @@ This page also lists [phased-out outbound addresses](ip-addresses.md#phased-out-
 
 Anthropic sends requests to your systems from these fixed IP addresses (for example, tool calls to your MCP server). For your network, these requests are incoming traffic. Allow these addresses only if your firewall or an IP allowlist restricts connections from Anthropic services, such as MCP connectors. Otherwise, you don’t need to change anything.
 
+To allow connections from your network to the Claude API, Claude Console, or claude.ai, see [Inbound IP addresses](ip-addresses.md#inbound-ip-addresses) instead.
+
 All Anthropic customers share these outbound addresses. A request from them shows that it came through Anthropic, not which customer sent it, so don’t use them as your only access control.
 
 On Claude Platform on AWS, [OpenTelemetry trace deliveries](../manage-claude/opentelemetry/api.md#delivery-and-health) come from other addresses, which can change.
@@ -29,6 +31,8 @@ On Claude Platform on AWS, [OpenTelemetry trace deliveries](../manage-claude/ope
 160.79.104.0/21
 153.61.208.0/20
 ```
+
+Don’t identify these requests by their TLS fingerprint, such as JA3 or JA4. A software update on Anthropic’s side can change the fingerprint at any time.
 
 ### Which traffic uses which range
 

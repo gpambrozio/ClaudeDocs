@@ -35,6 +35,8 @@ With the API, you attach or detach a Bundle. You can also change parts of it, in
 * [Instructions for Claude](bundles.md#instructions)
 * [GitHub repositories](../claude-tag-bundle-repositories.md)
 * [Plugins that a Bundle loads](../claude-tag-bundle-plugins.md)
+* [Credentials for outside services](credentials.md)
+* [Allowed and blocked domains](domains.md)
 
 ## Before you begin
 

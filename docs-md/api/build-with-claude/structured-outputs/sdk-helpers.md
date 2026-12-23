@@ -320,7 +320,7 @@ message.parsed_output
 
 **Structured outputs schema rules**
 
-Supported JSON Schema features, property order, complexity limits, and caching.
+Supported JSON Schema features, property order, complexity limits, and schema compilation.
 
 **Using a raw JSON schema for structured outputs**
 

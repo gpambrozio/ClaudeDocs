@@ -108,6 +108,7 @@ With any other `server-side-fallback` beta, `fallbacks` returns a 400 error. Bot
 | [Token counting](../../token-counting.md) | Not accepted. Count with each model’s ID |
 | [Service tiers](../../../api/service-tiers.md) | Each attempt uses the request’s `service_tier` |
 | [Images from MCP tools](../../../agents-and-tools/mcp-connector.md#handle-images-that-the-api-leaves-out) | Left out after a fallback model takes over, with no error |
+| [Resumable Messages](../../resumption-refusals.md#server-side-fallback) | The fallback model starts the interrupted text again. No fallback runs on a request that resumes after `max_tokens` or the server timeout |
 
 ## More on server-side fallback
 

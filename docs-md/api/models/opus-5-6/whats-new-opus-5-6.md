@@ -18,7 +18,7 @@ These changes can break code written for Claude Opus 5.5:
 
 * [30-day data retention is required, except for eligible organizations](whats-new-opus-5-6.md#data-retention)
 * [Editing earlier turns returns an error by default](whats-new-opus-5-6.md#editing-earlier-turns)
-* [Structured outputs can stop without matching your schema](whats-new-opus-5-6.md#schema-checks)
+* [Structured outputs have a new stop reason for rare schema mismatches](whats-new-opus-5-6.md#schema-checks)
 * [Most nonstandard schema keywords return an error](whats-new-opus-5-6.md#schema-keywords)
 * [Computer use on Amazon Bedrock requires the toolset](whats-new-opus-5-6.md#computer-use-toolset)
 * [Some MCP server names return an error](whats-new-opus-5-6.md#mcp-server-names)
@@ -41,9 +41,9 @@ When you send a thinking block back, the API checks that the system prompt, tool
 
 The same request might succeed on Claude Opus 5.5, so [check whether your code edits earlier turns](migration-guide.md#keep-earlier-turns-unchanged) before you switch. If another fix on this page changes your system prompt or tools, apply it in new conversations.
 
-### Structured outputs can stop without matching your schema
+### Structured outputs have a new stop reason for rare schema mismatches
 
-With [structured outputs](../../build-with-claude/structured-outputs.md) or [strict tool use](../../agents-and-tools/tool-use/strict-tool-use.md), Claude Opus 5.6 can fail to produce output that matches your schema. The response then ends with the `schema_enforcement_failed` stop reason. Amazon Bedrock returns an error instead.
+A response that doesn’t match your schema can have the stop reason `schema_enforcement_failed`, which Claude Opus 5.5 doesn’t return. Amazon Bedrock returns an error instead. This applies to [structured outputs](../../build-with-claude/structured-outputs.md) and [strict tool use](../../agents-and-tools/tool-use/strict-tool-use.md). To learn more, see [Troubleshooting structured outputs](../../build-with-claude/structured-outputs/troubleshooting.md#schema-enforcement-failed).
 
 Before you parse JSON or run a strict tool call, [check the stop reason and handle failures](migration-guide.md#schema-checks).
 

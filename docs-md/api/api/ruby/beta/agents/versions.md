@@ -1046,6 +1046,30 @@ puts(page)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.agents.versions.list("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(page)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.agents.versions.list("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(page)
+```
+
 ---
 
 *Copyright © Anthropic. All rights reserved.*

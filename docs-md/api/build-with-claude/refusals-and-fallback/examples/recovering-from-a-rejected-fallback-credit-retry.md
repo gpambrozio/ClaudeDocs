@@ -183,8 +183,8 @@ static BetaMessageParam Continuation(BetaMessage refused)
 }
 
 var response = await client.Beta.Messages.Create(request);
-if (response.StopReason == BetaStopReason.Refusal
-    && response.StopDetails is { } details)
+if (response.StopDetails is { } stop
+    && stop.TryPickRefusal(out var details))
 {
     var plain = request with { Model = Model.ClaudeOpus4_8 };
     List<MessageCreateParams> attempts = [];
@@ -340,8 +340,9 @@ void main() {
         .build();
 
     BetaMessage response = client.beta().messages().create(request);
-    if (response.stopDetails().orElse(null)
-            instanceof BetaRefusalStopDetails details) {
+    var refusal =
+        response.stopDetails().flatMap(BetaStopDetails::refusal);
+    if (refusal.orElse(null) instanceof BetaRefusalStopDetails details) {
         MessageCreateParams plain = request.toBuilder()
             .model(Model.CLAUDE_OPUS_4_8)
             .build();

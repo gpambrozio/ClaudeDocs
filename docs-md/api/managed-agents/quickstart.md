@@ -186,7 +186,7 @@ npm install @anthropic-ai/sdk
 **Gradle**
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:3.26.0")
+implementation("com.anthropic:anthropic-java:3.27.0")
 ```
 
 **Maven**
@@ -195,7 +195,7 @@ implementation("com.anthropic:anthropic-java:3.26.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.26.0</version>
+    <version>3.27.0</version>
 </dependency>
 ```
 
