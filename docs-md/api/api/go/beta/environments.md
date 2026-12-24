@@ -247,6 +247,8 @@ Create a new environment with the specified configuration.
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -667,6 +669,8 @@ List environments with pagination support.
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -1069,6 +1073,8 @@ Retrieve a specific environment by ID.
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
@@ -1596,6 +1602,8 @@ Update an existing environment's configuration.
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -2018,6 +2026,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -2286,6 +2296,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
@@ -3258,6 +3270,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -3622,6 +3636,8 @@ Long poll for work items in the queue.
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -3955,6 +3971,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
@@ -4300,6 +4318,8 @@ Record a heartbeat for a work item to maintain the lease.
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -4588,6 +4608,8 @@ Stop a work item, initiating graceful or forced shutdown.
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
@@ -4954,6 +4976,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -5292,6 +5316,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
@@ -5661,6 +5687,8 @@ Get statistics about the work queue for an environment.
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 

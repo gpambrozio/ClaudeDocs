@@ -23,9 +23,11 @@ Rules on well-known shared issuers (GitHub Actions, GitLab, Buildkite,
 Terraform Cloud, Google) must constrain tenant identity via an
 identity-bearing claim, a tenant-pinning subject prefix (such as
 `repo:YOUR_ORG/...`), or a CEL condition referencing one of those
-identity claims (e.g. `claims.repository_owner`). OAuth callers may only
+identity claims (e.g. `claims.repository_owner`). With an OAuth token, you can
 manage rules whose `oauth_scope` is `workspace:developer` or
-`workspace:inference`; other scopes require a Console session.
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](../../../../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 ## Headers
 
@@ -149,11 +151,11 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 
@@ -195,7 +197,7 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
 - `oauth_scope: string`
 
-  Space-separated OAuth scopes. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
+  Space-separated OAuth scopes. With an OAuth token, you can set `workspace:developer` or `workspace:inference`. To set other scopes, such as `org:admin`, you may need a Console session. See [Permissions and constraints](../../../../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
   minLength: 1
 

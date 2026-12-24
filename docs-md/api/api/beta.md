@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/en/api/beta
 
 ### Anthropic Beta
 
-- `AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 53 more`
+- `AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 54 more`
 
   Beta names you can send in the `anthropic-beta` header.
 
@@ -126,6 +126,8 @@ url: https://platform.claude.com/docs/en/api/beta
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -697,12 +699,6 @@ url: https://platform.claude.com/docs/en/api/beta
 
   - `error_code: "storage_in_use"`
 
-### Beta Storage Not Approved Error Details
-
-- `BetaStorageNotApprovedErrorDetails object`
-
-  - `error_code: "storage_not_approved"`
-
 ## Errors
 
 ### cmek_not_ruled_out
@@ -872,18 +868,6 @@ HTTP status 400
   - `details: BetaRequestBodyTimeoutErrorDetails`
 
     - `error_code: "request_body_timeout"`
-
-### storage_not_approved
-
-HTTP status 400
-
-- `error_code: "storage_not_approved"`
-
-  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
-
-  - `details: BetaStorageNotApprovedErrorDetails`
-
-    - `error_code: "storage_not_approved"`
 
 ### ip_not_in_allowed_range
 
@@ -1138,6 +1122,8 @@ The Models API response can be used to determine which models are available for 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -1670,6 +1656,8 @@ The Models API response can be used to determine information about a specific mo
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -2179,6 +2167,8 @@ Learn more about the Messages API in our [user guide](../get-started.md)
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -6130,6 +6120,32 @@ Learn more about the Messages API in our [user guide](../get-started.md)
 
   Configuration options for the model's output, such as the output format.
 
+- `resumption: optional BetaResumptionParam or null`
+
+  With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token.
+
+  - `BetaResumptionEnabled object`
+
+    Pause the turn at a limit.
+
+    - `type: "enabled"`
+
+    - `token: optional string or null`
+
+      The token in `stop_details.resumption` of the response that this request continues.
+
+  - `BetaResumptionDisabled object`
+
+    End the response at a limit.
+
+    - `type: "disabled"`
+
+- `server_timeout_minutes: optional number or null`
+
+  How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value.
+
+  minimum: 15, maximum: 60
+
 - `service_tier: optional "auto" or "standard_only"`
 
   Determines whether to use priority capacity (if available) or standard capacity for this request.
@@ -9766,100 +9782,230 @@ Learn more about the Messages API in our [user guide](../get-started.md)
 
     default: assistant
 
-  - `stop_details: BetaRefusalStopDetails or null`
+  - `stop_details: BetaStopDetails or null`
 
     Structured information about why model output stopped.
 
     This is `null` when the `stop_reason` has no additional detail to report.
 
-    - `type: "refusal"`
+    - `BetaRefusalStopDetails object`
 
-      default: refusal
+      Structured information about a refusal.
 
-    - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
+      - `type: "refusal"`
 
-      The policy category that triggered the refusal.
+        default: refusal
 
-      `null` when the refusal doesn't map to a named category.
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
-      - `"cyber"`
+        The policy category that triggered the refusal.
 
-        The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+        `null` when the refusal doesn't map to a named category.
 
-      - `"bio"`
+        - `"cyber"`
 
-        The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+          The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
 
-      - `"frontier_llm"`
+        - `"bio"`
 
-        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+          The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
 
-      - `"reasoning_extraction"`
+        - `"frontier_llm"`
 
-        The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
-      - `"general_harms"`
+        - `"reasoning_extraction"`
 
-        The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+          The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
 
-      - `"cryptanalysis"`
+        - `"general_harms"`
 
-        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+          The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
-    - `explanation: string or null`
+        - `"cryptanalysis"`
 
-      Human-readable explanation of the refusal.
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
-      This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+      - `explanation: string or null`
 
-    - `fallback_credit_token: string or null`
+        Human-readable explanation of the refusal.
 
-      Opaque code that refunds the cache-miss cost when retrying this refused
-      request on the fallback model. Pass it as `fallback_credit_token` on the
-      retry request. Expires 5 minutes after the refusal.
+        This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
-      The retry is sent either with the same request body (`system`, `messages`,
-      `tools`, and other render-shaping fields), or with the same body plus one
-      appended `assistant` message whose content is the partial text (with any
-      trailing whitespace stripped from the final text block) and paired
-      server-tool blocks from this refusal — which also authorizes that
-      appended turn as an assistant-prefill continuation on models that otherwise
-      disallow prefill. A token minted mid-server-tool-loop whose partial content
-      was continuable may only be redeemed the second way — if a same-body retry
-      is rejected with a 400 saying the token must be redeemed by continuing the
-      partial response, retry the second way instead. Either way: same workspace,
-      same platform; a mismatch is a 400. Resending a token for an already-warm
-      prefix is permitted but yields no additional credit.
+      - `fallback_credit_token: string or null`
 
-      `null` when the refused model isn't eligible for a fallback credit.
+        Opaque code that refunds the cache-miss cost when retrying this refused
+        request on the fallback model. Pass it as `fallback_credit_token` on the
+        retry request. Expires 5 minutes after the refusal.
 
-    - `fallback_has_prefill_claim: boolean or null`
+        The retry is sent either with the same request body (`system`, `messages`,
+        `tools`, and other render-shaping fields), or with the same body plus one
+        appended `assistant` message whose content is the partial text (with any
+        trailing whitespace stripped from the final text block) and paired
+        server-tool blocks from this refusal — which also authorizes that
+        appended turn as an assistant-prefill continuation on models that otherwise
+        disallow prefill. A token minted mid-server-tool-loop whose partial content
+        was continuable may only be redeemed the second way — if a same-body retry
+        is rejected with a 400 saying the token must be redeemed by continuing the
+        partial response, retry the second way instead. Either way: same workspace,
+        same platform; a mismatch is a 400. Resending a token for an already-warm
+        prefix is permitted but yields no additional credit.
 
-      Whether the accompanying `fallback_credit_token` may be redeemed with the
-      appended-assistant retry form. Only set when `fallback_credit_token` is
-      present.
+        `null` when the refused model isn't eligible for a fallback credit.
 
-      `true`: retry by resending the same request body plus one appended
-      `assistant` message whose content is this response's `content` with any
-      trailing whitespace stripped from the final text block and unpaired
-      `tool_use` blocks omitted (the same appended-turn shape described on
-      `fallback_credit_token`), with the token attached. `false`: retry by
-      resending the original request body unchanged, with the token attached —
-      the appended-assistant form is not available for this refusal (no
-      continuable partial content, or the request uses `output_format` or a
-      `tool_choice` that forces tool use). One exception: when the request used
-      `output_format` or a forced `tool_choice` and the refusal arrived after
-      server tools (including MCP connector tools) had already executed, the
-      token may not be redeemable by either retry form; if the exact-body retry
-      is then rejected with a 400 saying the token must be redeemed by
-      continuing the partial response, discard the token and retry without it.
+      - `fallback_has_prefill_claim: boolean or null`
 
-      Advisory: if an appended-assistant retry is rejected with a 400 despite
-      `true`, fall back to resending the original request body with the token.
+        Whether the accompanying `fallback_credit_token` may be redeemed with the
+        appended-assistant retry form. Only set when `fallback_credit_token` is
+        present.
 
-    - `recommended_model: string or null`
+        `true`: retry by resending the same request body plus one appended
+        `assistant` message whose content is this response's `content` with any
+        trailing whitespace stripped from the final text block and unpaired
+        `tool_use` blocks omitted (the same appended-turn shape described on
+        `fallback_credit_token`), with the token attached. `false`: retry by
+        resending the original request body unchanged, with the token attached —
+        the appended-assistant form is not available for this refusal (no
+        continuable partial content, or the request uses `output_format` or a
+        `tool_choice` that forces tool use). One exception: when the request used
+        `output_format` or a forced `tool_choice` and the refusal arrived after
+        server tools (including MCP connector tools) had already executed, the
+        token may not be redeemable by either retry form; if the exact-body retry
+        is then rejected with a 400 saying the token must be redeemed by
+        continuing the partial response, discard the token and retry without it.
 
-      The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+        Advisory: if an appended-assistant retry is rejected with a 400 despite
+        `true`, fall back to resending the original request body with the token.
+
+      - `recommended_model: string or null`
+
+        The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+      - `resumption: BetaRefusalStopDetailsResumption or null`
+
+        Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
+
+        - `BetaResumptionAvailableOnOtherModel object`
+
+          This refusal has a token for another model.
+
+          - `type: "available_on_other_model"`
+
+            default: available_on_other_model
+
+          - `token: string`
+
+            Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal.
+
+        - `BetaResumptionUnavailable object`
+
+          This stop has no token.
+
+          - `type: "unavailable"`
+
+            default: unavailable
+
+    - `BetaPauseStopDetails object`
+
+      The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`.
+
+      - `type: "pause_turn"`
+
+        default: pause_turn
+
+      - `resumption: BetaStopDetailsResumption`
+
+        Whether this stop has a token.
+
+        - `BetaResumptionAvailable object`
+
+          This stop has a token.
+
+          - `type: "available"`
+
+            default: available
+
+          - `token: string`
+
+            Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token.
+
+            Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change.
+
+        - `BetaResumptionUnavailable object`
+
+          This stop has no token.
+
+    - `BetaMaxTokensStopDetails object`
+
+      The response reached `max_tokens`.
+
+      - `type: "max_tokens"`
+
+        default: max_tokens
+
+      - `resumption: BetaStopDetailsResumption`
+
+        Whether this stop has a token.
+
+    - `BetaServerTimeoutStopDetails object`
+
+      The response reached the server timeout.
+
+      - `type: "server_timeout"`
+
+        default: server_timeout
+
+      - `resumption: BetaStopDetailsResumption`
+
+        Whether this stop has a token.
+
+    - `BetaEndTurnStopDetails object`
+
+      The model reached a natural stopping point.
+
+      - `type: "end_turn"`
+
+        default: end_turn
+
+    - `BetaToolUseStopDetails object`
+
+      The model called one or more tools.
+
+      - `type: "tool_use"`
+
+        default: tool_use
+
+    - `BetaStopSequenceStopDetails object`
+
+      The model wrote a stop sequence.
+
+      - `type: "stop_sequence"`
+
+        default: stop_sequence
+
+    - `BetaCompactionStopDetails object`
+
+      The server compacted the conversation.
+
+      - `type: "compaction"`
+
+        default: compaction
+
+    - `BetaModelContextWindowExceededStopDetails object`
+
+      The turn filled the model's context window.
+
+      - `type: "model_context_window_exceeded"`
+
+        default: model_context_window_exceeded
+
+    - `BetaSchemaEnforcementFailedStopDetails object`
+
+      The model's output didn't match your schema.
+
+      - `type: "schema_enforcement_failed"`
+
+        default: schema_enforcement_failed
 
   - `stop_reason: BetaStopReason or null`
 
@@ -9887,6 +10033,8 @@ Learn more about the Messages API in our [user guide](../get-started.md)
     - `"tool_use"`
 
     - `"pause_turn"`
+
+    - `"server_timeout"`
 
     - `"compaction"`
 
@@ -10277,6 +10425,102 @@ Learn more about the Messages API in our [user guide](../get-started.md)
 
       - `"fast"`
 
+  - `incomplete_content: optional array of BetaIncompleteContentBlock`
+
+    The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
+
+    - `BetaIncompleteTextBlock object`
+
+      - `type: "incomplete_text"`
+
+        default: incomplete_text
+
+      - `citations: array of BetaTextCitation or null`
+
+        - `BetaCitationCharLocation object`
+
+        - `BetaCitationPageLocation object`
+
+        - `BetaCitationContentBlockLocation object`
+
+        - `BetaCitationsWebSearchResultLocation object`
+
+        - `BetaCitationSearchResultLocation object`
+
+      - `text: string`
+
+    - `BetaIncompleteThinkingBlock object`
+
+      - `type: "incomplete_thinking"`
+
+        default: incomplete_thinking
+
+      - `thinking: string`
+
+    - `BetaIncompleteToolUseBlock object`
+
+      - `type: "incomplete_tool_use"`
+
+        default: incomplete_tool_use
+
+      - `name: string`
+
+      - `partial_json: string`
+
+        The input so far. It can be empty, and it can be invalid JSON.
+
+      - `tool_use_id: string`
+
+      - `toolset_name: string or null`
+
+      - `caller: optional BetaToolUseCaller`
+
+        Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+        - `BetaDirectCaller object`
+
+          Tool invocation directly from the model.
+
+        - `BetaServerToolCaller object`
+
+          Tool invocation generated by a server-side tool.
+
+        - `BetaServerToolCaller20260120 object`
+
+    - `BetaIncompleteServerToolUseBlock object`
+
+      - `type: "incomplete_server_tool_use"`
+
+        default: incomplete_server_tool_use
+
+      - `name: string`
+
+      - `partial_json: string`
+
+        The input so far. It can be empty, and it can be invalid JSON.
+
+      - `tool_use_id: string`
+
+      - `caller: optional BetaToolUseCaller`
+
+        Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+    - `BetaIncompleteMCPToolUseBlock object`
+
+      - `type: "incomplete_mcp_tool_use"`
+
+        default: incomplete_mcp_tool_use
+
+      - `name: string`
+
+      - `partial_json: string`
+
+        The input so far. It can be empty, and it can be invalid JSON.
+
+      - `server_name: string`
+
+      - `tool_use_id: string`
+
   - `input_transformations: optional array of BetaInputTransformation or null`
 
     Changes the API made to the request's input before showing it to the model,
@@ -10401,7 +10645,7 @@ Learn more about the Messages API in our [user guide](../get-started.md)
 
         This will be non-null if a container tool (e.g. code execution) was used.
 
-      - `stop_details: BetaRefusalStopDetails or null`
+      - `stop_details: BetaStopDetails or null`
 
         Structured information about why model output stopped.
 
@@ -10663,6 +10907,10 @@ Learn more about the Messages API in our [user guide](../get-started.md)
 
     - `index: number`
 
+    - `replayed: optional boolean`
+
+      `true` when the response that returned the token already showed this output.
+
   - `BetaRawContentBlockStopEvent object`
 
     - `type: "content_block_stop"`
@@ -10671,6 +10919,10 @@ Learn more about the Messages API in our [user guide](../get-started.md)
 
     - `index: number`
 
+    - `incomplete: optional boolean`
+
+      `true` when the block is left out of `content`, because the response stopped or a fallback model took over before the block was complete. A `fallback` block that follows has the same `index`. Do not run an incomplete `tool_use` block, or parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use` block. `false` when the block is in `content`.
+
 #### Errors
 
 Any method can also return the general [HTTP errors](errors.md).
@@ -10678,6 +10930,10 @@ Any method can also return the general [HTTP errors](errors.md).
 Each code below is the value of `error.details.error_code` in the response body.
 
 On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. Once the stream has started, the response status is already 200, so a later error comes through the stream, with no status of its own. To identify it, use `error.details.error_code` if the error has one, and `error.type` if not.
+
+- `access_transparency_not_approved` (HTTP status 400)
+
+  Access Transparency applies to this request, and Anthropic has not approved Access Transparency for the request's user profile or, if there is none, for the organization. Use an approved user profile, use a workspace without Access Transparency if your organization has one, or contact Anthropic support.
 
 - `available_tools_limit_exceeded` (HTTP status 400)
 
@@ -10735,6 +10991,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `human_review_exemption_not_approved` (HTTP status 400)
+
+  Human review is off for this request, and Anthropic has not approved that for the user profile the request names or, if none is named or attached to the workspace, for the organization. Name an approved user profile, use a workspace with human review on, or contact Anthropic support.
+
 - `image_dimensions_too_large` (HTTP status 400)
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
@@ -10774,6 +11034,26 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `request_json_values_limit_exceeded` (HTTP status 400)
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
+
+- `resumption_request_changed` (HTTP status 400)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `resumption_token_invalid` (HTTP status 400)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `resumption_token_required` (HTTP status 400)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `resumption_token_unusable` (HTTP status 400)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
+- `storage_not_approved` (HTTP status 400)
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
 - `thread_already_continued` (HTTP status 400)
 
@@ -10859,6 +11139,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
+- `authorization_check_inconclusive` (HTTP status 503)
+
+  A required authorization check could not be completed for this request, and retrying will not help. Contact Anthropic support.
+
+- `authorization_check_unavailable` (HTTP status 503)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
 - `cmek_key_unreachable` (HTTP status 503)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -10870,6 +11158,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `compaction_unavailable` (HTTP status 529)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `resumption_token_check_unavailable` (HTTP status 529)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 #### Example
 
@@ -11000,6 +11292,23 @@ curl https://api.anthropic.com/v1/messages \
     "service_tier": "standard",
     "speed": "standard"
   },
+  "incomplete_content": [
+    {
+      "citations": [
+        {
+          "cited_text": "The grass is green. The sky is blue.",
+          "document_index": 0,
+          "document_title": "My Document",
+          "end_char_index": 36,
+          "file_id": "file_011CNha8iCJcU1wXNR6q4V8w",
+          "start_char_index": 0,
+          "type": "char_location"
+        }
+      ],
+      "text": "text",
+      "type": "incomplete_text"
+    }
+  ],
   "input_transformations": []
 }
 ```
@@ -11394,6 +11703,8 @@ Learn more about token counting in our [user guide](../build-with-claude/token-c
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -15098,6 +15409,26 @@ Learn more about token counting in our [user guide](../build-with-claude/token-c
 
       minimum: 0
 
+- `resumption: optional BetaResumptionParam or null`
+
+  Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up.
+
+  - `BetaResumptionEnabled object`
+
+    Pause the turn at a limit.
+
+    - `type: "enabled"`
+
+    - `token: optional string or null`
+
+      The token in `stop_details.resumption` of the response that this request continues.
+
+  - `BetaResumptionDisabled object`
+
+    End the response at a limit.
+
+    - `type: "disabled"`
+
 - `speed: optional "standard" or "fast" or null`
 
   The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
@@ -15510,6 +15841,22 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
+- `resumption_request_changed` (HTTP status 400)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `resumption_token_invalid` (HTTP status 400)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `resumption_token_required` (HTTP status 400)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `resumption_token_unusable` (HTTP status 400)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
 - `tool_name_conflict` (HTTP status 400)
 
   A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
@@ -15537,6 +15884,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `compaction_unavailable` (HTTP status 529)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `resumption_token_check_unavailable` (HTTP status 529)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 #### Example
 
@@ -15975,6 +16326,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -19946,6 +20299,32 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
 
       Configuration options for the model's output, such as the output format.
 
+    - `resumption: optional BetaResumptionParam or null`
+
+      With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token.
+
+      - `BetaResumptionEnabled object`
+
+        Pause the turn at a limit.
+
+        - `type: "enabled"`
+
+        - `token: optional string or null`
+
+          The token in `stop_details.resumption` of the response that this request continues.
+
+      - `BetaResumptionDisabled object`
+
+        End the response at a limit.
+
+        - `type: "disabled"`
+
+    - `server_timeout_minutes: optional number or null`
+
+      How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value.
+
+      minimum: 15, maximum: 60
+
     - `service_tier: optional "auto" or "standard_only"`
 
       Determines whether to use priority capacity (if available) or standard capacity for this request.
@@ -20638,6 +21017,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -20969,6 +21350,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -21311,6 +21694,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -21638,6 +22023,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -21861,6 +22248,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -25218,100 +25607,230 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
 
           default: assistant
 
-        - `stop_details: BetaRefusalStopDetails or null`
+        - `stop_details: BetaStopDetails or null`
 
           Structured information about why model output stopped.
 
           This is `null` when the `stop_reason` has no additional detail to report.
 
-          - `type: "refusal"`
+          - `BetaRefusalStopDetails object`
 
-            default: refusal
+            Structured information about a refusal.
 
-          - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
+            - `type: "refusal"`
 
-            The policy category that triggered the refusal.
+              default: refusal
 
-            `null` when the refusal doesn't map to a named category.
+            - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
-            - `"cyber"`
+              The policy category that triggered the refusal.
 
-              The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+              `null` when the refusal doesn't map to a named category.
 
-            - `"bio"`
+              - `"cyber"`
 
-              The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+                The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
 
-            - `"frontier_llm"`
+              - `"bio"`
 
-              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+                The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
 
-            - `"reasoning_extraction"`
+              - `"frontier_llm"`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
+                The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
-            - `"general_harms"`
+              - `"reasoning_extraction"`
 
-              The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+                The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
 
-            - `"cryptanalysis"`
+              - `"general_harms"`
 
-              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+                The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
-          - `explanation: string or null`
+              - `"cryptanalysis"`
 
-            Human-readable explanation of the refusal.
+                The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
-            This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+            - `explanation: string or null`
 
-          - `fallback_credit_token: string or null`
+              Human-readable explanation of the refusal.
 
-            Opaque code that refunds the cache-miss cost when retrying this refused
-            request on the fallback model. Pass it as `fallback_credit_token` on the
-            retry request. Expires 5 minutes after the refusal.
+              This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
-            The retry is sent either with the same request body (`system`, `messages`,
-            `tools`, and other render-shaping fields), or with the same body plus one
-            appended `assistant` message whose content is the partial text (with any
-            trailing whitespace stripped from the final text block) and paired
-            server-tool blocks from this refusal — which also authorizes that
-            appended turn as an assistant-prefill continuation on models that otherwise
-            disallow prefill. A token minted mid-server-tool-loop whose partial content
-            was continuable may only be redeemed the second way — if a same-body retry
-            is rejected with a 400 saying the token must be redeemed by continuing the
-            partial response, retry the second way instead. Either way: same workspace,
-            same platform; a mismatch is a 400. Resending a token for an already-warm
-            prefix is permitted but yields no additional credit.
+            - `fallback_credit_token: string or null`
 
-            `null` when the refused model isn't eligible for a fallback credit.
+              Opaque code that refunds the cache-miss cost when retrying this refused
+              request on the fallback model. Pass it as `fallback_credit_token` on the
+              retry request. Expires 5 minutes after the refusal.
 
-          - `fallback_has_prefill_claim: boolean or null`
+              The retry is sent either with the same request body (`system`, `messages`,
+              `tools`, and other render-shaping fields), or with the same body plus one
+              appended `assistant` message whose content is the partial text (with any
+              trailing whitespace stripped from the final text block) and paired
+              server-tool blocks from this refusal — which also authorizes that
+              appended turn as an assistant-prefill continuation on models that otherwise
+              disallow prefill. A token minted mid-server-tool-loop whose partial content
+              was continuable may only be redeemed the second way — if a same-body retry
+              is rejected with a 400 saying the token must be redeemed by continuing the
+              partial response, retry the second way instead. Either way: same workspace,
+              same platform; a mismatch is a 400. Resending a token for an already-warm
+              prefix is permitted but yields no additional credit.
 
-            Whether the accompanying `fallback_credit_token` may be redeemed with the
-            appended-assistant retry form. Only set when `fallback_credit_token` is
-            present.
+              `null` when the refused model isn't eligible for a fallback credit.
 
-            `true`: retry by resending the same request body plus one appended
-            `assistant` message whose content is this response's `content` with any
-            trailing whitespace stripped from the final text block and unpaired
-            `tool_use` blocks omitted (the same appended-turn shape described on
-            `fallback_credit_token`), with the token attached. `false`: retry by
-            resending the original request body unchanged, with the token attached —
-            the appended-assistant form is not available for this refusal (no
-            continuable partial content, or the request uses `output_format` or a
-            `tool_choice` that forces tool use). One exception: when the request used
-            `output_format` or a forced `tool_choice` and the refusal arrived after
-            server tools (including MCP connector tools) had already executed, the
-            token may not be redeemable by either retry form; if the exact-body retry
-            is then rejected with a 400 saying the token must be redeemed by
-            continuing the partial response, discard the token and retry without it.
+            - `fallback_has_prefill_claim: boolean or null`
 
-            Advisory: if an appended-assistant retry is rejected with a 400 despite
-            `true`, fall back to resending the original request body with the token.
+              Whether the accompanying `fallback_credit_token` may be redeemed with the
+              appended-assistant retry form. Only set when `fallback_credit_token` is
+              present.
 
-          - `recommended_model: string or null`
+              `true`: retry by resending the same request body plus one appended
+              `assistant` message whose content is this response's `content` with any
+              trailing whitespace stripped from the final text block and unpaired
+              `tool_use` blocks omitted (the same appended-turn shape described on
+              `fallback_credit_token`), with the token attached. `false`: retry by
+              resending the original request body unchanged, with the token attached —
+              the appended-assistant form is not available for this refusal (no
+              continuable partial content, or the request uses `output_format` or a
+              `tool_choice` that forces tool use). One exception: when the request used
+              `output_format` or a forced `tool_choice` and the refusal arrived after
+              server tools (including MCP connector tools) had already executed, the
+              token may not be redeemable by either retry form; if the exact-body retry
+              is then rejected with a 400 saying the token must be redeemed by
+              continuing the partial response, discard the token and retry without it.
 
-            The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+              Advisory: if an appended-assistant retry is rejected with a 400 despite
+              `true`, fall back to resending the original request body with the token.
+
+            - `recommended_model: string or null`
+
+              The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+            - `resumption: BetaRefusalStopDetailsResumption or null`
+
+              Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
+
+              - `BetaResumptionAvailableOnOtherModel object`
+
+                This refusal has a token for another model.
+
+                - `type: "available_on_other_model"`
+
+                  default: available_on_other_model
+
+                - `token: string`
+
+                  Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal.
+
+              - `BetaResumptionUnavailable object`
+
+                This stop has no token.
+
+                - `type: "unavailable"`
+
+                  default: unavailable
+
+          - `BetaPauseStopDetails object`
+
+            The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`.
+
+            - `type: "pause_turn"`
+
+              default: pause_turn
+
+            - `resumption: BetaStopDetailsResumption`
+
+              Whether this stop has a token.
+
+              - `BetaResumptionAvailable object`
+
+                This stop has a token.
+
+                - `type: "available"`
+
+                  default: available
+
+                - `token: string`
+
+                  Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token.
+
+                  Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change.
+
+              - `BetaResumptionUnavailable object`
+
+                This stop has no token.
+
+          - `BetaMaxTokensStopDetails object`
+
+            The response reached `max_tokens`.
+
+            - `type: "max_tokens"`
+
+              default: max_tokens
+
+            - `resumption: BetaStopDetailsResumption`
+
+              Whether this stop has a token.
+
+          - `BetaServerTimeoutStopDetails object`
+
+            The response reached the server timeout.
+
+            - `type: "server_timeout"`
+
+              default: server_timeout
+
+            - `resumption: BetaStopDetailsResumption`
+
+              Whether this stop has a token.
+
+          - `BetaEndTurnStopDetails object`
+
+            The model reached a natural stopping point.
+
+            - `type: "end_turn"`
+
+              default: end_turn
+
+          - `BetaToolUseStopDetails object`
+
+            The model called one or more tools.
+
+            - `type: "tool_use"`
+
+              default: tool_use
+
+          - `BetaStopSequenceStopDetails object`
+
+            The model wrote a stop sequence.
+
+            - `type: "stop_sequence"`
+
+              default: stop_sequence
+
+          - `BetaCompactionStopDetails object`
+
+            The server compacted the conversation.
+
+            - `type: "compaction"`
+
+              default: compaction
+
+          - `BetaModelContextWindowExceededStopDetails object`
+
+            The turn filled the model's context window.
+
+            - `type: "model_context_window_exceeded"`
+
+              default: model_context_window_exceeded
+
+          - `BetaSchemaEnforcementFailedStopDetails object`
+
+            The model's output didn't match your schema.
+
+            - `type: "schema_enforcement_failed"`
+
+              default: schema_enforcement_failed
 
         - `stop_reason: BetaStopReason or null`
 
@@ -25339,6 +25858,8 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
           - `"tool_use"`
 
           - `"pause_turn"`
+
+          - `"server_timeout"`
 
           - `"compaction"`
 
@@ -25728,6 +26249,102 @@ Learn more about the Message Batches API in our [user guide](../build-with-claud
             - `"standard"`
 
             - `"fast"`
+
+        - `incomplete_content: optional array of BetaIncompleteContentBlock`
+
+          The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
+
+          - `BetaIncompleteTextBlock object`
+
+            - `type: "incomplete_text"`
+
+              default: incomplete_text
+
+            - `citations: array of BetaTextCitation or null`
+
+              - `BetaCitationCharLocation object`
+
+              - `BetaCitationPageLocation object`
+
+              - `BetaCitationContentBlockLocation object`
+
+              - `BetaCitationsWebSearchResultLocation object`
+
+              - `BetaCitationSearchResultLocation object`
+
+            - `text: string`
+
+          - `BetaIncompleteThinkingBlock object`
+
+            - `type: "incomplete_thinking"`
+
+              default: incomplete_thinking
+
+            - `thinking: string`
+
+          - `BetaIncompleteToolUseBlock object`
+
+            - `type: "incomplete_tool_use"`
+
+              default: incomplete_tool_use
+
+            - `name: string`
+
+            - `partial_json: string`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `tool_use_id: string`
+
+            - `toolset_name: string or null`
+
+            - `caller: optional BetaToolUseCaller`
+
+              Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+              - `BetaDirectCaller object`
+
+                Tool invocation directly from the model.
+
+              - `BetaServerToolCaller object`
+
+                Tool invocation generated by a server-side tool.
+
+              - `BetaServerToolCaller20260120 object`
+
+          - `BetaIncompleteServerToolUseBlock object`
+
+            - `type: "incomplete_server_tool_use"`
+
+              default: incomplete_server_tool_use
+
+            - `name: string`
+
+            - `partial_json: string`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `tool_use_id: string`
+
+            - `caller: optional BetaToolUseCaller`
+
+              Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+          - `BetaIncompleteMCPToolUseBlock object`
+
+            - `type: "incomplete_mcp_tool_use"`
+
+              default: incomplete_mcp_tool_use
+
+            - `name: string`
+
+            - `partial_json: string`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `server_name: string`
+
+            - `tool_use_id: string`
 
         - `input_transformations: optional array of BetaInputTransformation or null`
 
@@ -26153,6 +26770,8 @@ Create Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -28265,6 +28884,8 @@ List Agents
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -29328,6 +29949,8 @@ Get Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -30373,6 +30996,8 @@ Update Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -32412,6 +33037,8 @@ Archive Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -33477,6 +34104,8 @@ List Agent Versions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -34528,6 +35157,8 @@ Create a new environment with the specified configuration.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -35086,6 +35717,8 @@ List environments with pagination support.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -35454,6 +36087,8 @@ Retrieve a specific environment by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -35812,6 +36447,8 @@ Update an existing environment's configuration.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -36314,6 +36951,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -36534,6 +37173,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -36905,6 +37546,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -37214,6 +37857,8 @@ Long poll for work items in the queue.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -37494,6 +38139,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -37787,6 +38434,8 @@ Record a heartbeat for a work item to maintain the lease.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -38019,6 +38668,8 @@ Stop a work item, initiating graceful or forced shutdown.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -38341,6 +38992,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -38626,6 +39279,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -38948,6 +39603,8 @@ Get statistics about the work queue for an environment.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -39173,6 +39830,8 @@ Create Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -41959,6 +42618,8 @@ List Sessions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -43459,6 +44120,8 @@ Get Session
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -44944,6 +45607,8 @@ Update Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -47045,6 +47710,8 @@ Delete Session
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -47238,6 +47905,8 @@ Archive Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -48859,6 +49528,8 @@ List Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -52260,6 +52931,8 @@ Send Events
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -53313,6 +53986,8 @@ Stream Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -56746,6 +57421,8 @@ Add Session Resource
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -57000,6 +57677,8 @@ List Session Resources
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -57319,6 +57998,8 @@ Get Session Resource
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -57615,6 +58296,8 @@ Update Session Resource
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -57933,6 +58616,8 @@ Delete Session Resource
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -58161,6 +58846,8 @@ List Session Threads
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -59279,6 +59966,8 @@ Get Session Thread
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -60386,6 +61075,8 @@ Archive Session Thread
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -61509,6 +62200,8 @@ List Session Thread Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -64921,6 +65614,8 @@ Stream Session Thread Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -68350,6 +69045,8 @@ Create Deployment
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -69655,6 +70352,8 @@ List Deployments
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -70434,6 +71133,8 @@ Get Deployment
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -71203,6 +71904,8 @@ Update Deployment
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -72420,6 +73123,8 @@ Archive Deployment
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -73195,6 +73900,8 @@ Run Deployment Now
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -73622,6 +74329,8 @@ Pause Deployment
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -74397,6 +75106,8 @@ Unpause Deployment
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -75225,6 +75936,8 @@ List Deployment Runs
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -75657,6 +76370,8 @@ Get Deployment Run
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -76076,6 +76791,8 @@ Create a Vault
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -76347,6 +77064,8 @@ List Vaults
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -76584,6 +77303,8 @@ Retrieve a Vault
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -76811,6 +77532,8 @@ Update a Vault
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -77073,6 +77796,8 @@ Delete a Vault
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -77277,6 +78002,8 @@ Archive a Vault
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -77512,6 +78239,8 @@ Create a Credential
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -78094,6 +78823,8 @@ List Credentials
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -78458,6 +79189,8 @@ Retrieve a Credential
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -78812,6 +79545,8 @@ Update a Credential
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -79331,6 +80066,8 @@ Delete a Credential
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -79539,6 +80276,8 @@ Archive a Credential
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -79900,6 +80639,8 @@ Validate an MCP OAuth Credential
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -80189,6 +80930,8 @@ Create a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -80489,6 +81232,8 @@ List Memory Stores
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -80737,6 +81482,8 @@ Retrieve a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -80979,6 +81726,8 @@ Update a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -81251,6 +82000,8 @@ Delete a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -81450,6 +82201,8 @@ Archive a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -81714,6 +82467,8 @@ Create a Memory
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -82043,6 +82798,8 @@ List Memories
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -82343,6 +83100,8 @@ Retrieve a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -82617,6 +83376,8 @@ Update a Memory
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -82919,6 +83680,8 @@ Delete a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -83196,6 +83959,8 @@ List Memory Versions
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -83558,6 +84323,8 @@ Retrieve a Memory Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -83900,6 +84667,8 @@ Redact a Memory Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -84239,6 +85008,8 @@ Upload File
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -84563,6 +85334,8 @@ List Files
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -84858,6 +85631,8 @@ Download File
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -85066,6 +85841,8 @@ Get File Metadata
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -85351,6 +86128,8 @@ Delete File
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -85576,6 +86355,8 @@ Create Skill
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -85911,6 +86692,8 @@ List Skills
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -86205,6 +86988,8 @@ Get Skill
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -86486,6 +87271,8 @@ Delete Skill
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -86720,6 +87507,8 @@ Create Skill Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -87015,6 +87804,8 @@ List Skill Versions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -87284,6 +88075,8 @@ Download a skill version's content as a zip archive.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -87470,6 +88263,8 @@ Get Skill Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -87727,6 +88522,8 @@ Delete Skill Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -87956,6 +88753,8 @@ See the [User profiles guide](../manage-claude/user-profiles.md#create-a-profile
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -88644,6 +89443,8 @@ See the [User profiles guide](../manage-claude/user-profiles.md) for how to set 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -89141,6 +89942,8 @@ See the [User profiles guide](../manage-claude/user-profiles.md) for how to set 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -89642,6 +90445,8 @@ See the [User profiles guide](../manage-claude/user-profiles.md#update-a-profile
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -90268,6 +91073,8 @@ Stop sending the profile's ID first. See the [User profiles guide](../manage-cla
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -90471,6 +91278,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -90681,6 +91490,8 @@ See [Send an end customer a link to the Verification Portal](../manage-claude/us
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -90909,6 +91720,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -91159,6 +91972,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -91400,6 +92215,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -91593,6 +92410,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -92161,6 +92980,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -92788,6 +93609,8 @@ See the [Dreams guide](../managed-agents/dreams.md#create-a-dream) to learn more
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -93423,6 +94246,8 @@ See the [Dreams guide](../managed-agents/dreams.md#list-dreams) for how to page 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -93872,6 +94697,8 @@ See the [Dreams guide](../managed-agents/dreams.md#track-progress) for how to po
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -94315,6 +95142,8 @@ See the [Dreams guide](../managed-agents/dreams.md#cancel-a-dream) to learn more
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -94765,6 +95594,8 @@ See the [Dreams guide](../managed-agents/dreams.md#archive-a-dream) to learn mor
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -95208,6 +96039,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -95252,7 +96085,7 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
   - `display_name: string or null`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `domain: string`
 
@@ -95420,6 +96253,8 @@ Fetches a tunnel by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -95456,7 +96291,7 @@ Fetches a tunnel by ID.
 
   - `display_name: string or null`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `domain: string`
 
@@ -95630,6 +96465,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -95666,7 +96503,7 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `display_name: string or null`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `domain: string`
 
@@ -95709,7 +96546,7 @@ curl https://api.anthropic.com/v1/tunnels \
 
 The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which remain available during a migration window.
 
-Archives a tunnel. Archival is irreversible: every non-archived certificate on the tunnel is archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an already-archived tunnel returns the existing record unchanged.
+Archives a tunnel. Archival is irreversible: every non-archived certificate on the tunnel is archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an already-archived tunnel changes nothing and returns the tunnel.
 
 #### Path parameters
 
@@ -95839,6 +96676,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -95875,7 +96714,7 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
   - `display_name: string or null`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `domain: string`
 
@@ -96040,6 +96879,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -96223,6 +97064,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -96416,6 +97259,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -96640,6 +97485,8 @@ Fetches a tunnel certificate by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -96863,6 +97710,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -97082,6 +97931,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -97391,6 +98242,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -97726,6 +98579,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -98052,6 +98907,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -98540,6 +99397,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -98794,6 +99653,8 @@ If your encryption key or storage bucket refuses the read, you'll get a 400 with
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -102215,100 +103076,230 @@ If your encryption key or storage bucket refuses the read, you'll get a 400 with
 
               default: assistant
 
-            - `stop_details: BetaRefusalStopDetails or null`
+            - `stop_details: BetaStopDetails or null`
 
               Structured information about why model output stopped.
 
               This is `null` when the `stop_reason` has no additional detail to report.
 
-              - `type: "refusal"`
+              - `BetaRefusalStopDetails object`
 
-                default: refusal
+                Structured information about a refusal.
 
-              - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
+                - `type: "refusal"`
 
-                The policy category that triggered the refusal.
+                  default: refusal
 
-                `null` when the refusal doesn't map to a named category.
+                - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
-                - `"cyber"`
+                  The policy category that triggered the refusal.
 
-                  The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+                  `null` when the refusal doesn't map to a named category.
 
-                - `"bio"`
+                  - `"cyber"`
 
-                  The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+                    The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
 
-                - `"frontier_llm"`
+                  - `"bio"`
 
-                  The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+                    The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
 
-                - `"reasoning_extraction"`
+                  - `"frontier_llm"`
 
-                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
+                    The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
-                - `"general_harms"`
+                  - `"reasoning_extraction"`
 
-                  The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+                    The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](../build-with-claude/thinking/adaptive.md).
 
-                - `"cryptanalysis"`
+                  - `"general_harms"`
 
-                  The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+                    The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
-              - `explanation: string or null`
+                  - `"cryptanalysis"`
 
-                Human-readable explanation of the refusal.
+                    The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
-                This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+                - `explanation: string or null`
 
-              - `fallback_credit_token: string or null`
+                  Human-readable explanation of the refusal.
 
-                Opaque code that refunds the cache-miss cost when retrying this refused
-                request on the fallback model. Pass it as `fallback_credit_token` on the
-                retry request. Expires 5 minutes after the refusal.
+                  This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
-                The retry is sent either with the same request body (`system`, `messages`,
-                `tools`, and other render-shaping fields), or with the same body plus one
-                appended `assistant` message whose content is the partial text (with any
-                trailing whitespace stripped from the final text block) and paired
-                server-tool blocks from this refusal — which also authorizes that
-                appended turn as an assistant-prefill continuation on models that otherwise
-                disallow prefill. A token minted mid-server-tool-loop whose partial content
-                was continuable may only be redeemed the second way — if a same-body retry
-                is rejected with a 400 saying the token must be redeemed by continuing the
-                partial response, retry the second way instead. Either way: same workspace,
-                same platform; a mismatch is a 400. Resending a token for an already-warm
-                prefix is permitted but yields no additional credit.
+                - `fallback_credit_token: string or null`
 
-                `null` when the refused model isn't eligible for a fallback credit.
+                  Opaque code that refunds the cache-miss cost when retrying this refused
+                  request on the fallback model. Pass it as `fallback_credit_token` on the
+                  retry request. Expires 5 minutes after the refusal.
 
-              - `fallback_has_prefill_claim: boolean or null`
+                  The retry is sent either with the same request body (`system`, `messages`,
+                  `tools`, and other render-shaping fields), or with the same body plus one
+                  appended `assistant` message whose content is the partial text (with any
+                  trailing whitespace stripped from the final text block) and paired
+                  server-tool blocks from this refusal — which also authorizes that
+                  appended turn as an assistant-prefill continuation on models that otherwise
+                  disallow prefill. A token minted mid-server-tool-loop whose partial content
+                  was continuable may only be redeemed the second way — if a same-body retry
+                  is rejected with a 400 saying the token must be redeemed by continuing the
+                  partial response, retry the second way instead. Either way: same workspace,
+                  same platform; a mismatch is a 400. Resending a token for an already-warm
+                  prefix is permitted but yields no additional credit.
 
-                Whether the accompanying `fallback_credit_token` may be redeemed with the
-                appended-assistant retry form. Only set when `fallback_credit_token` is
-                present.
+                  `null` when the refused model isn't eligible for a fallback credit.
 
-                `true`: retry by resending the same request body plus one appended
-                `assistant` message whose content is this response's `content` with any
-                trailing whitespace stripped from the final text block and unpaired
-                `tool_use` blocks omitted (the same appended-turn shape described on
-                `fallback_credit_token`), with the token attached. `false`: retry by
-                resending the original request body unchanged, with the token attached —
-                the appended-assistant form is not available for this refusal (no
-                continuable partial content, or the request uses `output_format` or a
-                `tool_choice` that forces tool use). One exception: when the request used
-                `output_format` or a forced `tool_choice` and the refusal arrived after
-                server tools (including MCP connector tools) had already executed, the
-                token may not be redeemable by either retry form; if the exact-body retry
-                is then rejected with a 400 saying the token must be redeemed by
-                continuing the partial response, discard the token and retry without it.
+                - `fallback_has_prefill_claim: boolean or null`
 
-                Advisory: if an appended-assistant retry is rejected with a 400 despite
-                `true`, fall back to resending the original request body with the token.
+                  Whether the accompanying `fallback_credit_token` may be redeemed with the
+                  appended-assistant retry form. Only set when `fallback_credit_token` is
+                  present.
 
-              - `recommended_model: string or null`
+                  `true`: retry by resending the same request body plus one appended
+                  `assistant` message whose content is this response's `content` with any
+                  trailing whitespace stripped from the final text block and unpaired
+                  `tool_use` blocks omitted (the same appended-turn shape described on
+                  `fallback_credit_token`), with the token attached. `false`: retry by
+                  resending the original request body unchanged, with the token attached —
+                  the appended-assistant form is not available for this refusal (no
+                  continuable partial content, or the request uses `output_format` or a
+                  `tool_choice` that forces tool use). One exception: when the request used
+                  `output_format` or a forced `tool_choice` and the refusal arrived after
+                  server tools (including MCP connector tools) had already executed, the
+                  token may not be redeemable by either retry form; if the exact-body retry
+                  is then rejected with a 400 saying the token must be redeemed by
+                  continuing the partial response, discard the token and retry without it.
 
-                The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+                  Advisory: if an appended-assistant retry is rejected with a 400 despite
+                  `true`, fall back to resending the original request body with the token.
+
+                - `recommended_model: string or null`
+
+                  The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+                - `resumption: BetaRefusalStopDetailsResumption or null`
+
+                  Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
+
+                  - `BetaResumptionAvailableOnOtherModel object`
+
+                    This refusal has a token for another model.
+
+                    - `type: "available_on_other_model"`
+
+                      default: available_on_other_model
+
+                    - `token: string`
+
+                      Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal.
+
+                  - `BetaResumptionUnavailable object`
+
+                    This stop has no token.
+
+                    - `type: "unavailable"`
+
+                      default: unavailable
+
+              - `BetaPauseStopDetails object`
+
+                The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`.
+
+                - `type: "pause_turn"`
+
+                  default: pause_turn
+
+                - `resumption: BetaStopDetailsResumption`
+
+                  Whether this stop has a token.
+
+                  - `BetaResumptionAvailable object`
+
+                    This stop has a token.
+
+                    - `type: "available"`
+
+                      default: available
+
+                    - `token: string`
+
+                      Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token.
+
+                      Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change.
+
+                  - `BetaResumptionUnavailable object`
+
+                    This stop has no token.
+
+              - `BetaMaxTokensStopDetails object`
+
+                The response reached `max_tokens`.
+
+                - `type: "max_tokens"`
+
+                  default: max_tokens
+
+                - `resumption: BetaStopDetailsResumption`
+
+                  Whether this stop has a token.
+
+              - `BetaServerTimeoutStopDetails object`
+
+                The response reached the server timeout.
+
+                - `type: "server_timeout"`
+
+                  default: server_timeout
+
+                - `resumption: BetaStopDetailsResumption`
+
+                  Whether this stop has a token.
+
+              - `BetaEndTurnStopDetails object`
+
+                The model reached a natural stopping point.
+
+                - `type: "end_turn"`
+
+                  default: end_turn
+
+              - `BetaToolUseStopDetails object`
+
+                The model called one or more tools.
+
+                - `type: "tool_use"`
+
+                  default: tool_use
+
+              - `BetaStopSequenceStopDetails object`
+
+                The model wrote a stop sequence.
+
+                - `type: "stop_sequence"`
+
+                  default: stop_sequence
+
+              - `BetaCompactionStopDetails object`
+
+                The server compacted the conversation.
+
+                - `type: "compaction"`
+
+                  default: compaction
+
+              - `BetaModelContextWindowExceededStopDetails object`
+
+                The turn filled the model's context window.
+
+                - `type: "model_context_window_exceeded"`
+
+                  default: model_context_window_exceeded
+
+              - `BetaSchemaEnforcementFailedStopDetails object`
+
+                The model's output didn't match your schema.
+
+                - `type: "schema_enforcement_failed"`
+
+                  default: schema_enforcement_failed
 
             - `stop_reason: BetaStopReason or null`
 
@@ -102336,6 +103327,8 @@ If your encryption key or storage bucket refuses the read, you'll get a 400 with
               - `"tool_use"`
 
               - `"pause_turn"`
+
+              - `"server_timeout"`
 
               - `"compaction"`
 
@@ -102726,6 +103719,102 @@ If your encryption key or storage bucket refuses the read, you'll get a 400 with
 
                 - `"fast"`
 
+            - `incomplete_content: optional array of BetaIncompleteContentBlock`
+
+              The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
+
+              - `BetaIncompleteTextBlock object`
+
+                - `type: "incomplete_text"`
+
+                  default: incomplete_text
+
+                - `citations: array of BetaTextCitation or null`
+
+                  - `BetaCitationCharLocation object`
+
+                  - `BetaCitationPageLocation object`
+
+                  - `BetaCitationContentBlockLocation object`
+
+                  - `BetaCitationsWebSearchResultLocation object`
+
+                  - `BetaCitationSearchResultLocation object`
+
+                - `text: string`
+
+              - `BetaIncompleteThinkingBlock object`
+
+                - `type: "incomplete_thinking"`
+
+                  default: incomplete_thinking
+
+                - `thinking: string`
+
+              - `BetaIncompleteToolUseBlock object`
+
+                - `type: "incomplete_tool_use"`
+
+                  default: incomplete_tool_use
+
+                - `name: string`
+
+                - `partial_json: string`
+
+                  The input so far. It can be empty, and it can be invalid JSON.
+
+                - `tool_use_id: string`
+
+                - `toolset_name: string or null`
+
+                - `caller: optional BetaToolUseCaller`
+
+                  Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+                  - `BetaDirectCaller object`
+
+                    Tool invocation directly from the model.
+
+                  - `BetaServerToolCaller object`
+
+                    Tool invocation generated by a server-side tool.
+
+                  - `BetaServerToolCaller20260120 object`
+
+              - `BetaIncompleteServerToolUseBlock object`
+
+                - `type: "incomplete_server_tool_use"`
+
+                  default: incomplete_server_tool_use
+
+                - `name: string`
+
+                - `partial_json: string`
+
+                  The input so far. It can be empty, and it can be invalid JSON.
+
+                - `tool_use_id: string`
+
+                - `caller: optional BetaToolUseCaller`
+
+                  Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+              - `BetaIncompleteMCPToolUseBlock object`
+
+                - `type: "incomplete_mcp_tool_use"`
+
+                  default: incomplete_mcp_tool_use
+
+                - `name: string`
+
+                - `partial_json: string`
+
+                  The input so far. It can be empty, and it can be invalid JSON.
+
+                - `server_name: string`
+
+                - `tool_use_id: string`
+
             - `input_transformations: optional array of BetaInputTransformation or null`
 
               Changes the API made to the request's input before showing it to the model,
@@ -102964,6 +104053,23 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
           "service_tier": "standard",
           "speed": "standard"
         },
+        "incomplete_content": [
+          {
+            "citations": [
+              {
+                "cited_text": "The grass is green. The sky is blue.",
+                "document_index": 0,
+                "document_title": "My Document",
+                "end_char_index": 36,
+                "file_id": "file_011CNha8iCJcU1wXNR6q4V8w",
+                "start_char_index": 0,
+                "type": "char_location"
+              }
+            ],
+            "text": "text",
+            "type": "incomplete_text"
+          }
+        ],
         "input_transformations": []
       },
       "type": "create_message"
@@ -104979,6 +106085,8 @@ matched as the JWT's `iss` claim and is not fetched.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -105154,7 +106262,7 @@ matched as the JWT's `iss` claim and is not fetched.
 
   - `jwks_polling_disabled_at: string or null`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
     format: date-time
 
@@ -105399,6 +106507,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -105495,7 +106605,7 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `jwks_polling_disabled_at: string or null`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
     format: date-time
 
@@ -105720,6 +106830,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -105821,7 +106933,7 @@ Retrieve a federation issuer by its ID (`fdis_...`).
 
   - `jwks_polling_disabled_at: string or null`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
     format: date-time
 
@@ -105912,9 +107024,10 @@ Partially update a federation issuer.
 Setting `jwks` replaces the full JWKS shape at once. Archived issuers
 cannot be updated; this returns 400. Create a new issuer instead.
 
-Updating an issuer that backs a rule with a scope outside
-`workspace:developer` or `workspace:inference` requires a Console
-session.
+To update an issuer that backs a rule with a scope other than
+`workspace:developer` or `workspace:inference`, you may need a Console
+session. See [Permissions and
+constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Path parameters
 
@@ -106043,6 +107156,8 @@ session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -106223,7 +107338,7 @@ session.
 
   - `jwks_polling_disabled_at: string or null`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
     format: date-time
 
@@ -106456,6 +107571,8 @@ issuer cannot be changed), or recreate them against another issuer.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -106557,7 +107674,7 @@ issuer cannot be changed), or recreate them against another issuer.
 
   - `jwks_polling_disabled_at: string or null`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
     format: date-time
 
@@ -106669,9 +107786,11 @@ Rules on well-known shared issuers (GitHub Actions, GitLab, Buildkite,
 Terraform Cloud, Google) must constrain tenant identity via an
 identity-bearing claim, a tenant-pinning subject prefix (such as
 `repo:YOUR_ORG/...`), or a CEL condition referencing one of those
-identity claims (e.g. `claims.repository_owner`). OAuth callers may only
+identity claims (e.g. `claims.repository_owner`). With an OAuth token, you can
 manage rules whose `oauth_scope` is `workspace:developer` or
-`workspace:inference`; other scopes require a Console session.
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Headers
 
@@ -106795,6 +107914,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -106839,7 +107960,7 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
 - `oauth_scope: string`
 
-  Space-separated OAuth scopes. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
+  Space-separated OAuth scopes. With an OAuth token, you can set `workspace:developer` or `workspace:inference`. To set other scopes, such as `org:admin`, you may need a Console session. See [Permissions and constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
   minLength: 1
 
@@ -107248,6 +108369,8 @@ unless `include_archived=true`.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -107569,6 +108692,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -107776,9 +108901,11 @@ identity claims (e.g. `claims.repository_owner`). On these issuers the
 requirement is re-checked on every update; if an existing rule's stored
 match does not yet constrain tenant identity, any update (even a rename
 or description change) must also supply a conforming `match` in the same
-request. OAuth callers may only manage rules whose `oauth_scope` is
-`workspace:developer` or `workspace:inference`; other scopes require a
-Console session.
+request. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Path parameters
 
@@ -107908,6 +109035,8 @@ Console session.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -107962,7 +109091,7 @@ Console session.
 
 - `oauth_scope: optional string or null`
 
-  Replaces the space-separated OAuth scopes granted on minted tokens. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
+  Replaces the space-separated OAuth scopes granted on minted tokens. With an OAuth token, you can set `workspace:developer` or `workspace:inference`. To set other scopes, such as `org:admin`, you may need a Console session. See [Permissions and constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
   minLength: 1
 
@@ -108197,9 +109326,11 @@ Token exchange through this rule stops immediately. Idempotent;
 re-archiving returns the rule with its original `archived_at`. Archiving
 clears the rule's workspace targeting (`workspace_id` and
 `workspace_ids` are emptied). Tokens already minted before archive
-remain valid until they expire. OAuth callers may only manage rules
-whose `oauth_scope` is `workspace:developer` or `workspace:inference`;
-other scopes require a Console session.
+remain valid until they expire. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Path parameters
 
@@ -108328,6 +109459,8 @@ other scopes require a Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -108543,9 +109676,11 @@ workspace must both belong to your organization. Membership of the
 rule's target service account in this workspace is not checked at
 enablement: token exchange into this workspace is rejected unless the
 target is a member (it is implicitly a member of the default workspace).
-Archived rules are rejected with 400. OAuth callers may only manage rules
-whose `oauth_scope` is `workspace:developer` or `workspace:inference`;
-other scopes require a Console session.
+Archived rules are rejected with 400. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Path parameters
 
@@ -108674,6 +109809,8 @@ other scopes require a Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -108904,6 +110041,8 @@ rules with `applies_to_all_workspaces` or a legacy single
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -108976,10 +110115,11 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 
 Disable a federation rule for a workspace.
 
-Idempotent; succeeds even if the enablement was already removed. OAuth
-callers may only manage rules whose `oauth_scope` is
-`workspace:developer` or `workspace:inference`; other scopes require a
-Console session.
+Idempotent; succeeds even if the enablement was already removed. With an
+OAuth token, you can manage rules whose `oauth_scope` is
+`workspace:developer` or `workspace:inference`. For other scopes, you may
+need a Console session. See [Permissions and
+constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Path parameters
 
@@ -109112,6 +110252,8 @@ Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -109732,9 +110874,9 @@ Create a service account.
 A service account is a named workload identity that federation rules
 target. `organization_role` is `developer` (default) or `admin`. A token
 with `org:admin` scope can do only what the service account's roles allow.
-Creating an `admin`-role service account requires an interactive
-credential (a user OAuth token or a Console session) — a workload may only
-create `developer`-role service accounts.
+To create an `admin`-role service account, you may need an interactive
+credential (a user OAuth token or a Console session). See [Permissions and
+constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Headers
 
@@ -109857,6 +110999,8 @@ create `developer`-role service accounts.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -110139,6 +111283,8 @@ archived service accounts.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -110372,6 +111518,8 @@ Retrieve a service account by its ID (`svac_...`).
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -110475,8 +111623,10 @@ Update a service account.
 
 Only `description` and `organization_role` are mutable; `name` cannot be
 changed. Archived service accounts cannot be updated; this returns 400.
-Setting `organization_role` to `admin` (even when unchanged) requires an
-interactive credential (a user OAuth token or a Console session).
+To set `organization_role` to `admin` (even when unchanged), you may need an
+interactive credential (a user OAuth token or a Console session). See
+[Permissions and
+constraints](../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Path parameters
 
@@ -110605,6 +111755,8 @@ interactive credential (a user OAuth token or a Console session).
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -110868,6 +112020,8 @@ those rules first or change their target to another service account.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -111121,6 +112275,8 @@ rejected.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -111380,6 +112536,8 @@ page to recover.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -111600,6 +112758,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -111777,6 +112937,8 @@ as `pending_configuration` and verified when activated.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -111986,6 +113148,10 @@ as `pending_configuration` and verified when activated.
 Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
+
+- `access_transparency_required` (HTTP status 400)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
 
 - `grant_required` (HTTP status 400)
 
@@ -112228,6 +113394,8 @@ List the organization's External Storage, newest first.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -112565,6 +113733,8 @@ Get one External Storage in the organization.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -112906,6 +114076,8 @@ Rename External Storage or clear its name, in any status.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -113272,6 +114444,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -113484,6 +114658,8 @@ check.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -113860,6 +115036,8 @@ Your organization must have proved that it owns the project.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -114458,6 +115636,8 @@ Your organization must have proved that it owns the project. Only one organizati
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -115602,6 +116782,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -115889,6 +117071,8 @@ List Workspaces
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -116255,6 +117439,8 @@ Create Workspace
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -116524,6 +117710,10 @@ Create Workspace
 Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
+
+- `access_transparency_required` (HTTP status 400)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
 
 - `approval_required` (HTTP status 400)
 
@@ -116842,6 +118032,8 @@ Get Workspace
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -117193,6 +118385,8 @@ Update Workspace
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -117458,6 +118652,10 @@ Update Workspace
 Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
+
+- `access_transparency_required` (HTTP status 400)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
 
 - `approval_required` (HTTP status 400)
 
@@ -117794,6 +118992,8 @@ Archive Workspace
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -119225,6 +120425,8 @@ omitted from the results.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -119441,6 +120643,8 @@ accounts cannot be added and are rejected.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -119685,6 +120889,8 @@ account returns 404.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -119894,6 +121100,8 @@ rejected.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -120131,6 +121339,8 @@ membership. Archived workspaces return 400.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -120543,6 +121753,8 @@ organization reads the state inherited from the parent's configuration.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -120756,6 +121968,8 @@ has a feature that requires it. The error message says which feature.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -121003,6 +122217,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -121253,6 +122469,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -121673,6 +122891,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -122314,6 +123534,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -122647,6 +123869,8 @@ archived tunnels are excluded unless `include_archived` is set.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -122680,7 +123904,8 @@ archived tunnels are excluded unless `include_archived` is set.
 
   - `display_name: string or null`
 
-    Human-readable name for the Tunnel (1–255 characters), or `null` if unset.
+    Human-readable name for the Tunnel (1–255 characters), or `null` if unset or
+    withheld.
 
   - `domain: string`
 
@@ -122696,6 +123921,16 @@ archived tunnels are excluded unless `include_archived` is set.
 - `next_page: string or null`
 
   Opaque cursor for the next page, or `null` if there are no more results.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
 #### Example
 
@@ -122863,6 +124098,8 @@ Retrieve a single tunnel in the caller's organization by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -122896,7 +124133,8 @@ Retrieve a single tunnel in the caller's organization by ID.
 
   - `display_name: string or null`
 
-    Human-readable name for the Tunnel (1–255 characters), or `null` if unset.
+    Human-readable name for the Tunnel (1–255 characters), or `null` if unset or
+    withheld.
 
   - `domain: string`
 
@@ -122908,6 +124146,16 @@ Retrieve a single tunnel in the caller's organization by ID.
 
     ID of the Workspace this Tunnel belongs to. May be `null` for a Tunnel in
     the default Workspace. A Tunnel never moves to another Workspace.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
 #### Example
 
@@ -122945,7 +124193,7 @@ Archive a tunnel. Archival is irreversible.
 Every non-archived certificate on the tunnel is archived in the same
 operation, the hostname is retired and never re-allocated, and the
 tunnel token is invalidated. Retrying against an already-archived
-tunnel returns the existing record unchanged.
+tunnel changes nothing and returns the tunnel.
 
 #### Path parameters
 
@@ -123075,6 +124323,8 @@ tunnel returns the existing record unchanged.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -123108,7 +124358,8 @@ tunnel returns the existing record unchanged.
 
   - `display_name: string or null`
 
-    Human-readable name for the Tunnel (1–255 characters), or `null` if unset.
+    Human-readable name for the Tunnel (1–255 characters), or `null` if unset or
+    withheld.
 
   - `domain: string`
 
@@ -123298,6 +124549,8 @@ access logs.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -123494,6 +124747,8 @@ restarted after rotation must use the new value. An optional
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -123700,6 +124955,8 @@ holds at most two non-archived certificates.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -123953,6 +125210,8 @@ Archived certificates are excluded unless `include_archived` is set.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -124002,6 +125261,16 @@ Archived certificates are excluded unless `include_archived` is set.
 - `next_page: string or null`
 
   Opaque cursor for the next page, or `null` if there are no more results.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
 #### Example
 
@@ -124173,6 +125442,8 @@ Retrieve a single certificate registered on a tunnel by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -124218,6 +125489,16 @@ Retrieve a single certificate registered on a tunnel by ID.
   - `tunnel_id: string`
 
     ID of the Tunnel this certificate is registered against.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
 #### Example
 
@@ -124387,6 +125668,8 @@ certificate is added.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -127242,6 +128525,8 @@ returns a 400 error.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -128106,6 +129391,8 @@ returns a 400 error.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -130237,6 +131524,8 @@ Anthropic account team.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -131000,6 +132289,8 @@ come in a fixed order that is not creation order.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -134738,6 +136029,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -135243,6 +136536,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -135714,6 +137009,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -136263,6 +137560,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -136732,6 +138031,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -136948,6 +138249,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -137392,6 +138695,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -137786,6 +139091,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -138191,6 +139498,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -138395,6 +139704,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -138649,6 +139960,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -138931,6 +140244,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -139183,6 +140498,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -139457,6 +140774,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -139744,6 +141063,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -140019,6 +141340,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -140328,6 +141651,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -140622,6 +141947,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -140960,6 +142287,8 @@ This endpoint is available to Claude Enterprise organizations only. It is not av
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -141293,6 +142622,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -141673,6 +143004,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -142064,6 +143397,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -142314,6 +143649,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -142636,6 +143973,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -142979,6 +144318,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -143336,6 +144677,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -143708,6 +145051,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -144012,6 +145357,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -144236,6 +145583,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -144464,6 +145813,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -144697,6 +146048,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -144877,6 +146230,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#add-a
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -145399,6 +146754,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md) to l
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -145784,6 +147141,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#deliv
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -146163,6 +147522,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#deliv
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -146682,6 +148043,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#deliv
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -146870,6 +148233,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -147098,6 +148463,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#choos
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -147315,6 +148682,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#choos
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -147530,6 +148899,8 @@ See the [OpenTelemetry export guide](../manage-claude/opentelemetry/api.md#choos
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -147727,6 +149098,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -148028,6 +149401,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -148280,6 +149655,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -148513,6 +149890,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -148792,6 +150171,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -148986,6 +150367,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -149185,6 +150568,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -149409,6 +150794,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -149657,6 +151044,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -149878,6 +151267,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -150116,6 +151507,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -150316,6 +151709,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -150542,6 +151937,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -150754,6 +152151,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -151028,6 +152427,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -151257,6 +152658,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -151507,6 +152910,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -151788,6 +153193,8 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -151981,6 +153388,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -152173,6 +153582,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -152390,6 +153801,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -152966,6 +154379,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -153420,6 +154835,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -153857,6 +155274,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -154388,6 +155807,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -154605,6 +156026,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -155062,6 +156485,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -155502,6 +156927,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -156047,6 +157474,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -156268,6 +157697,8 @@ Create a Bundle. The new Bundle grants nothing and is not attached to anything. 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -156522,6 +157953,8 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -156740,6 +158173,8 @@ Change a Bundle's name, description, or instructions. The update is partial: a f
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -157002,6 +158437,8 @@ Get the identifiers of the Plugins a Bundle holds.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -157198,6 +158635,8 @@ Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null o
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -157442,6 +158881,8 @@ Get the GitHub repositories a Bundle grants Claude write access or read-only acc
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -157646,6 +159087,8 @@ Replace the GitHub repositories a Bundle grants Claude write access or read-only
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -157929,6 +159372,8 @@ List the credentials a Bundle holds, newest first by `created_at`. No secret is 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -158298,6 +159743,8 @@ Add a credential to a Bundle. Sessions that use the Bundle can then reach the cr
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -158827,6 +160274,8 @@ Get one credential of a Bundle. No secret is returned.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -159190,6 +160639,8 @@ Change a credential of a Bundle. It keeps its identifier. If any field is refuse
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -159715,6 +161166,8 @@ Delete a credential and the access to hosts that it gave. Claude Tag stops sendi
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -159939,6 +161392,8 @@ List the hosts that a Bundle allows or blocks, newest first by `created_at`.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -160236,6 +161691,8 @@ Allow or block requests in the sessions that can use a Bundle. In an Anthropic-h
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -160624,6 +162081,8 @@ Get one Bundle Domain.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -160915,6 +162374,8 @@ Change a Bundle Domain. It keeps its identifier. A field left out is unchanged, 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -161309,6 +162770,8 @@ Delete a Bundle Domain. Requests that it allowed or blocked are then decided by 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -161529,6 +162992,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -161764,6 +163229,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -162028,6 +163495,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -162258,6 +163727,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -162453,6 +163924,8 @@ Create Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -164394,6 +165867,8 @@ List Agents
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -164711,6 +166186,8 @@ Get Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -165790,6 +167267,8 @@ Update Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -167679,6 +169158,8 @@ Archive Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -168773,6 +170254,8 @@ List Agent Versions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -169080,6 +170563,8 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -171834,6 +173319,8 @@ List Sessions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -172147,6 +173634,8 @@ Get Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -173680,6 +175169,8 @@ Update Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -175878,6 +177369,8 @@ Delete Session
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -176046,6 +177539,8 @@ Archive Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -177702,6 +179197,8 @@ Lists the session's events. The result of a built-in tool call can be a `user.to
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -180776,6 +182273,8 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -181827,6 +183326,8 @@ Streams the session's events. The result of a built-in tool call can be a `user.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -184954,6 +186455,8 @@ List Session Threads
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -186054,6 +187557,8 @@ Get Session Thread
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -187142,6 +188647,8 @@ Archive Session Thread
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -188246,6 +189753,8 @@ Lists the thread's events. The result of a built-in tool call can be a `user.too
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -191333,6 +192842,8 @@ Streams the thread's events. The result of a built-in tool call can be a `user.t
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -194444,6 +195955,8 @@ Create a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -194806,6 +196319,8 @@ List Memory Stores
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -195026,6 +196541,8 @@ Retrieve a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -195329,6 +196846,8 @@ Update a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -195657,6 +197176,8 @@ Delete a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -195827,6 +197348,8 @@ Archive a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -196150,6 +197673,8 @@ Create a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -196443,6 +197968,8 @@ List Memories
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -196718,6 +198245,8 @@ Retrieve a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -196967,6 +198496,8 @@ Update a Memory
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -197238,6 +198769,8 @@ Delete a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -197488,6 +199021,8 @@ List Memory Versions
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -197878,6 +199413,8 @@ Retrieve a Memory Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -198241,6 +199778,8 @@ Redact a Memory Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

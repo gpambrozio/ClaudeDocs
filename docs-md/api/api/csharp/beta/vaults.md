@@ -141,6 +141,8 @@ Create a Vault
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -389,6 +391,8 @@ List Vaults
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -640,6 +644,8 @@ Retrieve a Vault
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -889,6 +895,8 @@ Update a Vault
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1128,6 +1136,8 @@ Delete a Vault
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1340,6 +1350,8 @@ Archive a Vault
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -1816,6 +1828,8 @@ Create a Credential
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -2216,6 +2230,8 @@ List Credentials
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -2592,6 +2608,8 @@ Retrieve a Credential
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -3111,6 +3129,8 @@ Update a Credential
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -3489,6 +3509,8 @@ Delete a Credential
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -3717,6 +3739,8 @@ Archive a Credential
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -4095,6 +4119,8 @@ Validate an MCP OAuth Credential
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 

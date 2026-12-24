@@ -239,6 +239,8 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md#create-a-p
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -787,6 +789,8 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md) for how t
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -1285,6 +1289,8 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md) for how t
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"resumption-2026-10-08"`
 
   - `:"thinking-display-titles-2026-12-01"`
 
@@ -1894,6 +1900,8 @@ See the [User profiles guide](../../../manage-claude/user-profiles.md#update-a-p
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -2398,6 +2406,8 @@ Stop sending the profile's ID first. See the [User profiles guide](../../../mana
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -2601,6 +2611,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"resumption-2026-10-08"`
 
   - `:"thinking-display-titles-2026-12-01"`
 
@@ -3756,6 +3768,8 @@ See [Send an end customer a link to the Verification Portal](../../../manage-cla
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -3968,6 +3982,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -4020,7 +4036,7 @@ List the versions of the eligibility list that `policy` names, newest first. To 
 
 Any method can also return the general [HTTP errors](../../errors.md).
 
-- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -4208,6 +4224,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -4264,7 +4282,7 @@ Any method can also return the general [HTTP errors](../../errors.md).
 
   No version of an eligibility list that the organization can read has this ID.
 
-- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -4453,6 +4471,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -4479,7 +4499,7 @@ Any method can also return the general [HTTP errors](../../errors.md).
 
   No version of an eligibility list that the organization can read has this ID.
 
-- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -4648,6 +4668,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"resumption-2026-10-08"`
 
   - `:"thinking-display-titles-2026-12-01"`
 
@@ -5263,6 +5285,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"resumption-2026-10-08"`
 
   - `:"thinking-display-titles-2026-12-01"`
 

@@ -9,6 +9,18 @@ url: https://platform.claude.com/docs/en/api/$shared
 
 ## Domain types
 
+### Access Transparency Not Approved Error Details
+
+- `AccessTransparencyNotApprovedErrorDetails object`
+
+  - `error_code: "access_transparency_not_approved"`
+
+### Access Transparency Required Error Details
+
+- `AccessTransparencyRequiredErrorDetails object`
+
+  - `error_code: "access_transparency_required"`
+
 ### API Error Object
 
 - `APIErrorObject object`
@@ -40,6 +52,18 @@ url: https://platform.claude.com/docs/en/api/$shared
     A human-readable explanation of the error. Its wording can change, so don't match on it.
 
     default: Authentication error
+
+### Authorization Check Inconclusive Error Details
+
+- `AuthorizationCheckInconclusiveErrorDetails object`
+
+  - `error_code: "authorization_check_inconclusive"`
+
+### Authorization Check Unavailable Error Details
+
+- `AuthorizationCheckUnavailableErrorDetails object`
+
+  - `error_code: "authorization_check_unavailable"`
 
 ### Billing Error Object
 
@@ -113,7 +137,13 @@ url: https://platform.claude.com/docs/en/api/$shared
 
 ### Error Details
 
-- `ErrorDetails = AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or ClaudeCodeVersionTooOldErrorDetails or 201 more`
+- `ErrorDetails = AccessTransparencyNotApprovedErrorDetails or AvailableToolsLimitExceededErrorDetails or ClaudeCodeKeyCreatorNotMemberErrorDetails or 210 more`
+
+  - `AccessTransparencyNotApprovedErrorDetails object`
+
+    Access Transparency applies to this request, and Anthropic has not approved Access Transparency for the request's user profile or, if there is none, for the organization. Use an approved user profile, use a workspace without Access Transparency if your organization has one, or contact Anthropic support.
+
+    - `error_code: "access_transparency_not_approved"`
 
   - `AvailableToolsLimitExceededErrorDetails object`
 
@@ -199,6 +229,12 @@ url: https://platform.claude.com/docs/en/api/$shared
 
     - `error_code: "compaction_tool_changes_mismatch"`
 
+  - `HumanReviewExemptionNotApprovedErrorDetails object`
+
+    Human review is off for this request, and Anthropic has not approved that for the user profile the request names or, if none is named or attached to the workspace, for the organization. Name an approved user profile, use a workspace with human review on, or contact Anthropic support.
+
+    - `error_code: "human_review_exemption_not_approved"`
+
   - `ImageDimensionsTooLargeErrorDetails object`
 
     The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
@@ -270,6 +306,12 @@ url: https://platform.claude.com/docs/en/api/$shared
     The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
     - `error_code: "request_json_values_limit_exceeded"`
+
+  - `StorageNotApprovedErrorDetails object`
+
+    Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+    - `error_code: "storage_not_approved"`
 
   - `ThreadAlreadyContinuedErrorDetails object`
 
@@ -406,6 +448,18 @@ url: https://platform.claude.com/docs/en/api/$shared
     The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
     - `error_code: "schema_compilation_rate_limit_exceeded"`
+
+  - `AuthorizationCheckInconclusiveErrorDetails object`
+
+    A required authorization check could not be completed for this request, and retrying will not help. Contact Anthropic support.
+
+    - `error_code: "authorization_check_inconclusive"`
+
+  - `AuthorizationCheckUnavailableErrorDetails object`
+
+    One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
+    - `error_code: "authorization_check_unavailable"`
 
   - `CMEKKeyUnreachableErrorDetails object`
 
@@ -550,6 +604,12 @@ url: https://platform.claude.com/docs/en/api/$shared
     Another change to the organization's members is in progress. Retry the request once it completes.
 
     - `error_code: "concurrent_membership_change"`
+
+  - `AccessTransparencyRequiredErrorDetails object`
+
+    The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
+
+    - `error_code: "access_transparency_required"`
 
   - `ExternalKeyValidationFailedErrorDetails object`
 
@@ -713,11 +773,41 @@ url: https://platform.claude.com/docs/en/api/$shared
 
     - `error_code: "mcp_server_name_invalid"`
 
+  - `BetaResumptionRequestChangedErrorDetails object`
+
+    The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+    - `error_code: "resumption_request_changed"`
+
+  - `BetaResumptionTokenInvalidErrorDetails object`
+
+    `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+    - `error_code: "resumption_token_invalid"`
+
+  - `BetaResumptionTokenRequiredErrorDetails object`
+
+    With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+    - `error_code: "resumption_token_required"`
+
+  - `BetaResumptionTokenUnusableErrorDetails object`
+
+    The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
+    - `error_code: "resumption_token_unusable"`
+
   - `BetaOrganizationMCPServersDisabledErrorDetails object`
 
     An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
 
     - `error_code: "organization_mcp_servers_disabled"`
+
+  - `BetaResumptionTokenCheckUnavailableErrorDetails object`
+
+    The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
+
+    - `error_code: "resumption_token_check_unavailable"`
 
   - `BetaEnvironmentCreateDisabledErrorDetails object`
 
@@ -784,12 +874,6 @@ url: https://platform.claude.com/docs/en/api/$shared
     `metadata` has too many keys, a key or value that is too long, or a reserved key. The message names each problem.
 
     - `error_code: "invalid_metadata"`
-
-  - `BetaAuthorizationCheckUnavailableErrorDetails object`
-
-    One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
-
-    - `error_code: "authorization_check_unavailable"`
 
   - `BetaEligibilityListNotFoundErrorDetails object`
 
@@ -986,12 +1070,6 @@ url: https://platform.claude.com/docs/en/api/$shared
     The request names a region code that the control does not take from this organization. The message names the field.
 
     - `error_code: "region_not_supported"`
-
-  - `BetaStorageNotApprovedErrorDetails object`
-
-    Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
-
-    - `error_code: "storage_not_approved"`
 
   - `BetaGCPProjectControlledByAnotherOrganizationErrorDetails object`
 
@@ -1961,6 +2039,12 @@ url: https://platform.claude.com/docs/en/api/$shared
 
     default: Request timeout
 
+### Human Review Exemption Not Approved Error Details
+
+- `HumanReviewExemptionNotApprovedErrorDetails object`
+
+  - `error_code: "human_review_exemption_not_approved"`
+
 ### Inference Geo Required Error Details
 
 - `InferenceGeoRequiredErrorDetails object`
@@ -2141,6 +2225,12 @@ url: https://platform.claude.com/docs/en/api/$shared
 
   - `skill_name: string`
 
+### Storage Not Approved Error Details
+
+- `StorageNotApprovedErrorDetails object`
+
+  - `error_code: "storage_not_approved"`
+
 ### Storage Not Ready Error Details
 
 - `StorageNotReadyErrorDetails object`
@@ -2160,6 +2250,30 @@ url: https://platform.claude.com/docs/en/api/$shared
   - `error_code: "workspace_human_review_disabled"`
 
 ## Errors
+
+### access_transparency_not_approved
+
+HTTP status 400
+
+- `error_code: "access_transparency_not_approved"`
+
+  Access Transparency applies to this request, and Anthropic has not approved Access Transparency for the request's user profile or, if there is none, for the organization. Use an approved user profile, use a workspace without Access Transparency if your organization has one, or contact Anthropic support.
+
+  - `details: AccessTransparencyNotApprovedErrorDetails`
+
+    - `error_code: "access_transparency_not_approved"`
+
+### access_transparency_required
+
+HTTP status 400
+
+- `error_code: "access_transparency_required"`
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
+
+  - `details: AccessTransparencyRequiredErrorDetails`
+
+    - `error_code: "access_transparency_required"`
 
 ### claude_code_key_creator_not_member
 
@@ -2220,6 +2334,18 @@ HTTP status 400
   - `details: CMEKNotApprovedErrorDetails`
 
     - `error_code: "cmek_not_approved"`
+
+### human_review_exemption_not_approved
+
+HTTP status 400
+
+- `error_code: "human_review_exemption_not_approved"`
+
+  Human review is off for this request, and Anthropic has not approved that for the user profile the request names or, if none is named or attached to the workspace, for the organization. Name an approved user profile, use a workspace with human review on, or contact Anthropic support.
+
+  - `details: HumanReviewExemptionNotApprovedErrorDetails`
+
+    - `error_code: "human_review_exemption_not_approved"`
 
 ### inference_geo_required
 
@@ -2318,6 +2444,18 @@ HTTP status 400
   - `details: RequestJSONValuesLimitExceededErrorDetails`
 
     - `error_code: "request_json_values_limit_exceeded"`
+
+### storage_not_approved
+
+HTTP status 400
+
+- `error_code: "storage_not_approved"`
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+  - `details: StorageNotApprovedErrorDetails`
+
+    - `error_code: "storage_not_approved"`
 
 ### unsupported_charset
 
@@ -2464,6 +2602,30 @@ HTTP status 429
   - `details: RampLimitExceededErrorDetails`
 
     - `error_code: "ramp_limit_exceeded"`
+
+### authorization_check_inconclusive
+
+HTTP status 503
+
+- `error_code: "authorization_check_inconclusive"`
+
+  A required authorization check could not be completed for this request, and retrying will not help. Contact Anthropic support.
+
+  - `details: AuthorizationCheckInconclusiveErrorDetails`
+
+    - `error_code: "authorization_check_inconclusive"`
+
+### authorization_check_unavailable
+
+HTTP status 503
+
+- `error_code: "authorization_check_unavailable"`
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
+  - `details: AuthorizationCheckUnavailableErrorDetails`
+
+    - `error_code: "authorization_check_unavailable"`
 
 ### cmek_context_unavailable
 

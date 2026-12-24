@@ -7,7 +7,7 @@ url: https://platform.claude.com/docs/en/api/php/beta/messages/count_tokens
 
 # Count tokens in a Message
 
-`$client->beta->messages->countTokens(list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?BetaContextManagementConfig contextManagement, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?Speed speed, ?System system, ?BetaThinkingConfigParam thinking, ?BetaToolChoice toolChoice, ?list<Tool> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessageTokensCount`
+`$client->beta->messages->countTokens(list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?BetaContextManagementConfig contextManagement, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?BetaResumptionParam resumption, ?Speed speed, ?System system, ?BetaThinkingConfigParam thinking, ?BetaToolChoice toolChoice, ?list<Tool> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessageTokensCount`
 
 **POST** `/v1/messages/count_tokens`
 
@@ -296,6 +296,22 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
+- `BetaResumptionRequestChangedException` (HTTP status 400, error code `resumption_request_changed`)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `BetaResumptionTokenInvalidException` (HTTP status 400, error code `resumption_token_invalid`)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `BetaResumptionTokenRequiredException` (HTTP status 400, error code `resumption_token_required`)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `BetaResumptionTokenUnusableException` (HTTP status 400, error code `resumption_token_unusable`)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
 - `ToolNameConflictException` (HTTP status 400, error code `tool_name_conflict`)
 
   A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
@@ -323,6 +339,10 @@ Any method can also return the general [HTTP errors](../../../errors.md).
 - `CompactionUnavailableException` (HTTP status 529, error code `compaction_unavailable`)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `BetaResumptionTokenCheckUnavailableException` (HTTP status 529, error code `resumption_token_check_unavailable`)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 ## Example
 
@@ -372,6 +392,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -492,6 +513,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -602,6 +624,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -712,6 +735,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -822,6 +846,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -932,6 +957,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [

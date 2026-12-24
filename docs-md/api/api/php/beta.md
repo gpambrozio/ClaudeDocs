@@ -123,6 +123,8 @@ url: https://platform.claude.com/docs/en/api/php/beta
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -489,12 +491,6 @@ url: https://platform.claude.com/docs/en/api/php/beta
 
   - `"storage_in_use" errorCode`
 
-### Beta Storage Not Approved Error Details
-
-- `class BetaStorageNotApprovedErrorDetails`
-
-  - `"storage_not_approved" errorCode`
-
 ## Errors
 
 ### BetaCMEKNotRuledOutException
@@ -692,20 +688,6 @@ HTTP status 400, error code `request_body_timeout`
   - `getDetails(): BetaRequestBodyTimeoutErrorDetails`
 
     - `"request_body_timeout" errorCode`
-
-### BetaStorageNotApprovedException
-
-HTTP status 400, error code `storage_not_approved`
-
-- `class BetaStorageNotApprovedException extends BadRequestException`
-
-  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
-
-  - `getErrorCode(): "storage_not_approved"`
-
-  - `getDetails(): BetaStorageNotApprovedErrorDetails`
-
-    - `"storage_not_approved" errorCode`
 
 ### BetaIPNotInAllowedRangeException
 
@@ -1383,7 +1365,7 @@ var_dump($betaModelInfo);
 
 ### Create a Message
 
-`$client->beta->messages->create(int maxTokens, list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?Container container, ?BetaContextManagementConfig contextManagement, ?BetaDiagnosticsParam diagnostics, ?FallbackCreditToken fallbackCreditToken, ?BetaFallbacksParam fallbacks, ?string inferenceGeo, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaMetadata metadata, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?ServiceTier serviceTier, ?Speed speed, ?list<string> stopSequences, ?System system, ?BetaThinkingConfigParam thinking, ?BetaMessageThreadParam thread, ?BetaToolChoice toolChoice, ?list<BetaToolUnion> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessage`
+`$client->beta->messages->create(int maxTokens, list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?Container container, ?BetaContextManagementConfig contextManagement, ?BetaDiagnosticsParam diagnostics, ?FallbackCreditToken fallbackCreditToken, ?BetaFallbacksParam fallbacks, ?string inferenceGeo, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaMetadata metadata, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?BetaResumptionParam resumption, ?int serverTimeoutMinutes, ?ServiceTier serviceTier, ?Speed speed, ?list<string> stopSequences, ?System system, ?BetaThinkingConfigParam thinking, ?BetaMessageThreadParam thread, ?BetaToolChoice toolChoice, ?list<BetaToolUnion> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessage`
 
 **POST** `/v1/messages`
 
@@ -1534,6 +1516,14 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 - `outputConfig?: optional BetaOutputConfig`
 
   Configuration options for the model's output, such as the output format.
+
+- `resumption?: optional BetaResumptionParam`
+
+  With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token.
+
+- `serverTimeoutMinutes?: optional int`
+
+  How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value.
 
 - `serviceTier?: optional ServiceTier`
 
@@ -1734,7 +1724,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
     This will always be `"assistant"`.
 
-  - `?BetaRefusalStopDetails stopDetails`
+  - `?BetaStopDetails stopDetails`
 
     Structured information about why model output stopped.
 
@@ -1774,6 +1764,10 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
     For example, `output_tokens` will be non-zero, even for an empty string response from Claude.
 
     Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`.
+
+  - `?list<BetaIncompleteContentBlock> incompleteContent`
+
+    The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
 
   - `?list<BetaInputTransformation> inputTransformations`
 
@@ -1873,17 +1867,29 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
     - `int index`
 
+    - `?bool replayed`
+
+      `true` when the response that returned the token already showed this output.
+
   - `class BetaRawContentBlockStopEvent`
 
     - `"content_block_stop" type`
 
     - `int index`
 
+    - `?bool incomplete`
+
+      `true` when the block is left out of `content`, because the response stopped or a fallback model took over before the block was complete. A `fallback` block that follows has the same `index`. Do not run an incomplete `tool_use` block, or parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use` block. `false` when the block is in `content`.
+
 #### Errors
 
 Any method can also return the general [HTTP errors](../errors.md).
 
 On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. An error partway through the stream can arrive as a more general error type. To identify it, use its error code, if it has one, not its type.
+
+- `AccessTransparencyNotApprovedException` (HTTP status 400, error code `access_transparency_not_approved`)
+
+  Access Transparency applies to this request, and Anthropic has not approved Access Transparency for the request's user profile or, if there is none, for the organization. Use an approved user profile, use a workspace without Access Transparency if your organization has one, or contact Anthropic support.
 
 - `AvailableToolsLimitExceededException` (HTTP status 400, error code `available_tools_limit_exceeded`)
 
@@ -1941,6 +1947,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `HumanReviewExemptionNotApprovedException` (HTTP status 400, error code `human_review_exemption_not_approved`)
+
+  Human review is off for this request, and Anthropic has not approved that for the user profile the request names or, if none is named or attached to the workspace, for the organization. Name an approved user profile, use a workspace with human review on, or contact Anthropic support.
+
 - `ImageDimensionsTooLargeException` (HTTP status 400, error code `image_dimensions_too_large`)
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
@@ -1980,6 +1990,26 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RequestJSONValuesLimitExceededException` (HTTP status 400, error code `request_json_values_limit_exceeded`)
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
+
+- `BetaResumptionRequestChangedException` (HTTP status 400, error code `resumption_request_changed`)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `BetaResumptionTokenInvalidException` (HTTP status 400, error code `resumption_token_invalid`)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `BetaResumptionTokenRequiredException` (HTTP status 400, error code `resumption_token_required`)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `BetaResumptionTokenUnusableException` (HTTP status 400, error code `resumption_token_unusable`)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
+- `StorageNotApprovedException` (HTTP status 400, error code `storage_not_approved`)
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
 - `ThreadAlreadyContinuedException` (HTTP status 400, error code `thread_already_continued`)
 
@@ -2065,6 +2095,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
+- `AuthorizationCheckInconclusiveException` (HTTP status 503, error code `authorization_check_inconclusive`)
+
+  A required authorization check could not be completed for this request, and retrying will not help. Contact Anthropic support.
+
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
 - `CMEKKeyUnreachableException` (HTTP status 503, error code `cmek_key_unreachable`)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -2076,6 +2114,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `CompactionUnavailableException` (HTTP status 529, error code `compaction_unavailable`)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `BetaResumptionTokenCheckUnavailableException` (HTTP status 529, error code `resumption_token_check_unavailable`)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 #### Example
 
@@ -2137,6 +2179,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -2279,6 +2323,23 @@ var_dump($betaMessage);
     "service_tier": "standard",
     "speed": "standard"
   },
+  "incomplete_content": [
+    {
+      "citations": [
+        {
+          "cited_text": "The grass is green. The sky is blue.",
+          "document_index": 0,
+          "document_title": "My Document",
+          "end_char_index": 36,
+          "file_id": "file_011CNha8iCJcU1wXNR6q4V8w",
+          "start_char_index": 0,
+          "type": "char_location"
+        }
+      ],
+      "text": "text",
+      "type": "incomplete_text"
+    }
+  ],
   "input_transformations": []
 }
 ```
@@ -2343,6 +2404,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -2468,6 +2531,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -2593,6 +2658,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -2718,6 +2785,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -2843,6 +2912,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -2909,7 +2980,7 @@ var_dump($betaMessage);
 
 ### Count tokens in a Message
 
-`$client->beta->messages->countTokens(list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?BetaContextManagementConfig contextManagement, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?Speed speed, ?System system, ?BetaThinkingConfigParam thinking, ?BetaToolChoice toolChoice, ?list<Tool> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessageTokensCount`
+`$client->beta->messages->countTokens(list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?BetaContextManagementConfig contextManagement, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?BetaResumptionParam resumption, ?Speed speed, ?System system, ?BetaThinkingConfigParam thinking, ?BetaToolChoice toolChoice, ?list<Tool> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessageTokensCount`
 
 **POST** `/v1/messages/count_tokens`
 
@@ -3005,6 +3076,10 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
 - `outputConfig?: optional BetaOutputConfig`
 
   Configuration options for the model's output, such as the output format.
+
+- `resumption?: optional BetaResumptionParam`
+
+  Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up.
 
 - `speed?: optional Speed`
 
@@ -3194,6 +3269,22 @@ Any method can also return the general [HTTP errors](../errors.md).
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
+- `BetaResumptionRequestChangedException` (HTTP status 400, error code `resumption_request_changed`)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `BetaResumptionTokenInvalidException` (HTTP status 400, error code `resumption_token_invalid`)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `BetaResumptionTokenRequiredException` (HTTP status 400, error code `resumption_token_required`)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `BetaResumptionTokenUnusableException` (HTTP status 400, error code `resumption_token_unusable`)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
 - `ToolNameConflictException` (HTTP status 400, error code `tool_name_conflict`)
 
   A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
@@ -3221,6 +3312,10 @@ Any method can also return the general [HTTP errors](../errors.md).
 - `CompactionUnavailableException` (HTTP status 529, error code `compaction_unavailable`)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `BetaResumptionTokenCheckUnavailableException` (HTTP status 529, error code `resumption_token_check_unavailable`)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 #### Example
 
@@ -3270,6 +3365,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -3390,6 +3486,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -3500,6 +3597,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -3610,6 +3708,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -3720,6 +3819,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -3830,6 +3930,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -4081,6 +4182,8 @@ $betaMessageBatch = $client->beta->messages->batches->create(
         'outputFormat' => [
           'schema' => ['foo' => 'bar'], 'type' => 'json_schema',
         ],
+        'resumption' => ['type' => 'enabled', 'token' => 'token'],
+        'serverTimeoutMinutes' => 15,
         'serviceTier' => 'auto',
         'speed' => 'standard',
         'stopSequences' => ['string'],
@@ -4247,6 +4350,8 @@ $betaMessageBatch = $client->beta->messages->batches->create(
         'outputFormat' => [
           'schema' => ['foo' => 'bar'], 'type' => 'json_schema',
         ],
+        'resumption' => ['type' => 'enabled', 'token' => 'token'],
+        'serverTimeoutMinutes' => 15,
         'serviceTier' => 'auto',
         'speed' => 'standard',
         'stopSequences' => ['string'],
@@ -4390,6 +4495,8 @@ $betaMessageBatch = $client->beta->messages->batches->create(
         'outputFormat' => [
           'schema' => ['foo' => 'bar'], 'type' => 'json_schema',
         ],
+        'resumption' => ['type' => 'enabled', 'token' => 'token'],
+        'serverTimeoutMinutes' => 15,
         'serviceTier' => 'auto',
         'speed' => 'standard',
         'stopSequences' => ['string'],
@@ -28264,7 +28371,7 @@ List the versions of the eligibility list that `policy` names, newest first. To 
 
 Any method can also return the general [HTTP errors](../errors.md).
 
-- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -28415,7 +28522,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
   No version of an eligibility list that the organization can read has this ID.
 
-- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -28539,7 +28646,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
   No version of an eligibility list that the organization can read has this ID.
 
-- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -30012,7 +30119,7 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
   - `?string displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `string domain`
 
@@ -30098,7 +30205,7 @@ Fetches a tunnel by ID.
 
   - `?string displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `string domain`
 
@@ -30192,7 +30299,7 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `?string displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `string domain`
 
@@ -30247,7 +30354,7 @@ var_dump($page);
 
 The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which remain available during a migration window.
 
-Archives a tunnel. Archival is irreversible: every non-archived certificate on the tunnel is archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an already-archived tunnel returns the existing record unchanged.
+Archives a tunnel. Archival is irreversible: every non-archived certificate on the tunnel is archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an already-archived tunnel changes nothing and returns the tunnel.
 
 #### Parameters
 
@@ -30285,7 +30392,7 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
   - `?string displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `string domain`
 
@@ -31884,6 +31991,23 @@ var_dump($betaComplianceReviewItem);
           "service_tier": "standard",
           "speed": "standard"
         },
+        "incomplete_content": [
+          {
+            "citations": [
+              {
+                "cited_text": "The grass is green. The sky is blue.",
+                "document_index": 0,
+                "document_title": "My Document",
+                "end_char_index": 36,
+                "file_id": "file_011CNha8iCJcU1wXNR6q4V8w",
+                "start_char_index": 0,
+                "type": "char_location"
+              }
+            ],
+            "text": "text",
+            "type": "incomplete_text"
+          }
+        ],
         "input_transformations": []
       },
       "type": "create_message"
@@ -33324,7 +33448,7 @@ matched as the JWT's `iss` claim and is not fetched.
 
   - `?\Datetime jwksPollingDisabledAt`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
   - `int maxJWTLifetimeSeconds`
 
@@ -33492,7 +33616,7 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `?\Datetime jwksPollingDisabledAt`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
   - `int maxJWTLifetimeSeconds`
 
@@ -33631,7 +33755,7 @@ Retrieve a federation issuer by its ID (`fdis_...`).
 
   - `?\Datetime jwksPollingDisabledAt`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
   - `int maxJWTLifetimeSeconds`
 
@@ -33722,9 +33846,10 @@ Partially update a federation issuer.
 Setting `jwks` replaces the full JWKS shape at once. Archived issuers
 cannot be updated; this returns 400. Create a new issuer instead.
 
-Updating an issuer that backs a rule with a scope outside
-`workspace:developer` or `workspace:inference` requires a Console
-session.
+To update an issuer that backs a rule with a scope other than
+`workspace:developer` or `workspace:inference`, you may need a Console
+session. See [Permissions and
+constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Parameters
 
@@ -33800,7 +33925,7 @@ session.
 
   - `?\Datetime jwksPollingDisabledAt`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
   - `int maxJWTLifetimeSeconds`
 
@@ -33961,7 +34086,7 @@ issuer cannot be changed), or recreate them against another issuer.
 
   - `?\Datetime jwksPollingDisabledAt`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
   - `int maxJWTLifetimeSeconds`
 
@@ -34069,9 +34194,11 @@ Rules on well-known shared issuers (GitHub Actions, GitLab, Buildkite,
 Terraform Cloud, Google) must constrain tenant identity via an
 identity-bearing claim, a tenant-pinning subject prefix (such as
 `repo:YOUR_ORG/...`), or a CEL condition referencing one of those
-identity claims (e.g. `claims.repository_owner`). OAuth callers may only
+identity claims (e.g. `claims.repository_owner`). With an OAuth token, you can
 manage rules whose `oauth_scope` is `workspace:developer` or
-`workspace:inference`; other scopes require a Console session.
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Parameters
 
@@ -34089,7 +34216,7 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
 - `oauthScope: string`
 
-  Space-separated OAuth scopes. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
+  Space-separated OAuth scopes. With an OAuth token, you can set `workspace:developer` or `workspace:inference`. To set other scopes, such as `org:admin`, you may need a Console session. See [Permissions and constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 - `target: BetaServiceAccountTarget`
 
@@ -34671,9 +34798,11 @@ identity claims (e.g. `claims.repository_owner`). On these issuers the
 requirement is re-checked on every update; if an existing rule's stored
 match does not yet constrain tenant identity, any update (even a rename
 or description change) must also supply a conforming `match` in the same
-request. OAuth callers may only manage rules whose `oauth_scope` is
-`workspace:developer` or `workspace:inference`; other scopes require a
-Console session.
+request. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Parameters
 
@@ -34703,7 +34832,7 @@ Console session.
 
 - `oauthScope?: optional string`
 
-  Replaces the space-separated OAuth scopes granted on minted tokens. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
+  Replaces the space-separated OAuth scopes granted on minted tokens. With an OAuth token, you can set `workspace:developer` or `workspace:inference`. To set other scopes, such as `org:admin`, you may need a Console session. See [Permissions and constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 - `target?: optional BetaServiceAccountTarget`
 
@@ -34905,9 +35034,11 @@ Token exchange through this rule stops immediately. Idempotent;
 re-archiving returns the rule with its original `archived_at`. Archiving
 clears the rule's workspace targeting (`workspace_id` and
 `workspace_ids` are emptied). Tokens already minted before archive
-remain valid until they expire. OAuth callers may only manage rules
-whose `oauth_scope` is `workspace:developer` or `workspace:inference`;
-other scopes require a Console session.
+remain valid until they expire. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Parameters
 
@@ -35088,9 +35219,11 @@ workspace must both belong to your organization. Membership of the
 rule's target service account in this workspace is not checked at
 enablement: token exchange into this workspace is rejected unless the
 target is a member (it is implicitly a member of the default workspace).
-Archived rules are rejected with 400. OAuth callers may only manage rules
-whose `oauth_scope` is `workspace:developer` or `workspace:inference`;
-other scopes require a Console session.
+Archived rules are rejected with 400. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Parameters
 
@@ -35293,10 +35426,11 @@ var_dump($page);
 
 Disable a federation rule for a workspace.
 
-Idempotent; succeeds even if the enablement was already removed. OAuth
-callers may only manage rules whose `oauth_scope` is
-`workspace:developer` or `workspace:inference`; other scopes require a
-Console session.
+Idempotent; succeeds even if the enablement was already removed. With an
+OAuth token, you can manage rules whose `oauth_scope` is
+`workspace:developer` or `workspace:inference`. For other scopes, you may
+need a Console session. See [Permissions and
+constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Parameters
 
@@ -35814,9 +35948,9 @@ Create a service account.
 A service account is a named workload identity that federation rules
 target. `organization_role` is `developer` (default) or `admin`. A token
 with `org:admin` scope can do only what the service account's roles allow.
-Creating an `admin`-role service account requires an interactive
-credential (a user OAuth token or a Console session) — a workload may only
-create `developer`-role service accounts.
+To create an `admin`-role service account, you may need an interactive
+credential (a user OAuth token or a Console session). See [Permissions and
+constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Parameters
 
@@ -36173,8 +36307,10 @@ Update a service account.
 
 Only `description` and `organization_role` are mutable; `name` cannot be
 changed. Archived service accounts cannot be updated; this returns 400.
-Setting `organization_role` to `admin` (even when unchanged) requires an
-interactive credential (a user OAuth token or a Console session).
+To set `organization_role` to `admin` (even when unchanged), you may need an
+interactive credential (a user OAuth token or a Console session). See
+[Permissions and
+constraints](../../manage-claude/wif-admin-api.md#permissions-and-constraints).
 
 #### Parameters
 
@@ -36778,6 +36914,10 @@ as `pending_configuration` and verified when activated.
 
 Any method can also return the general [HTTP errors](../errors.md).
 
+- `AccessTransparencyRequiredException` (HTTP status 400, error code `access_transparency_required`)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
+
 - `GrantRequiredException` (HTTP status 400, error code `grant_required`)
 
   Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team.
@@ -36806,7 +36946,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
   The organization already has External Storage for this bucket that it has not deleted. List the organization's External Storage to find it.
 
-- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -37470,7 +37610,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -37726,7 +37866,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
   The request names a region code that the control does not take from this organization. The message names the field.
 
-- `BetaStorageNotApprovedException` (HTTP status 400, error code `storage_not_approved`)
+- `StorageNotApprovedException` (HTTP status 400, error code `storage_not_approved`)
 
   Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
@@ -37742,7 +37882,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
   The bucket is already in use, or was in use recently. Name a different bucket.
 
-- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -38665,6 +38805,10 @@ Create Workspace
 
 Any method can also return the general [HTTP errors](../errors.md).
 
+- `AccessTransparencyRequiredException` (HTTP status 400, error code `access_transparency_required`)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
+
 - `BetaApprovalRequiredException` (HTTP status 400, error code `approval_required`)
 
   Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
@@ -38745,7 +38889,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
   The external key changed while the request was validating it. Send the request again.
 
-- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -39218,6 +39362,10 @@ Update Workspace
 
 Any method can also return the general [HTTP errors](../errors.md).
 
+- `AccessTransparencyRequiredException` (HTTP status 400, error code `access_transparency_required`)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
+
 - `BetaApprovalRequiredException` (HTTP status 400, error code `approval_required`)
 
   Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
@@ -39318,7 +39466,7 @@ Any method can also return the general [HTTP errors](../errors.md).
 
   Another request changed the Workspace, so this request left the setting named in `field` as it is. The error's `message` says which of this request's other changes are in place. Read the Workspace and send the request again if you still want the change.
 
-- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
