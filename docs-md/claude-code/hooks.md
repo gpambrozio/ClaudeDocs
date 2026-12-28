@@ -3414,6 +3414,8 @@ In addition to the [common input fields](#common-input-fields), ConfigChange hoo
 }
 ```
 
+When several skill, command, or agent files change together, such as when you switch Git branches, your hook can run once for all of them. The `file_path` field then names one of the files or the folder that contains them.
+
 #### ConfigChange decision control
 
 To block the [settings](https://code.claude.com/docs/en/settings.md#when-edits-take-effect) or [skill](https://code.claude.com/docs/en/skills.md#live-change-detection) reload that follows a change, have your `ConfigChange` hook exit with code 2 or return `"decision": "block"`. To discard a settings change, undo it on disk and restart each running session.
@@ -3599,8 +3601,8 @@ Claude Code reads `watchPaths` and `systemMessage` from their JSON output and di
 Runs when Claude Code creates a worktree in cases such as these:
 
 * You start a session with `claude --worktree`
-* Claude creates a worktree during a session and switches into it with the [`EnterWorktree`](tools-reference.md) tool
-* A [subagent uses `isolation: "worktree"`](sub-agents.md#choose-the-subagent-scope)
+* Claude creates a worktree during a session and switches into it with the [`EnterWorktree`](tools-reference.md#enterworktree-tool-behavior) tool
+* A [subagent uses `isolation: "worktree"`](worktrees.md#isolate-subagents-with-worktrees)
 * A [workflow](https://code.claude.com/docs/en/workflows.md#migrate-many-files-in-parallel) runs an agent in its own worktree
 * Claude Code isolates a [background session](https://code.claude.com/docs/en/agent-view.md#how-file-edits-are-isolated) in its own worktree
 * [`claude remote-control`](remote-control.md#start-a-remote-control-session) in `worktree` mode starts a session in its own worktree

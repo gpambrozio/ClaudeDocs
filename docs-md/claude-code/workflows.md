@@ -201,7 +201,7 @@ In `claude -p` and the Agent SDK, the Workflow tool call goes through the same [
 * **Auto permission mode**: run in [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode), where the classifier reviews the call and can approve it.
 * **Bypass permissions mode**: run in bypass permissions mode.
 * **A hook**: return `"allow"` for the call from a [`PreToolUse`](hooks.md#pretooluse) hook. In [plan mode](https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode), the workflow doesn't start on the hook's approval alone, so use a permission rule or your host's approval there instead.
-* **Your host**: a [`--permission-prompt-tool`](cli-reference.md#cli-flags) or, with the Agent SDK, a [`canUseTool`](agent-sdk/permissions.md) callback approves it.
+* **Your host**: approve the call from the MCP tool you pass to the [`--permission-prompt-tool`](cli-reference.md#cli-flags) flag or from an Agent SDK [`canUseTool`](agent-sdk/user-input.md#handle-tool-approval-requests) callback.
 
 In the Desktop app, you approve the run from a card that shows the workflow name. The progress view appears in the Background tasks side pane.
 
