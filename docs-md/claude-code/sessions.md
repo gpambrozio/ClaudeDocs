@@ -307,7 +307,7 @@ The location, retention, and write behavior are configurable:
 | Move storage off `~/.claude` | [`CLAUDE_CONFIG_DIR`](env-vars.md) | Environment variable |
 | [Name the `<project>` directory yourself](#name-the-project-directory-yourself) | [`CLAUDE_CODE_PROJECT_DIR_NAME`](env-vars.md) | Environment variable |
 | Change the 30-day retention | [`cleanupPeriodDays`](settings-reference.md#cleanupperioddays) | `settings.json` |
-| Set an age limit for [Claude Desktop and Cowork transcripts](https://code.claude.com/docs/en/claude-directory.md#cleaned-up-automatically) | [`desktopSessionCleanupPeriodDays`](settings-reference.md#desktopsessioncleanupperioddays) | User settings, managed settings, or `--settings` |
+| Set an age limit for [transcripts from Claude Desktop's Code tab](https://code.claude.com/docs/en/claude-directory.md#code-tab-transcript-retention) | [`desktopSessionCleanupPeriodDays`](settings-reference.md#desktopsessioncleanupperioddays) | User settings, managed settings, or `--settings` |
 | Limit how large a `-p` or Agent SDK session's transcript file grows | [`CLAUDE_CODE_TRANSCRIPT_LOCAL_GC`](env-vars.md) | Environment variable |
 | Suppress transcript writes in interactive, `-p`, and Agent SDK sessions | [`CLAUDE_CODE_SKIP_PROMPT_HISTORY`](env-vars.md) | Environment variable |
 | Suppress transcript writes for one non-interactive run | [`--no-session-persistence`](cli-reference.md) | CLI flag with `claude -p` |
